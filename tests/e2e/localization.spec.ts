@@ -133,6 +133,7 @@ test('language switching retains only validated public calculation inputs', asyn
   await page.locator('summary').getByText(LANGUAGES.ko.label, { exact: true }).click();
   await expect(english).toHaveAttribute('href', share.pathname + share.search);
   await english.click();
+  await expect(page).toHaveURL((url) => url.pathname === share.pathname && url.search === share.search);
   await expect(page.locator('#journeys')).toHaveValue('17');
   expect(new URL(page.url()).searchParams.has('extra')).toBe(false);
 });

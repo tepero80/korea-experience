@@ -130,10 +130,9 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
       </nav>
 
       <section className="journey-band" aria-label={t.travelTips}>
-        <div className="wrap journey-band-inner">
-          {homeJourney.map(({ category, title, summary }, index) => (
+        <div className={`wrap journey-band-inner ${styles.journey}`}>
+          {homeJourney.map(({ category, title, summary }) => (
             <HomeLink key={category} locale={locale} to={`/blog/category/${category}`}>
-              <span className="journey-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <div><h2>{title[locale]}</h2><p>{summary[locale]}</p></div>
               <Icon name="arrow" />
             </HomeLink>

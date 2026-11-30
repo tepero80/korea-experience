@@ -109,6 +109,17 @@
 .homeTitle:lang(zh-Hant) h1 { font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif; }
 .homeTitle:lang(th) h1 { font-family: 'Noto Serif Thai', 'Leelawadee UI', 'Tahoma', serif; line-height: 1.28; }
 .homeTitle nav { margin-block-start: 20px; }
+.journey:global(.journey-band-inner) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.journey:global(.journey-band-inner) > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  overflow-wrap: anywhere;
+}
+.journey > a > small { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 760px) {
+  .journey:global(.journey-band-inner) { grid-template-columns: 1fr; }
+}
 .section { padding-block-start: clamp(28px, 5vw, 54px); scroll-margin-block-start: 82px; }
 .section h2 { letter-spacing: -.022em; }
 .section > header { margin-block-end: 14px; }
