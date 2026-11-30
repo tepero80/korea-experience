@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, useId, type FormEvent } from 'react';
+import { useEffect, useState, useId, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   airportOptions,
@@ -31,6 +31,29 @@ import {
 } from '@/lib/tool-share';
 import contextPlaces from '@/data/places.json';
 type Props = { slug: string; title: string; description: string; places: Place[] };
+function CalculatorForm({
+  ready,
+  onSubmit,
+  children,
+}: {
+  ready: boolean;
+  onSubmit: (event: FormEvent) => void;
+  children: ReactNode;
+}) {
+  return (
+    <form onSubmit={onSubmit}>
+      <fieldset className="tool-form calculator-fields" disabled={!ready}>
+        {children}
+        {!ready && (
+          <p className="field-note" role="status">
+            Loading calculator…
+          </p>
+        )}
+      </fieldset>
+    </form>
+  );
+}
+
 function NumberField({
   name,
   label,
@@ -91,6 +114,7 @@ function Select({
 }
 function Pass() {
   const complete = useToolCompletion();
+  const [ready, setReady] = useState(false);
   const [days, setDays] = useState(3),
     [travelers, setTravelers] = useState(1),
     [regularCardCost, setRegularCardCost] = useState(0),
@@ -114,6 +138,8 @@ function Pass() {
       setResult(comparePass(input));
     } catch {
       setError('Shared inputs could not be loaded. Enter your own travel conditions below.');
+    } finally {
+      setReady(true);
     }
   }, []);
   function submit(e: FormEvent) {
@@ -147,7 +173,7 @@ function Pass() {
           </a>
         </p>
       </aside>
-      <form className="tool-form" onSubmit={submit}>
+      <CalculatorForm ready={ready} onSubmit={submit}>
         <NumberField
           name="pass-travelers"
           label="Travelers with the same fare and travel pattern"
@@ -208,7 +234,7 @@ function Pass() {
           Compare my costs
         </button>
         {error ? <p role="alert">{error}</p> : null}
-      </form>
+      </CalculatorForm>
       {result ? (
         <section className="tool-result" aria-live="polite">
           {JSON.stringify({
@@ -317,6 +343,7 @@ function Pass() {
 }
 function Budget() {
   const complete = useToolCompletion();
+  const [ready, setReady] = useState(false);
   const [v, setV] = useState<BudgetInput>({
     days: 7,
     nights: 6,
@@ -354,6 +381,8 @@ function Budget() {
       setSaveNote(
         'Saved or shared inputs could not be loaded. Your starting values are shown below.',
       );
+    } finally {
+      setReady(true);
     }
   }, []);
   const fields: [keyof BudgetInput, string, number, number][] = [
@@ -404,6 +433,7 @@ function Budget() {
               type="button"
               className="action-button"
               key={label}
+              disabled={!ready}
               onClick={() => setV((current) => ({ ...current, ...costs }))}
             >
               {label} sample
@@ -411,8 +441,8 @@ function Budget() {
           ))}
         </div>
       </section>
-      <form
-        className="tool-form"
+      <CalculatorForm
+        ready={ready}
         onSubmit={(e) => {
           e.preventDefault();
           try {
@@ -477,7 +507,7 @@ function Budget() {
           Build my budget
         </button>
         {error ? <p role="alert">{error}</p> : null}
-      </form>
+      </CalculatorForm>
       <p role="status">{saveNote}</p>
       {r ? (
         <section className="tool-result" aria-live="polite">
@@ -551,6 +581,7 @@ function Budget() {
 }
 function Airport() {
   const complete = useToolCompletion();
+  const [ready, setReady] = useState(false);
   const [v, setV] = useState<AirportInput>({
     terminal: 'T1',
     readyTime: '17:00',
@@ -570,6 +601,8 @@ function Airport() {
       }
     } catch {
       setError('These shared arrival conditions are invalid. Enter your own conditions below.');
+    } finally {
+      setReady(true);
     }
   }, []);
   const r =
@@ -578,8 +611,8 @@ function Airport() {
       : undefined;
   return (
     <>
-      <form
-        className="tool-form"
+      <CalculatorForm
+        ready={ready}
         onSubmit={(e) => {
           e.preventDefault();
           try {
@@ -657,7 +690,7 @@ function Airport() {
           Find what to check first
         </button>
         {error ? <p role="alert">{error}</p> : null}
-      </form>
+      </CalculatorForm>
       {r ? (
         <section className="tool-result" aria-live="polite">
           <p className="eyebrow">A decision shortlist</p>

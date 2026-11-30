@@ -613,6 +613,14 @@
   padding: 32px;
   border-radius: 4px;
 }
+.calculator-fields {
+  min-width: 0;
+  margin: 0;
+}
+.calculator-fields:disabled :is(input, select, button),
+.budget-start button:disabled {
+  cursor: wait;
+}
 .field {
   display: flex;
   flex-direction: column;

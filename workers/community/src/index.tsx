@@ -61,6 +61,9 @@ app.use('*', async (c, next) => {
     await rate(c.env, c.req.raw, 'write', 30);
   }
   await next();
+  // Keep the edge from injecting analytics that these pages' CSP intentionally forbids.
+  if (c.res.headers.get('Content-Type')?.startsWith('text/html'))
+    c.header('Cache-Control', 'no-store, no-transform');
 });
 app.onError((e, c) => {
   if (e instanceof Problem) return c.json({ error: e.message }, e.status as 400);

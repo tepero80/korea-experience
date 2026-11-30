@@ -113,3 +113,23 @@ test('an updated provider configuration takes effect on the next authentication 
     await platform.dispose();
   }
 });
+
+test('community account keeps its CSP and opts out of edge HTML transforms', async () => {
+  const env = {
+    SITE_URL: 'https://koreaexperience.com',
+    COMMUNITY_ENABLED: 'true',
+    BETTER_AUTH_SECRET: 'edge-transform-regression-test-fixture',
+  } as Env;
+  const response = await app.request(env.SITE_URL + '/community/account', {}, env);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('cache-control') ?? '', /\bno-store\b/);
+  assert.match(response.headers.get('cache-control') ?? '', /\bno-transform\b/);
+  assert.match(
+    response.headers.get('content-security-policy') ?? '',
+    /script-src 'self' https:\/\/challenges\.cloudflare\.com;/,
+  );
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  const script = await app.request(env.SITE_URL + '/api/community-client.js', {}, env);
+  assert.equal(script.status, 200);
+  assert.equal(script.headers.get('cache-control'), 'no-store');
+});
