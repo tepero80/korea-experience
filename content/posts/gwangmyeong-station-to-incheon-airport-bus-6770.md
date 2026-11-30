@@ -1,6 +1,7 @@
 ---
 title: 'Gwangmyeong KTX Station to Incheon Airport on Bus 6770'
 date: '2026-11-23'
+updated: '2026-11-30'
 excerpt: 'Find the airport bus at west Exit 4, choose the right terminal and see whether station check-in fits your flight.'
 category: airports-transport
 image: /images/editorial/gwangmyeong-6770-west-four-1280.webp
@@ -17,7 +18,7 @@ Transfer to **KORAIL airport bus 6770 at Gwangmyeong Station’s west Exit 4 on 
 
 ## Book the airport leg before choosing the train
 
-Check the terminal on your airline booking. If the terminal is unclear, use the [Incheon terminal guide](/blog/incheon-terminal-flight-check) before choosing your bus destination. Then search for the service in KORAIL Talk or ask a KORAIL ticket counter for the 6770 departure from **광명역** on your date. KORAIL confirms that the app supports reserving a bus seat. The fare and departure on the ticket screen are the ones to use.
+Check the terminal on your airline booking. If the terminal is unclear, use the [Incheon terminal guide](/blog/incheon-terminal-flight-check) before choosing your bus destination. If route 6770 appears in the Korail+ app (formerly KorailTalk), search for departures from **광명역** on your date. If the route is unavailable in the app, ask a staffed Korail station ticket counter. Use the fare and departure displayed when you book.
 
 The [KORAIL reopening notice](https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&key=911&nttNo=23870) published an adult fare of ₩16,000 and estimates of 50 minutes to T1 and 65 minutes to T2. Use these as planning references and allow for traffic. The airport’s general operating window and [KORAIL’s printed timetable](https://www.korail.com/docs/foreign/city_airport_terminal_guidebook_en.pdf) differ. Confirm the departure against a date-specific search instead of treating either page as a promise of a first or last bus.
 

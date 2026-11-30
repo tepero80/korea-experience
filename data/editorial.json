@@ -15316,7 +15316,7 @@
     "id": "transport-inspire-arena-shuttle-return",
     "categoryId": "airports-transport",
     "format": "how-to",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Check your show notice for both routes. INSPIRE's example shuttle runs from Cargo Terminal Station Exit 2 to the arena and after the performance to Terminal 2.",
     "forWhom": "Visitors planning a sold or announced INSPIRE Arena concert near Incheon Airport",
     "conditions": [
@@ -15387,7 +15387,7 @@
         "title": "AREX: Terminal 2 station timetable",
         "url": "https://www.airportrailroad.com/train/normal/info/110/0",
         "note": "Check last usable rail connection by day, stopping pattern and terminus.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "transport-inspire-arena-shuttle-return-source-5",
@@ -15406,9 +15406,16 @@
       {
         "id": "transport-inspire-arena-shuttle-return-source-7",
         "title": "Incheon Airport: terminal connections",
-        "url": "https://www.airport.kr/ap_en/6636/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGYXBfZW4lMkY5MzclMkYxMzgyMTAlMkZhcnRjbFZpZXcuZG8lM0Y%3D",
-        "note": "Rail and airport connections between passenger terminals.",
-        "checkedAt": "2026-11-23"
+        "url": "https://www.airport.kr/ap_en/1518/subview.do",
+        "note": "Current airport connections between passenger terminals.",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "id": "transport-inspire-arena-shuttle-return-naming-announcement",
+        "title": "NAVER and INSPIRE venue naming announcement",
+        "url": "https://navercorp.com/media/pressReleasesDetail?seq=10034784",
+        "note": "Announces the naming change for December 2026 without a specific day.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "inspire-resort-regular-shuttle-overview",
@@ -17039,12 +17046,12 @@
     "id": "transport-gwangmyeong-ktx-airport-bus-6770",
     "categoryId": "airports-transport",
     "format": "how-to",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "If your KTX stops at Gwangmyeong, take airport bus 6770 from west Exit 4 on the first floor. Confirm the date-specific departure and your airport terminal. Eligible city check-in is downstairs on B1.",
     "forWhom": "Passengers arriving by KTX and continuing to an Incheon Airport flight",
     "conditions": [
       "Book a bus with time to reach Exit 4 from your arriving train.",
-      "Check current fares and times in KORAIL Talk or with a KORAIL counter.",
+      "Check current fares and times in Korail+ when the route appears, or at a staffed Korail ticket counter.",
       "Ask your airline about station check-in eligibility. Departure immigration takes place at Incheon Airport."
     ],
     "regions": [
@@ -17104,10 +17111,17 @@
       },
       {
         "id": "transport-gwangmyeong-ktx-airport-bus-6770-source-3",
-        "title": "KORAIL Talk bus seat reservation",
-        "url": "https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&key=911&nttNo=22863",
-        "note": "Passenger app permits selecting a seat on route 6770.",
-        "checkedAt": "2026-11-23"
+        "title": "Korail notice on the previous Android app",
+        "url": "https://smart.letskorail.com/ebizmk/notice/detail.do?bbrdId=000000000032&ptwtSqno=1904",
+        "note": "The previous app service ended on October 21, 2026. Confirm availability in the replacement app or at a staffed counter.",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "id": "transport-gwangmyeong-ktx-airport-bus-6770-korail-plus-app",
+        "title": "Korail’s current Android app listing",
+        "url": "https://play.google.com/store/apps/details?hl=ko&id=com.korail.talk",
+        "note": "Confirms the Korail+ app name. Availability of route 6770 in the app depends on the offered departure.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "transport-gwangmyeong-ktx-airport-bus-6770-source-4",
