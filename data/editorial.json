@@ -7349,7 +7349,7 @@
     "id": "culture-gwangju-museum-family",
     "categoryId": "culture-events",
     "format": "place",
-    "checkedAt": "2026-11-09",
+    "checkedAt": "2026-11-30",
     "answer": "Check the main museum and children’s museum separately, then book a children’s session ahead if possible.",
     "forWhom": "Families looking for an indoor culture outing in Gwangju",
     "conditions": [
@@ -7389,15 +7389,22 @@
         "id": "gwangju-museum-main",
         "title": "Gwangju National Museum visitor information",
         "url": "https://gwangju.museum.go.kr/kor/sub01_01.do",
-        "checkedAt": "2026-11-09",
-        "note": "Hours, closures, admission and amenities."
+        "checkedAt": "2026-11-30",
+        "note": "Main galleries, separate grounds hours and current closure notices."
       },
       {
         "id": "gwangju-museum-child",
         "title": "Gwangju Children’s Museum session information",
         "url": "https://gwangju.museum.go.kr/prog/experience/child/sub01_03/list.do",
-        "checkedAt": "2026-11-09",
+        "checkedAt": "2026-11-30",
         "note": "Timed sessions, booking and stroller conditions; Korean."
+      },
+      {
+        "id": "gwangju-museum-vehicle-entrance-notice",
+        "title": "Gwangju National Museum: construction-related vehicle entrance notice",
+        "url": "https://gwangju.museum.go.kr/prog/bbsArticle/BBSMSTR_000000000031/view.do?nttId=B000000105981Ao0wA5v",
+        "checkedAt": "2026-11-30",
+        "note": "Temporary vehicle approach between Maegok-dong Hillstate and the museum."
       }
     ],
     "shareFacts": [
@@ -17923,7 +17930,7 @@
     "id": "suncheon-garden-gate-and-first-loop",
     "categoryId": "places-itineraries",
     "format": "decision",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Use the East Gate for the lake and themed gardens after a train. Choose the West Gate for its family facilities and save the coastal wetlands for a separate stop if you are short on time.",
     "forWhom": "First-time visitors deciding which garden entrance and sights will fit their time",
     "conditions": [
@@ -17965,10 +17972,10 @@
     "sources": [
       {
         "id": "suncheon-garden-gate-and-first-loop-source-1",
-        "title": "Suncheon Bay National Garden operator",
-        "url": "https://scbay.suncheon.go.kr/garden/",
-        "note": "Gate and facility choices, regular daytime prices and current notices.",
-        "checkedAt": "2026-11-23"
+        "title": "Suncheon Bay National Garden admission and ticket conditions",
+        "url": "https://scbay.suncheon.go.kr/garden/0016/0003/0001/",
+        "note": "Standard daytime admission covers both sites on the same day. Night tickets exclude the wetland. SkyCube has its own ticket.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "suncheon-garden-gate-and-first-loop-source-2",
@@ -18009,7 +18016,7 @@
     "id": "suncheon-bay-wetland-boardwalk-and-observatory",
     "categoryId": "places-itineraries",
     "format": "itinerary",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Start at Suncheon Bay Wetland and walk the reed-bed boardwalk first. Add Yongsan Observatory only when the uphill path and your return time make it practical.",
     "forWhom": "Travelers choosing a wetland walk, viewpoint or shorter alternative from Suncheon",
     "conditions": [
@@ -18067,8 +18074,15 @@
         "id": "suncheon-bay-wetland-boardwalk-and-observatory-source-3",
         "title": "Korea Tourism Organization’s wetland details",
         "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=96951",
-        "note": "Address, regular hours and overview pin.",
-        "checkedAt": "2026-11-23"
+        "note": "Entrance address, regular last-Monday closure and overview pin. Use the operator for seasonal hours.",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "id": "suncheon-bay-wetland-operator-admission-hours",
+        "title": "Suncheon Bay Wetland operator: seasonal admission and viewing hours",
+        "url": "https://scbay.suncheon.go.kr/wetland/information/0001/",
+        "note": "November through February last admission is 17:00. The operator lists viewing until one hour after last admission.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "suncheon-bay-wetland-boardwalk-and-observatory-source-4",
@@ -18279,7 +18293,7 @@
     "id": "yeosu-maritime-cable-car-boarding-guide",
     "categoryId": "places-itineraries",
     "format": "decision",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Board at Jasan’s Haeya Station or Dolsan’s Nora Station; choose a round trip to return to your starting side, or arrange onward travel for a one-way ride.",
     "forWhom": "Visitors choosing their first boarding station",
     "conditions": [
@@ -18325,29 +18339,22 @@
         "id": "yeosu-maritime-cable-car-boarding-guide-source-1",
         "title": "VisitKorea Yeosu cable-car stations",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=220123",
-        "checkedAt": "2026-11-23",
-        "note": "Official visitor information. Check day-of notices for changes."
+        "checkedAt": "2026-11-30",
+        "note": "Identifies the two boarding stations and operator phone."
       },
       {
         "id": "yeosu-maritime-cable-car-boarding-guide-source-2",
         "title": "VisitKorea cable-car listing and map",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=73202",
-        "checkedAt": "2026-11-23",
-        "note": "Official visitor information. Check day-of notices for changes."
-      },
-      {
-        "id": "yeosu-maritime-cable-car-boarding-guide-source-3",
-        "title": "Yeosu Maritime Cable Car operator",
-        "url": "https://www.yeosucablecar.com/",
-        "checkedAt": "2026-11-23",
-        "note": "Official visitor information. Check day-of notices for changes."
+        "checkedAt": "2026-11-30",
+        "note": "Lists the two cabin types and published hours."
       },
       {
         "id": "yeosu-maritime-cable-car-boarding-guide-source-4",
-        "title": "Yeosu City visitor information",
-        "url": "https://www.yeosu.go.kr/tour/travel/culture_scenic_spot?idx=879&mode=view",
-        "checkedAt": "2026-11-23",
-        "note": "Official visitor information. Check day-of notices for changes."
+        "title": "Yeosu City cable-car visitor information",
+        "url": "https://m.yeosu.go.kr/tour/leisure/experience/leisure_inst?idx=879&mode=view",
+        "checkedAt": "2026-11-30",
+        "note": "City listing gives different operating hours from VisitKorea. Check current status and ticketing with the operator."
       }
     ],
     "launchOrder": 1195,
@@ -18370,7 +18377,7 @@
     "id": "yeosu-hyangiram-hermitage-without-a-car",
     "categoryId": "places-itineraries",
     "format": "how-to",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Check a bus and return from Impo or take a taxi; allow for the steep pedestrian approach and narrow passages.",
     "forWhom": "Visitors planning a longer Dolsan outing",
     "conditions": [
@@ -18416,22 +18423,29 @@
         "id": "yeosu-hyangiram-hermitage-without-a-car-source-1",
         "title": "VisitKorea Hyangiram listing and map",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=104697",
-        "checkedAt": "2026-11-23",
-        "note": "Official visitor information. Check day-of notices for changes."
+        "checkedAt": "2026-11-30",
+        "note": "Lists the temple contact and published opening information."
       },
       {
         "id": "yeosu-hyangiram-hermitage-without-a-car-source-2",
         "title": "Yeosu City visitor information",
-        "url": "https://www.yeosu.go.kr/tour/travel/10tour/hyangilam",
-        "checkedAt": "2026-11-23",
-        "note": "Official visitor information. Check day-of notices for changes."
+        "url": "https://yeosu.go.kr/tour/travel/10tour/hyangilam",
+        "checkedAt": "2026-11-30",
+        "note": "Lists the Expo Station bus 2 to bus 111 transfer option at Seogyodong Catholic Church."
+      },
+      {
+        "id": "yeosu-hyangiram-hermitage-city-bus-timetable",
+        "title": "Yeosu City bus timetable: route 111 and 111-1",
+        "url": "https://its.yeosu.go.kr/bus/downloadTotalTimetable",
+        "checkedAt": "2026-11-30",
+        "note": "Some early trips call at Expo Station. Listed times are from the route origin, so check actual Expo boarding times."
       },
       {
         "id": "yeosu-hyangiram-hermitage-without-a-car-source-3",
-        "title": "Ministry of Justice: Hyangiram travel feature",
-        "url": "https://www.immigration.go.kr/sites/immigration/file/ebook/gongzone/2025/2025_gongzone_vol72.pdf",
-        "checkedAt": "2026-11-23",
-        "note": "Official visitor information. Check day-of notices for changes."
+        "title": "Yeosu City: Hyangiram approach on foot",
+        "url": "https://yeosu.go.kr/tour/leisure/city_tour/course_01",
+        "checkedAt": "2026-11-30",
+        "note": "Describes the steep steps and narrow passage at the hermitage."
       },
       {
         "id": "yeosu-hyangiram-hermitage-without-a-car-source-4",

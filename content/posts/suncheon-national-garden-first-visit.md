@@ -1,7 +1,7 @@
 ---
 title: 'Suncheon Bay National Garden: Which Gate and What to See First'
 date: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 excerpt: >-
   Pick the East or West Gate, build a manageable first loop and decide whether
   to add the wetlands.
@@ -26,7 +26,7 @@ Pick one side of Suncheon Bay National Garden (순천만국가정원) around the
 | Family facilities | West Gate (서문), 국가정원1호길 47. Check which stops are open. |
 | Tidal flats and reeds | Suncheon Bay Wetland entrance. Check travel time and last admission for this separate site. |
 
-The [garden operator](https://scbay.suncheon.go.kr/garden/) lists a standard daytime adult ticket of ₩10,000 at this check. Special facilities, night sessions and transport have separate conditions. A pass to enter the garden does not tell you whether a pavilion, program or animal area is open. The operator’s map and notices should decide what you put on the route. Take a photo of the route board on arrival if you need to navigate offline.
+The [garden operator](https://scbay.suncheon.go.kr/garden/0016/0003/0001/) lists a standard daytime adult ticket at ₩10,000. Standard admission covers both the garden and the wetland on the same day. If you start at the wetland, keep your ticket to show at the garden. The garden’s night ticket excludes the wetland, and SkyCube is ticketed separately. Special facilities and programs have their own conditions. Use the operator’s map and notices to check whether a pavilion, program or animal area is open. Take a photo of the route board on arrival if you need to navigate offline.
 
 <GuidePhoto id="suncheon-garden-path-signed" caption="A signed path through the National Garden. Use the current site map to choose your return gate." />
 

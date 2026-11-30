@@ -1,7 +1,7 @@
 ---
 title: 'Suncheon Bay Wetland: Reed Boardwalk and Yongsan Viewpoint'
 date: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 excerpt: >-
   Find the right entrance, choose a short reed-bed walk or climb to Yongsan, and
   plan how to get back.
@@ -32,7 +32,7 @@ The [Korea Tourism Organization’s observatory listing](https://english.visitko
 
 ## Get the wetland entrance right
 
-Ask for **순천만습지**, at **순천만길 513-25**. The [official tourism listing](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=96951) lists the entrance address, seasonal hours, a regular last-Monday closure and admission. The wetland’s operator publishes current notices. Keep an earlier arrival margin in winter when the listed closing time is earlier.
+Ask for **순천만습지**, at **순천만길 513-25**. The [official tourism listing](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=96951) gives the entrance address and regular last-Monday closure. The [wetland operator’s hours](https://scbay.suncheon.go.kr/wetland/information/0001/) list 17:00 as the last admission from November through February, with viewing until one hour later. Check current notices and give yourself time to finish your walk.
 
 The [city’s tourist bus route list](https://www.sc.go.kr/traver/guide/0002/0001/) identifies Route 67 for the wetland via Suncheon Station and the bus terminal. Check the exact boarding side, the outbound sign and a usable return before leaving the station. On a short rail stop, check the return first and choose a taxi or a closer outing if the timetable makes the wetland a rushed visit.
 

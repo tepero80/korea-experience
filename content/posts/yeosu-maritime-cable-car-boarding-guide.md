@@ -1,7 +1,7 @@
 ---
 title: 'Yeosu Maritime Cable Car: Where to Board'
 date: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 excerpt: 'Choose Jasan or Dolsan, a cabin and a return plan for the Yeosu cable car.'
 category: places-itineraries
 image: /images/editorial/yeosu-maritime-cable-cars-1280.webp
@@ -28,7 +28,7 @@ Yeosu Maritime Cable Car (여수 해상케이블카) crosses the water between J
 
 ## Standard or crystal?
 
-The [KTO attraction listing](https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=73202) describes standard and glass-floor crystal cabins. Choose the glass floor if that view suits your group, or the standard cabin if you prefer an ordinary floor. Check today's prices, ticketing cut-off, cabin availability and operating notices with the [cable-car operator](https://www.yeosucablecar.com/) or by phone at **061-664-7301**. Published official sources give different hours, so the operator’s current notice matters more than an old timetable.
+The [KTO attraction listing](https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=73202) describes standard and glass-floor crystal cabins. Choose the glass floor if that view suits your group, or the standard cabin if you prefer an ordinary floor. Published hours in the [Yeosu City listing](https://m.yeosu.go.kr/tour/leisure/experience/leisure_inst?idx=879&mode=view) and KTO’s listing differ. Ask the operator at **061-664-7301** for today’s prices, ticketing cut-off, cabin availability and operating status.
 
 <GuidePhoto id="yeosu-cablecar-station-exterior" caption="A cable-car station exterior photographed in 2017. Check your ticket and navigation app for the boarding side you need." />
 
