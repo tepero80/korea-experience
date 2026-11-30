@@ -1,0 +1,70 @@
+'use client';
+
+import Link from 'next/link';
+import { useId, useRef, useState } from 'react';
+import { filterLocalizedGuides, type SearchableGuide } from './guide-filter';
+import styles from './Localized.module.css';
+
+type SearchCopy = {
+  searchLabel: string; searchPlaceholder: string; searchPrompt: string; searchResults: string;
+  noResults: string; browseEnglish: string; listAll: string; listFewer: string;
+};
+
+export default function LocalizedSearch({ items, copy }: { items: SearchableGuide[]; copy: SearchCopy }) {
+  const inputId = useId();
+  const composing = useRef(false);
+  const [value, setValue] = useState('');
+  const [query, setQuery] = useState('');
+  const [isExpanded, setExpanded] = useState(false);
+  const matches = query.trim() ? filterLocalizedGuides(items, query) : items;
+  const visible = !query.trim() && !isExpanded ? matches.slice(0, 8) : matches;
+
+  return (
+    <div className={styles.search}>
+      {items.length > 0 && (
+        <div role="search" aria-label={copy.searchLabel}>
+          <label htmlFor={inputId}>{copy.searchLabel}</label>
+          <input
+            id={inputId}
+            type="search"
+            aria-describedby={`${inputId}-hint`}
+            value={value}
+            placeholder={copy.searchPlaceholder}
+            onCompositionStart={() => { composing.current = true; }}
+            onCompositionEnd={(event) => {
+              composing.current = false;
+              setValue(event.currentTarget.value);
+              setQuery(event.currentTarget.value);
+            }}
+            onChange={(event) => {
+              setValue(event.currentTarget.value);
+              if (!composing.current) setQuery(event.currentTarget.value);
+            }}
+          />
+          <p id={`${inputId}-hint`}>{copy.searchPrompt}</p>
+        </div>
+      )}
+      <span className={styles.srOnly} role="status">
+        {matches.length ? copy.searchResults.replace('{count}', String(matches.length)) : copy.noResults}
+      </span>
+      {visible.length ? (
+        <ul id={`${inputId}-results`} className={styles.index}>
+          {visible.map((item) => (
+            <li key={item.slug}>
+              <Link href={item.href}>{item.title}</Link>
+              <p>{item.excerpt}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>{copy.noResults} <Link href="/blog" hrefLang="en">{copy.browseEnglish}</Link></p>
+      )}
+      {!query.trim() && matches.length > 8 && (
+        <button type="button" className={styles.indexButton} aria-controls={`${inputId}-results`}
+          aria-expanded={isExpanded} onClick={() => setExpanded(!isExpanded)}>
+          {isExpanded ? copy.listFewer : `${copy.listAll} (${matches.length})`}
+        </button>
+      )}
+    </div>
+  );
+}

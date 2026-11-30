@@ -1,4 +1,6 @@
 'use client';
+import { localePath, type Locale } from '@/lib/i18n';
+import { toolCopy } from '@/components/localized-tools/copy';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { googleMapsSearch } from '@/lib/google-maps';
 import {
@@ -62,26 +64,37 @@ async function api(path: string, method = 'GET', data?: unknown) {
     );
   return value;
 }
-function PublicPreview({ plan }: { plan: ItineraryPlan }) {
+function accountErrorMessage(locale: Locale, error: Error & { status?: number }) {
+  if (locale === 'en') return error.message;
+  return toolCopy(locale)(error.status === 401 ? 'accountSignInRequired' : 'accountRequestError');
+}
+
+function PublicPreview({ plan, locale }: { plan: ItineraryPlan; locale: Locale }) {
+  const t = toolCopy(locale);
   return (
     <div className="public-plan-preview">
-      <p>{plan.startDate ? `Starts ${plan.startDate} · ` : ''}Korea time</p>
+      <p>
+        {plan.startDate ? t('accountStarts', { date: plan.startDate }) : ''}
+        {t('boardKorea')}
+      </p>
       {plan.notes ? <p className="preserve-lines">{plan.notes}</p> : null}
       <ol>
         {plan.items.map((s) => (
           <li key={s.id}>
             <strong>
-              Day {s.day}
+              {t('boardDayNumber', { day: s.day })}
               {s.time ? ` · ${s.time}` : ''} · {s.place}
             </strong>
             {s.address ? <p>{s.address}</p> : null}
             {s.note ? <p className="preserve-lines">{s.note}</p> : null}
             <p>
-              {s.durationMinutes === null ? 'Visit time not set' : `${s.durationMinutes} min visit`}{' '}
+              {s.durationMinutes === null
+                ? t('boardVisitUnset')
+                : t('boardVisitMinutes', { count: s.durationMinutes })}{' '}
               ·{' '}
               {s.travelBufferMinutes === null
-                ? 'Travel buffer not set'
-                : `${s.travelBufferMinutes} min travel buffer`}
+                ? t('boardBufferUnset')
+                : t('boardBufferMinutes', { count: s.travelBufferMinutes })}
             </p>
           </li>
         ))}
@@ -89,13 +102,14 @@ function PublicPreview({ plan }: { plan: ItineraryPlan }) {
     </div>
   );
 }
-export default function ItineraryBoard() {
+export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = {}) {
+  const t = toolCopy(locale);
   const complete = useToolCompletion();
   const [plan, setPlan] = useState<ItineraryPlan>(emptyPlan),
     [loaded, setLoaded] = useState(false),
     [blocked, setBlocked] = useState(false),
     [message, setMessage] = useState(''),
-    [title, setTitle] = useState('My Korea trip'),
+    [title, setTitle] = useState(() => t('boardDefaultTitle')),
     [stop, setStop] = useState<ItineraryStop>(blankStop),
     [editing, setEditing] = useState<string | null>(null),
     [remoteId, setRemoteId] = useState<string | null>(null),
@@ -124,9 +138,11 @@ export default function ItineraryBoard() {
     setShareUrl('');
     try {
       writeLocalPlan(localStorage, valid);
-      setMessage('Saved in this browser. Download a backup before clearing browser data.');
+      setMessage(t('boardSaved'));
     } catch (e) {
-      setMessage((e as Error).message + ' Changes are only on this page; download a backup.');
+      setMessage(
+        locale === 'en' ? (e as Error).message + ' ' + t('boardPageOnly') : t('boardPageOnly'),
+      );
     }
   }
   useEffect(() => {
@@ -137,7 +153,11 @@ export default function ItineraryBoard() {
       setPlan(local);
     } catch (e) {
       setBlocked(true);
-      setMessage((e as Error).message + ' Your existing browser data has been preserved.');
+      setMessage(
+        locale === 'en'
+          ? (e as Error).message + ' ' + toolCopy(locale)('boardPreserved')
+          : toolCopy(locale)('boardPreserved'),
+      );
     }
     try {
       const meta = JSON.parse(localStorage.getItem('ke-itinerary-account-v1') || 'null');
@@ -178,18 +198,18 @@ export default function ItineraryBoard() {
           );
           if (!alive) return;
           setCandidate({ id: value.id, title: value.title, plan: opened });
-          setMessage('Your account plan is ready to open. Review the replacement below.');
+          setMessage(toolCopy(locale)('accountPlanReady'));
         })
         .catch((e) => {
           if (alive) {
-            setMessage(e.message);
+            setMessage(accountErrorMessage(locale, e));
             if (e.status === 401) setNeedsLogin(true);
           }
         });
     return () => {
       alive = false;
     };
-  }, []);
+  }, [locale]);
   useEffect(() => {
     if (loaded && !blocked)
       try {
@@ -199,8 +219,7 @@ export default function ItineraryBoard() {
   function submit(e: FormEvent) {
     e.preventDefault();
     try {
-      if (!editing && plan.items.length >= 150)
-        throw Error('Keep up to 150 stops. Remove a stop or start another plan.');
+      if (!editing && plan.items.length >= 150) throw Error(t('boardLimit'));
       const next = {
         ...stop,
         id: editing || crypto.randomUUID(),
@@ -218,7 +237,11 @@ export default function ItineraryBoard() {
       setStop({ ...blankStop(), day: next.day, time: '' });
       complete();
     } catch (e) {
-      setMessage((e as Error).message);
+      setMessage(
+        locale === 'en' || (e as Error).message === t('boardLimit')
+          ? (e as Error).message
+          : t('boardInputError'),
+      );
     }
   }
   function move(id: string, direction: -1 | 1) {
@@ -249,31 +272,30 @@ export default function ItineraryBoard() {
     try {
       await fn();
     } catch (e) {
-      setMessage((e as Error).message);
+      setMessage(accountErrorMessage(locale, e as Error & { status?: number }));
       if ((e as { status?: number }).status === 401) setNeedsLogin(true);
     } finally {
       setBusy(false);
     }
   }
-  const warnings = timingWarnings(plan),
+  const warnings = timingWarnings(plan, (from, to) =>
+      t('boardOverlap', { place: `${from} → ${to}` }),
+    ),
     days = [...new Set(plan.items.map((s) => s.day))].sort((a, b) => a - b),
     preview = publicPlanData(plan, shareOptions);
   return (
     <>
       <aside className="answer-box">
-        <strong>Your trip, saved privately in this browser.</strong>
-        <p>
-          Add stops, adjust your own visit times and leave travel buffers. Account saving is
-          optional. A public link is created only after you review the shared version.
-        </p>
+        <strong>{t('boardPrivate')}</strong>
+        <p>{t('boardIntro')}</p>
       </aside>
       <p role="status" className="planner-status">
         {message}
       </p>
       {blocked ? (
         <aside className="source-box">
-          <h2>Existing data needs recovery</h2>
-          <p>Editing is paused so an unreadable or newer plan is not overwritten.</p>
+          <h2>{t('boardRecovery')}</h2>
+          <p>{t('boardRecoveryNote')}</p>
           <button
             className="action-button"
             onClick={() =>
@@ -285,24 +307,21 @@ export default function ItineraryBoard() {
               )
             }
           >
-            Download existing data for recovery
+            {t('boardRecoveryDownload')}
           </button>
         </aside>
       ) : null}
       {candidate ? (
         <aside className="source-box">
-          <h2>Open “{candidate.title}”?</h2>
-          <p>
-            This replaces the browser board shown below. Download its backup first if you need both.
-            Your account copy stays private.
-          </p>
+          <h2>{t('accountCandidate', { title: candidate.title })}</h2>
+          <p>{t('accountCandidateNote')}</p>
           <button
             className="action-button"
             onClick={() =>
               download(JSON.stringify(plan, null, 2), 'korea-current-board-private.json')
             }
           >
-            Back up current board
+            {t('accountBackUp')}
           </button>{' '}
           <button
             disabled={blocked}
@@ -318,7 +337,7 @@ export default function ItineraryBoard() {
               } catch {}
             }}
           >
-            Open account plan
+            {t('accountOpenPlan')}
           </button>{' '}
           <button
             className="action-button"
@@ -329,15 +348,15 @@ export default function ItineraryBoard() {
               } catch {}
             }}
           >
-            Keep current board
+            {t('accountKeepBoard')}
           </button>
         </aside>
       ) : null}
       <fieldset disabled={!loaded || blocked} className="planner-fields">
-        <legend className="sr-only">Edit your trip</legend>
+        <legend className="sr-only">{t('boardEdit')}</legend>
         <div className="tool-form">
           <label className="field">
-            Plan title
+            {t('boardTitle')}
             <input
               value={title}
               maxLength={100}
@@ -349,13 +368,13 @@ export default function ItineraryBoard() {
                     JSON.stringify({ version: 1, title: e.target.value }),
                   );
                 } catch {
-                  setMessage('Title changes could not be saved in this browser.');
+                  setMessage(t('boardTitleError'));
                 }
               }}
             />
           </label>
           <label className="field">
-            Start date, optional
+            {t('boardStart')}
             <input
               type="date"
               min="2000-01-01"
@@ -365,16 +384,16 @@ export default function ItineraryBoard() {
                 try {
                   save({ ...plan, startDate: e.currentTarget.value || null });
                 } catch (error) {
-                  setMessage((error as Error).message);
+                  setMessage(locale === 'en' ? (error as Error).message : t('boardInputError'));
                 }
               }}
             />
           </label>
         </div>
         <form className="tool-form stop-editor" onSubmit={submit} id="stop-editor">
-          <h2 className="field-wide">{editing ? 'Edit this stop' : 'Add your next stop'}</h2>
+          <h2 className="field-wide">{editing ? t('boardEditStop') : t('boardAddNext')}</h2>
           <label className="field">
-            Trip day
+            {t('boardDay')}
             <input
               type="number"
               min={1}
@@ -385,7 +404,7 @@ export default function ItineraryBoard() {
             />
           </label>
           <label className="field">
-            Planned arrival, Korea time
+            {t('boardArrival')}
             <input
               type="time"
               value={stop.time}
@@ -396,7 +415,7 @@ export default function ItineraryBoard() {
             />
           </label>
           <label className="field">
-            Place
+            {t('boardPlace')}
             <input
               required
               maxLength={120}
@@ -405,7 +424,7 @@ export default function ItineraryBoard() {
             />
           </label>
           <label className="field">
-            Korean address / map search
+            {t('boardAddress')}
             <input
               maxLength={250}
               value={stop.address}
@@ -413,13 +432,13 @@ export default function ItineraryBoard() {
             />
           </label>
           <label className="field">
-            Visit duration, minutes
+            {t('boardVisit')}
             <input
               type="number"
               min={0}
               max={1440}
               value={stop.durationMinutes ?? ''}
-              placeholder="Not set"
+              placeholder={t('boardUnset')}
               onChange={(e) =>
                 setStop({
                   ...stop,
@@ -429,13 +448,13 @@ export default function ItineraryBoard() {
             />
           </label>
           <label className="field">
-            Travel buffer after this stop, minutes
+            {t('boardBuffer')}
             <input
               type="number"
               min={0}
               max={1440}
               value={stop.travelBufferMinutes ?? ''}
-              placeholder="Not set"
+              placeholder={t('boardUnset')}
               onChange={(e) =>
                 setStop({
                   ...stop,
@@ -445,7 +464,7 @@ export default function ItineraryBoard() {
             />
           </label>
           <label className="field field-wide">
-            Private reminder
+            {t('boardReminder')}
             <textarea
               value={stop.note}
               maxLength={1000}
@@ -453,13 +472,10 @@ export default function ItineraryBoard() {
               onChange={(e) => setStop({ ...stop, note: e.target.value })}
             />
           </label>
-          <p className="field-note">
-            The starting 60-minute visit and 30-minute travel buffer are editable placeholders, not
-            verified durations. Leave them blank if unknown.
-          </p>
+          <p className="field-note">{t('boardEditorNote')}</p>
           <div className="button-row field-wide">
             <button className="button" type="submit">
-              {editing ? 'Save stop changes' : 'Add stop & save locally'}
+              {editing ? t('boardSaveEdit') : t('boardSave')}
             </button>
             {editing ? (
               <button
@@ -470,7 +486,7 @@ export default function ItineraryBoard() {
                   setStop(blankStop());
                 }}
               >
-                Cancel edit
+                {t('boardCancel')}
               </button>
             ) : null}
           </div>
@@ -478,12 +494,12 @@ export default function ItineraryBoard() {
         <section className="tool-result" aria-labelledby="board-title">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Asia/Seoul · your chosen order</p>
-              <h2 id="board-title">Your trip board</h2>
+              <p className="eyebrow">{t('boardOrder')}</p>
+              <h2 id="board-title">{t('boardHeading')}</h2>
             </div>
             <div className="button-row no-print">
               <button className="action-button" onClick={() => window.print()}>
-                Print / PDF
+                {t('print')}
               </button>
               <button
                 className="action-button"
@@ -491,17 +507,17 @@ export default function ItineraryBoard() {
                   download(JSON.stringify(plan, null, 2), 'korea-trip-plan-private.json')
                 }
               >
-                Download backup
+                {t('boardDownload')}
               </button>
               <button className="action-button" onClick={() => file.current?.click()}>
-                Import backup
+                {t('boardImport')}
               </button>
             </div>
           </div>
           <input
             ref={file}
             className="sr-only"
-            aria-label="Import trip JSON file"
+            aria-label={t('boardImportFile')}
             type="file"
             accept=".json,application/json"
             onChange={async (e) => {
@@ -510,12 +526,7 @@ export default function ItineraryBoard() {
               try {
                 if (selected.size > 250000) throw Error('Choose a trip JSON file under 250 KB.');
                 const imported = normalizePlan(JSON.parse(await selected.text()));
-                if (
-                  !confirm(
-                    `Replace this browser board with ${imported.items.length} imported stops? Download a backup first if needed.`,
-                  )
-                )
-                  return;
+                if (!confirm(t('boardImportConfirm', { count: imported.items.length }))) return;
                 save(imported);
                 setRemovedStop(null);
                 setRemoteId(null);
@@ -524,21 +535,17 @@ export default function ItineraryBoard() {
                 } catch {}
                 setEditing(null);
               } catch (error) {
-                setMessage((error as Error).message);
+                setMessage(locale === 'en' ? (error as Error).message : t('boardImportError'));
               } finally {
                 e.target.value = '';
               }
             }}
           />
-          {!plan.items.length ? (
-            <p>
-              No stops yet. Add a place here or choose “Add to trip board” in a guide's map section.
-            </p>
-          ) : null}
+          {!plan.items.length ? <p>{t('boardNoStops')}</p> : null}
           {days.map((day) => (
             <section className="trip-day" key={day}>
               <h3>
-                Day {day}
+                {t('boardDayNumber', { day })}
                 {dateForDay(plan.startDate, day) ? ` · ${dateForDay(plan.startDate, day)}` : ''}
               </h3>
               <ol className="itinerary-list">
@@ -546,17 +553,19 @@ export default function ItineraryBoard() {
                   .filter((s) => s.day === day)
                   .map((s, index, array) => (
                     <li key={s.id}>
-                      <p className="eyebrow">{s.time || 'Arrival time not set'} · Korea time</p>
+                      <p className="eyebrow">
+                        {s.time || t('boardArrivalUnset')} · {t('boardKorea')}
+                      </p>
                       <h4>{s.place}</h4>
                       {s.address ? <p lang="ko">{s.address}</p> : null}
                       <p>
                         {s.durationMinutes === null
-                          ? 'Visit time not set'
-                          : `${s.durationMinutes} min visit`}{' '}
+                          ? t('boardVisitUnset')
+                          : t('boardVisitMinutes', { count: s.durationMinutes })}{' '}
                         ·{' '}
                         {s.travelBufferMinutes === null
-                          ? 'Travel buffer not set'
-                          : `${s.travelBufferMinutes} min travel buffer`}
+                          ? t('boardBufferUnset')
+                          : t('boardBufferMinutes', { count: s.travelBufferMinutes })}
                       </p>
                       {s.note ? <p className="preserve-lines">{s.note}</p> : null}
                       <div className="button-row no-print">
@@ -565,13 +574,13 @@ export default function ItineraryBoard() {
                           rel="noopener noreferrer"
                           href={`https://map.naver.com/p/search/${encodeURIComponent(s.address || s.place)}`}
                         >
-                          Check route ↗
+                          {t('boardRoute')}
                         </a>
                         <a
                           href={googleMapsSearch(s.address || s.place)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Google Maps for ${s.place}`}
+                          aria-label={t('boardGoogle', { place: s.place })}
                         >
                           Google Maps <span aria-hidden="true">↗</span>
                         </a>
@@ -592,23 +601,23 @@ export default function ItineraryBoard() {
                             });
                           }}
                         >
-                          Edit <span className="sr-only">{s.place}</span>
+                          {t('boardEditAction')} <span className="sr-only">{s.place}</span>
                         </button>
                         <button
                           className="action-button"
                           disabled={index === 0}
-                          aria-label={`Move ${s.place} earlier`}
+                          aria-label={t('boardMoveEarlier', { place: s.place })}
                           onClick={() => move(s.id, -1)}
                         >
-                          ↑ Earlier
+                          {t('boardEarlier')}
                         </button>
                         <button
                           className="action-button"
                           disabled={index === array.length - 1}
-                          aria-label={`Move ${s.place} later`}
+                          aria-label={t('boardMoveLater', { place: s.place })}
                           onClick={() => move(s.id, 1)}
                         >
-                          ↓ Later
+                          {t('boardLater')}
                         </button>
                         <button
                           className="action-button"
@@ -624,7 +633,7 @@ export default function ItineraryBoard() {
                             }
                           }}
                         >
-                          Remove <span className="sr-only">{s.place}</span>
+                          {t('boardRemove')} <span className="sr-only">{s.place}</span>
                         </button>
                       </div>
                     </li>
@@ -633,8 +642,8 @@ export default function ItineraryBoard() {
             </section>
           ))}
           {removedStop ? (
-            <aside className="stop-removal no-print" aria-label="Recently removed stop">
-              <p role="status">Removed {removedStop.item.place} from this browser board.</p>
+            <aside className="stop-removal no-print" aria-label={t('boardRecentlyRemoved')}>
+              <p role="status">{t('boardRemoved', { place: removedStop.item.place })}</p>
               <button
                 className="action-button"
                 disabled={plan.items.length >= 150}
@@ -645,13 +654,13 @@ export default function ItineraryBoard() {
                   setRemovedStop(null);
                 }}
               >
-                Undo stop removal
+                {t('boardUndo')}
               </button>
             </aside>
           ) : null}
           {warnings.length ? (
             <aside className="calculation-stale">
-              <h3>Check these timings</h3>
+              <h3>{t('boardWarnings')}</h3>
               <ul>
                 {warnings.map((w) => (
                   <li key={w}>{w}</li>
@@ -659,15 +668,11 @@ export default function ItineraryBoard() {
               </ul>
             </aside>
           ) : null}
-          <p className="map-notice">
-            Order, times and buffers are your notes, not a validated route. Confirm openings,
-            reservations, entrances and actual travel times. Reordering does not automatically
-            change arrival times.
-          </p>
+          <p className="map-notice">{t('boardRouteNote')}</p>
           <details>
-            <summary>Private plan notes</summary>
+            <summary>{t('boardPrivateNotes')}</summary>
             <label className="field">
-              General reminders
+              {t('boardGeneral')}
               <textarea
                 rows={4}
                 maxLength={10000}
@@ -675,17 +680,14 @@ export default function ItineraryBoard() {
                 onChange={(e) => save({ ...plan, notes: e.target.value })}
               />
             </label>
-            <p>Keep passport numbers, card details and booking codes outside this planner.</p>
+            <p>{t('boardSafety')}</p>
           </details>
         </section>
         {community.enabled ? (
           <section className="tool-result no-print">
-            <h2>Keep an account copy</h2>
+            <h2>{t('accountSaveHeading')}</h2>
             <p>
-              {remoteId
-                ? 'Save updates to the account plan you opened.'
-                : 'Save privately to your signed-in account so you can reopen it from another device.'}{' '}
-              Downloaded and browser copies remain independent.
+              {remoteId ? t('accountUpdateNote') : t('accountSaveNote')} {t('accountIndependent')}
             </p>
             <div className="button-row">
               <button
@@ -694,17 +696,15 @@ export default function ItineraryBoard() {
                 onClick={() =>
                   action(async () => {
                     await saveAccount();
-                    setMessage('Private account copy saved. Reopen it from Your travel account.');
+                    setMessage(t('accountSaved'));
                   })
                 }
               >
-                {busy
-                  ? 'Working…'
-                  : remoteId
-                    ? 'Update private account plan'
-                    : 'Save private account copy'}
+                {busy ? t('accountWorking') : remoteId ? t('accountUpdate') : t('accountSave')}
               </button>
-              <a href="/community/account">Open your account</a>
+              <a href="/community/account" hrefLang={locale === 'en' ? undefined : 'en'}>
+                {t('accountOpen')}
+              </a>
               {remoteId ? (
                 <button
                   className="action-button"
@@ -714,34 +714,37 @@ export default function ItineraryBoard() {
                     try {
                       localStorage.removeItem('ke-itinerary-account-v1');
                     } catch {}
-                    setMessage('The next account save will create a separate copy.');
+                    setMessage(t('accountNextCopy'));
                   }}
                 >
-                  Save as a separate account plan
+                  {t('accountSaveSeparate')}
                 </button>
               ) : null}
             </div>
             {needsLogin ? (
               <p>
-                <a href="/community/account?returnTo=%2Ftools%2Fitinerary">
-                  Sign in with Google or email, then return to this board
+                <a
+                  href={
+                    '/community/account?returnTo=' +
+                    encodeURIComponent(localePath(locale, '/tools/itinerary'))
+                  }
+                  hrefLang={locale === 'en' ? undefined : 'en'}
+                >
+                  {t('accountSignIn')}
                 </a>
-                . Your local changes stay in this browser.
+                {locale === 'en' ? '. ' : ' '}
+                {t('accountLocalStays')}
               </p>
             ) : null}
             <details className="share-plan-review">
-              <summary>Review a public sharing snapshot</summary>
-              <p>
-                Anyone with the link can read the title, place names, day/order, times and selected
-                information. The snapshot will not change when you edit your private plan. Create a
-                replacement link to publish changes; this revokes the previous link.
-              </p>
+              <summary>{t('accountReview')}</summary>
+              <p>{t('accountReviewNote')}</p>
               <div className="share-options">
                 {(
                   [
-                    ['includeNotes', 'Include private plan and stop notes'],
-                    ['includeAddresses', 'Include exact addresses'],
-                    ['includeDates', 'Include the start date'],
+                    ['includeNotes', t('accountIncludeNotes')],
+                    ['includeAddresses', t('accountIncludeAddresses')],
+                    ['includeDates', t('accountIncludeDates')],
                   ] as const
                 ).map(([key, label]) => (
                   <label className="check-field" key={key}>
@@ -757,12 +760,9 @@ export default function ItineraryBoard() {
                   </label>
                 ))}
               </div>
-              <h3>People with the link will see: {title}</h3>
-              <PublicPreview plan={preview} />
-              <p>
-                Review names and locations for personal information before publishing. Internal
-                guide IDs and account details are excluded.
-              </p>
+              <h3>{t('accountWillSee', { title })}</h3>
+              <PublicPreview plan={preview} locale={locale} />
+              <p>{t('accountReviewPrivacy')}</p>
               <button
                 className="button"
                 disabled={busy || !title.trim() || (!preview.items.length && !preview.notes)}
@@ -775,31 +775,34 @@ export default function ItineraryBoard() {
                       expectedData: JSON.stringify(saved.data),
                     });
                     setShareUrl(response.url);
-                    setMessage(
-                      'A public snapshot was created. Your private account copy remains separate.',
-                    );
+                    setMessage(t('accountPublicCreated'));
                   })
                 }
               >
-                Save & create reviewed public link
+                {t('accountCreatePublic')}
               </button>
               {shareUrl ? (
                 <p>
-                  <a href={shareUrl} target="_blank" rel="noopener noreferrer">
-                    Open your shared snapshot ↗
+                  <a
+                    href={shareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    hrefLang={locale === 'en' ? undefined : 'en'}
+                  >
+                    {t('accountOpenSnapshot')}
                   </a>{' '}
                   <button
                     className="action-button"
                     onClick={async () => {
                       try {
                         await navigator.clipboard.writeText(shareUrl);
-                        setMessage('Public sharing link copied.');
+                        setMessage(t('accountPublicCopied'));
                       } catch {
-                        setMessage('Copy is unavailable. Open the link and copy its address.');
+                        setMessage(t('accountCopyFail'));
                       }
                     }}
                   >
-                    Copy public link
+                    {t('accountCopyPublic')}
                   </button>
                 </p>
               ) : null}
@@ -812,11 +815,11 @@ export default function ItineraryBoard() {
                       action(async () => {
                         await api('/api/plans/' + remoteId + '/share', 'DELETE', {});
                         setShareUrl('');
-                        setMessage('All public links for this account plan have been revoked.');
+                        setMessage(t('accountRevoked'));
                       })
                     }
                   >
-                    Revoke all public links for this plan
+                    {t('accountRevoke')}
                   </button>
                 </p>
               ) : null}

@@ -1,0 +1,160 @@
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  inset: 4px auto auto 4px;
+  z-index: 45;
+  transform: translateY(-150%);
+  padding: 12px 16px;
+  background: var(--paper, #fff);
+  color: #20201e;
+}
+
+.skip:focus { transform: none; }
+
+.brand { font-weight: 750; font-size: clamp(16px, 2vw, 22px); }
+
+.nav, .footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(10px, 2vw, 24px);
+}
+
+.nav > a, .footer nav > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 44px;
+  line-height: 1.2;
+}
+
+.nav a:hover, .footer a:hover { text-decoration: underline; }
+
+.header > div { flex-wrap: wrap; min-height: 62px; }
+
+.languageMenu {
+  position: relative;
+  inline-size: fit-content;
+  color: var(--editorial-ink, #252420);
+  font: 600 14px/1.3 var(--font-body, sans-serif);
+}
+
+.languageMenu summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding: 11px 8px;
+  align-content: center;
+  border-radius: 5px;
+}
+
+.languageMenu summary::marker { color: var(--editorial-accent, #883117); }
+
+.languageMenu ul {
+  position: absolute;
+  z-index: 25;
+  inset: calc(100% + 2px) 0 auto auto;
+  inline-size: max-content;
+  min-inline-size: 156px;
+  max-inline-size: min(230px, calc(100vw - 40px));
+  max-block-size: min(390px, 62vh);
+  overflow-y: auto;
+  padding: 5px;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--editorial-line, #dfd8cd);
+  border-radius: 7px;
+  background: var(--editorial-surface, #fffdf8);
+  box-shadow: 0 6px 24px #3225162c;
+}
+
+.languageMenuStart ul { inset-inline: 0 auto; }
+
+.languageMenu li > a, .languageMenu li > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-block-size: 43px;
+  padding: 6px 9px;
+  border-radius: 4px;
+}
+
+.languageMenu small, .footer small, .fallback { color: var(--editorial-muted, #5a5146); font-weight: 650; }
+.languageMenu li > a:hover, .languageMenu li > span { background: var(--editorial-wash, #f2e7da); }
+.languageMenu :focus-visible, .search :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.footer {
+  padding-block: 26px;
+  margin-block-start: 44px;
+  border-top: 1px solid var(--editorial-line, #dfd8cd);
+}
+
+.footer > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.intro { padding-block: clamp(22px, 5vw, 58px); }
+.intro p { max-inline-size: 62ch; margin-block-start: .75rem; font-size: clamp(17px, 2vw, 22px); }
+.localizedTitle h1 { letter-spacing: -.025em; line-height: 1.13; font-size: clamp(34px, 5.5vw, 70px); }
+.homeTitle h1 { font-family: var(--editorial-display); font-size: clamp(35px, 5.25vw, 73px); letter-spacing: -.032em; line-height: 1.12; }
+.homeTitle:lang(ko) h1 { font-family: 'Noto Serif KR', 'Batang', serif; }
+.homeTitle:lang(ja) h1 { font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
+.homeTitle:lang(zh-Hans) h1 { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; }
+.homeTitle:lang(zh-Hant) h1 { font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif; }
+.homeTitle:lang(th) h1 { font-family: 'Noto Serif Thai', 'Leelawadee UI', 'Tahoma', serif; line-height: 1.28; }
+.homeTitle nav { margin-block-start: 20px; }
+.section { padding-block-start: clamp(28px, 5vw, 54px); scroll-margin-block-start: 82px; }
+.section h2 { letter-spacing: -.022em; }
+.section > header { margin-block-end: 14px; }
+.section > header > p { margin-block-start: 6px; }
+.fallback { display: inline-block; font-size: .8em; }
+.cards p { display: block; }
+.cards h3 { line-height: 1.3; }
+.cards .fallback { margin-block-start: .5rem; }
+.cards > a, .cards li > a { flex-direction: column; }
+.cardImage { background-color: var(--editorial-wash, #f2e7da); }
+.destinationCaption { align-items: start; }
+.destinationCaption :global(span span) { display: block; overflow: visible; -webkit-line-clamp: initial; }
+.guideWrap { max-inline-size: 920px; }
+.guideWrap :global(.article-body) { inline-size: min(100%, 76ch); margin-inline: auto; }
+.guideWrap :global(.article-body img) { max-inline-size: 100%; block-size: auto; }
+.guideFigure { margin: 20px 0 28px; }
+.guideFigure img { inline-size: 100%; block-size: auto; display: block; border-radius: 8px; }
+.guideFigure figcaption { display: flex; flex-wrap: wrap; gap: 5px 12px; padding-top: 8px; color: var(--editorial-muted, #5a5146); }
+.photoCredit { align-items: center; text-decoration: underline; text-underline-offset: .18em; }
+.guideLinks, .index { list-style: none; padding: 0; margin: 0; }
+.guideLinks > li, .index > li { padding: 10px 0; border-bottom: 1px solid var(--editorial-line, #dfd8cd); }
+.guideLinks a, .index a, .search > p > a { color: var(--editorial-accent, #883117); text-decoration: underline; text-underline-offset: .18em; }
+.guideLinks small { display: inline-block; margin-inline-start: .5em; }
+.table { max-inline-size: 100%; overflow-x: auto; }
+
+.search { margin-block: 12px 18px; }
+.search label { display: block; font-weight: 700; }
+.search input {
+  display: block;
+  min-block-size: 46px;
+  inline-size: min(100%, 450px);
+  border: 1px solid var(--editorial-line, #dfd8cd);
+  border-radius: 6px;
+  padding: 7px 11px;
+  background: var(--editorial-surface, #fffdf8);
+  color: inherit;
+  margin-block-start: 5px;
+  font: inherit;
+}
+.search [role='search'] > p { margin: 3px 0 12px; color: var(--editorial-muted, #5a5146); font-size: .9em; }
+.index { max-inline-size: 76ch; }
+.index p { margin: 4px 0 0; color: var(--editorial-muted, #5a5146); }
+.indexButton { color: var(--editorial-accent, #883117); min-block-size: 44px; padding: 8px 0; text-decoration: underline; }
+
+@media (max-width: 620px) {
+  .header > div { flex-direction: column; gap: 0; align-items: start; padding-top: 10px; }
+  .nav { inline-size: 100%; }
+  .nav .languageMenu { margin-inline-start: auto; }
+}

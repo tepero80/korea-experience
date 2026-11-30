@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState, useId, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
+import { localePath, type Locale } from '@/lib/i18n';
+import { toolCopy, toolCurrency, localizedShareUrl } from '@/components/localized-tools/copy';
 import {
   airportOptions,
   calculateBudget,
@@ -30,15 +32,17 @@ import {
   type RainInput,
 } from '@/lib/tool-share';
 import contextPlaces from '@/data/places.json';
-type Props = { slug: string; title: string; description: string; places: Place[] };
+type Props = { slug: string; title: string; description: string; places: Place[]; locale?: Locale };
 function CalculatorForm({
   ready,
   onSubmit,
   children,
+  locale = 'en',
 }: {
   ready: boolean;
   onSubmit: (event: FormEvent) => void;
   children: ReactNode;
+  locale?: Locale;
 }) {
   return (
     <form onSubmit={onSubmit}>
@@ -46,7 +50,7 @@ function CalculatorForm({
         {children}
         {!ready && (
           <p className="field-note" role="status">
-            Loading calculator…
+            {toolCopy(locale)('loading')}
           </p>
         )}
       </fieldset>
@@ -112,7 +116,9 @@ function Select({
     </div>
   );
 }
-function Pass() {
+function Pass({ locale }: { locale: Locale }) {
+  const t = toolCopy(locale);
+  const money = toolCurrency(locale);
   const complete = useToolCompletion();
   const [ready, setReady] = useState(false);
   const [days, setDays] = useState(3),
@@ -137,11 +143,11 @@ function Pass() {
       setRegularCardCost(input.regularCardCost!);
       setResult(comparePass(input));
     } catch {
-      setError('Shared inputs could not be loaded. Enter your own travel conditions below.');
+      setError(toolCopy(locale)('sharedBad'));
     } finally {
       setReady(true);
     }
-  }, []);
+  }, [locale]);
   function submit(e: FormEvent) {
     e.preventDefault();
     try {
@@ -159,24 +165,24 @@ function Pass() {
       setError('');
       complete();
     } catch (e) {
-      setError((e as Error).message);
+      setError(locale === 'en' ? (e as Error).message : t('calcError'));
     }
   }
   return (
     <>
       <aside className="source-box">
-        <strong>Seoul Climate Card short passes only.</strong>
+        <strong>{t('passOnly')}</strong>
         <p>
-          Count only covered Seoul routes. Busan, KTX and uncovered journeys are excluded.{' '}
+          {t('passCovered')}{' '}
           <a href={TRANSPORT_SOURCE.url} target="_blank" rel="noopener noreferrer">
-            Check the official coverage before calculating ↗
+            {t('passCheckFirst')}
           </a>
         </p>
       </aside>
-      <CalculatorForm ready={ready} onSubmit={submit}>
+      <CalculatorForm locale={locale} ready={ready} onSubmit={submit}>
         <NumberField
           name="pass-travelers"
-          label="Travelers with the same fare and travel pattern"
+          label={t('fareTravelers')}
           value={travelers}
           set={setTravelers}
           min={1}
@@ -184,7 +190,7 @@ function Pass() {
         />
         <NumberField
           name="pass-days"
-          label="Consecutive service days (1–7)"
+          label={t('passDays')}
           value={days}
           set={setDays}
           min={1}
@@ -192,46 +198,34 @@ function Pass() {
         />
         <NumberField
           name="journeys"
-          label="Eligible charged journeys PER TRAVELER (after transfers)"
+          label={t('journeys')}
           value={journeys}
           set={setJourneys}
           max={150}
         />
         <NumberField
           name="fare"
-          label="Your average eligible journey fare (KRW)"
+          label={t('fare')}
           value={fare}
           set={setFare}
           min={1}
           max={100000}
         />
-        <NumberField
-          name="excluded"
-          label="Other transport costs PER TRAVELER (KRW)"
-          value={excluded}
-          set={setExcluded}
-        />
+        <NumberField name="excluded" label={t('uncovered')} value={excluded} set={setExcluded} />
         <NumberField
           name="regular-card-cost"
-          label="Pay-as-you-go card purchase PER TRAVELER (KRW; 0 if already owned)"
+          label={t('cardCost')}
           value={regularCardCost}
           set={setRegularCardCost}
           max={100000}
         />
         <label className="check-field">
           <input type="checkbox" checked={card} onChange={(e) => setCard(e.target.checked)} />
-          Each traveler needs a new physical Climate Card (₩3,000 each)
+          {t('newPass')}
         </label>
-        <p className="field-note">
-          ₩1,550 is an editable example, not a quote for every route. Count charged journeys, not
-          each vehicle after a free transfer. Enter one person’s journeys, never the combined family
-          total. Each rider needs their own pass. Run a separate comparison for children or anyone
-          with a different fare, route or existing card. Split any shared taxi fare between
-          travelers before entering other costs. Add the actual card purchase cost to the
-          pay-as-you-go option if you need one.
-        </p>
+        <p className="field-note">{t('passInstructions')}</p>
         <button className="button" type="submit">
-          Compare my costs
+          {t('comparePass')}
         </button>
         {error ? <p role="alert">{error}</p> : null}
       </CalculatorForm>
@@ -247,101 +241,109 @@ function Pass() {
             regularCardCost,
           }) !== JSON.stringify(result.assumptions) ? (
             <p className="calculation-stale" role="status">
-              Inputs have changed. Compare your costs again to update these results.
+              {t('stalePass')}
             </p>
           ) : null}
-          <p className="eyebrow">Per traveler · {result.assumptions.journeys} journeys each</p>
+          <p className="eyebrow">{t('perJourneys', { journeys: result.assumptions.journeys })}</p>
           <h2>
             {result.saving > 0
-              ? `Pass costs ${KRW.format(result.saving)} less`
+              ? t('passSaves', { amount: money.format(result.saving) })
               : result.saving === 0
-                ? 'The costs are equal'
-                : `Pay as you go costs ${KRW.format(-result.saving)} less`}
+                ? t('equalCosts')
+                : t('regularSaves', { amount: money.format(-result.saving) })}
           </h2>
           <dl className="cost-list">
             <div>
               <dt>
-                {result.pass.days}-day pass {result.assumptions.needsCard ? '+ new card' : ''}
+                {t('passLength', { days: result.pass.days })}{' '}
+                {result.assumptions.needsCard ? t('addNewCard') : ''}
               </dt>
-              <dd>{KRW.format(result.passCost)}</dd>
+              <dd>{money.format(result.passCost)}</dd>
             </div>
             <div>
-              <dt>Eligible fares, per traveler</dt>
-              <dd>{KRW.format(result.regularFareCost)}</dd>
+              <dt>{t('eligibleFares')}</dt>
+              <dd>{money.format(result.regularFareCost)}</dd>
             </div>
             <div>
-              <dt>Pay-as-you-go card purchase, per traveler</dt>
-              <dd>{KRW.format(result.assumptions.regularCardCost)}</dd>
+              <dt>{t('regularCard')}</dt>
+              <dd>{money.format(result.assumptions.regularCardCost)}</dd>
             </div>
             <div>
-              <dt>Pass + other transport, per traveler</dt>
-              <dd>{KRW.format(result.passTripTotal)}</dd>
+              <dt>{t('passOther')}</dt>
+              <dd>{money.format(result.passTripTotal)}</dd>
             </div>
             <div>
-              <dt>Pay as you go + other transport, per traveler</dt>
-              <dd>{KRW.format(result.regularTripTotal)}</dd>
+              <dt>{t('regularOther')}</dt>
+              <dd>{money.format(result.regularTripTotal)}</dd>
             </div>
           </dl>
-          <h3>Whole party: {result.assumptions.travelers} travelers</h3>
+          <h3>{t('party', { count: result.assumptions.travelers })}</h3>
           <dl className="cost-list">
             <div>
-              <dt>Pass option · {result.newCards} new cards included</dt>
-              <dd>{KRW.format(result.groupPassTripTotal)}</dd>
+              <dt>{t('partyPass', { count: result.newCards })}</dt>
+              <dd>{money.format(result.groupPassTripTotal)}</dd>
             </div>
             <div>
-              <dt>Pay as you go option</dt>
-              <dd>{KRW.format(result.groupRegularTripTotal)}</dd>
+              <dt>{t('partyRegular')}</dt>
+              <dd>{money.format(result.groupRegularTripTotal)}</dd>
             </div>
             <div>
-              <dt>
-                {result.groupSaving >= 0
-                  ? 'Party saving with passes'
-                  : 'Party saving with pay as you go'}
-              </dt>
-              <dd>{KRW.format(Math.abs(result.groupSaving))}</dd>
+              <dt>{result.groupSaving >= 0 ? t('partyPassSaving') : t('partyRegularSaving')}</dt>
+              <dd>{money.format(Math.abs(result.groupSaving))}</dd>
             </div>
           </dl>
-          <p>
-            Equal or lower cost begins at{' '}
-            <strong>{result.breakEvenJourneys} charged journeys</strong> at your entered fare,
-            assuming all counted journeys are covered.
-          </p>
-          <p>
-            Travel days round up to the next available pass length. Service-day validity is not a
-            rolling 24-hour period.
-          </p>
+          <p>{t('breakEven', { count: result.breakEvenJourneys })}</p>
+          <p>{t('passRounding')}</p>
           <ToolResultShare
             slug="transit-pass"
-            url={passShareUrl(result.assumptions)}
+            locale={locale}
+            url={localizedShareUrl(locale, passShareUrl(result.assumptions))}
             checkedAt={TRANSPORT_SOURCE.checkedAt}
-            title="My Seoul transit comparison"
-            summary={`${result.assumptions.travelers} travelers, ${result.assumptions.days} service days, ${result.assumptions.journeys} journeys PER TRAVELER at ${KRW.format(result.assumptions.averageFare)} each.`}
+            title={t('passShareTitle')}
+            summary={t('passSummary', {
+              travelers: result.assumptions.travelers,
+              days: result.assumptions.days,
+              journeys: result.assumptions.journeys,
+              fare: money.format(result.assumptions.averageFare),
+            })}
             facts={[
-              `Party totals including other transport: pass option ${KRW.format(result.groupPassTripTotal)}, pay as you go ${KRW.format(result.groupRegularTripTotal)}. ${result.newCards} new cards included.`,
-              `Per traveler: ${KRW.format(result.passCost)} pass/card, ${KRW.format(result.assumptions.regularCardCost)} pay-as-you-go card purchase, ${KRW.format(result.assumptions.uncoveredCost)} other transport. Verify coverage.`,
+              t('passFacts', {
+                pass: money.format(result.groupPassTripTotal),
+                regular: money.format(result.groupRegularTripTotal),
+                cards: result.newCards,
+              }),
+              t('passFactsPer', {
+                pass: money.format(result.passCost),
+                regular: money.format(result.assumptions.regularCardCost),
+                other: money.format(result.assumptions.uncoveredCost),
+              }),
             ]}
           />
         </section>
       ) : null}
       <aside className="source-box">
-        <h2>Check coverage before buying.</h2>
-        <p>
-          Tourist passes run for 1, 2, 3, 5 or 7 days. The old prepaid 30-day product ended August
-          31, 2026. Resident Climate Pass eligibility is separate.
-        </p>
-        <p>
-          Exclude Sinbundang, GTX, airport/express buses and uncovered routes. The Incheon airport
-          exception permits eligible alighting, not boarding.
-        </p>
+        <h2>{t('coverage')}</h2>
+        <p>{t('passOptions')}</p>
+        <p>{t('exclusions')}</p>
         <a href={TRANSPORT_SOURCE.url} target="_blank" rel="noopener noreferrer">
-          Official Seoul coverage, fares and conditions ↗
+          {t('officialCoverage')}
         </a>
-        <p>Checked {TRANSPORT_SOURCE.checkedAt}; confirm current conditions.</p>
+        <p>{t('checked', { date: TRANSPORT_SOURCE.checkedAt })}</p>
       </aside>
     </>
   );
 }
-function Budget() {
+const budgetBreakdownCopy = {
+  accommodation: 'budgetAccommodation',
+  food: 'budgetFoodTotal',
+  transport: 'budgetTransportTotal',
+  activities: 'budgetActivitiesTotal',
+  oneOff: 'budgetOtherTotal',
+  buffer: 'budgetBufferTotal',
+} as const;
+function Budget({ locale }: { locale: Locale }) {
+  const t = toolCopy(locale);
+  const money = toolCurrency(locale);
   const complete = useToolCompletion();
   const [ready, setReady] = useState(false);
   const [v, setV] = useState<BudgetInput>({
@@ -366,7 +368,7 @@ function Budget() {
       if (shared) {
         setV(shared);
         setR(calculateBudget(shared));
-        setSaveNote('Loaded the shared scenario. Amounts are assumptions, not live quotes.');
+        setSaveNote(toolCopy(locale)('budgetShared'));
         return;
       }
       const saved = localStorage.getItem('ke-budget-v1');
@@ -376,53 +378,48 @@ function Budget() {
       const result = calculateBudget(data.input);
       setV(result.assumptions);
       setR(result);
-      setSaveNote('Reopened your last calculation from this browser.');
+      setSaveNote(toolCopy(locale)('budgetReopened'));
     } catch {
-      setSaveNote(
-        'Saved or shared inputs could not be loaded. Your starting values are shown below.',
-      );
+      setSaveNote(toolCopy(locale)('budgetLoadError'));
     } finally {
       setReady(true);
     }
-  }, []);
+  }, [locale]);
   const fields: [keyof BudgetInput, string, number, number][] = [
-    ['days', 'Travel days', 1, 90],
-    ['nights', 'Accommodation nights', 0, 90],
-    ['travelers', 'Travelers', 1, 30],
-    ['rooms', 'Rooms each night', 1, 30],
-    ['roomNight', 'Per room per night (KRW)', 0, 10000000],
-    ['foodDay', 'Food per person per day (KRW)', 0, 10000000],
-    ['transportDay', 'Transport per person per day (KRW)', 0, 10000000],
-    ['activitiesDay', 'Activities per person per day (KRW)', 0, 10000000],
-    ['oneOff', 'Other costs per person, whole trip (KRW)', 0, 10000000],
-    ['bufferPercent', 'Contingency (%)', 0, 100],
+    ['days', t('budgetDays'), 1, 90],
+    ['nights', t('budgetNights'), 0, 90],
+    ['travelers', t('budgetTravelers'), 1, 30],
+    ['rooms', t('budgetRooms'), 1, 30],
+    ['roomNight', t('budgetRoomNight'), 0, 10000000],
+    ['foodDay', t('budgetFood'), 0, 10000000],
+    ['transportDay', t('budgetTransport'), 0, 10000000],
+    ['activitiesDay', t('budgetActivities'), 0, 10000000],
+    ['oneOff', t('budgetOther'), 0, 10000000],
+    ['bufferPercent', t('budgetBuffer'), 0, 100],
   ];
   return (
     <>
       <section className="budget-start" aria-labelledby="budget-start-title">
-        <h2 id="budget-start-title">Start with a sample, then make it yours</h2>
-        <p>
-          Hypothetical spending styles, not current market prices. Flights, insurance and shopping
-          are excluded unless you add them.
-        </p>
+        <h2 id="budget-start-title">{t('budgetStart')}</h2>
+        <p>{t('budgetStartNote')}</p>
         <div className="button-row">
           {[
             {
-              label: 'Lean',
+              label: t('budgetLean'),
               roomNight: 80000,
               foodDay: 25000,
               transportDay: 10000,
               activitiesDay: 10000,
             },
             {
-              label: 'Comfortable',
+              label: t('budgetComfort'),
               roomNight: 120000,
               foodDay: 35000,
               transportDay: 10000,
               activitiesDay: 20000,
             },
             {
-              label: 'More room',
+              label: t('budgetBig'),
               roomNight: 200000,
               foodDay: 60000,
               transportDay: 15000,
@@ -436,12 +433,13 @@ function Budget() {
               disabled={!ready}
               onClick={() => setV((current) => ({ ...current, ...costs }))}
             >
-              {label} sample
+              {label}
             </button>
           ))}
         </div>
       </section>
       <CalculatorForm
+        locale={locale}
         ready={ready}
         onSubmit={(e) => {
           e.preventDefault();
@@ -454,15 +452,13 @@ function Budget() {
                 'ke-budget-v1',
                 JSON.stringify({ version: 1, input: result.assumptions }),
               );
-              setSaveNote('Last calculation saved in this browser.');
+              setSaveNote(t('budgetSaved'));
             } catch {
-              setSaveNote(
-                'Calculation complete. This browser could not save it; use Print / PDF or copy the result.',
-              );
+              setSaveNote(t('budgetSaveError'));
             }
             complete();
           } catch (e) {
-            setError((e as Error).message);
+            setError(locale === 'en' ? (e as Error).message : t('calcError'));
           }
         }}
       >
@@ -478,13 +474,16 @@ function Budget() {
           />
         ))}
         <p className="field-wide field-note">
-          Per person/day: food {KRW.format(v.foodDay)}, transport {KRW.format(v.transportDay)},
-          activities {KRW.format(v.activitiesDay)}. Other costs {KRW.format(v.oneOff)} per
-          person/trip; {v.bufferPercent}% contingency. For different adult/child spending, use your
-          party's per-person average or keep separate scenarios.
+          {t('budgetCurrent', {
+            food: money.format(v.foodDay),
+            transport: money.format(v.transportDay),
+            activities: money.format(v.activitiesDay),
+            other: money.format(v.oneOff),
+            buffer: v.bufferPercent,
+          })}
         </p>
         <details className="field-wide budget-assumptions">
-          <summary>Adjust daily spending & contingency</summary>
+          <summary>{t('budgetAdjust')}</summary>
           <div className="tool-form">
             {fields.slice(5).map(([key, label, min, max]) => (
               <NumberField
@@ -499,12 +498,9 @@ function Budget() {
             ))}
           </div>
         </details>
-        <p className="field-note">
-          Starting values are hypothetical. Replace them with actual hotel quotes and your choices.
-          Add flights, insurance and shopping under other costs.
-        </p>
+        <p className="field-note">{t('budgetInstructions')}</p>
         <button className="button" type="submit">
-          Build my budget
+          {t('budgetCalculate')}
         </button>
         {error ? <p role="alert">{error}</p> : null}
       </CalculatorForm>
@@ -513,65 +509,75 @@ function Budget() {
         <section className="tool-result" aria-live="polite">
           {JSON.stringify(v) !== JSON.stringify(r.assumptions) ? (
             <p className="calculation-stale" role="status">
-              Inputs have changed. Build your budget again to update these results.
+              {t('budgetStale')}
             </p>
           ) : null}
-          <p className="eyebrow">Your editable estimate</p>
-          <h2>{KRW.format(r.total)} for the party</h2>
+          <p className="eyebrow">{t('budgetEstimate')}</p>
+          <h2>{t('budgetTotal', { cost: money.format(r.total) })}</h2>
           <p>
-            {KRW.format(r.perPerson)} per traveler, rounded up. {r.assumptions.travelers} travelers,{' '}
-            {r.assumptions.rooms} {r.assumptions.rooms === 1 ? 'room' : 'rooms'},{' '}
-            {r.assumptions.nights} nights, {r.assumptions.days} days.
+            {t('budgetPer', {
+              cost: money.format(r.perPerson),
+              people: r.assumptions.travelers,
+              rooms: r.assumptions.rooms,
+              roomLabel: r.assumptions.rooms === 1 ? 'room' : 'rooms',
+              nights: r.assumptions.nights,
+              days: r.assumptions.days,
+            })}
           </p>
           <dl className="cost-list">
             {(
               ['accommodation', 'food', 'transport', 'activities', 'oneOff', 'buffer'] as const
             ).map((key) => (
               <div key={key}>
-                <dt>
-                  {key === 'oneOff'
-                    ? 'Other trip costs'
-                    : key === 'buffer'
-                      ? 'Contingency'
-                      : key.charAt(0).toUpperCase() + key.slice(1)}
-                </dt>
-                <dd>{KRW.format(r[key])}</dd>
+                <dt>{t(budgetBreakdownCopy[key])}</dt>
+                <dd>{money.format(r[key])}</dd>
               </div>
             ))}
           </dl>
-          <p>
-            Rooms × nights for accommodation; travelers × days for daily spending. This is not a
-            forecast or a booking quote.
-          </p>
+          <p>{t('budgetFormula')}</p>
           <button className="action-button no-print" onClick={() => window.print()}>
-            Print / PDF
+            {t('print')}
           </button>{' '}
           <button className="action-button no-print" onClick={() => setComparison(r)}>
-            Keep this scenario for comparison
+            {t('budgetKeep')}
           </button>
           {comparison ? (
             <aside className="scenario-comparison">
-              <h3>Compare your scenarios</h3>
+              <h3>{t('budgetCompare')}</h3>
               <p>
-                Kept: {KRW.format(comparison.total)} for {comparison.assumptions.travelers}{' '}
-                travelers and {comparison.assumptions.days} days. Current: {KRW.format(r.total)} for{' '}
-                {r.assumptions.travelers} travelers and {r.assumptions.days} days.
+                {t('budgetScenarios', {
+                  kept: money.format(comparison.total),
+                  keptPeople: comparison.assumptions.travelers,
+                  keptDays: comparison.assumptions.days,
+                  now: money.format(r.total),
+                  nowPeople: r.assumptions.travelers,
+                  nowDays: r.assumptions.days,
+                })}
               </p>
               <p>
-                {KRW.format(Math.abs(r.total - comparison.total))}{' '}
-                {r.total >= comparison.total ? 'more' : 'less'} in total. Compare the party size,
-                rooms and trip length as well as spending levels.
+                {t(r.total >= comparison.total ? 'budgetMore' : 'budgetLess', {
+                  cost: money.format(Math.abs(r.total - comparison.total)),
+                })}
               </p>
             </aside>
           ) : null}
           <ToolResultShare
             slug="trip-budget"
-            url={budgetShareUrl(r.assumptions)}
-            title={`My Korea budget: ${KRW.format(r.total)}`}
-            summary={`${r.assumptions.travelers} travelers · ${r.assumptions.days} days · ${r.assumptions.nights} nights · ${r.assumptions.rooms} rooms. Editable hypothetical inputs, not live quotes.`}
+            locale={locale}
+            url={localizedShareUrl(locale, budgetShareUrl(r.assumptions))}
+            title={t('budgetShareTitle', { cost: money.format(r.total) })}
+            summary={t('budgetShareSummary', {
+              people: r.assumptions.travelers,
+              days: r.assumptions.days,
+              nights: r.assumptions.nights,
+              rooms: r.assumptions.rooms,
+            })}
             facts={[
-              `${KRW.format(r.assumptions.roomNight)} per room/night; ${KRW.format(r.assumptions.foodDay)} food per person/day.`,
-              `${r.assumptions.bufferPercent}% contingency. Flights, insurance and shopping excluded unless entered under other costs.`,
+              t('budgetShareFacts', {
+                room: money.format(r.assumptions.roomNight),
+                food: money.format(r.assumptions.foodDay),
+              }),
+              t('budgetShareOther', { buffer: r.assumptions.bufferPercent }),
             ]}
           />
         </section>
@@ -1077,16 +1083,19 @@ export function ContextTravelTool({
     </ToolMeasurement>
   );
 }
-export default function TravelTool({ slug, title, description, places }: Props) {
+export default function TravelTool({ slug, title, description, places, locale = 'en' }: Props) {
+  const t = toolCopy(locale);
   return (
     <div className="wrap tool-page">
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/tools">Travel tools</Link>
+      <nav className="breadcrumbs" aria-label={t('breadcrumb')}>
+        <Link href={locale === 'en' ? '/tools' : localePath(locale, '/') + '#tools'}>
+          {t('travelTools')}
+        </Link>
         <span>/</span>
         <span>{title}</span>
       </nav>
       <header className="page-intro">
-        <p className="eyebrow">A practical travel decision</p>
+        <p className="eyebrow">{t('travelDecision')}</p>
         <h1 className="section-title">{title}</h1>
         <p>{description}</p>
       </header>
@@ -1094,11 +1103,11 @@ export default function TravelTool({ slug, title, description, places }: Props) 
         {slug === 'airport-transfer' ? (
           <Airport />
         ) : slug === 'transit-pass' ? (
-          <Pass />
+          <Pass locale={locale} />
         ) : slug === 'trip-budget' ? (
-          <Budget />
+          <Budget locale={locale} />
         ) : slug === 'itinerary' ? (
-          <ItineraryBoard />
+          <ItineraryBoard locale={locale} />
         ) : slug === 'packing-checklist' ? (
           <Packing />
         ) : (
@@ -1106,11 +1115,16 @@ export default function TravelTool({ slug, title, description, places }: Props) 
         )}
       </ToolMeasurement>
       <aside className="tool-footnote">
-        <p>
-          Core tools work without signing in. Estimates and checklists are planning aids. Operators
-          provide current rules and availability. These pages contain no advertising.
-        </p>
-        <Link href="/editorial-policy">How we check information ↗</Link>
+        <p>{t('toolNote')}</p>
+        <Link href="/editorial-policy" hrefLang={locale === 'en' ? undefined : 'en'}>
+          {t('editorial')}
+          {locale !== 'en' ? (
+            <>
+              {' '}
+              <span lang="en">(English)</span>
+            </>
+          ) : null}
+        </Link>
       </aside>
     </div>
   );

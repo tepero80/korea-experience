@@ -155,7 +155,11 @@ export function dateForDay(startDate: string | null, day: number) {
   date.setUTCDate(date.getUTCDate() + day - 1);
   return date.toISOString().slice(0, 10);
 }
-export function timingWarnings(plan: ItineraryPlan): string[] {
+export function timingWarnings(
+  plan: ItineraryPlan,
+  format = (from: string, to: string) =>
+    `${from} → ${to}: your visit plus travel buffer extends beyond the next arrival. Adjust times or order.`,
+): string[] {
   const warnings: string[] = [];
   for (const day of new Set(plan.items.map((s) => s.day))) {
     const items = plan.items.filter((s) => s.day === day);
@@ -166,9 +170,7 @@ export function timingWarnings(plan: ItineraryPlan): string[] {
         continue;
       const minute = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
       if (minute(a.time) + a.durationMinutes + a.travelBufferMinutes > minute(b.time))
-        warnings.push(
-          `${a.place} → ${b.place}: your visit plus travel buffer extends beyond the next arrival. Adjust times or order.`,
-        );
+        warnings.push(format(a.place, b.place));
     }
   }
   return warnings;

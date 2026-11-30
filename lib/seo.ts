@@ -3,6 +3,7 @@ import { GUIDE_FEED_TYPES, SITE_CONFIG } from './constants';
 import { generatedArchiveCoverHash } from './media';
 import type { PostMetadata } from './posts';
 import { toolPreviewImage, type ToolPreview } from './tool-preview';
+import { languageMetadata } from './localized-seo';
 
 export function guideCollectionMetadata(title: string, description: string, path: string): Metadata {
   const canonical = SITE_CONFIG.url + path;
@@ -30,7 +31,7 @@ export function toolMetadata(tool: ToolPreview): Metadata {
   return {
     title: { absolute: tool.title + ' | Korea Experience' },
     description: tool.description,
-    alternates: { canonical },
+    alternates: { canonical, languages: languageMetadata(tool.href) },
     openGraph: {
       type: 'website',
       title: tool.title,
@@ -65,7 +66,7 @@ export function guideMetadata(post: PostMetadata): Metadata {
   return {
     title: { absolute: post.title },
     description: post.excerpt,
-    alternates: { canonical, types: GUIDE_FEED_TYPES },
+    alternates: { canonical, types: GUIDE_FEED_TYPES, languages: languageMetadata('/blog/' + post.slug) },
     robots: { index: post.indexable, follow: true },
     openGraph: {
       type: 'article',

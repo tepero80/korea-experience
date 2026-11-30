@@ -3,6 +3,7 @@ import { CATEGORY_HUBS, PRACTICAL_TOOLS, SITE_CONFIG } from '@/lib/constants';
 import { mediaFor } from '@/lib/media';
 import { getAllPosts } from '@/lib/posts';
 import { getDestinations } from '@/lib/destinations';
+import { getPublishedLocalizedPaths } from '@/lib/localized-content';
 
 export const dynamic = 'force-static';
 
@@ -32,7 +33,7 @@ export function GET() {
       (_, i) => `/blog/page/${i + 2}`,
     ),
   ];
-  const collections = paths.map(
+  const collections = [...paths, ...getPublishedLocalizedPaths()].map(
     (path) => `<url><loc>${xmlText(SITE_CONFIG.url + path)}</loc></url>`,
   );
   const guides = posts.map((post) => {

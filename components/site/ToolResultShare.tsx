@@ -1,4 +1,6 @@
 'use client';
+import type { Locale } from '@/lib/i18n';
+import { resultShareCopy } from '@/components/localized-tools/share-copy';
 import ShareActions from './ShareActions';
 export default function ToolResultShare({
   slug,
@@ -7,6 +9,7 @@ export default function ToolResultShare({
   facts,
   url,
   checkedAt,
+  locale = 'en',
 }: {
   slug: string;
   title: string;
@@ -14,6 +17,7 @@ export default function ToolResultShare({
   facts: string[];
   url?: string;
   checkedAt?: string;
+  locale?: Locale;
 }) {
   return (
     <ShareActions
@@ -22,7 +26,8 @@ export default function ToolResultShare({
       title={title}
       summary={summary}
       facts={facts}
-      category="Your travel plan"
+      category={resultShareCopy(locale)('shareCategory')}
+      locale={locale}
       url={url || 'https://koreaexperience.com/tools/' + slug}
       checkedAt={checkedAt}
     />

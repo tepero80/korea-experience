@@ -1,5 +1,7 @@
 'use client';
 import { useState } from 'react';
+import type { Locale } from '@/lib/i18n';
+import { resultShareCopy } from '@/components/localized-tools/share-copy';
 import { track } from '@/lib/analytics';
 import Icon from './Icon';
 interface Props {
@@ -11,6 +13,7 @@ interface Props {
   checkedAt?: string;
   category: string;
   kind?: 'guide' | 'result';
+  locale?: Locale;
 }
 function lines(
   ctx: CanvasRenderingContext2D,
@@ -58,15 +61,14 @@ function lines(
   return y;
 }
 export default function ShareActions(props: Props) {
+  const t = resultShareCopy(props.locale ?? 'en');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const text = [
     props.title,
     props.summary,
     ...props.facts.slice(0, 2),
-    props.checkedAt
-      ? `Information checked ${props.checkedAt}. Confirm current conditions before booking.`
-      : '',
+    props.checkedAt ? t('shareLongCheck', { date: props.checkedAt }) : '',
     props.url,
   ]
     .filter(Boolean)
@@ -74,10 +76,10 @@ export default function ShareActions(props: Props) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
-      setStatus('Summary and link copied.');
+      setStatus(t('shareCopied'));
       track('share_copy', { content_id: props.id });
     } catch {
-      setStatus('Copy was unavailable. Select the link below to copy it manually.');
+      setStatus(t('shareCopyError'));
     }
   }
   async function share() {
@@ -91,17 +93,16 @@ export default function ShareActions(props: Props) {
         text: [
           props.summary,
           ...props.facts.slice(0, 2),
-          props.checkedAt ? `Checked ${props.checkedAt}; confirm current conditions.` : '',
+          props.checkedAt ? t('shareCheck', { date: props.checkedAt }) : '',
         ]
           .filter(Boolean)
           .join('\n'),
         url: props.url,
       });
-      setStatus('Handed to your device’s share sheet.');
+      setStatus(t('shareHanded'));
       track('share_handoff', { content_id: props.id });
     } catch (error) {
-      if ((error as Error).name !== 'AbortError')
-        setStatus('Sharing was unavailable. Copy the summary instead.');
+      if ((error as Error).name !== 'AbortError') setStatus(t('shareError'));
     }
   }
   async function download(story = false) {
@@ -122,7 +123,7 @@ export default function ShareActions(props: Props) {
       c.fillRect(0, 0, 1080, 34);
       c.fillStyle = '#086b66';
       c.font = '700 22px "KE Sans", Arial, sans-serif';
-      c.fillText('KOREA EXPERIENCE  /  SAVE FOR YOUR TRIP', 80, 110);
+      c.fillText(t('shareBanner'), 80, 110);
       c.font = '400 22px "KE Sans", Arial, sans-serif';
       c.fillStyle = '#546c68';
       c.fillText(props.category, 80, 175);
@@ -158,19 +159,11 @@ export default function ShareActions(props: Props) {
       });
       c.drawImage(qr, 744, canvas.height - 310, 256, 256);
       if (props.checkedAt)
-        lines(
-          c,
-          `Checked ${props.checkedAt} · Conditions may change`,
-          80,
-          canvas.height - 230,
-          610,
-          28,
-          2,
-        );
+        lines(c, t('shareQrCheck', { date: props.checkedAt }), 80, canvas.height - 230, 610, 28, 2);
       lines(
         c,
         props.kind === 'result'
-          ? 'Scan the QR to reopen these planning inputs.'
+          ? t('shareQrScan')
           : 'Scan the QR for the full guide and official sources.',
         80,
         canvas.height - 160,
@@ -193,10 +186,10 @@ export default function ShareActions(props: Props) {
       link.download = `korea-experience-${props.id.replace(/[^a-z0-9-]/gi, '-')}-${story ? 'story' : 'card'}.png`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-      setStatus('Image downloaded. Attach it in your preferred app.');
+      setStatus(t('shareDownloaded'));
       track('share_card_download', { content_id: props.id, format: story ? 'story' : 'feed' });
     } catch {
-      setStatus('The image could not be made. Copy the summary and link instead.');
+      setStatus(t('shareImageError'));
     } finally {
       setBusy(false);
     }
@@ -204,30 +197,30 @@ export default function ShareActions(props: Props) {
   return (
     <section
       className="share-box no-print"
-      aria-label={props.kind === 'result' ? 'Share this result' : 'Share this guide'}
+      aria-label={props.kind === 'result' ? t('shareResult') : 'Share this guide'}
     >
       <div>
-        <p className="eyebrow">Useful enough to pass along</p>
-        <h2>Keep the important details together.</h2>
+        <p className="eyebrow">{t('shareEyebrow')}</p>
+        <h2>{t('shareHeading')}</h2>
         <p>
           {props.kind === 'result'
-            ? 'Share the result and its planning conditions. The link reopens these inputs.'
+            ? t('shareSummary')
             : 'Share a summary with the conditions and a link to the full guide.'}
         </p>
       </div>
       <div className="share-buttons">
         <button className="action-button" onClick={share}>
           <Icon name="share" />
-          Share
+          {t('shareAction')}
         </button>
         <button className="action-button" onClick={copy}>
-          Copy summary
+          {t('shareCopy')}
         </button>
         <button className="action-button" disabled={busy} onClick={() => void download(false)}>
-          {busy ? 'Creating…' : 'Download card'}
+          {busy ? t('shareCreating') : t('shareDownload')}
         </button>
         <button className="action-button" disabled={busy} onClick={() => void download(true)}>
-          Story image
+          {t('shareStory')}
         </button>
         <a
           className="action-button"
