@@ -13221,7 +13221,7 @@
     "id": "sokcho-market-gaetbae-abai-walk",
     "categoryId": "places-itineraries",
     "format": "itinerary",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Walk from Sokcho’s market to the downtown Gaetbae landing. Cross to the village side if service is running, then choose a ferry return or the longer signed bridge walk.",
     "forWhom": "Car-free visitors planning a short downtown and waterfront outing",
     "conditions": [
@@ -13296,7 +13296,8 @@
         "id": "sokcho-market-gaetbae-abai-walk-source-5",
         "title": "Korea Tourism Organization: Gaetbae ferry",
         "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=70424",
-        "checkedAt": "2026-11-23"
+        "note": "Describes the crossing. Its address fields disagree, so use the newer tourism listing or city information to find the landing.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "sokcho-market-gaetbae-abai-walk-source-6",
@@ -13306,9 +13307,10 @@
       },
       {
         "id": "sokcho-market-gaetbae-abai-walk-source-7",
-        "title": "Korea Tourism Organization: earlier market and ferry guide",
-        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=234&menuSn=977&vcontsId=174444",
-        "checkedAt": "2026-11-23"
+        "title": "Korea Tourism Organization: October 2026 Gaetbae seasonal hours and fares",
+        "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=420e94d6-02a3-4fbc-906e-72d1f6600edc",
+        "note": "Lists the landing at 중앙부두길 51, seasonal hours and fare. Check payment at the landing.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "sokcho-market-gaetbae-abai-walk-source-8",
@@ -22843,7 +22845,7 @@
     "id": "guide:sokcho-and-yangyang-the-surfing-capital-of-korea-guide-2026",
     "categoryId": "places-itineraries",
     "format": "decision",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-11-30",
     "answer": "Use the exact Yangyang beach on your booking. Ingu and Jukdo sit on opposite sides of the headland. Check the meeting location and ride back before paying.",
     "forWhom": "Visitors comparing a first surf lesson with a shore visit from a Sokcho base",
     "conditions": [
@@ -22882,22 +22884,22 @@
         "id": "guide:sokcho-and-yangyang-the-surfing-capital-of-korea-guide-2026-source-1",
         "title": "Yangyang County Ingu Beach listing",
         "url": "https://tour.yangyang.go.kr/pub/yy10view.do?mode=v&seq=128",
-        "note": "Official beach listing and area address.",
-        "checkedAt": "2026-11-24"
+        "note": "Dedicated Ingu listing and nearby surf schools. Confirm the provider pickup separately.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "guide:sokcho-and-yangyang-the-surfing-capital-of-korea-guide-2026-source-2",
         "title": "VisitKorea Ingu Beach information",
         "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=112680",
         "note": "Ingu is south and Jukdo Beach north of the headland.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "guide:sokcho-and-yangyang-the-surfing-capital-of-korea-guide-2026-source-3",
-        "title": "Yangyang County surfing overview",
-        "url": "https://tour.yangyang.go.kr/pub/funsurfing.do",
-        "note": "Distinguishes the named surfing beaches.",
-        "checkedAt": "2026-11-24"
+        "title": "Yangyang County Jukdo Beach listing",
+        "url": "https://tour.yangyang.go.kr/pub/yysea?mode=v&page=1&seq=124&sfld=vote",
+        "note": "Dedicated Jukdo listing and nearby surf schools. Confirm the meeting point and pickup with the provider.",
+        "checkedAt": "2026-11-30"
       }
     ],
     "launchOrder": 1246,
@@ -24962,7 +24964,7 @@
     "id": "guide:sokcho-squid-and-abai-sundae",
     "categoryId": "food-dining",
     "format": "place",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-11-30",
     "answer": "Ask for ojingeo sundae for stuffed squid or Abai sundae for the village’s pork-casing sausage. Choose Daepo Port for a stall stop and Abai Village if you want to add lunch to the market and waterfront walk.",
     "forWhom": "Sokcho visitors deciding where to try a local sundae and what to order",
     "conditions": [
@@ -25018,8 +25020,8 @@
         "id": "guide:sokcho-squid-and-abai-sundae-source-2",
         "title": "VisitKorea: Dancheon in Abai Village",
         "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=188441",
-        "note": "Identifies the restaurant, both sundae dishes and the traditional pork-casing preparation.",
-        "checkedAt": "2026-11-24"
+        "note": "Describes pork casing and a filling of seonji (blood) and glutinous rice. The source leaves the animal for the blood unspecified.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "guide:sokcho-squid-and-abai-sundae-source-3",
@@ -26874,7 +26876,7 @@
     "id": "guide:autumn-colors-best-hiking-and-photography-spots",
     "categoryId": "places-itineraries",
     "format": "seasonal",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-11-30",
     "answer": "Choose Seoraksan for a mountain valley walk, Naejangsan for a pond and maple approach, or Seoul Forest for a flexible outing by subway. Check a recent, dated image of the place and confirm access before making a long transfer.",
     "forWhom": "Visitors choosing one autumn walk or photo outing around a Korea itinerary",
     "conditions": [
@@ -26978,11 +26980,18 @@
         "checkedAt": "2026-11-24"
       },
       {
+        "id": "guide:autumn-colors-best-hiking-and-photography-spots-seoul-forest-map",
+        "title": "Seoul City: Seoul Forest park map",
+        "url": "https://parks.seoul.go.kr/file/info/downloadFile.do?fIdx=139285",
+        "note": "Official Seoul Forest park leaflet. Consult current visitor notices for access.",
+        "checkedAt": "2026-11-30"
+      },
+      {
         "id": "guide:autumn-colors-best-hiking-and-photography-spots-source-9",
         "title": "Korea Meteorological Administration: foliage observations",
         "url": "https://www.weather.go.kr/w/forecast/life/seasonal-observation/autumn-leaves.do",
-        "note": "Site-specific dated mountain foliage photographs and observations.",
-        "checkedAt": "2026-11-24"
+        "note": "Dated mountain foliage observations during the agency’s seasonal monitoring period.",
+        "checkedAt": "2026-11-30"
       }
     ],
     "launchOrder": 1290,

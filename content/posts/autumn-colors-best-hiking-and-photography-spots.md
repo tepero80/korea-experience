@@ -1,7 +1,7 @@
 ---
 title: 'Korea Autumn Foliage: Seoraksan, Naejangsan or Seoul?'
 date: '2026-01-01'
-updated: '2026-11-24'
+updated: '2026-11-30'
 excerpt: Choose a Seoraksan valley walk, a Naejangsan pond or Seoul Forest. Check foliage and trail access before leaving.
 category: places-itineraries
 image: /images/editorial/archive-seoraksan-rocky-valley-autumn-2015-1280.webp
@@ -48,10 +48,10 @@ Start on the **Jeongeup side** for Uhwajeong. The [park's autumn route notes](ht
 
 [Naver Map](https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%88%B2%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EB%9A%9D%EC%84%AC%EB%A1%9C%20273) · [Kakao Map](https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EC%88%B2%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EB%9A%9D%EC%84%AC%EB%A1%9C%20273) · [Google Maps](https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%EC%88%B2%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EB%9A%9D%EC%84%AC%EB%A1%9C%20273)
 
-Pick one part of the park on the [city's English map](https://parks.seoul.go.kr/maps/dreamforest/dreamforest_map_ENG_20230525.pdf) and give yourself time to slow down if you find color. Check the [park's latest visitor notices](https://parks.seoul.go.kr/park/detailView.do?pIdx=5) and use the [short Seoul Forest station walk](/blog/seoul-forest-station-short-park-walk) to choose an approach. If you prefer Changdeokgung's Secret Garden, check the [garden ticket guide](/blog/changdeokgung-secret-garden-tickets) for the timed entry and palace ticket before you build your day around it.
+Pick one part of the park on the [city's Seoul Forest map](https://parks.seoul.go.kr/file/info/downloadFile.do?fIdx=139285) and give yourself time to slow down if you find color. Check the [park's latest visitor notices](https://parks.seoul.go.kr/park/detailView.do?pIdx=5) and use the [short Seoul Forest station walk](/blog/seoul-forest-station-short-park-walk) to choose an approach. If you prefer Changdeokgung's Secret Garden, check the [garden ticket guide](/blog/changdeokgung-secret-garden-tickets) for the timed entry and palace ticket before you build your day around it.
 
 ## Check the color and the return before you leave
 
-1. Look for a dated observation for the mountain at the [weather agency's foliage page](https://www.weather.go.kr/w/forecast/life/seasonal-observation/autumn-leaves.do). Check the actual site and date shown before extrapolating to another valley or city.
+1. When seasonal monitoring is active, look for a dated observation for the mountain at the [weather agency's foliage page](https://www.weather.go.kr/w/forecast/life/seasonal-observation/autumn-leaves.do). Check the actual site and date shown before extrapolating to another valley or city.
 2. Treat older forecasts as records of earlier seasons. [VisitKorea's 2026 forecast](https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=177&vcontsId=1593230) was for that season, and future dates can shift.
 3. On the morning of a mountain visit, confirm the lower route is open and pin the place where you will catch your return ride. If rain, wind or ice makes the walk unsuitable, switch to the shorter plan.

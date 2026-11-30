@@ -1,6 +1,7 @@
 ---
 title: 'Sokcho Market to Abai Village: Gaetbae Ferry and Bridge Walk'
 date: '2026-11-23'
+updated: '2026-11-30'
 excerpt: 'Start at Sokcho’s market, find the hand-pulled Gaetbae ferry, and choose a short crossing or a longer bridge return.'
 category: places-itineraries
 image: /images/editorial/sokcho-gaetbae-boat-and-harbor-2022-1280.webp
@@ -25,7 +26,7 @@ draft: false
 ## Follow the route from the market
 
 1. **Market · 속초관광수산시장.** Start at **중앙로147번길 12**, the [Korea Tourism Organization’s market address](https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=75204). Shops keep their own hours; leave room for the market to be your whole outing if the weather changes.
-2. **Downtown Gaetbae landing · 아바이마을 갯배.** Use **중앙부두길 51**, the address on [Sokcho City's ferry listing](https://www.sokcho.go.kr/ct/tour/attraction/experience?contentSeq=118). Ask for the downtown landing so a directions app does not send you to the opposite bank. At the landing, confirm both directions, the last return and the accepted payment. The [city's English walking map](https://sokcho.go.kr/ct/page/sokchotour/download/Walking_Tour_Map_English.pdf) and an [older VisitKorea listing](https://english.visitkorea.or.kr/svc/contents/contentsView.do?dataSetId=234&menuSn=977&vcontsId=174444) differ on payment.
+2. **Downtown Gaetbae landing · 아바이마을 갯배.** Use **중앙부두길 51**, the address on [Sokcho City's ferry listing](https://www.sokcho.go.kr/ct/tour/attraction/experience?contentSeq=118). Ask for the downtown landing so a directions app does not send you to the opposite bank. At the landing, confirm both directions, the last return and which payment methods staff accept that day. Use the [city's English walking map](https://sokcho.go.kr/ct/page/sokchotour/download/Walking_Tour_Map_English.pdf) for orientation and [Korea Tourism Organization's October 2026 ferry information](https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=420e94d6-02a3-4fbc-906e-72d1f6600edc) for the listed seasonal hours and fares.
 3. **Sinpo side and Abai Village · 아바이마을.** Follow the city walking route from the landing toward the village lanes and Seorak Bridge. Families who fled the north during the Korean War settled in this area. The [city route map](https://www.sokcho.go.kr/ct/tour/recommend/sokchoroad/road04) gives the historical context and marks public restrooms near the market and under Seorak Bridge at the village entrance.
 
 <GuidePhoto id="sokcho-abai-waterfront-overview" caption="Abai Village rooftops, waterfront and the bridge approach in June 2026. Follow current signs when choosing the ferry or bridge return." />
