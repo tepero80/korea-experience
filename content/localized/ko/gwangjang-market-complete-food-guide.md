@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'f2475d366f7e561955a24dd9676b8e4a8c2ca6312ea3e8d17f45394bffce9dee'
+translationDigest: '019b708afd28236c95787c119f47c2313cf7b697abd0149492767e3c982431c0'
 title: "광장시장 먹거리 골목 찾기와 주문 요령"
 excerpt: "일반시장과 먹거리 골목의 운영 시간을 구분하고, 첫 주문은 가볍게 시작하세요. 주문 단위와 총액도 확인하세요."
 ---
@@ -13,13 +15,13 @@ excerpt: "일반시장과 먹거리 골목의 운영 시간을 구분하고, 첫
 | 일반시장 | 09:00–18:00, 일요일 휴무 | 방문할 가게의 운영 시간 |
 | 먹거리 골목 | 09:00–23:00, 연중무휴 | 개별 점포 영업 여부, 마지막 주문 시간과 메뉴 |
 
-2026년 10월에 수정된 [서울 공식 관광 안내](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286)는 **종로구 창경궁로 88**, **종로5가역 8번 출구**로 안내합니다. 실제 걸어갈 길은 광장시장, 서울 종로구 창경궁로 88로 검색해 확인하세요. 지도 핀은 시장 전체의 위치를 보여주므로 방문할 가게 입구는 따로 확인하세요.
+[서울 공식 관광 안내](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286)는 **종로구 창경궁로 88**, **종로5가역 8번 출구**로 안내합니다. 실제 걸어갈 길은 광장시장, 서울 종로구 창경궁로 88로 검색해 확인하세요. 지도 핀은 시장 전체의 위치를 보여주므로 방문할 가게 입구는 따로 확인하세요.
 
 <GuidePhoto id="gwangjang" caption="광장시장 내부의 지붕 있는 통로입니다. 시장 안에서 방향을 잡는 데 참고하세요. 숙소부터 시장까지 지붕이 이어지는지, 지금 어떤 가게가 여는지는 별도로 확인해야 합니다." />
 
 술과 함께 나눠 먹을 요리를 주문한다면, 음식을 더 시키기 전에 [한국 안주 이름을 살펴보고 1인분 양을 물어보세요](/blog/korean-drinking-snacks-anju-pairing-guide).
 
-잠깐 간식만 먹고 갈 계획이라면 [전 종류의 이름을 보고 한 접시 주문해 보세요](/blog/the-world-of-anju-best-snacks-for-different-types-of-alcohol-2026).
+잠깐 간식만 먹고 갈 계획이라면 [전 종류의 이름을 보고 한 인분만 주문해 보세요](/blog/the-world-of-anju-best-snacks-for-different-types-of-alcohol-2026).
 
 휴대전화에 간단한 주문 목록을 챙기고 싶다면 [길거리 음식 세 가지를 맛보는 동선](/blog/korean-street-food-guide-30-foods-to-try-2026)을 보면서 한 번에 하나씩 고르세요.
 

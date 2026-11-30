@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'ac730602528272d863f27c4c2340cbc1463f98e400624f507e3168a3c00afcc4'
+translationDigest: 'e0107ea8d8414395b6794454b84c11f10681d36e9a5f4b90320f46e7474f954d'
 title: "从仁川机场到酒店，选火车、巴士还是出租车"
 excerpt: "比较到酒店门口的完整路线，把末班车、换乘、行李和晚到入住都考虑进去。"
 ---

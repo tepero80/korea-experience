@@ -49,7 +49,7 @@
       {
         "id": "visa-navigator",
         "title": "Korea Visa Portal: Visa Navigator",
-        "url": "https://www.visa.go.kr/openPage.do?MENU_ID=10102",
+        "url": "https://www.visa.go.kr/openPage.do?MENU_ID=10101&LANG_TYPE=EN",
         "checkedAt": "2026-10-31",
         "note": ""
       },
@@ -1541,16 +1541,16 @@
     ],
     "sources": [
       {
-        "id": "palace-2026-autumn",
-        "title": "Korea Heritage Service: October–November 2026 palace operations",
-        "url": "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?id=20260930144202825885&schBcid=notice01&schM=view",
-        "checkedAt": "2026-10-31"
+        "id": "palace-visit-hours",
+        "title": "Royal Palaces and Tombs Center: Gyeongbokgung seasonal hours and closures",
+        "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
+        "checkedAt": "2026-11-30"
       },
       {
-        "id": "craft-autumn",
-        "title": "Seoul Museum of Craft Art: autumn 2026 evening opening",
-        "url": "https://craftmuseum.seoul.go.kr/introduce/news_view/NTT_0000000444",
-        "checkedAt": "2026-10-31"
+        "id": "craft-museum-visitor-guide",
+        "title": "Seoul Museum of Craft Art: gallery hours and Children’s Museum reservations",
+        "url": "https://craftmuseum.seoul.go.kr/preview/visit",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "national-museum",
@@ -2366,8 +2366,8 @@
         "id": "sto-gwangjang",
         "title": "Gwangjang Market — official Seoul listing",
         "url": "https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286",
-        "checkedAt": "2026-10-31",
-        "note": "Listing edited October 8, 2026; distinguishes general market and food-alley schedules. Individual stalls vary."
+        "checkedAt": "2026-11-30",
+        "note": "Distinguishes general market and food-alley schedules. Individual stalls vary."
       }
     ],
     "shareFacts": [
@@ -10308,9 +10308,9 @@
       {
         "id": "seoul-winter-festival-2026-city",
         "title": "Seoul Metropolitan Government: 2026 Seoul Winter Festival announcement",
-        "url": "https://english.seoul.go.kr/the-fun-seoul-to-become-a-global-cultural-hub-hosting-festivals-all-year-round/",
-        "checkedAt": "2026-11-17",
-        "note": "The city announcement lists Dec 4, 2026–Jan 31, 2027 and locations including Hangang River, Gwanghwamun Square, Cheonggyecheon, Seoul Plaza, Bosingak Pavilion and DDP. It does not establish detailed schedules for each venue."
+        "url": "https://english.seoul.go.kr/seoul-winter-festival-a-festival-that-attracts-10-million-visitors-to-expand-beyond-downtown-seoul-to-the-hangang-river-this-year/",
+        "checkedAt": "2026-11-30",
+        "note": "The Nov 27 schedule places the city festival on Dec 11, 2026–Jan 31, 2027 and Seoul Light Gwanghwamun on Dec 11, 2026–Jan 10, 2027. Check each operator for detailed hours."
       },
       {
         "id": "visitseoul-lantern-festival-2026",
@@ -10318,13 +10318,6 @@
         "url": "https://english.visitseoul.net/eventsx/2026SeoulLanternFestival/ENPi0rhml",
         "checkedAt": "2026-11-17",
         "note": "The Seoul Tourism Organization lists Dec 11, 2026–Jan 31, 2027, daily 18:00–23:00, Cheonggyecheon from Cheonggye Plaza to Samilgyo Bridge, free admission."
-      },
-      {
-        "id": "visitkorea-winter-festivals-2026-27",
-        "title": "VISITKOREA: 11 Winter Festivals to Enjoy in Korea 2026–2027",
-        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1595020",
-        "checkedAt": "2026-11-17",
-        "note": "Korea Tourism Organization listing gives Seoul Light Gwanghwamun dates of Dec 11, 2026–Jan 3, 2027 at Gwanghwamun Square and summarizes the Seoul Lantern Festival."
       },
       {
         "id": "seoul-plaza-2026-27-skating-notice",
@@ -11009,7 +11002,8 @@
         "id": "ski-vivaldiStatus",
         "title": "Vivaldi Park ski operating notice",
         "url": "https://www.sonohotelsresorts.com/skiboard/info",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30",
+        "note": "The operator lists Nov 27, 2026–Mar 1, 2027 as the ski season, subject to operating conditions."
       },
       {
         "id": "ski-vivaldiTransport",
@@ -11060,10 +11054,11 @@
         "checkedAt": "2026-11-23"
       },
       {
-        "id": "ski-alpensiaPrices",
-        "title": "Alpensia lift fee and season notice",
-        "url": "https://m.alpensia.com/ski/use-cost-lift.do?lang=en",
-        "checkedAt": "2026-11-23"
+        "id": "ski-alpensiaSeason",
+        "title": "Alpensia: 2026–27 Ski 700 season notice",
+        "url": "https://www.alpensia.com/customer/notice/selectBoardArticle.do?bbsId=BBSMSTR_000000000072&nttId=10734",
+        "checkedAt": "2026-11-30",
+        "note": "The Nov 27 announcement lists Nov 28, 2026–Mar 7, 2027 for Ski 700. It does not establish that a particular lift or run is open."
       },
       {
         "id": "ski-vivaldiAddress",
@@ -33986,9 +33981,9 @@
       {
         "id": "visa-navigator",
         "title": "Korea Visa Portal: Visa Navigator",
-        "url": "https://www.visa.go.kr/openPage.do?MENU_ID=10102",
+        "url": "https://www.visa.go.kr/openPage.do?MENU_ID=10101&LANG_TYPE=EN",
         "note": "Start here for the relevant passport and travel purpose.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "keta-application",

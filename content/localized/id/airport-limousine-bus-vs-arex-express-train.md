@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'ac730602528272d863f27c4c2340cbc1463f98e400624f507e3168a3c00afcc4'
+translationDigest: 'f45fda3129bfd35f3062b3fcbc9ae85345303857039009a3ae385c60335f1bf3'
 title: "Dari Bandara Incheon ke Hotel dengan Kereta, Bus, atau Taksi"
 excerpt: "Bandingkan perjalanan sampai ke pintu hotel dengan memperhitungkan layanan terakhir, sambungan, bagasi, dan kemungkinan masuk kamar saat tiba larut."
 ---

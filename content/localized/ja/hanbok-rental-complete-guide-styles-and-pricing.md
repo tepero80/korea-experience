@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'a92700e430717f5b617d4ac7598e9ac509beb35de11026fa635af3fb2e3c980a'
+translationDigest: '75f1e3d3083a02b9b98fab0b7ede6b4952b411b88551085392eea88b230ec709'
 title: '韓服を借りて宮殿へ：無料入場の条件・レンタル時間・セット内容'
 excerpt: '無料入場の服装と見学券の条件を確認し、レンタル時間や追加料金、天候による変更条件を比べましょう。'
 ---

@@ -22,7 +22,7 @@ draft: false
 | General market | 09:00–18:00, closed Sundays | Your selected shop's own schedule |
 | Food alley | 09:00–23:00, year-round | Individual stall opening, last order and menu |
 
-The [Seoul tourism listing](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286), edited October 2026, gives **88 Changgyeonggung-ro, Jongno-gu** and **Jongno 5-ga Station Exit 8**. Use 광장시장, 서울 종로구 창경궁로 88 to check the actual approach. The map marker is an overview, not your selected stall's entrance.
+The [Seoul tourism listing](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286) gives **88 Changgyeonggung-ro, Jongno-gu** and **Jongno 5-ga Station Exit 8**. Use 광장시장, 서울 종로구 창경궁로 88 to check the actual approach. The map marker is an overview, not your selected stall's entrance.
 
 <GuidePhoto id="gwangjang" caption="A covered aisle inside Gwangjang Market. It helps orient the visit, but does not make the entire trip from your hotel sheltered or establish current stall opening." />
 

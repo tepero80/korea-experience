@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'a92700e430717f5b617d4ac7598e9ac509beb35de11026fa635af3fb2e3c980a'
+translationDigest: '2ef600eaa4a549d36e078acb5ebdfadccd9154ead23e298805ac3ab6f61dd452'
 title: 'Thuê hanbok đi thăm cung điện: điều kiện miễn vé, thời gian và gói thuê'
 excerpt: 'Kiểm tra trang phục đủ điều kiện và loại vé tham quan, rồi so sánh thời gian thuê, phụ phí và điều khoản khi thời tiết thay đổi.'
 ---

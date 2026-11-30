@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'a860885898bd55e301d498119583660509791d4d16bf4c3df45b1bfba913683a'
+translationDigest: '8da2e9ed1e777c999e1508958336ac98f88639fbca1073e60342a00b080a6c30'
 title: "Lần đầu du lịch Hàn Quốc, lên kế hoạch trước khi đặt chỗ"
 excerpt: "Tính số ngày thực sự có thể tham quan, kiểm tra điều kiện nhập cảnh và chọn khu vực lưu trú trước khi xếp các hoạt động cần mua vé vào lịch trình."
 ---
@@ -22,7 +24,7 @@ Nếu chuyến đầu tiên khá ngắn, ở một chỗ tại Seoul là phươn
 
 ## Kiểm tra theo hộ chiếu và ngày đến trước khi thanh toán
 
-Bắt đầu với [công cụ tra cứu thị thực Hàn Quốc chính thức](https://www.visa.go.kr/openPage.do?MENU_ID=10102). Nhập quốc tịch, mục đích chuyến đi và thời gian dự kiến lưu trú. Nếu trường hợp của bạn chưa rõ, hãy hỏi cơ quan đại diện ngoại giao Hàn Quốc có thẩm quyền. Cơ quan chức năng quyết định việc cho phép nhập cảnh.
+Bắt đầu với [công cụ tra cứu thị thực Hàn Quốc chính thức](https://www.visa.go.kr/openPage.do?MENU_ID=10101&LANG_TYPE=EN). Nhập quốc tịch, mục đích chuyến đi và thời gian dự kiến lưu trú. Nếu trường hợp của bạn chưa rõ, hãy hỏi cơ quan đại diện ngoại giao Hàn Quốc có thẩm quyền. Cơ quan chức năng quyết định việc cho phép nhập cảnh.
 
 | Nội dung cần kiểm tra | Nguồn chính thức để bắt đầu | Điều không nên mặc định |
 | --- | --- | --- |
@@ -32,7 +34,7 @@ Bắt đầu với [công cụ tra cứu thị thực Hàn Quốc chính thức]
 
 Trong thông báo ngày 23 tháng 11 năm 2026, Bộ Tư pháp Hàn Quốc gia hạn diện miễn tạm thời cho các quốc gia và vùng lãnh thổ đã được áp dụng đến hết **ngày 31 tháng 12 năm 2027 theo giờ Hàn Quốc**. Trước khi thanh toán, hãy kiểm tra điều kiện theo hộ chiếu và mục đích chuyến đi của chính bạn.
 
-Theo [hướng dẫn e-Arrival Card chính thức](https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E), hành khách thuộc diện phải khai báo có thể nộp miễn phí từ ba ngày trước khi đến, tính theo giờ Hàn Quốc. Chuẩn bị hộ chiếu, email, thông tin đến nơi và thông tin chỗ ở. Xem trang về đối tượng áp dụng để biết các trường hợp ngoại lệ, bao gồm người có K-ETA còn hiệu lực.
+Theo [hướng dẫn e-Arrival Card chính thức](https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E), hành khách thuộc diện phải khai báo có thể nộp miễn phí từ ba ngày trước khi đến, tính theo giờ Hàn Quốc. Chuẩn bị hộ chiếu, email, thông tin đến nơi và thông tin chỗ ở. Xem trang về đối tượng áp dụng để biết các trường hợp ngoại lệ, bao gồm người có K-ETA còn hiệu lực. Nếu nhập cảnh bằng thị thực Hàn Quốc, bạn vẫn phải nộp e-Arrival Card dù có K-ETA còn hiệu lực.
 
 Dùng [hướng dẫn xác định có cần K-ETA hay không](/blog/do-i-need-a-k-eta-in-2026-a-complete-guide-for-all-100-nationalities) để kiểm tra lần lượt thị thực, giấy phép và khai báo nhập cảnh.
 

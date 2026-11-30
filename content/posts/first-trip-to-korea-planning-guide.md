@@ -32,7 +32,7 @@ Traveling with an animal adds another sequence: [check pet entry, transport and 
 
 ## Check your passport and arrival date before paying
 
-Start with the official [Korea Visa Navigator](https://www.visa.go.kr/openPage.do?MENU_ID=10102), using your nationality, purpose and intended stay. Check the result with the relevant Korean diplomatic mission if your circumstances are unclear. This guide cannot determine admission.
+Start with the official [Korea Visa Navigator](https://www.visa.go.kr/openPage.do?MENU_ID=10101&LANG_TYPE=EN), using your nationality, purpose and intended stay. Check the result with the relevant Korean diplomatic mission if your circumstances are unclear. This guide cannot determine admission.
 
 | Check                            | Official starting point                                                                                         | What not to assume                                                |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -42,7 +42,7 @@ Start with the official [Korea Visa Navigator](https://www.visa.go.kr/openPage.d
 
 In its 23 November 2026 notice, the Ministry of Justice extends the temporary exemption through **31 December 2027, Korean time**, for countries and regions already covered. Check your own passport and travel purpose before paying.
 
-For travelers required to file, the official [e-Arrival Card guide](https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E) says filing is free and available from three days before arrival, using Korean time. Prepare your passport, email, arrival details and accommodation information. Follow the eligibility page for exceptions, including valid K-ETA holders.
+For travelers required to file, the official [e-Arrival Card guide](https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E) says filing is free and available from three days before arrival, using Korean time. Prepare your passport, email, arrival details and accommodation information. Follow the eligibility page for exceptions, including valid K-ETA holders. If you also hold K-ETA but enter on a Korean visa, the eligibility page says you still need to submit an e-Arrival Card.
 
 Use the [K-ETA decision guide](/blog/do-i-need-a-k-eta-in-2026-a-complete-guide-for-all-100-nationalities) to check the visa, authorization and declaration steps in order.
 

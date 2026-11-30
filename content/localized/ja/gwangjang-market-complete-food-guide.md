@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'f2475d366f7e561955a24dd9676b8e4a8c2ca6312ea3e8d17f45394bffce9dee'
+translationDigest: '21b414881d4ea4ca9568335d9677c633babbc40f808e2097d3ea26c5cac30178'
 title: "広蔵市場のグルメ通りへの行き方と注文のコツ"
 excerpt: "一般市場とグルメ通りの営業時間をそれぞれ確認しましょう。最初の注文は少なめにして、販売単位と合計金額を確かめます。"
 ---
@@ -13,13 +15,13 @@ excerpt: "一般市場とグルメ通りの営業時間をそれぞれ確認し�
 | 一般市場 | 09:00–18:00、日曜休み | お目当ての店の営業時間 |
 | グルメ通り | 09:00–23:00、年中無休 | 各店の営業状況、ラストオーダー、メニュー |
 
-2026年10月更新の[ソウル公式観光案内](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286)では、所在地は**鍾路区 昌慶宮路 88**、最寄りは**鍾路5街駅8番出口**です。「광장시장, 서울 종로구 창경궁로 88」で検索して実際に歩く道を確認しましょう。地図のピンは市場全体の目安です。目当ての店の入口は別に確認してください。
+[ソウル公式観光案内](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286)では、所在地は**鍾路区 昌慶宮路 88**、最寄りは**鍾路5街駅8番出口**です。「광장시장, 서울 종로구 창경궁로 88」で検索して実際に歩く道を確認しましょう。地図のピンは市場全体の目安です。目当ての店の入口は別に確認してください。
 
 <GuidePhoto id="gwangjang" caption="広蔵市場の中にある屋根付きの通路です。市場内で位置を把握する参考になります。ホテルからの道がすべて屋根付きか、目当ての店が営業しているかは別途確認してください。" />
 
 お酒と一緒に取り分ける料理を頼むなら、追加注文の前に[韓国のおつまみ「アンジュ」の名前を見て、1人前の量を聞いてみましょう](/blog/korean-drinking-snacks-anju-pairing-guide)。
 
-軽く何か食べて帰りたいだけなら、[韓国風の焼き物の名前を確認して1人前を注文してみましょう](/blog/the-world-of-anju-best-snacks-for-different-types-of-alcohol-2026)。
+軽く何か食べて帰りたいだけなら、[チヂミやジョンの名前を確認して1人前を注文してみましょう](/blog/the-world-of-anju-best-snacks-for-different-types-of-alcohol-2026)。
 
 スマートフォンに簡単な注文リストを用意したい場合は、[屋台料理3品の食べ歩きルート](/blog/korean-street-food-guide-30-foods-to-try-2026)から、1品ずつ選びましょう。
 

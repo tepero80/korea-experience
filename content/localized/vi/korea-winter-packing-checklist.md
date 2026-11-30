@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: '2bfc26fd40f8a6cce6599aec27461b3dfaa781a3270062c4c91b974ac2f5b358'
+translationDigest: 'd16ab1ae0e528d98b7c90cd3d7be0b6a9b31fce258338a9e907008d69a8209cd'
 title: "Chuẩn bị hành lý đi Hàn Quốc vào mùa đông: Đi phố, ra ngoài và nghỉ giữ ấm"
 excerpt: "Chuẩn bị theo thời gian thực sự ở ngoài trời, tính đến đường ướt hoặc có tuyết và cả đoạn đi bộ cuối đến khách sạn."
 ---

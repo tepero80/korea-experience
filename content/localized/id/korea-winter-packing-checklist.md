@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: '2bfc26fd40f8a6cce6599aec27461b3dfaa781a3270062c4c91b974ac2f5b358'
+translationDigest: '145427d57bf12d7a99b2bf34481657c0ef630fa7cc0b1838c841cdb2e934a82e'
 title: "Perlengkapan Musim Dingin di Korea untuk Wisata Kota dan Aktivitas Luar Ruangan"
 excerpt: "Berkemas sesuai waktu yang benar-benar akan dihabiskan di luar, siapkan diri menghadapi jalan basah atau bersalju, dan perhitungkan jalan kaki terakhir ke hotel."
 ---

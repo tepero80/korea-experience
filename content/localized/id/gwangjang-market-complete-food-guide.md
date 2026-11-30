@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'f2475d366f7e561955a24dd9676b8e4a8c2ca6312ea3e8d17f45394bffce9dee'
+translationDigest: '308fb7348bc75ac546441041dea7c7bc3d27b6bfc677002f4d38c736468ee860'
 title: "Pasar Gwangjang: Menemukan Lorong Kuliner dan Memesan dengan Mudah"
 excerpt: "Bedakan jam buka area belanja dan lorong kuliner. Awali dengan pesanan kecil, lalu pastikan satuan penjualan dan harga total."
 ---
@@ -13,7 +15,7 @@ excerpt: "Bedakan jam buka area belanja dan lorong kuliner. Awali dengan pesanan
 | Pasar umum | 09:00–18:00, tutup pada hari Minggu | Jam buka toko yang Anda pilih |
 | Lorong kuliner | 09:00–23:00, sepanjang tahun | Jam buka, batas pemesanan terakhir, dan menu setiap lapak |
 
-[Informasi pariwisata resmi Seoul](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286), yang diperbarui pada Oktober 2026, mencantumkan **88 Changgyeonggung-ro, Jongno-gu** dan **Pintu Keluar 8 Stasiun Jongno 5-ga**. Cari 광장시장, 서울 종로구 창경궁로 88 untuk memeriksa rute yang akan Anda tempuh. Penanda peta menunjukkan lokasi pasar secara umum. Periksa sendiri pintu masuk menuju lapak yang Anda pilih.
+[Informasi pariwisata resmi Seoul](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286) mencantumkan **88 Changgyeonggung-ro, Jongno-gu** dan **Pintu Keluar 8 Stasiun Jongno 5-ga**. Cari 광장시장, 서울 종로구 창경궁로 88 untuk memeriksa rute yang akan Anda tempuh. Penanda peta menunjukkan lokasi pasar secara umum. Periksa sendiri pintu masuk menuju lapak yang Anda pilih.
 
 <GuidePhoto id="gwangjang" caption="Lorong beratap di dalam Pasar Gwangjang sebagai petunjuk arah saat berkunjung. Periksa secara terpisah apakah rute dari hotel seluruhnya beratap dan apakah lapak tujuan Anda sedang buka." />
 

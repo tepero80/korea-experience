@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: '2bfc26fd40f8a6cce6599aec27461b3dfaa781a3270062c4c91b974ac2f5b358'
+translationDigest: '2f5e3bdf773c02a5d79ffb5b45bfa9698ecac410d645cc2eae78d9084a379aec'
 title: "韩国冬季旅行行李清单：城市观光、户外活动与取暖休息"
 excerpt: "按实际在户外停留的时间整理行李，为雨雪路面做好准备，也别忘了步行到酒店的最后一段。"
 ---

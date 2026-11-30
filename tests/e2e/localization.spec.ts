@@ -27,7 +27,12 @@ for (const locale of TRANSLATED_LOCALES) {
     await expect(page).toHaveURL(new RegExp(`${prefix}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', LANGUAGES[locale].tag);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.headline);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await page.waitForLoadState('load');
+    const layout = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth,
+    }));
+    expect(layout.content).toBeLessThanOrEqual(layout.viewport);
 
     const search = page.getByRole('searchbox', { name: copy.searchLabel });
     const guideResult = page.locator(`#guides a[href="${prefix}${firstGuide}"]`);

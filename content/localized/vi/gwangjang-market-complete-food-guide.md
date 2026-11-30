@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'f2475d366f7e561955a24dd9676b8e4a8c2ca6312ea3e8d17f45394bffce9dee'
+translationDigest: '376c6203a4e7a47c623169d242d6d5d913e8dd0e7428e10a9fb291e37b5bfa76'
 title: "Chợ Gwangjang: Tìm khu ẩm thực và gọi món dễ dàng"
 excerpt: "Xem riêng giờ của khu mua sắm và khu ẩm thực. Gọi ít món ở lượt đầu và hỏi rõ đơn vị bán cũng như tổng tiền."
 ---
@@ -13,7 +15,7 @@ excerpt: "Xem riêng giờ của khu mua sắm và khu ẩm thực. Gọi ít m�
 | Khu chợ chung | 09:00–18:00, nghỉ Chủ nhật | Giờ mở cửa của cửa hàng bạn định ghé |
 | Khu ẩm thực | 09:00–23:00, quanh năm | Giờ mở cửa, giờ nhận món cuối và thực đơn của từng quầy |
 
-[Trang du lịch chính thức của Seoul](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286), cập nhật tháng 10 năm 2026, ghi địa chỉ **88 Changgyeonggung-ro, Jongno-gu** và **Lối ra số 8 ga Jongno 5-ga**. Dùng địa chỉ 광장시장, 서울 종로구 창경궁로 88 để kiểm tra lối đi thực tế. Ghim bản đồ cho biết vị trí chung của chợ. Hãy xác nhận riêng lối vào quầy bạn muốn ghé.
+[Trang du lịch chính thức của Seoul](https://english.visitseoul.net/PalaceArea/Gwangjang-Market/ENP000286) ghi địa chỉ **88 Changgyeonggung-ro, Jongno-gu** và **Lối ra số 8 ga Jongno 5-ga**. Dùng địa chỉ 광장시장, 서울 종로구 창경궁로 88 để kiểm tra lối đi thực tế. Ghim bản đồ cho biết vị trí chung của chợ. Hãy xác nhận riêng lối vào quầy bạn muốn ghé.
 
 <GuidePhoto id="gwangjang" caption="Một lối đi có mái che bên trong chợ Gwangjang, dùng để định hướng khi tham quan. Hãy kiểm tra riêng đoạn đường từ khách sạn có được che mưa toàn bộ hay không và quầy nào đang mở." />
 

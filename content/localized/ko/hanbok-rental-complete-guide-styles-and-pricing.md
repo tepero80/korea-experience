@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'a92700e430717f5b617d4ac7598e9ac509beb35de11026fa635af3fb2e3c980a'
+translationDigest: 'b1aaed7818f85e0332e7f871f20e5bda75495174629a571d63ae8975278e6177'
 title: '고궁에 갈 때 한복 빌리기: 무료 입장 기준, 대여 시간과 구성'
 excerpt: '무료 입장이 가능한 옷차림과 관람권을 먼저 확인하고, 대여 시간·추가 비용·날씨에 따른 조건을 비교하세요.'
 ---

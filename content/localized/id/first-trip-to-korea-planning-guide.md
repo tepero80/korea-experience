@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'a860885898bd55e301d498119583660509791d4d16bf4c3df45b1bfba913683a'
+translationDigest: '27e4f061850f0b2a5191d48c94204a88a56616ad67678d7967592e345549be2d'
 title: "Perjalanan Pertama ke Korea dan Rencana Sebelum Memesan"
 excerpt: "Hitung hari yang benar-benar bisa dipakai, periksa aturan masuk, dan pilih area penginapan sebelum menyusun jadwal kunjungan yang memerlukan tiket."
 ---
@@ -22,7 +24,7 @@ Membawa hewan peliharaan memerlukan langkah tambahan. Sebelum membayar, [periksa
 
 ## Periksa paspor dan tanggal kedatangan sebelum membayar
 
-Mulailah dari [Korea Visa Navigator resmi](https://www.visa.go.kr/openPage.do?MENU_ID=10102) dengan memasukkan kewarganegaraan, tujuan perjalanan, dan rencana durasi tinggal. Jika ketentuan untuk situasi Anda belum jelas, konfirmasikan hasilnya kepada perwakilan diplomatik Korea yang berwenang. Keputusan untuk mengizinkan masuk berada di tangan otoritas terkait.
+Mulailah dari [Korea Visa Navigator resmi](https://www.visa.go.kr/openPage.do?MENU_ID=10101&LANG_TYPE=EN) dengan memasukkan kewarganegaraan, tujuan perjalanan, dan rencana durasi tinggal. Jika ketentuan untuk situasi Anda belum jelas, konfirmasikan hasilnya kepada perwakilan diplomatik Korea yang berwenang. Keputusan untuk mengizinkan masuk berada di tangan otoritas terkait.
 
 | Hal yang diperiksa | Rujukan resmi untuk memulai | Asumsi yang perlu dihindari |
 | --- | --- | --- |
@@ -32,7 +34,7 @@ Mulailah dari [Korea Visa Navigator resmi](https://www.visa.go.kr/openPage.do?ME
 
 Dalam pengumuman 23 November 2026, Kementerian Kehakiman Korea memperpanjang pengecualian sementara bagi negara dan wilayah yang sudah tercakup hingga **31 Desember 2027 waktu Korea**. Periksa ketentuan untuk paspor dan tujuan perjalanan Anda sendiri sebelum membayar.
 
-Bagi pelancong yang wajib mengisi, [panduan resmi e-Arrival Card](https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E) menyatakan bahwa pengajuan gratis dan tersedia mulai tiga hari sebelum kedatangan, dihitung dengan waktu Korea. Siapkan paspor, email, detail kedatangan, dan informasi penginapan. Lihat halaman ketentuan untuk pengecualian, termasuk bagi pemegang K-ETA yang masih berlaku.
+Bagi pelancong yang wajib mengisi, [panduan resmi e-Arrival Card](https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E) menyatakan bahwa pengajuan gratis dan tersedia mulai tiga hari sebelum kedatangan, dihitung dengan waktu Korea. Siapkan paspor, email, detail kedatangan, dan informasi penginapan. Lihat halaman ketentuan untuk pengecualian, termasuk bagi pemegang K-ETA yang masih berlaku. Jika Anda masuk menggunakan visa Korea, e-Arrival Card tetap wajib diajukan meski Anda juga memiliki K-ETA yang masih berlaku.
 
 Gunakan [panduan menentukan kebutuhan K-ETA](/blog/do-i-need-a-k-eta-in-2026-a-complete-guide-for-all-100-nationalities) untuk memeriksa visa, otorisasi, dan deklarasi kedatangan secara berurutan.
 

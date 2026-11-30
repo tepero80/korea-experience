@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'ac730602528272d863f27c4c2340cbc1463f98e400624f507e3168a3c00afcc4'
+translationDigest: '6545e29442420368310912e7e5ed7ae86125cea0ab2313afe0ad6f9d95082c73'
 title: "仁川空港からホテルまでの移動手段を比較"
 excerpt: "最終便、乗り継ぎ、荷物、遅い時間のチェックインまで含め、電車・バス・タクシーでホテルの入口まで行く方法を比べましょう。"
 ---

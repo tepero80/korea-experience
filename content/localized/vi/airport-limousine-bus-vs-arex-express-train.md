@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'ac730602528272d863f27c4c2340cbc1463f98e400624f507e3168a3c00afcc4'
+translationDigest: '1b8270983c5b9343dce5aabe58aa054fda2ef29e688e25708200bc5570b35f9a'
 title: "Từ sân bay Incheon đến khách sạn bằng tàu, xe buýt hay taxi"
 excerpt: "So sánh cả hành trình đến cửa khách sạn, tính cả chuyến cuối, chặng nối tiếp, hành lý và việc nhận phòng muộn."
 ---

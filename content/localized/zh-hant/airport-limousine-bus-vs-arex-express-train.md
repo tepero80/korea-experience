@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'ac730602528272d863f27c4c2340cbc1463f98e400624f507e3168a3c00afcc4'
+translationDigest: 'cdcb88942599f3f0ac17de2e37c79f9bfd49da6383b3adee421bc22c81b0cdd7'
 title: "從仁川機場到飯店，搭火車、巴士還是計程車"
 excerpt: "把末班車、轉乘、行李及晚到入住一起納入考量，比較從機場到飯店門口的完整路線。"
 ---

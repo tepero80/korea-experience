@@ -1,7 +1,7 @@
 ---
 title: 'Korea Ski Resorts Compared: Vivaldi Park, Yongpyong and Alpensia'
 date: '2026-02-03'
-updated: '2026-11-23'
+updated: '2026-11-30'
 excerpt: 'Choose a ski day from Seoul or an overnight stay in Pyeongchang. Check slope openings, return transport, lessons and rental costs before booking.'
 category: places-itineraries
 author: Korea Experience Editorial
@@ -26,7 +26,7 @@ image: /images/editorial/yongpyong-ski-2013-1280.webp
 
 ## Vivaldi Park: day trip from Seoul
 
-The [Vivaldi Park winter notice](https://www.sonohotelsresorts.com/skiboard/info) still listed the **opening date as undecided** when checked on November 23, 2026. The operator says weather can change slope availability and operating hours. Helmets are required for skiing, and the minimum age listed for ski lifts and moving walkways is four.
+The [Vivaldi Park operating guide](https://www.sonohotelsresorts.com/skiboard/info) lists the ski season as **November 27, 2026–March 1, 2027**. The operator says weather can change slope availability and operating hours. Helmets are required for skiing, and the minimum age listed for ski lifts and moving walkways is four.
 
 - **Find the right shuttle.** The [resort transport page](https://www.sonohotelsresorts.com/skiboard/location?isFooterFrom=Y) separates local reservations and visitor shuttle bookings. The [English visitor coach site](https://vivabus.rideus.net/en/vivabus/) lists routes from areas including Hongik University and Sports Complex stations. Search your exact dates, check the boarding point and confirm the return before paying for a lesson.
 - **Check the cancellation clock.** The visitor coach operator lists a full refund for cancellation **before 16:00 Korea time the day before boarding**. Check the most recent terms before checkout. The operator says an unbooked departure may not run, so reserve ahead.
@@ -42,7 +42,7 @@ MONA YongPyong published a [2026–27 opening notice](https://www.yongpyong.co.k
 
 ## Alpensia: book the room and lesson around the same slope
 
-Alpensia lists **Alpha** as its beginner run and **Bravo** as intermediate on the [Ski 700 trail guide](https://www.alpensia.com/en/ski/introduction-slope.do). The [lift-fee page](https://m.alpensia.com/ski/use-cost-lift.do?lang=en) still marked the 2026–27 season as being prepared at review. Check the [current slope and lift board](https://www.alpensia.com/ski/slope-now.do) before treating either run as open.
+Alpensia lists **Alpha** as its beginner run and **Bravo** as intermediate on the [Ski 700 trail guide](https://www.alpensia.com/en/ski/introduction-slope.do). The resort’s [season announcement](https://www.alpensia.com/customer/notice/selectBoardArticle.do?bbsId=BBSMSTR_000000000072&nttId=10734) lists Ski 700 operation from **November 28, 2026–March 7, 2027**. Check the [current slope and lift board](https://www.alpensia.com/ski/slope-now.do) before treating either run as open.
 
 - **Choose the exact building.** InterContinental, Holiday Inn Resort Hotel and Holiday Inn & Suites are separate properties in the resort village. Check the walk from your booking to the rental counter and your lesson meeting point.
 - **Check transport eligibility.** The [Alpensia transport page](https://www.alpensia.com/en/guide/directions-shuttle.do) lists a Jinbu shuttle for resort guests who can show qualifying proof. Confirm the current timetable and seats with the operator. Nearby MONA YongPyong is a separate resort, so verify transfer, ticket and meeting details for the one you booked.

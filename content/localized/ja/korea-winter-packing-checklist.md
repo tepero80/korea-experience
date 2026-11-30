@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: '2bfc26fd40f8a6cce6599aec27461b3dfaa781a3270062c4c91b974ac2f5b358'
+translationDigest: '1bf489648ca821c5df43c92b68d6cf68e16152539135da72f0e64cf85a862063'
 title: "韓国の冬旅の持ち物：街歩き、屋外の予定、暖を取る休憩"
 excerpt: "屋外で実際に過ごす時間に合わせて準備し、雨や雪でぬれた道やホテルまでの最後の徒歩区間も考えておきましょう。"
 ---

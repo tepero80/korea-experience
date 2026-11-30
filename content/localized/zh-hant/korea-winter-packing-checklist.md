@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: '2bfc26fd40f8a6cce6599aec27461b3dfaa781a3270062c4c91b974ac2f5b358'
+translationDigest: '21f2e2299618c900f59ad8397377d51f5e05f3e6dfb0b1a9519c362ebe872423'
 title: "韓國冬季旅遊行李清單：市區走逛、戶外活動與取暖休息"
 excerpt: "按實際在戶外停留的時間打包，為濕滑或積雪的路面做準備，也把走到飯店的最後一段算進去。"
 ---

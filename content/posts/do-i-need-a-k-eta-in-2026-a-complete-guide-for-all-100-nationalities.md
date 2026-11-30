@@ -12,7 +12,7 @@ featured: false
 
 | Check | Where to begin |
 | --- | --- |
-| Visa or visa-free entry | [Korea Visa Navigator](https://www.visa.go.kr/openPage.do?MENU_ID=10102) |
+| Visa or visa-free entry | [Korea Visa Navigator](https://www.visa.go.kr/openPage.do?MENU_ID=10101&LANG_TYPE=EN) |
 | K-ETA or temporary exemption | [Official application guidance](https://www.k-eta.go.kr/portal/guide/viewetaapplication.do?locale=EN) |
 | Arrival card | [Official declaration eligibility](https://e-arrivalcard.go.kr/portal/guide/eacTargetGuide.do?locale=EN) |
 

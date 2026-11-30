@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'a92700e430717f5b617d4ac7598e9ac509beb35de11026fa635af3fb2e3c980a'
+translationDigest: '8605144f2c39555a9299e835fcb953dca88f1edba2cac7f95accd2244b3b933e'
 title: '穿韩服逛宫殿：免票条件、租赁时长与套餐'
 excerpt: '先核对符合免票条件的服装及参观项目，再比较租赁时长、额外费用和天气变动条款。'
 ---

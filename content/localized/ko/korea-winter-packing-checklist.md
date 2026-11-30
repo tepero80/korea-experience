@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: '2bfc26fd40f8a6cce6599aec27461b3dfaa781a3270062c4c91b974ac2f5b358'
+translationDigest: '205003a23197f22c7f2b7ef5c82a666c34a53b6eac18c27f41580ee9ea2b2bf8'
 title: "한국 겨울여행 준비물: 도심 관광, 야외 활동, 몸을 녹일 휴식"
 excerpt: "실제 야외에 머무는 시간에 맞춰 짐을 싸고, 눈이나 비에 젖은 길과 숙소까지 마지막 도보 구간을 준비하세요."
 ---

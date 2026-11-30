@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'a92700e430717f5b617d4ac7598e9ac509beb35de11026fa635af3fb2e3c980a'
+translationDigest: '20b5afd23080060692f2cbf49b878558ce4d3905e9047cee0422c36ad4bb1971'
 title: '穿韓服逛宮殿：免門票條件、租借時間與方案'
 excerpt: '先查清符合免門票規定的穿著與參觀項目，再比較租借時間、額外收費與天候變動條款。'
 ---

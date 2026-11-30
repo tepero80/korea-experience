@@ -20,25 +20,25 @@ This route is for **three full sightseeing days**, with a central-Seoul base and
 
 | Cluster         | Start → main stops → finish                                | Suggested allowance                              | Change it when…                                                   |
 | --------------- | ---------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
-| Historic center | Gyeongbokgung area → palace → Insadong → Anguk             | 2 hours palace, lunch, 1–2 hours browsing        | The palace is closed on Tuesday; heavy rain makes a museum better |
+| Historic center | Gyeongbokgung area → palace → Insadong → Anguk             | 2 hours palace, lunch, 1–2 hours browsing        | The palace normally closes on Tuesdays; heavy rain makes a museum better |
 | East Seoul      | Seoul Forest → nearby lunch → Seongsu → Seongsu Station    | 1–2 hours park, lunch, 2 hours flexible browsing | Rain/cold means a shorter park visit and a confirmed indoor stop  |
 | Yongsan         | Ichon area → National Museum → meal/rest → return to hotel | 2–3 hours galleries, a meal, unhurried return    | A gallery closure or a booked exhibition changes access           |
 
 These are **editorial time budgets**, not timed tickets or verified walking durations. Add the actual hotel journey and rest time in your local map. Do not add another distant district just because a map marker looks close.
 
-**Closure check for this route:** Gyeongbokgung normally closes on Tuesdays. The National Museum’s permanent/special galleries list the first Monday of March, June, September and December as closed (with the published March 2026 exception). Confirm special closures for your dates using the [palace notice](https://royal.khs.go.kr/ROYAL/contents/R403000000.do?id=20260930144202825885&schBcid=notice01&schM=view) and [museum visitor information](https://www.museum.go.kr/ENG/contents/E0101010000.do).
+**Closure check for this route:** Gyeongbokgung normally closes on Tuesdays. The National Museum lists the first Monday of March, June, September and December as closed for its permanent and special galleries. Check the [palace opening hours](https://royal.khs.go.kr/ROYAL/contents/R702000000.do) and [museum visitor information](https://www.museum.go.kr/ENG/contents/E0101010000.do) for holiday hours and temporary changes on your dates.
 
 ## Day 1 · Gyeongbokgung, lunch and Insadong
 
 **Start:** navigate to 경복궁, 서울 종로구 사직로 161, and confirm the public entrance and any accessibility needs in the current facility map. Visit the palace first so it is not squeezed against last admission. Use the open courtyard and main halls as your anchor; this plan does not require a separate night-program ticket or a hanbok rental.
 
-**For November 2026:** the palace’s notice lists 09:00–17:00, last entry 16:00. It also announces free opening from **29 October to 15 November 2026, excluding closed days**. That is a temporary offer, not a permanent admission rule. Check the [operator’s dated notice](https://royal.khs.go.kr/ROYAL/contents/R403000000.do?id=20260930144202825885&schBcid=notice01&schM=view) for your visit.
+**Gyeongbokgung winter hours:** the [official palace guide](https://royal.khs.go.kr/ROYAL/contents/R702000000.do) lists 09:00–17:00 from November through February, with last entry at 16:00. Check the hours for your date if visiting in another season or on a public holiday.
 
 After the palace, take a lunch break in Jongno, then browse Insadong-gil at your own pace. End around Anguk so the afternoon can finish without another large attraction. Find a meal you can comfortably order using our [restaurant menu and portion guide](/blog/how-to-order-food-in-korean-restaurants-phrases-guide-2026).
 
 <GuidePhoto id="seoul-insadong-walk" caption="Insadong works as a flexible browsing block after a palace visit. This March 2025 view shows the street setting; individual shops and their hours may have changed." />
 
-**Rain or Tuesday:** move the palace cluster to a different day. Around Anguk, the Seoul Museum of Craft Art is a possible indoor replacement **when open**, rather than a second mandatory museum. Its [autumn 2026 notice](https://craftmuseum.seoul.go.kr/introduce/news_view/NTT_0000000444) extends Exhibition Building 1 to 21:00 on Tuesday, Wednesday, Friday, Saturday and Sunday through 30 November; Monday is closed and Thursday closes at 18:00. Other buildings and the Children’s Museum are not included in that evening opening. Do not treat a general museum visit as a children’s reservation.
+**Rain or Tuesday:** move the palace cluster to a different day. Around Anguk, the Seoul Museum of Craft Art is an indoor alternative **when open**. The [museum’s visitor guide](https://craftmuseum.seoul.go.kr/preview/visit) lists regular gallery hours of 10:00–18:00 and a usual Monday closure. For an evening visit, check the timetable for your date and the building you want to see. The Children’s Museum requires a separate advance online reservation.
 
 ## Day 2 · Seoul Forest and Seongsu
 

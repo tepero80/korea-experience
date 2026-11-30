@@ -11,8 +11,10 @@ function readMetadata(file: string) {
     if ('tagName' in node) {
       const attrs = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
       if (node.tagName === 'html') result.lang = attrs.lang;
-      if (node.tagName === 'link' && attrs.rel === 'canonical') result.canonical = attrs.href;
-      if (node.tagName === 'link' && attrs.rel === 'alternate' && attrs.hreflang) result.languages[attrs.hreflang] = attrs.href;
+      if (node.tagName === 'link' && attrs.rel === 'canonical') result.canonical = new URL(attrs.href).href;
+      if (node.tagName === 'link' && attrs.rel === 'alternate' && attrs.hreflang) {
+        result.languages[attrs.hreflang] = new URL(attrs.href).href;
+      }
       if (node.tagName === 'meta' && attrs.name === 'robots') result.robots = attrs.content;
     }
     if ('childNodes' in node) node.childNodes.forEach(visit);

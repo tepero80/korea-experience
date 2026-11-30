@@ -1,15 +1,17 @@
 ---
-status: draft
-title: 'Sewa Hanbok untuk ke Istana: Syarat Bebas Tiket, Durasi, dan Paket'
+status: approved
+sourceDigest: 'a92700e430717f5b617d4ac7598e9ac509beb35de11026fa635af3fb2e3c980a'
+translationDigest: '95b141965b3c16390e81ac8844028c0a19bf60752fb61eda96ddfbf01028226b'
+title: 'Sewa Hanbok untuk ke Istana: Syarat Bebas Biaya Masuk, Durasi, dan Paket'
 excerpt: 'Periksa pakaian yang memenuhi syarat dan ketentuan kunjungan, lalu bandingkan durasi sewa, biaya tambahan, dan ketentuan terkait cuaca.'
 ---
 **Susun sewa hanbok dan kunjungan ke istana dalam satu jadwal.** Sisihkan waktu untuk berganti pakaian, menuju istana, masuk, berkeliling, dan mengembalikan pakaian. Tarif awal yang murah belum tentu hemat jika waktu kunjungan di istana terlalu singkat.
 
 ## Cek syarat masuk sebelum memilih aksesori
 
-[Panduan pakaian hanbok di istana kerajaan](https://royal.khs.go.kr/ROYAL/contents/R705000000.do) berlaku juga untuk warga negara asing dan menjelaskan bentuk atasan dan bawahan hanbok tradisional atau modern yang memenuhi syarat. Menurut ketentuan yang dipublikasikan, jeogori dengan celana jins, bawahan hanbok dengan kaus, atau hanya memakai pakaian luar tidak memenuhi syarat bebas tiket.
+[Panduan pakaian hanbok di istana kerajaan](https://royal.khs.go.kr/ROYAL/contents/R705000000.do) berlaku juga untuk warga negara asing dan menjelaskan bentuk atasan dan bawahan hanbok tradisional atau modern yang memenuhi syarat. Menurut ketentuan yang dipublikasikan, jeogori dengan celana jins, bawahan hanbok dengan kaus, atau hanya memakai pakaian luar tidak memenuhi syarat bebas biaya masuk.
 
-Ini syarat pembebasan tiket masuk biasa. Program bertiket terpisah memiliki pengumuman dan ketersediaan tersendiri. Baca [perbandingan kunjungan malam ke istana](/blog/palace-starlight-night-tours-2026) sebelum menganggap sewa hanbok menjamin akses malam.
+Ini syarat pembebasan biaya masuk biasa. Program bertiket terpisah memiliki pengumuman dan ketersediaan tersendiri. Baca [perbandingan kunjungan malam ke istana](/blog/palace-starlight-night-tours-2026) sebelum menganggap sewa hanbok menjamin akses malam.
 
 ## Bandingkan seluruh paket sewa
 
@@ -30,7 +32,7 @@ Setelah menentukan tempat sewa, [atur rute untuk berganti pakaian, berjalan di i
 ## Susun agenda harian yang realistis
 
 1. Pastikan istana buka pada tanggal kunjungan dan periksa jam masuk terakhir.
-2. Periksa ketentuan tiket atau pembebasan tiket untuk kunjungan yang dipilih.
+2. Periksa ketentuan tiket atau pembebasan biaya masuk untuk kunjungan yang dipilih.
 3. Pilih durasi sewa yang cukup untuk berganti pakaian, perjalanan pergi-pulang, dan waktu cadangan untuk pengembalian.
 4. Sesuaikan waktu berjalan dengan cuaca. Kurangi pemberhentian foto opsional saat batas pengembalian mendekat.
 

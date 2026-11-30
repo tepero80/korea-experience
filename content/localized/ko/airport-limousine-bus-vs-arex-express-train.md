@@ -1,5 +1,7 @@
 ---
-status: draft
+status: approved
+sourceDigest: 'ac730602528272d863f27c4c2340cbc1463f98e400624f507e3168a3c00afcc4'
+translationDigest: 'eedd8616bb35cf4fd029422698aa478bc306cc3e0afb7eb12331e19a03441d5e'
 title: "인천공항에서 숙소까지, 열차·버스·택시 비교"
 excerpt: "막차와 환승, 짐, 늦은 체크인까지 고려해 인천공항에서 숙소 문 앞까지 가는 방법을 비교하세요."
 ---
