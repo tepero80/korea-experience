@@ -1,0 +1,11 @@
+html[lang='ko'] {
+  --font-display: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-body: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --editorial-display: var(--font-display);
+}
+
+html[lang='ko'] body {
+  font-family: var(--font-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

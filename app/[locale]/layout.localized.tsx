@@ -4,6 +4,7 @@ import '../globals.css';
 import 'leaflet/dist/leaflet.css';
 import '../editorial.css';
 import '../experience.css';
+import './korean-typography.css';
 import { LANGUAGES, isLocalizedLocale } from '@/lib/i18n';
 import { getLocalizationLocales, isLocalizationPreview, verifyLocalizationReleaseHistory } from '@/lib/localized-content';
 import { SITE_CONFIG } from '@/lib/constants';
@@ -29,6 +30,9 @@ export default async function LocalizedLayout({ children, params }: {
   if (!isLocalizedLocale(locale) || !(getLocalizationLocales() as readonly string[]).includes(locale)) notFound();
   return (
     <html lang={LANGUAGES[locale].tag} data-scroll-behavior="smooth">
+      {locale === 'ko' && <head>
+        <link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css" />
+      </head>}
       <body>{children}</body>
     </html>
   );

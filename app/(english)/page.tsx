@@ -9,7 +9,6 @@ import DiscoveryLink from '@/components/site/DiscoveryLink';
 import { mediaFor } from '@/lib/media';
 import { getDestinations } from '@/lib/destinations';
 import { HOME_DESCRIPTION, HOME_FEATURE, HOME_TITLE } from '@/lib/home-feature';
-import LanguageMenu from '@/components/localized/LanguageMenu';
 import { languageMetadata } from '@/lib/localized-seo';
 
 const featuredGuides = [
@@ -131,7 +130,6 @@ export default function Home() {
   const hasGangwonGuides = destinations.some((region) => region.area === 'Gangwon' && region.indexable);
   return (
     <div className="home-magazine editorial-travel-surface">
-      <LanguageMenu locale="en" path="/" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

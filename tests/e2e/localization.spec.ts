@@ -18,7 +18,9 @@ for (const locale of TRANSLATED_LOCALES) {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/');
-    const languageMenu = page.locator('details').filter({ has: page.locator('summary').getByText('English', { exact: true }) });
+    const languageMenu = page.getByRole('banner').locator('details').filter({
+      has: page.locator('summary').getByText('English', { exact: true }),
+    });
     await languageMenu.locator('summary').click();
     const menuBounds = await languageMenu.locator('ul').boundingBox();
     expect(menuBounds!.x).toBeGreaterThanOrEqual(0);
@@ -27,12 +29,23 @@ for (const locale of TRANSLATED_LOCALES) {
     await expect(page).toHaveURL(new RegExp(`${prefix}$`));
     await expect(page.locator('html')).toHaveAttribute('lang', LANGUAGES[locale].tag);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.headline);
+    await expect(page.locator('main #featured-guides-title')).toBeVisible();
+    await expect(page.locator('main #winter-trip-planning')).toBeVisible();
+    await expect(page.locator('main #home-categories-title')).toBeVisible();
     await page.waitForLoadState('load');
     const layout = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       content: document.documentElement.scrollWidth,
     }));
     expect(layout.content).toBeLessThanOrEqual(layout.viewport);
+    if (locale === 'ko') {
+      const font = await page.locator('main h1').evaluate(async (heading) => {
+        const faces = await document.fonts.load('500 20px "Pretendard Variable"', '가나다');
+        return { family: getComputedStyle(heading).fontFamily, loaded: faces.some((face) => face.status === 'loaded') };
+      });
+      expect(font.family).toContain('Pretendard Variable');
+      expect(font.loaded).toBe(true);
+    }
 
     const search = page.getByRole('searchbox', { name: copy.searchLabel });
     const guideResult = page.locator(`#guides a[href="${prefix}${firstGuide}"]`);
@@ -46,7 +59,18 @@ for (const locale of TRANSLATED_LOCALES) {
     }
     await guideResult.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
-    await expect(page.locator('article h2').first()).toBeVisible();
+    await expect(page.locator('#quick-answer')).toBeVisible();
+    await page.locator('.answer-conditions > summary').click();
+    await expect(page.locator('.quick-choices > li').first()).toBeVisible();
+    await page.locator('#guide-details > summary').click();
+    const firstTopic = page.locator('#guide-details nav a').first();
+    const headingId = (await firstTopic.getAttribute('href'))!.slice(1);
+    const headingText = await firstTopic.innerText();
+    await firstTopic.click();
+    await expect(page.locator(`article h2[id=${JSON.stringify(headingId)}]`)).toHaveText(headingText);
+    await expect.poll(() => decodeURIComponent(new URL(page.url()).hash.slice(1)), { timeout: 300 }).toBe(headingId);
+    await expect(page.locator('#sources-and-checks li a').first()).toBeVisible();
+    await expect(page.locator('#sources-and-checks li time').first()).toHaveAttribute('datetime', /\d{4}-\d{2}-\d{2}/);
     const localMenu = page.locator('details').filter({ has: page.locator('summary').getByText(LANGUAGES[locale].label, { exact: true }) });
     await localMenu.locator('summary').click();
     await localMenu.getByRole('link', { name: 'English', exact: true }).click();
@@ -57,6 +81,12 @@ for (const locale of TRANSLATED_LOCALES) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.destinations);
     await page.locator(`main a[href="${prefix}/destinations/seoul"]`).first().click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(destinationCopy.seoul[locale].name);
+    await expect(page.locator('[aria-labelledby="travel-tips-title"] h3')).toHaveCount(3);
+    const directory = page.locator('.guide-directory');
+    await directory.locator('summary').click();
+    await expect(directory.getByRole('link').first()).toBeVisible();
+    await expect(page.locator('[aria-labelledby="destination-places-title"] .place-card').first()).toBeVisible();
+    await expect(page.locator('[aria-labelledby="destination-sources-title"] time').first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 

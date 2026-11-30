@@ -1,14 +1,15 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS } from '@/lib/constants';
 import Search from './Search';
 import Icon from './site/Icon';
 
-export default function Header() {
+export default function Header({ homeLanguage }: { homeLanguage?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const showHomeLanguage = pathname === '/' && Boolean(homeLanguage);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     setOpen(false);
@@ -28,7 +29,7 @@ export default function Header() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <div className="site-header-inner">
+      <div className={showHomeLanguage ? 'site-header-inner home-header-inner' : 'site-header-inner'}>
         <Link href="/" className="wordmark" aria-label="K° Korea Experience home">
           <span className="brand-mark" aria-hidden="true">
             K<span>°</span>
@@ -67,6 +68,7 @@ export default function Header() {
             <Icon name={open ? 'close' : 'menu'} />
           </button>
         </div>
+        {showHomeLanguage && <div className="home-header-language">{homeLanguage}</div>}
       </div>
       {open ? (
         <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav">

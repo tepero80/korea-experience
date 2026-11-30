@@ -5,7 +5,11 @@ import { getLanguageAlternates, getLocalizationLocales } from '@/lib/localized-c
 import ToolLanguageLink from './ToolLanguageLink';
 import styles from './Localized.module.css';
 
-export default function LanguageMenu({ locale, path }: { locale: Locale; path: string }) {
+export default function LanguageMenu({ locale, path, align = locale === 'en' ? 'start' : 'end' }: {
+  locale: Locale;
+  path: string;
+  align?: 'start' | 'end';
+}) {
   const supported = getLocalizationLocales();
   if (!supported.length) return null;
 
@@ -17,7 +21,7 @@ export default function LanguageMenu({ locale, path }: { locale: Locale; path: s
   const hasSharedResult = path === '/tools/transit-pass' || path === '/tools/trip-budget';
 
   return (
-    <details className={locale === 'en' ? `${styles.languageMenu} ${styles.languageMenuStart}` : styles.languageMenu}>
+    <details className={align === 'start' ? `${styles.languageMenu} ${styles.languageMenuStart}` : styles.languageMenu}>
       <summary>
         <span className={styles.srOnly}>{label} </span>
         <span lang={current.tag}>{current.label}</span>

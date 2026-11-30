@@ -222,6 +222,24 @@ button:disabled {
 .site-header-inner {
   min-height: 80px;
 }
+.site-header-inner.home-header-inner {
+  column-gap: clamp(8px, 1.5vw, 20px);
+}
+.home-header-language {
+  flex-shrink: 0;
+}
+@media (max-width: 420px) {
+  .site-header-inner.home-header-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block-start: 7px;
+  }
+  .home-header-language {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
 .wordmark {
   font-family: var(--font-display);
   font-size: 18px;
