@@ -264,12 +264,105 @@
     "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
   },
   {
-    "id": "gyeongju-bulguksa-seokguram-car-free",
-    "slug": "gyeongju-bulguksa-seokguram-without-a-car",
+    "id": "stay-busan",
+    "slug": "where-to-stay-in-busan-neighborhoods",
     "scope": "october-and-later",
+    "category": "where-to-stay",
+    "firstPublicKst": "2026-10-31",
+    "releaseCommit": "fed4097b6daa0cc95e8ed507591b2553b94b3008"
+  },
+  {
+    "id": "haeundae-sky-capsule-vs-beach-train",
+    "slug": "haeundae-sky-capsule-vs-beach-train",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "busan"
+    ]
+  },
+  {
+    "id": "osiria-to-haedong-yonggungsa-temple",
+    "slug": "osiria-to-haedong-yonggungsa-temple",
+    "scope": "destination",
     "category": "airports-transport",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "busan"
+    ]
+  },
+  {
+    "id": "transport-gimhae-to-busan",
+    "slug": "gimhae-airport-to-busan",
+    "scope": "destination",
+    "category": "airports-transport",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "busan"
+    ]
+  },
+  {
+    "id": "places-seongsu",
+    "slug": "seongsu-dong-dior-luxury-vs-market-eats-in-24-hours",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "seoul"
+    ]
+  },
+  {
+    "id": "jeju-car-free-base",
+    "slug": "where-to-stay-in-jeju-without-a-car",
+    "scope": "october-and-later",
+    "category": "where-to-stay",
     "firstPublicKst": "2026-11-23",
-    "releaseCommit": "e40813fd2095e976d266e8d0ee60e1f37661325f"
+    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
+  },
+  {
+    "id": "guide:jeju-car-rental-no-arc-2026",
+    "slug": "jeju-car-rental-no-arc-2026",
+    "scope": "destination",
+    "category": "airports-transport",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "jeju"
+    ]
+  },
+  {
+    "id": "jeju-seongsan-ilchulbong-bus-day",
+    "slug": "seongsan-ilchulbong-by-bus-from-jeju-city",
+    "scope": "october-and-later",
+    "category": "places-itineraries",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
+  },
+  {
+    "id": "guide:jeju-black-pork-where-to-eat-on-the-island",
+    "slug": "jeju-black-pork-where-to-eat-on-the-island",
+    "scope": "destination",
+    "category": "food-dining",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "jeju"
+    ]
+  },
+  {
+    "id": "seogwipo-cheonjiyeon-or-jeongbang-waterfall",
+    "slug": "seogwipo-cheonjiyeon-or-jeongbang-waterfall",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "jeju"
+    ]
   },
   {
     "id": "jeju-airport-transfer-city-seogwipo",
@@ -278,6 +371,398 @@
     "category": "airports-transport",
     "firstPublicKst": "2026-11-23",
     "releaseCommit": "e40813fd2095e976d266e8d0ee60e1f37661325f"
+  },
+  {
+    "id": "guide:gyeongju-the-museum-without-walls-2-day-historical-itinerary-2026",
+    "slug": "gyeongju-the-museum-without-walls-2-day-historical-itinerary-2026",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gyeongju"
+    ]
+  },
+  {
+    "id": "transport-gyeongju-station-downtown",
+    "slug": "gyeongju-ktx-to-hwangnidan",
+    "scope": "destination",
+    "category": "airports-transport",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gyeongju"
+    ]
+  },
+  {
+    "id": "gyeongju-bulguksa-seokguram-car-free",
+    "slug": "gyeongju-bulguksa-seokguram-without-a-car",
+    "scope": "october-and-later",
+    "category": "airports-transport",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "e40813fd2095e976d266e8d0ee60e1f37661325f"
+  },
+  {
+    "id": "guide:mountain-temples-meditation-retreats-for-foreigners",
+    "slug": "mountain-temples-meditation-retreats-for-foreigners",
+    "scope": "destination",
+    "category": "culture-events",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gyeongju"
+    ]
+  },
+  {
+    "id": "gyeongju-evening-palace-bridge",
+    "slug": "gyeongju-donggung-wolji-woljeonggyo-evening-walk",
+    "scope": "october-and-later",
+    "category": "places-itineraries",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
+  },
+  {
+    "id": "yangdong-village-from-gyeongju-by-bus",
+    "slug": "yangdong-village-from-gyeongju-by-bus",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gyeongju"
+    ]
+  },
+  {
+    "id": "jeonju-gyeonggijeon-omokdae-walk",
+    "slug": "jeonju-gyeonggijeon-omokdae-walking-route",
+    "scope": "october-and-later",
+    "category": "places-itineraries",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
+  },
+  {
+    "id": "food-jeonju-nambu-market",
+    "slug": "jeonju-nambu-market-eating-plan",
+    "scope": "destination",
+    "category": "food-dining",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "jeonju"
+    ]
+  },
+  {
+    "id": "culture-jeonju-national-museum-monday",
+    "slug": "jeonju-national-museum-monday-from-hanok-village",
+    "scope": "october-and-later",
+    "category": "culture-events",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
+  },
+  {
+    "id": "guide:a-guide-to-korean-regional-flavors-jeolla-do-vs-gyeongsang-do-2026",
+    "slug": "a-guide-to-korean-regional-flavors-jeolla-do-vs-gyeongsang-do-2026",
+    "scope": "destination",
+    "category": "food-dining",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "jeonju",
+      "andong"
+    ]
+  },
+  {
+    "id": "sokcho-market-gaetbae-abai-walk",
+    "slug": "sokcho-market-gaetbae-abai-village-walk",
+    "scope": "october-and-later",
+    "category": "places-itineraries",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "77452c09898ed3b79990e0dd1a2e5f0407808e5e"
+  },
+  {
+    "id": "guide:sokcho-squid-and-abai-sundae",
+    "slug": "sokcho-squid-and-abai-sundae",
+    "scope": "destination",
+    "category": "food-dining",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "sokcho"
+    ]
+  },
+  {
+    "id": "places-seoraksan-cable-car-flexible",
+    "slug": "seoraksan-cable-car-flexible-sokcho-day",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "sokcho"
+    ]
+  },
+  {
+    "id": "guide:autumn-colors-best-hiking-and-photography-spots",
+    "slug": "autumn-colors-best-hiking-and-photography-spots",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "sokcho"
+    ]
+  },
+  {
+    "id": "guide:sokcho-and-yangyang-the-surfing-capital-of-korea-guide-2026",
+    "slug": "sokcho-and-yangyang-the-surfing-capital-of-korea-guide-2026",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "sokcho"
+    ]
+  },
+  {
+    "id": "places-suwon",
+    "slug": "suwon-hwaseong-fortress-a-deep-dive-into-king-jeongjo-legacy-2026",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "suwon"
+    ]
+  },
+  {
+    "id": "culture-suwon-hwaseong-museum",
+    "slug": "suwon-hwaseong-museum-before-fortress",
+    "scope": "destination",
+    "category": "culture-events",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "suwon"
+    ]
+  },
+  {
+    "id": "suwon-nammun-lunch",
+    "slug": "suwon-nammun-market-lunch-walk",
+    "scope": "october-and-later",
+    "category": "food-dining",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "e40813fd2095e976d266e8d0ee60e1f37661325f"
+  },
+  {
+    "id": "places-suwon-gwanggyo-woncheon-short-walk",
+    "slug": "suwon-gwanggyo-lake-park-short-walk",
+    "scope": "october-and-later",
+    "category": "places-itineraries",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
+  },
+  {
+    "id": "guide:lovely-runner-filming-locations-2026",
+    "slug": "lovely-runner-filming-locations-2026",
+    "scope": "destination",
+    "category": "culture-events",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "suwon"
+    ]
+  },
+  {
+    "id": "guide:queen-of-tears-filming-locations-2026",
+    "slug": "queen-of-tears-filming-locations-2026",
+    "scope": "destination",
+    "category": "culture-events",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "suwon"
+    ]
+  },
+  {
+    "id": "tongyeong-dongpirang-gangguan-walk",
+    "slug": "tongyeong-dongpirang-gangguan-walk",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "tongyeong"
+    ]
+  },
+  {
+    "id": "tongyeong-cable-car-mireuksan-boarding",
+    "slug": "tongyeong-cable-car-mireuksan-boarding",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "tongyeong"
+    ]
+  },
+  {
+    "id": "tongyeong-bijindo-ferry-day-trip",
+    "slug": "tongyeong-bijindo-ferry-day-trip",
+    "scope": "destination",
+    "category": "airports-transport",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "tongyeong"
+    ]
+  },
+  {
+    "id": "guide:tongyeong-oyster-specialties-coastal-delicacies",
+    "slug": "tongyeong-oyster-specialties-coastal-delicacies",
+    "scope": "destination",
+    "category": "food-dining",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "tongyeong"
+    ]
+  },
+  {
+    "id": "andong-car-free-hahoe-or-dosan",
+    "slug": "andong-hahoe-or-dosan-seowon-without-a-car",
+    "scope": "october-and-later",
+    "category": "places-itineraries",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "96e9292a7d1f85d78d82ac6f233b377cf2994420"
+  },
+  {
+    "id": "andong-wolyeonggyo-evening-out-and-back",
+    "slug": "andong-wolyeonggyo-evening-walk",
+    "scope": "october-and-later",
+    "category": "places-itineraries",
+    "firstPublicKst": "2026-11-23",
+    "releaseCommit": "96e9292a7d1f85d78d82ac6f233b377cf2994420"
+  },
+  {
+    "id": "guide:andong-hahoe-village-experiencing-korea-living-heritage-2026",
+    "slug": "andong-hahoe-village-experiencing-korea-living-heritage-2026",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "andong"
+    ]
+  },
+  {
+    "id": "suncheon-garden-gate-and-first-loop",
+    "slug": "suncheon-national-garden-first-visit",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "suncheon"
+    ]
+  },
+  {
+    "id": "suncheon-bay-wetland-boardwalk-and-observatory",
+    "slug": "suncheon-bay-wetland-reed-fields",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "suncheon"
+    ]
+  },
+  {
+    "id": "suncheon-nagan-walled-town-visit-and-return",
+    "slug": "naganeupseong-walled-town-from-suncheon",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "suncheon"
+    ]
+  },
+  {
+    "id": "yeosu-expo-station-to-odongdo",
+    "slug": "yeosu-expo-station-to-odongdo",
+    "scope": "destination",
+    "category": "airports-transport",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "yeosu"
+    ]
+  },
+  {
+    "id": "yeosu-maritime-cable-car-boarding-guide",
+    "slug": "yeosu-maritime-cable-car-boarding-guide",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "yeosu"
+    ]
+  },
+  {
+    "id": "yeosu-hyangiram-hermitage-without-a-car",
+    "slug": "yeosu-hyangiram-hermitage-without-a-car",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "yeosu"
+    ]
+  },
+  {
+    "id": "transport-gwangju-airport-songjeong",
+    "slug": "gwangju-airport-to-songjeong-station",
+    "scope": "destination",
+    "category": "airports-transport",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gwangju"
+    ]
+  },
+  {
+    "id": "culture-gwangju-museum-family",
+    "slug": "gwangju-national-museum-children-visit",
+    "scope": "destination",
+    "category": "culture-events",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gwangju"
+    ]
+  },
+  {
+    "id": "gwangju-may-18-national-cemetery-bus-visit",
+    "slug": "gwangju-may-18-national-cemetery-bus-visit",
+    "scope": "destination",
+    "category": "culture-events",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gwangju"
+    ]
+  },
+  {
+    "id": "guide:korea-s-best-fall-foliage-spots-without-the-crowds",
+    "slug": "korea-s-best-fall-foliage-spots-without-the-crowds",
+    "scope": "destination",
+    "category": "places-itineraries",
+    "firstPublicKst": null,
+    "releaseCommit": null,
+    "destinationIds": [
+      "gwangju"
+    ]
   },
   {
     "id": "airport-incheon-baby-care-rooms",
@@ -336,14 +821,6 @@
     "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
   },
   {
-    "id": "places-suwon-gwanggyo-woncheon-short-walk",
-    "slug": "suwon-gwanggyo-lake-park-short-walk",
-    "scope": "october-and-later",
-    "category": "places-itineraries",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
-  },
-  {
     "id": "places-jeju-city-samseonghyeol-walk",
     "slug": "jeju-city-samseonghyeol-dongmun-heritage-walk",
     "scope": "october-and-later",
@@ -358,22 +835,6 @@
     "category": "places-itineraries",
     "firstPublicKst": "2026-11-23",
     "releaseCommit": "958d5f0d9e21fa9cbfc3936ec14c66ef62b10cc5"
-  },
-  {
-    "id": "andong-car-free-hahoe-or-dosan",
-    "slug": "andong-hahoe-or-dosan-seowon-without-a-car",
-    "scope": "october-and-later",
-    "category": "places-itineraries",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "96e9292a7d1f85d78d82ac6f233b377cf2994420"
-  },
-  {
-    "id": "andong-wolyeonggyo-evening-out-and-back",
-    "slug": "andong-wolyeonggyo-evening-walk",
-    "scope": "october-and-later",
-    "category": "places-itineraries",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "96e9292a7d1f85d78d82ac6f233b377cf2994420"
   },
   {
     "id": "daejeon-jungang-market-between-trains",
@@ -440,363 +901,11 @@
     "releaseCommit": "77452c09898ed3b79990e0dd1a2e5f0407808e5e"
   },
   {
-    "id": "sokcho-market-gaetbae-abai-walk",
-    "slug": "sokcho-market-gaetbae-abai-village-walk",
-    "scope": "october-and-later",
-    "category": "places-itineraries",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "77452c09898ed3b79990e0dd1a2e5f0407808e5e"
-  },
-  {
-    "id": "gyeongju-evening-palace-bridge",
-    "slug": "gyeongju-donggung-wolji-woljeonggyo-evening-walk",
-    "scope": "october-and-later",
-    "category": "places-itineraries",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
-  },
-  {
-    "id": "jeonju-gyeonggijeon-omokdae-walk",
-    "slug": "jeonju-gyeonggijeon-omokdae-walking-route",
-    "scope": "october-and-later",
-    "category": "places-itineraries",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
-  },
-  {
-    "id": "jeju-seongsan-ilchulbong-bus-day",
-    "slug": "seongsan-ilchulbong-by-bus-from-jeju-city",
-    "scope": "october-and-later",
-    "category": "places-itineraries",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
-  },
-  {
     "id": "culture-jongmyo-shrine-entry-north-gate",
     "slug": "jongmyo-shrine-guided-entry-and-north-gate",
     "scope": "october-and-later",
     "category": "culture-events",
     "firstPublicKst": "2026-11-23",
     "releaseCommit": "7754098a95de3a579c8764adb38deae25c9f2bca"
-  },
-  {
-    "id": "culture-gyeonghuigung-palace-seodaemun",
-    "slug": "gyeonghuigung-palace-from-seodaemun",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
-  },
-  {
-    "id": "culture-gyeongju-museum-silla-wolji",
-    "slug": "gyeongju-national-museum-silla-and-wolji-galleries",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
-  },
-  {
-    "id": "culture-jeonju-national-museum-monday",
-    "slug": "jeonju-national-museum-monday-from-hanok-village",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
-  },
-  {
-    "id": "culture-seoul-history-museum-city-model",
-    "slug": "seoul-museum-of-history-city-model-visit",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "3f3ee0789055a2d8cd2986ebeb0476d805dd1841"
-  },
-  {
-    "id": "culture-daegu-national-museum-costume-visit",
-    "slug": "daegu-national-museum-costume-and-history-visit",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "958d5f0d9e21fa9cbfc3936ec14c66ef62b10cc5"
-  },
-  {
-    "id": "culture-chuncheon-national-museum-namchuncheon",
-    "slug": "namchuncheon-to-chuncheon-national-museum",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "958d5f0d9e21fa9cbfc3936ec14c66ef62b10cc5"
-  },
-  {
-    "id": "culture-changgyeonggung-ordinary-evening",
-    "slug": "changgyeonggung-ordinary-evening-visit",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "culture-deoksugung-to-sema",
-    "slug": "deoksugung-to-seoul-museum-of-art",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "culture-gyeongbokgung-tongin-lunch",
-    "slug": "gyeongbokgung-to-tongin-market-lunch",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "culture-paju-imjingak-public-visit",
-    "slug": "imjingak-without-a-dmz-tour",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "culture-gangneung-2027-sunrise",
-    "slug": "jeongdongjin-2027-new-year-sunrise-festival-plan",
-    "scope": "october-and-later",
-    "category": "culture-events",
-    "firstPublicKst": "2026-11-17",
-    "releaseCommit": "b1dcda2ad1695babfbbaf13c0869960382e5d085"
-  },
-  {
-    "id": "guide:bringing-personal-medication-into-korea-traveler-guide",
-    "slug": "bringing-personal-medication-into-korea-traveler-guide",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-17",
-    "releaseCommit": "b1dcda2ad1695babfbbaf13c0869960382e5d085"
-  },
-  {
-    "id": "guide:finding-seoul-outdoor-drinking-water-fountains-arisu-map",
-    "slug": "finding-seoul-outdoor-drinking-water-fountains-arisu-map",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-17",
-    "releaseCommit": "b1dcda2ad1695babfbbaf13c0869960382e5d085"
-  },
-  {
-    "id": "guide:seoul-guide-for-deaf-and-hard-of-hearing-travelers-2026",
-    "slug": "seoul-guide-for-deaf-and-hard-of-hearing-travelers-2026",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-17",
-    "releaseCommit": "b1dcda2ad1695babfbbaf13c0869960382e5d085"
-  },
-  {
-    "id": "guide:seoul-public-wifi-for-travelers-setup-and-map",
-    "slug": "seoul-public-wifi-for-travelers-setup-and-map",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-17",
-    "releaseCommit": "b1dcda2ad1695babfbbaf13c0869960382e5d085"
-  },
-  {
-    "id": "essentials-kma-coldwave-plan",
-    "slug": "korea-cold-wave-travel-day-plan",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-15",
-    "releaseCommit": "7c16c82"
-  },
-  {
-    "id": "essentials-korea-icy-sidewalk-walking",
-    "slug": "walking-on-icy-sidewalks-in-korea",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-15",
-    "releaseCommit": "7c16c82"
-  },
-  {
-    "id": "essentials-lost-phone-korea",
-    "slug": "lost-phone-in-korea-first-steps",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "b4b77d89a279bd9d5bd78535191b97193b8f428a"
-  },
-  {
-    "id": "essentials-korea-coastal-wave-safety",
-    "slug": "korea-coastal-winter-wave-safety",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "a87ef57877e8926e6b7a577b9c68937139552305"
-  },
-  {
-    "id": "essentials-lost-foreign-card",
-    "slug": "lost-foreign-bank-card-in-korea",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "3867c682c7242a87e4a009f1a1a1d5706c46485d"
-  },
-  {
-    "id": "essentials-korea-charger-voltage",
-    "slug": "korea-charger-voltage-plug",
-    "scope": "october-and-later",
-    "category": "travel-essentials",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "9b9724a682c8c916209c678b5280f1d66af848e9"
-  },
-  {
-    "id": "busan-station-to-nampo-muslim-friendly-dining",
-    "slug": "busan-station-to-nampo-muslim-friendly-dining",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "dongmun-market-dinner-without-a-car",
-    "slug": "dongmun-market-dinner-without-a-car",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "myeongdong-prayer-and-evening-meal-plan",
-    "slug": "myeongdong-prayer-and-evening-meal-plan",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "seogwipo-olle-market-takeaway-plan",
-    "slug": "seogwipo-olle-market-takeaway-plan",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "fb18e27cf261ea6e085a2d12d9dc186e4483f4e1"
-  },
-  {
-    "id": "suwon-nammun-lunch",
-    "slug": "suwon-nammun-market-lunch-walk",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "e40813fd2095e976d266e8d0ee60e1f37661325f"
-  },
-  {
-    "id": "food-jeju-muslim-friendly-dining",
-    "slug": "jeju-muslim-friendly-dining-in-jeju-city",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-17",
-    "releaseCommit": "b1dcda2ad1695babfbbaf13c0869960382e5d085"
-  },
-  {
-    "id": "food-korea-packaged-allergen-label",
-    "slug": "korean-packaged-food-allergy-labels",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-15",
-    "releaseCommit": "7c16c82"
-  },
-  {
-    "id": "food-seomun-daytime",
-    "slug": "seomun-market-daytime-food-visit",
-    "scope": "october-and-later",
-    "category": "food-dining",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "895f687128127365cfea043208d8827072d34f55"
-  },
-  {
-    "id": "jeju-car-free-base",
-    "slug": "where-to-stay-in-jeju-without-a-car",
-    "scope": "october-and-later",
-    "category": "where-to-stay",
-    "firstPublicKst": "2026-11-23",
-    "releaseCommit": "bfd9fb426c3dc54af2e5e4eedc76038907594529"
-  },
-  {
-    "id": "stay-korea-booking-problem",
-    "slug": "korea-hotel-booking-problem-steps",
-    "scope": "october-and-later",
-    "category": "where-to-stay",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "879beeea7d009f9b8f9ffa81287ac911bec518e5"
-  },
-  {
-    "id": "plan-e-arrival-change",
-    "slug": "korea-e-arrival-card-when-plans-change",
-    "scope": "october-and-later",
-    "category": "plan-your-trip",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "dff2845eaf53b54c2c1a1dc1af70daa0658a6c81"
-  },
-  {
-    "id": "stay-family",
-    "slug": "booking-family-hotel-rooms-in-korea",
-    "scope": "october-and-later",
-    "category": "where-to-stay",
-    "firstPublicKst": "2026-10-31",
-    "releaseCommit": "fed4097b6daa0cc95e8ed507591b2553b94b3008"
-  },
-  {
-    "id": "stay-winter",
-    "slug": "choosing-winter-accommodation-in-korea",
-    "scope": "october-and-later",
-    "category": "where-to-stay",
-    "firstPublicKst": "2026-10-31",
-    "releaseCommit": "fed4097b6daa0cc95e8ed507591b2553b94b3008"
-  },
-  {
-    "id": "stay-hanok",
-    "slug": "hanok-stay-booking-checklist",
-    "scope": "october-and-later",
-    "category": "where-to-stay",
-    "firstPublicKst": "2026-10-31",
-    "releaseCommit": "fed4097b6daa0cc95e8ed507591b2553b94b3008"
-  },
-  {
-    "id": "plan-booking-checklist",
-    "slug": "korea-trip-booking-checklist-eight-weeks",
-    "scope": "october-and-later",
-    "category": "plan-your-trip",
-    "firstPublicKst": "2026-10-31",
-    "releaseCommit": "fed4097b6daa0cc95e8ed507591b2553b94b3008"
-  },
-  {
-    "id": "stay-busan",
-    "slug": "where-to-stay-in-busan-neighborhoods",
-    "scope": "october-and-later",
-    "category": "where-to-stay",
-    "firstPublicKst": "2026-10-31",
-    "releaseCommit": "fed4097b6daa0cc95e8ed507591b2553b94b3008"
-  },
-  {
-    "id": "shopping-seoul-personal-shopper-concierge",
-    "slug": "seoul-personal-shopper-galleria-concierge",
-    "scope": "october-and-later",
-    "category": "shopping-kbeauty",
-    "firstPublicKst": "2026-11-17",
-    "releaseCommit": "b1dcda2ad1695babfbbaf13c0869960382e5d085"
-  },
-  {
-    "id": "shopping-packing",
-    "slug": "packing-korean-shopping-liquids-and-souvenirs-for-your-flight",
-    "scope": "october-and-later",
-    "category": "shopping-kbeauty",
-    "firstPublicKst": "2026-10-31",
-    "releaseCommit": "fed4097b6daa0cc95e8ed507591b2553b94b3008"
-  },
-  {
-    "id": "airport-incheon-vape-flight-check",
-    "slug": "incheon-flight-electronic-cigarette-check",
-    "scope": "october-and-later",
-    "category": "airports-transport",
-    "firstPublicKst": "2026-11-09",
-    "releaseCommit": "b7658259a2e815c1056f0330022d83f948a9dd83"
   }
 ]

@@ -137,3 +137,27 @@ test('language switching retains only validated public calculation inputs', asyn
   await expect(page.locator('#journeys')).toHaveValue('17');
   expect(new URL(page.url()).searchParams.has('extra')).toBe(false);
 });
+
+test('Busan recommendations and routes open full articles in Korean', async ({ page }) => {
+  await page.goto('/ko/destinations/busan');
+  const cards = page.locator('#destination-guides .guide-card');
+  const planningLinks = page.locator('#travel-plans a[href*="/blog/"]');
+  await expect(cards).toHaveCount(6);
+  await expect(planningLinks).toHaveCount(3);
+  expect(await cards.evaluateAll((links) => links.every((a) => a.getAttribute('href')?.startsWith('/ko/blog/')))).toBe(true);
+  expect(await planningLinks.evaluateAll((links) => links.every((a) => a.getAttribute('href')?.startsWith('/ko/blog/')))).toBe(true);
+  for (const [section, slug] of [
+    ['#destination-guides', 'haeundae-sky-capsule-vs-beach-train'],
+    ['#travel-plans', 'gimhae-airport-to-busan'],
+  ]) {
+    const guide = `/ko/blog/${slug}`;
+    await page.locator(`${section} a[href="${guide}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${guide}$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+    await page.locator('#guide-details > summary').click();
+    await expect(page.locator('#guide-details nav a').first()).toBeVisible();
+    await expect(page.locator('#sources-and-checks li a').first()).toBeVisible();
+    await page.goBack();
+    await expect(cards).toHaveCount(6);
+  }
+});

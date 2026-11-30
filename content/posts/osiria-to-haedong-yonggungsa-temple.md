@@ -1,7 +1,7 @@
 ---
 title: Osiria Station to Haedong Yonggungsa Temple
 date: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 excerpt: 'Plan the bus or taxi, the temple steps and your return.'
 category: airports-transport
 image: /images/editorial/busan-haedong-yonggungsa-coast-1280.webp
@@ -23,7 +23,7 @@ For Haedong Yonggungsa (해동 용궁사), plan the last road leg and the walk d
 | Taxi | Ask for the temple approach and choose a return meeting point. |
 | Steps are a concern | Contact the temple about the actual walk from the drop-off. |
 
-[Korea Tourism Organization](https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=195451) describes taking bus 139 or 1001 from Osiria Station (오시리아역) Exit 1 to Yonggungsa Temple–National Institute of Fisheries Science stop, then walking to the temple. That 2024 route description is a starting point: confirm today’s boarding stop, bus direction and return using current local transport information. Search **용궁사·국립수산과학원** for the stop and **해동 용궁사** for the destination. A taxi to the temple approach can simplify the transfer, but check the fare and arrange the return.
+The [Korea Tourism Organization’s 2024 guide](https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=195451) listed buses 139 and 1001 for this trip. Start by looking for 1001 near Osiria Station (오시리아역) Exit 1. Use current Busan transit information to confirm the exact boarding stop, direction and return before setting out. Search **용궁사·국립수산과학원** for the bus stop and **해동 용궁사** for the temple, then follow the walking route from your confirmed stop. A taxi to the temple approach can simplify the transfer. Check the fare and arrange the return.
 
 <GuidePhoto id="busan-yonggungsa-shore-context" caption="A 2013 view of Haedong Yonggungsa along the rocky shore. The path into and out of the temple includes stairs." />
 

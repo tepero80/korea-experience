@@ -18835,7 +18835,7 @@
     "id": "osiria-to-haedong-yonggungsa-temple",
     "categoryId": "airports-transport",
     "format": "how-to",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "From Osiria confirm a bus or taxi to the Yonggungsa approach, then allow for stairs to the coastal temple.",
     "forWhom": "Independent visitors taking the Donghae Line to the temple",
     "conditions": [
@@ -18881,15 +18881,22 @@
         "id": "osiria-to-haedong-yonggungsa-temple-source-1",
         "title": "Korea Tourism Organization visitor guide",
         "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=108618",
-        "note": "Official destination, transport or operations information.",
-        "checkedAt": "2026-11-23"
+        "note": "Temple address and current visitor listing. Confirm operating hours and approach with the temple.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "osiria-to-haedong-yonggungsa-temple-source-2",
-        "title": "Korea Tourism Organization visitor guide",
+        "title": "Korea Tourism Organization: 2024 temple route feature",
         "url": "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=195451",
-        "note": "Official destination, transport or operations information.",
-        "checkedAt": "2026-11-23"
+        "note": "Historical bus routes and the approach via the 108 stairs. Confirm current routes before traveling.",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "id": "osiria-to-haedong-yonggungsa-temple-busan-bims",
+        "title": "Busan Metropolitan City real-time bus information",
+        "url": "https://bus.busan.go.kr/busanBIMS/",
+        "note": "Look up current routes, stops, bus directions and arrival information for the outbound and return journey.",
+        "checkedAt": "2026-11-30"
       }
     ],
     "launchOrder": 1201,
