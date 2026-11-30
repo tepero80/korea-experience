@@ -6133,11 +6133,11 @@
     "categoryId": "food-dining",
     "format": "place",
     "launchOrder": 1013,
-    "checkedAt": "2026-11-09",
+    "checkedAt": "2026-11-30",
     "answer": "Choose the part of Nambu Market that fits your visit time, then confirm the current hours and an individual stall's price and payment methods.",
     "forWhom": "Jeonju visitors planning a market meal",
     "conditions": [
-      "A 2026 KTO report lists the night market on Fridays and Saturdays 17:00–24:00; an older KTO report differs and current dates must be checked.",
+      "Visit Jeonju publishes Friday and Saturday 17:00–23:00. The Korea Tourism Organization’s September 2026 event feature lists midnight, so confirm the schedule for your travel date.",
       "Individual vendors, prices, cards, ingredients and accessibility can vary."
     ],
     "regions": [
@@ -6180,11 +6180,18 @@
     "placeIds": [],
     "sources": [
       {
+        "id": "visit-jeonju-nambu-night-market",
+        "title": "Visit Jeonju: Nambu Market night market",
+        "url": "https://tour.jeonju.go.kr/board/view.jeonju?boardId=BBS_0000003&dataSid=16085&menuCd=DOM_000000101006003000&paging=ok&startPage=1",
+        "checkedAt": "2026-11-30",
+        "note": "The city lists Friday and Saturday 17:00–23:00, the market address and 063-284-1344."
+      },
+      {
         "id": "kto-nambu-2026",
         "title": "Korea Tourism Organization: Jeonju Nambu Market",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593611",
-        "checkedAt": "2026-11-09",
-        "note": "2026 report lists night-market and riverside morning-market times, address and merchants' contact. A date-specific check remains necessary."
+        "checkedAt": "2026-11-30",
+        "note": "The September 2026 event feature lists a later closing time and corroborates the morning-market schedule and association contact."
       },
       {
         "id": "kto-nambu-listing",
@@ -6194,11 +6201,11 @@
         "note": "Korean address, store-hours variation and general market information; general card acceptance is not proof every vendor accepts each foreign card."
       },
       {
-        "id": "kto-nambu-old",
-        "title": "Korea Tourism Organization: older Jeonju itinerary",
-        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=226092",
-        "checkedAt": "2026-11-09",
-        "note": "Older night-market hours differ; do not treat them as current."
+        "id": "visit-jeonju-nambu-dawn",
+        "title": "Visit Jeonju: riverside dawn market",
+        "url": "https://tour.jeonju.go.kr/index.jeonju?menuCd=DOM_000000104002004000",
+        "checkedAt": "2026-11-30",
+        "note": "Daily 04:00–09:00 between Ssajeon Bridge and Maegokgyo Bridge."
       }
     ],
     "shareFacts": [
@@ -19003,7 +19010,7 @@
     "id": "yangdong-village-from-gyeongju-by-bus",
     "categoryId": "places-itineraries",
     "format": "how-to",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Check route 203 for 양동민속마을 and your return first. Walk the lower village before deciding whether to add the uphill lanes.",
     "forWhom": "Travelers considering a Yangdong day trip without a car",
     "conditions": [
@@ -19057,21 +19064,21 @@
         "title": "Gyeongju City route 203 visitor guide",
         "url": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4751",
         "note": "Route and separate stop names.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "yangdong-village-from-gyeongju-by-bus-source-2",
         "title": "Gyeongju live transport information",
         "url": "https://its.gyeongju.go.kr/",
-        "note": "Check current departures and directions.",
-        "checkedAt": "2026-11-23"
+        "note": "Look up the selected run. Route 203 has variants that use different stops.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "yangdong-village-from-gyeongju-by-bus-source-3",
         "title": "Gyeongju City Yangdong visitor information",
-        "url": "https://www.gyeongju.go.kr/tour/page.do?area_uid=106&cmd=2&code_uid=1010&mnu_uid=4720",
+        "url": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=280&mnu_uid=4715",
         "note": "Visitor address and published fee. Check date-specific updates.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "yangdong-village-from-gyeongju-by-bus-source-4",
@@ -25832,7 +25839,7 @@
     "id": "guide:mountain-temples-meditation-retreats-for-foreigners",
     "categoryId": "culture-events",
     "format": "decision",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-11-30",
     "answer": "A temple day visit and a reserved Templestay have different arrangements. At Golgulsa, choose the exact programme first if you want an overnight experience. Use the temple name for navigation and read the host’s route instructions.",
     "forWhom": "Visitors considering a first temple visit or a reserved stay near Gyeongju",
     "conditions": [
@@ -25892,8 +25899,8 @@
         "id": "guide:mountain-temples-meditation-retreats-for-foreigners-source-2",
         "title": "Templestay: Golgulsa programme directions",
         "url": "https://eng.templestay.com/en/MI000000000000000062/reserve/view.do?bookmarkFlag=&templeFlag=&templeId=Golgulsa&templestaySeq=17163",
-        "note": "Gives current host advice to search by temple name and specifies the check-in office.",
-        "checkedAt": "2026-11-24"
+        "note": "The host asks visitors to search by temple name. The office is on the first floor of the first building on the right after the first gate.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "guide:mountain-temples-meditation-retreats-for-foreigners-source-3",

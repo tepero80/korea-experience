@@ -1,7 +1,7 @@
 ---
 title: Temple Stay or Day Visit in Korea? Plan Golgulsa in Gyeongju
 date: '2026-01-25'
-updated: '2026-11-24'
+updated: '2026-11-30'
 excerpt: >-
   Choose a public temple visit or a reserved Templestay. Use the host’s route,
   check-in instructions and programme before leaving Gyeongju.
@@ -37,6 +37,6 @@ Before choosing a retreat, [compare temple stay formats and booking questions](/
 
 [Naver Map](https://map.naver.com/p/search/%EA%B3%A8%EA%B5%B4%EC%82%AC) · [Kakao Map](https://map.kakao.com/link/search/%EA%B3%A8%EA%B5%B4%EC%82%AC) · [Google Maps](https://www.google.com/maps/search/?api=1&query=%EA%B3%A8%EA%B5%B4%EC%82%AC)
 
-The [current programme directions](https://eng.templestay.com/en/MI000000000000000062/reserve/view.do?bookmarkFlag=&templeFlag=&templeId=Golgulsa&templestaySeq=17163) tell drivers to search for **골굴사** by name because the street address alone can send navigation to the old road. Follow the host’s instructions rather than an address-only route. If you arrive for a reserved stay, the host directs guests to the office in the first building on the right after the main gate. Recheck the instructions in your own confirmation.
+The [current programme directions](https://eng.templestay.com/en/MI000000000000000062/reserve/view.do?bookmarkFlag=&templeFlag=&templeId=Golgulsa&templestaySeq=17163) tell drivers to search for **골굴사** by name because the street address alone can send navigation to the old road. Follow the host’s instructions rather than an address-only route. If you arrive for a reserved stay, pass the temple’s first gate and go to the Templestay office on the first floor of the first building on the right. Recheck the instructions in your own confirmation.
 
 If you are using public transport, confirm your return connection or arrange the last leg before you leave central Gyeongju. For a day visit, keep a realistic amount of time for a respectful walk and stay in areas open to visitors.

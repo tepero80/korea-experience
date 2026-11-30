@@ -1,7 +1,7 @@
 ---
 title: 'Yangdong Village From Gyeongju: Pick the Right Bus Stop'
 date: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 excerpt: >-
   Choose the village bus stop, check the return, and plan a walk through
   Yangdong’s historic residential lanes.
@@ -37,6 +37,6 @@ Start at the visitor area and check the local map. The lower public lanes give y
 
 [UNESCO](https://whc.unesco.org/en/list/1324/) includes Yangdong and Andong’s Hahoe Village in one World Heritage listing. Yangdong is still a residential village. Stick to signed visitor areas, give residents room, and leave closed gates and house interiors alone unless permission is clear. A photo of a historic house does not mean that house is open to visitors.
 
-The [city visitor page](https://www.gyeongju.go.kr/tour/page.do?area_uid=106&cmd=2&code_uid=1010&mnu_uid=4720) lists standard adult admission at ₩4,000 per person. Check current prices, opening and last entry for your date. The map below is an overview of the village. Use the stop name or the visitor address for the final approach.
+The [city visitor page](https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=280&mnu_uid=4715) lists standard adult admission at ₩4,000 per person. Check current prices, opening and last entry for your date. The map below is an overview of the village. Use the stop name or the visitor address for the final approach.
 
 If the return is too tight or heavy rain makes the uphill lanes a poor fit, consider the [Gyeongju National Museum](/blog/gyeongju-national-museum-silla-and-wolji-galleries) instead. If this is part of a longer heritage trip, compare the [independent transport plan for Hahoe](/blog/andong-hahoe-or-dosan-seowon-without-a-car) before booking your next base.

@@ -1,7 +1,7 @@
 ---
 title: "Jeonju Nambu Market: Plan a Meal Around Your Visit Time"
 date: '2026-11-09'
-updated: '2026-11-09'
+updated: '2026-11-30'
 excerpt: "Choose between Jeonju's daytime market, weekend night market and riverside morning market before planning a meal."
 category: food-dining
 image: /images/editorial/jeonju-nambu-pisundae-1280.webp
@@ -18,11 +18,11 @@ Nambu Market can be a meal stop on a Jeonju day, but a daytime shop, the Friday�
 | Topic | Planning information |
 | --- | --- |
 | Market address | 19-3 Pungnammun 1-gil, Wansan-gu, Jeonju / 전북특별자치도 전주시 완산구 풍남문1길 19-3 |
-| Night market | Korea Tourism Organization’s recent listing says Friday and Saturday 17:00–24:00 |
+| Night market | Visit Jeonju lists Friday and Saturday 17:00–23:00 |
 | Early-morning riverside market | Recent tourism listing says daily 04:00–09:00 between Ssajeon Bridge and Maegokgyo Bridge |
 | Contact | Merchants’ association: 063-284-1344 |
 
-The [recent official tourism report](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593611) and the [market listing](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=75565) describe the area. An older official tourism itinerary lists different night-market hours; the newer report supports the times above, but call the association or check current announcements for your date. Special performances mentioned in reports are not necessarily repeated.
+Use [Visit Jeonju’s dedicated night-market listing](https://tour.jeonju.go.kr/board/view.jeonju?boardId=BBS_0000003&dataSid=16085&menuCd=DOM_000000101006003000&paging=ok&startPage=1) for the published schedule above. A [Korea Tourism Organization feature on the September 2026 all-day event](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593611) also lists midnight as the usual closing time, so call the merchants’ association or check current announcements for your travel date. The [general market listing](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=75565) describes the wider market. Special performances mentioned in reports are not necessarily repeated.
 
 Continuing beyond Jeonju? [Compare four regional dishes by city](/blog/a-guide-to-korean-regional-flavors-jeolla-do-vs-gyeongsang-do-2026) before adding a meal to your route.
 
