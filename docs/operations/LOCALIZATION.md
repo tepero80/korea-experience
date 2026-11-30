@@ -10,7 +10,7 @@ Build and serve drafts locally in PowerShell. The preview export marks locale pa
 
 ```powershell
 $env:KE_LOCALIZATION_PREVIEW = '1'
-npm.cmd run build -- --webpack
+npm.cmd run build
 npm.cmd run start
 ```
 
