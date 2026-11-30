@@ -1,7 +1,7 @@
 ---
 title: 'Cheonjiyeon or Jeongbang: Choose a Seogwipo Waterfall'
 date: '2026-11-24'
-updated: '2026-11-24'
+updated: '2026-11-30'
 excerpt: Pick a wooded riverside walk or an early coastal visit with stairs.
 category: places-itineraries
 image: /images/editorial/jeju-cheonjiyeon-waterfall-1280.webp
@@ -20,7 +20,7 @@ Start with how you want to walk, then check today's entry window. The two falls 
 | --- | --- |
 | Wooded walk and an inland pool | **Cheonjiyeon (천지연폭포)**. Budget time for the path out and back. |
 | A waterfall next to the sea | **Jeongbang (정방폭포)**. Start earlier and expect stairs both ways. |
-| A stroller or mobility aid | Start by checking Cheonjiyeon with the venue. Visit Jeju documents uneven sections and a threshold at the ticket machine. |
+| A stroller or mobility aid | Ask the venue about the walking surface at Cheonjiyeon. Visit Jeju notes a threshold at the self-service ticket machine. |
 | A late arrival | Check Cheonjiyeon's current notices and last admission, then check your way back to town. |
 
 ## Cheonjiyeon: Plan the walk from the ticket area

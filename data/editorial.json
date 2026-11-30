@@ -20168,11 +20168,11 @@
     "cardImageCrop": "east",
     "categoryId": "places-itineraries",
     "format": "decision",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-11-30",
     "answer": "Choose Cheonjiyeon for the wooded walk and Jeongbang for the coastal cliffs if you can descend and return up the stairs. Check each last admission time before you go.",
     "forWhom": "Travelers choosing one waterfall near central Seogwipo",
     "conditions": [
-      "Cheonjiyeon has sections with uneven surfaces. Jeongbang access depends on weather and sunset. Check current notices."
+      "Ask Cheonjiyeon about the walking surface. Visit Jeju notes a threshold at its self-service ticket machine. Jeongbang access depends on weather and sunset. Check current notices."
     ],
     "regions": [
       "jeju"
@@ -20217,28 +20217,28 @@
         "title": "Seogwipo city Cheonjiyeon visitor information",
         "url": "https://eticket.seogwipo.go.kr/contents?bmcode=cheonjiyeon",
         "note": "Official operating hours, last admission and street address.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "seogwipo-cheonjiyeon-or-jeongbang-waterfall-source-2",
         "title": "Visit Jeju Cheonjiyeon access information",
         "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500618",
         "note": "Ticket-machine threshold and accessible facilities near the ticket office.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "seogwipo-cheonjiyeon-or-jeongbang-waterfall-source-3",
         "title": "Visit Jeju Jeongbang visitor information",
         "url": "https://m.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500531",
         "note": "Pine-lined approach stairs, opening, last entry and weather restrictions.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "seogwipo-cheonjiyeon-or-jeongbang-waterfall-source-4",
         "title": "VisitKorea Jeongbang destination",
         "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110885",
         "note": "Korean address and general destination marker.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-11-30"
       }
     ],
     "launchOrder": 1215,
