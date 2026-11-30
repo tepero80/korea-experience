@@ -8,7 +8,9 @@ test('Gyeongju visitor can check transfer sources, save and share', async ({ pag
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'official area map' })).toHaveAttribute('href', /gyeongju\.go\.kr/);
-  await expect(page.getByRole('link', { name: 'Search Gyeongju Station in Naver Map' })).toHaveAttribute('href', /map\.naver\.com/);
+  await expect(
+    page.getByRole('link', { name: 'Naver Map for Gyeongju KTX Station', exact: true }),
+  ).toHaveAttribute('href', `https://map.naver.com/p/search/${encodeURIComponent('경주역')}`);
   await page.locator('main img').first().evaluate(async (img: HTMLImageElement) => img.decode());
   await page.screenshot({ path: info.outputPath('top.png') });
   await page.getByRole('table').first().scrollIntoViewIfNeeded();

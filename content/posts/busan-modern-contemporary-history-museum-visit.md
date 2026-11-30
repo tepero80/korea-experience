@@ -72,4 +72,5 @@ Do not make a special trip based on an old calendar listing. Check the museum's 
 ## Continue planning
 
 - [Plan a rainy day in Seoul around one indoor cluster](/blog/seoul-rainy-day-itinerary-built-around-museums-markets-and-covered-streets)
+- [Plan a weekend in Busan around your train and museum visit](/blog/seoul-to-busan-weekend-planner-train-neighborhood-base-and-route-choices)
 - [Compare Busan neighborhoods before choosing a hotel base](/blog/where-to-stay-in-busan-neighborhoods)

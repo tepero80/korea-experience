@@ -243,7 +243,11 @@ test('a guide search arrival can reach the local hub from the quick-answer ancho
 for (const [name, guide, hrefs] of [
   ['nationwide article', nationalGuide, [firstTrip, '/destinations']],
   ['first-trip article', firstTrip, ['/destinations', '/blog/category/plan-your-trip', '/destinations/seoul']],
-  ['archive article', archiveGuide, [firstTrip, '/destinations']],
+  [
+    'archive article',
+    archiveGuide,
+    ['/destinations/seoul', '/destinations/sokcho', firstTrip, '/destinations'],
+  ],
 ] as const) {
   test(`${name} offers useful paths without a self-link`, async ({ page }, info) => {
     await open(page, guide);

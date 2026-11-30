@@ -33,6 +33,8 @@ On 31 October 2026, [KORAIL's official English reservation form](https://www.kor
 
 We verified the English form and calendar, but the operator blocked our automated schedule search. **We have not verified seat availability, a completed reservation or overseas-card checkout.** If your search or payment fails, use official customer assistance rather than treating an empty or interrupted result as proof that every train is sold out.
 
+If the train times do not suit your trip, [compare intercity and express bus options](/blog/intercity-bus-travel-booking-apps-and-routes). Check the departure and arrival terminals before comparing the total travel time.
+
 <GuidePhoto id="busan-weekend-ktx-platform-2014" caption="A KTX-I at Busan Station in June 2014. Use your current ticket and station departure board for the actual platform, carriage and train." />
 
 ## Before confirming payment

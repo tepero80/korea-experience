@@ -17,7 +17,11 @@ test('accessible Seoul guide preserves old links and explains the exact route ch
   await page.route('**/api/**', route => route.fulfill({ status: 401, json: {} }));
   await page.goto(path);
   await expect(page.getByRole('heading', { name: 'Accessible Seoul: How to Plan Your Route and Stay', level: 1 })).toBeVisible();
-  const hero = page.getByAltText('Illustrative sequence for checking a room, station, street exit and venue; it does not depict a verified route');
+  const hero = page.locator('.article-cover').getByAltText(
+    'Mongchontoseong Station Exit 4 with a street-level sign and tactile paving.',
+    { exact: true },
+  );
+  await expect(hero).toBeVisible();
   await hero.evaluate(async (image: HTMLImageElement) => { await image.decode(); });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: testInfo.outputPath('accessible-seoul-top.png') });
@@ -30,14 +34,15 @@ test('accessible Seoul guide preserves old links and explains the exact route ch
   await expect(page.getByText('This draft removes', { exact: false })).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Plan the wider trip/i })).toHaveAttribute('href', '/blog/first-trip-to-korea-planning-guide');
   await expect(page.getByRole('link', { name: /A useful companion.*pharmacy/i })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Load interactive map' }).click();
-  await expect(page.getByRole('region', { name: 'Overview map of places in this guide' })).toBeVisible();
+  const places = page.locator('#places-and-map');
+  await places.getByRole('button', { name: 'Load interactive map' }).click();
+  await expect(places.getByRole('region', { name: 'Overview map of places in this guide' })).toBeVisible();
   await expect.poll(async () =>
-    (await page.locator('.leaflet-tile-loaded').count()) > 0 ||
-    (await page.getByText('Some map tiles could not load.', { exact: false }).isVisible()),
+    (await places.locator('.leaflet-tile-loaded').count()) > 0 ||
+    (await places.getByText('Some map tiles could not load.', { exact: false }).isVisible()),
     { timeout: 15000 },
   ).toBeTruthy();
-  await expect(page.getByText('서울 종로구 사직로 161')).toBeVisible();
+  await expect(places.getByText('서울 종로구 사직로 161', { exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('accessible-seoul-map.png') });
   const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(scan.violations).toEqual([]);
@@ -47,10 +52,11 @@ test('the place list stays usable if map tiles cannot load', async ({ page }) =>
   await page.route('**/api/**', route => route.fulfill({ status: 401, json: {} }));
   await page.route('https://tile.openstreetmap.org/**', route => route.abort());
   await page.goto(path);
-  await page.getByRole('button', { name: 'Load interactive map' }).click();
-  await expect(page.getByText('Some map tiles could not load.', { exact: false })).toBeVisible();
-  await expect(page.getByText('서울 종로구 사직로 161')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Naver Map', exact: false }).first()).toHaveAttribute('href', /map\.naver\.com/);
+  const places = page.locator('#places-and-map');
+  await places.getByRole('button', { name: 'Load interactive map' }).click();
+  await expect(places.getByText('Some map tiles could not load.', { exact: false })).toBeVisible();
+  await expect(places.getByText('서울 종로구 사직로 161', { exact: true })).toBeVisible();
+  await expect(places.getByRole('link', { name: 'Naver Map for Gyeongbokgung', exact: true })).toHaveAttribute('href', /map\.naver\.com/);
 });
 
 test('a traveler can save, copy an address and add a place to a local plan', async ({ page, context }) => {

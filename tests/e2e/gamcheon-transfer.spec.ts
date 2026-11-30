@@ -8,7 +8,9 @@ test('Gamcheon visitor can check transfer sources, save and share', async ({ pag
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'official Visit Busan guide' })).toHaveAttribute('href', /visitbusan\.net/);
-  await expect(page.getByRole('link', { name: 'Find Gamcheon Culture Village in Naver Map' })).toHaveAttribute('href', /map\.naver\.com/);
+  await expect(
+    page.getByRole('link', { name: 'Naver Map for Gamcheon visitor center', exact: true }),
+  ).toHaveAttribute('href', `https://map.naver.com/p/search/${encodeURIComponent('감천문화마을 안내센터')}`);
   await page.locator('main img').first().evaluate(async (img: HTMLImageElement) => img.decode());
   await page.screenshot({ path: info.outputPath('top.png') });
   await page.getByRole('table').first().scrollIntoViewIfNeeded();
