@@ -151,7 +151,7 @@ test('consent, SPA context and first-completion measurement preserve the travele
   expect(await events(page, 'page_view')).toHaveLength(2);
 });
 
-test('returning from an excluded route records a new public view without the private referrer', async ({
+test('returning from an excluded SPA path records a public view without the private referrer', async ({
   page,
 }) => {
   await isolatedProductionOrigin(page);
@@ -160,11 +160,9 @@ test('returning from an excluded route records a new public view without the pri
   await page.getByRole('button', { name: 'Allow analytics', exact: true }).click();
   await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);
   await page.evaluate(() => document.documentElement.setAttribute('data-spa-fixture', 'same'));
-  const community = page.locator('a[href="/community"]:visible').first();
-  if (!(await community.isVisible())) {
-    await page.getByRole('button', { name: 'Open menu', exact: true }).click();
-  }
-  await community.click();
+  // The real community link opens a Worker document. Exercise the Next history integration
+  // here so this case still covers an excluded pathname inside the same document.
+  await page.evaluate(() => window.history.pushState(null, '', '/community'));
   await expect(page).toHaveURL(origin + '/community');
   await expect(page.locator('html')).toHaveAttribute('data-spa-fixture', 'same');
   expect(await events(page, 'page_view')).toHaveLength(1);
@@ -229,6 +227,8 @@ test('engaged reading qualifies only after consent and is counted once', async (
     .toBe(true);
   await page.clock.runFor(46000);
   expect(await events(page, 'guide_engaged')).toHaveLength(0);
+  // Exclude real browser scheduling time from the measured 45 seconds after consent.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000));
   await page.getByRole('button', { name: 'Allow analytics', exact: true }).click();
   await page
     .locator('.article-body')
