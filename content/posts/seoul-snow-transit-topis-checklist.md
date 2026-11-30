@@ -1,7 +1,7 @@
 ---
 title: "Snow in Seoul? Check Transit Disruptions and the City’s Winter Service Plan"
 date: '2026-11-15'
-updated: '2026-11-15'
+updated: '2026-11-30'
 excerpt: "Use Seoul TOPIS for current controls and learn what the city’s 2026–27 snow-response stages do—and do not—promise."
 category: airports-transport
 image: /images/editorial/seoul-hoehyeon-exit-two-in-snow-2018-1280.webp
@@ -51,4 +51,4 @@ The “peak-dispatch period” extension is a city response measure, not a promi
 
 TOPIS is the place to check the current situation; the city plan explains response measures. Neither one guarantees a specific journey. If your route includes a flight, intercity train, attraction or reservation, check that provider separately before changing the booking.
 
-*The cover diagram illustrates a decision sequence. It is not a Seoul map, transit map, live service display or promise of a particular departure.*
+*Use the decision diagram to plan your checks. Consult official sources for Seoul and transit maps, live service status and specific departure information.*

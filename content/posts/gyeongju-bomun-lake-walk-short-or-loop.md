@@ -1,7 +1,7 @@
 ---
 title: 'Walking Bomun Lake in Gyeongju: Short Shore Walk or Full Loop'
 date: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 excerpt: 'Find Bomun Lakeside Plaza, choose a short shore walk or an 8 km circuit, and plan your ride back into Gyeongju.'
 category: places-itineraries
 image: /images/editorial/bomun-lake-view-from-gyeongju-world-1280.webp
@@ -23,7 +23,7 @@ draft: false
 | Longer walk | Use the city’s full circuit from Donggungwon. Allow about two hours of walking plus time for stops. |
 | Wind, rain or ice | Make the plaza your turnaround point. Stay on open paths and leave longer bridge and deck sections for a different day. |
 
-The city’s itinerary describes the shore section between the water performance area and the plaza as roughly twenty minutes one way. Going from the plaza, you can walk part of that stretch in reverse and turn at a place that suits your group. Allow time for the same ground on the return. The published walking time excludes stops. [Gyeongju City’s lake walking route](https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4740)
+From the plaza, walk toward the water performance area and turn back wherever the distance and path suit your group. Allow time to retrace the same stretch. The city’s route guide gives walking times for the full circuit, with extra time needed for breaks and stops. [Gyeongju City’s lake walking route](https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4740)
 
 ## Use the plaza to find the short route
 

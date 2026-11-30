@@ -1,7 +1,7 @@
 ---
 title: "Jeju Ferry Trips in Winter: Check Udo and Outer-Island Sailings Before You Go"
 date: '2026-11-15'
-updated: '2026-11-15'
+updated: '2026-11-30'
 excerpt: "For Udo, Gapado, Marado or a Jeju–mainland sailing, check the exact route and operator twice before leaving your base."
 category: airports-transport
 image: /images/editorial/jeju-udo-bong-coast-2014-1280.webp
@@ -56,4 +56,4 @@ If a ferry is confirmed canceled, re-plan the island day around what you can sti
 - Both outbound and return plans have a confirmed status or a realistic alternative.
 - Ground transport to the port and separate onward bookings have their own checks.
 
-*The cover illustration is a planning diagram, not a map, live status display or depiction of a particular ferry.*
+*The checklist illustration is for planning. Check official sources for route maps, live sailing status and details about specific ferries.*

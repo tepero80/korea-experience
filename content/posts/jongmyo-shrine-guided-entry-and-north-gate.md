@@ -2,7 +2,7 @@
 title: 'Jongmyo Shrine Guided Entry and the Changgyeonggung Gate'
 description: 'Choose the right day for Jongmyo Shrine, find the English guided time and know when to use the North Gate or walk to Changgyeonggung by the street.'
 date: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 category: 'culture-events'
 image: '/images/editorial/jongmyo-shrine-red-hall-and-courtyard-1280.webp'
 author: 'Korea Experience Editorial'
@@ -32,6 +32,6 @@ Use **종묘**, address **서울 종로구 종로 157**, as the starting point. 
 
 ## Pair Jongmyo with Changgyeonggung
 
-On an independent-entry day, ask at Jongmyo about the **North Gate (북신문)** and Changgyeonggung's **Yulgok-ro entrance (율곡로 출입문)** before you head up the grounds. The visiting calendar lists both gates for these days. The [palace operator's FAQ](https://royal.khs.go.kr/ROYAL/contents/R404000000.do?schGroupCode=cgg) estimates 10 to 20 minutes from Honghwamun to the North Gate through palace grounds. The sites have separate admission. Confirm both gates and their cutoffs with staff. Evening hours at Changgyeonggung do not extend Jongmyo admission.
+On an independent-entry day, ask at Jongmyo about the **North Gate (북신문)** and Changgyeonggung's **Yulgok-ro entrance (율곡로 출입문)** before you head up the grounds. The visiting calendar lists both gates for these days. The [palace operator's FAQ](https://royal.khs.go.kr/ROYAL/contents/R404000000.do?schGroupCode=cgg) estimates 10 to 20 minutes from Honghwamun to the North Gate through palace grounds. The sites have separate admission. Confirm both gates and their cutoffs with staff. The [palace’s current access notice](https://royal.khs.go.kr/ROYAL/contents/R403000000.do?id=20260227165959365512&schM=view) lists a winter connection window for weekends and public holidays. If visiting on Wednesday, confirm that both connecting gates are open before relying on them. When entering Jongmyo, use its own last-admission time even if the palace gate is still open. Evening hours at Changgyeonggung do not extend Jongmyo admission.
 
 If the connecting gates are shut, go back to the Jongmyo main entrance. Route on the street to **Honghwamun (홍화문)** at **서울 종로구 창경궁로 185**. The Changgyeonggung map pin here marks that street entrance. If you want the palace after dark, use the [ordinary Changgyeonggung evening guide](/blog/changgyeonggung-ordinary-evening-visit) and plan your return from Honghwamun.

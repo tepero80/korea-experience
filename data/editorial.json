@@ -9385,11 +9385,12 @@
     "id": "guide:incheon-airport-baggage-delivery-for-reduced-mobility-travelers",
     "categoryId": "airports-transport",
     "format": "how-to",
-    "checkedAt": "2026-11-17",
-    "answer": "Verify eligibility and live delivery terms, book before departure, identify the bags at Incheon after customs, and confirm the hotel delivery window.",
+    "checkedAt": "2026-11-30",
+    "answer": "Verify eligibility and live delivery terms, book before departure, identify the bags in the baggage-claim area at Incheon, follow staff’s inspection instructions and confirm the accommodation delivery window.",
     "forWhom": "Eligible disabled or reduced-mobility travelers arriving through Incheon with checked baggage",
     "conditions": [
       "Easy Pickup is paid; the airport provides eligibility examples while current limits and fees are set in the live operator booking.",
+      "Goodlugg lists items to declare and traveling with pets as exclusions. Plan a different baggage option if either applies.",
       "Meeting times, delivery windows, permitted bags and other booking requirements may change."
     ],
     "regions": [
@@ -9434,21 +9435,21 @@
         "id": "incheon-easy-pickup",
         "title": "Incheon International Airport: Easy Pickup (Baggage-free Service)",
         "url": "https://www.airport.kr/ap_en/1478/subview.do",
-        "checkedAt": "2026-11-17",
+        "checkedAt": "2026-11-30",
         "note": "Official airport description, eligibility examples, three-hour reservation lead time, booking route and inquiry channel."
       },
       {
         "id": "goodlugg-accessible-baggage-free",
         "title": "Goodlugg: Baggage-Free Service for Travelers with Reduced Mobility",
         "url": "https://www.goodlugg.com/bf/disabled?language=en",
-        "checkedAt": "2026-11-17",
-        "note": "Operator workflow and live terms; check specific flight, arrival window, bag limits and exclusions before booking."
+        "checkedAt": "2026-11-30",
+        "note": "Provider eligibility, definition of family at the delivery address, document and baggage handoff instructions, and exclusions for items to declare and traveling with pets."
       },
       {
         "id": "incheon-t-luggage",
         "title": "Incheon International Airport: T-Luggage and T-Locker",
         "url": "https://www.airport.kr/ap_en/1512/subview.do",
-        "checkedAt": "2026-11-17",
+        "checkedAt": "2026-11-30",
         "note": "Official comparison reference for airport/station delivery and storage services, distinct from Easy Pickup."
       }
     ],
@@ -12693,7 +12694,7 @@
     "id": "chuncheon-station-soyanggang-skywalk",
     "categoryId": "places-itineraries",
     "format": "itinerary",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Walk or take a city bus from Chuncheon Station to Soyanggang Skywalk. If the glass deck is closed, visit the nearby Maiden Statue when outdoor conditions allow.",
     "forWhom": "Car-free travelers with time for one riverside stop from Chuncheon Station",
     "conditions": [
@@ -12740,7 +12741,7 @@
         "title": "Chuncheon City: Soyanggang Skywalk",
         "url": "https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=216",
         "note": "Entry rules, last admission and Tuesday closure. City and national end times differ.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "chuncheon-station-soyanggang-skywalk-source-2",
@@ -12759,7 +12760,7 @@
         "title": "Korea Tourism Organization: Soyanggang Skywalk",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=68510",
         "note": "Confirms the address and lists a fee. Use the city and management office for current hours.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "chuncheon-station-soyanggang-skywalk-source-5",
@@ -16757,7 +16758,7 @@
     "id": "places-gyeongju-bomun-lake-walk-choice",
     "categoryId": "places-itineraries",
     "format": "itinerary",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Start at Bomun Lakeside Plaza for a short out-and-back along the shore. Use Gyeongju City’s roughly 8 km circuit from Donggungwon if you have about two hours for walking plus time for stops and transport.",
     "forWhom": "Visitors choosing between a short visit at Bomun Lake and a dedicated half-day walk",
     "conditions": [
@@ -16804,15 +16805,15 @@
         "id": "places-gyeongju-bomun-lake-walk-choice-source-1",
         "title": "Gyeongju City: Bomun Lake full walking route",
         "url": "https://www.gyeongju.go.kr/tour/page.do?mnu_uid=4740",
-        "note": "Names the plaza and loop route with segment times and public road addresses.",
-        "checkedAt": "2026-11-23"
+        "note": "Official Donggungwon full circuit, approximately 8 km or two hours of walking, with landmark and segment data.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "places-gyeongju-bomun-lake-walk-choice-source-2",
         "title": "KTO: Bomun Lake visitor information",
         "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=92226",
         "note": "Provides the plaza road address and mapped visitor point.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "places-gyeongju-bomun-lake-walk-choice-source-3",
@@ -17388,7 +17389,7 @@
     "id": "culture-jongmyo-shrine-entry-north-gate",
     "categoryId": "culture-events",
     "format": "place",
-    "checkedAt": "2026-11-23",
+    "checkedAt": "2026-11-30",
     "answer": "Visit Jongmyo independently on Wednesday, weekends and public holidays. Monday, Thursday and Friday normally use timed entry, with four published English departures. Confirm the North Gate separately if continuing to Changgyeonggung.",
     "forWhom": "Travelers choosing an English Jongmyo visit or pairing the shrine with Changgyeonggung on the same day",
     "conditions": [
@@ -17437,7 +17438,7 @@
         "title": "Jongmyo Shrine Korean visiting calendar",
         "url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
         "note": "Operator’s regular days, seasonal hours, timed slots, tour duration and day types. Date-specific notices may supersede normal hours.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "culture-jongmyo-shrine-entry-north-gate-source-2",
@@ -17465,7 +17466,14 @@
         "title": "Changgyeonggung operator FAQ",
         "url": "https://royal.khs.go.kr/ROYAL/contents/R404000000.do?schGroupCode=cgg",
         "note": "Independent-entry connection conditions, north gate and separate admissions.",
-        "checkedAt": "2026-11-23"
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "id": "culture-jongmyo-shrine-entry-north-gate-winter-connection",
+        "title": "Royal Palaces and Tombs Center: Changgyeonggung winter connecting gates",
+        "url": "https://royal.khs.go.kr/ROYAL/contents/R403000000.do?id=20260227165959365512&schM=view",
+        "note": "Lists the winter connection window for weekends and public holidays. Confirm Wednesday passage and the destination’s own last admission.",
+        "checkedAt": "2026-11-30"
       },
       {
         "id": "culture-jongmyo-shrine-entry-north-gate-source-6",

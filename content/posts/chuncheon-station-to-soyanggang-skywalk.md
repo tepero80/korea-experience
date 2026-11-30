@@ -1,6 +1,7 @@
 ---
 title: 'Chuncheon Station to Soyanggang Skywalk Without a Car'
 date: '2026-11-23'
+updated: '2026-11-30'
 excerpt: 'Find the glass walkway from Chuncheon Station and keep a nearby river viewpoint if entry is closed.'
 category: places-itineraries
 image: /images/editorial/chuncheon-soyanggang-skywalk-deck-1280.webp
@@ -28,7 +29,7 @@ If your ticket says **남춘천역** (Namchuncheon Station), recalculate from th
 
 ## Check the glass deck before leaving
 
-The [Chuncheon city listing](https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=216) posts a **Tuesday closure** and last admission **30 minutes before closing**. It lists earlier closing times than the [national tourism listing](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=68510). For an evening visit, verify with the management office at **033-240-1695** before you leave. The national tourism listing shows **₩2,000** admission. Confirm the charge at the entrance.
+The [Chuncheon city listing](https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=216) posts a **Tuesday closure** and last admission **30 minutes before closing**. Its published closing times differ from those in the [national tourism listing](https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=68510). For an evening visit, verify with the management office at **033-240-1695** before you leave. The national tourism listing shows **₩2,000** admission. Confirm the charge at the entrance.
 
 The city describes a 174 m walkway, with 156 m of transparent glass. Bring flat shoes and use the protective covers provided at the entrance. If stairs, surfaces or entry gates affect your visit, call ahead to check the approach and deck access.
 
