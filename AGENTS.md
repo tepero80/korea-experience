@@ -12,7 +12,7 @@ Preserve useful public article URLs. Never delete a post just because it is not 
 
 On 2026-10-31 the owner explicitly chose to publish and operate the current Better Auth configuration as an observed free-tier trial instead of switching to Supabase. Real Google/email round trips work, but CPU spikes exceed the nominal 10ms Free budget. Do not claim CPU compliance or silently enroll in Supabase/upgrade plans. Monitor actual 1102/exceededCpu failures, login/delivery errors and quotas under docs/operations/MAINTENANCE.md.
 
-Use the local Node installation with `npm.cmd` on Windows. Test via `npm run check` and `npm run build` once available. Do not remove Next.js-generated RSC files to satisfy hosting budgets. Review export file counts and real browser behavior. Verify authentication, secrets, deployed permissions and moderation before exposing writes; preserve the owner's explicitly recorded CPU-trial exception above.
+Use the local Node installation with `npm.cmd` on Windows. Run `npm run build` for full build verification. Its `prebuild` script runs `npm run check`, which you can also run on its own when you only need the checks. Do not remove Next.js-generated RSC files to satisfy hosting budgets. Review export file counts and real browser behavior. Verify authentication, secrets, deployed permissions and moderation before exposing writes; preserve the owner's explicitly recorded CPU-trial exception above.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
