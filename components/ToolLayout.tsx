@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import type { ReactNode } from 'react';
 
 interface ToolLayoutProps {
@@ -12,7 +13,7 @@ export default function ToolLayout({ children, title, description, emoji }: Tool
   return (
     <div className="archive-tool min-h-screen px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
-        <Link
+        <EditionLink
           href="/tools"
           className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold text-amber-700 hover:underline"
         >
@@ -30,8 +31,8 @@ export default function ToolLayout({ children, title, description, emoji }: Tool
               d="M15 19l-7-7 7-7"
             />
           </svg>
-          Back to Tools
-        </Link>
+          <ControlText name="backTools" />
+        </EditionLink>
         <div className="archive-paper">
           <header className="archive-heading">
             <span aria-hidden="true" className="text-2xl">

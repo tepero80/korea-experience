@@ -1,4 +1,5 @@
 import React from 'react';
+import { EditionLink } from '@/components/localized/Edition';
 
 /**
  * JSX prop 문자열 안의 간단한 마크다운을 React 엘리먼트로 변환
@@ -32,11 +33,12 @@ export function renderInlineMarkdown(text: string): React.ReactNode {
       // [text](url)
       const href = match[4].trim();
       const safe = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(href);
+      const Anchor = href.startsWith('/') ? EditionLink : 'a';
       parts.push(
         safe ? (
-          <a key={match.index} href={href} className="inline-content-link">
+          <Anchor key={match.index} href={href} className="inline-content-link">
             {match[3]}
-          </a>
+          </Anchor>
         ) : (
           <React.Fragment key={match.index}>{match[3]}</React.Fragment>
         ),

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import ToolLayout from '@/components/ToolLayout';
 import { GeneratorResult } from '@/components/tools/results/GeneratorResult';
 import { useToolShare, useCanvasDownload, useToast } from '@/hooks';
@@ -324,12 +325,12 @@ export default function ConvenienceStoreMealsPage() {
           <p className="text-lg mb-6 text-white/90">
             Discover Korean culture with our fun tools and quizzes
           </p>
-          <Link 
+          <EditionLink
             href="/tools"
             className="inline-block bg-white text-amber-700 px-8 py-3 rounded-xl font-bold text-lg hover:shadow-lg transition-all"
           >
-            Explore All Tools →
-          </Link>
+            <ControlText name="allTools" /> →
+          </EditionLink>
         </div>
       )}
     </ToolLayout>

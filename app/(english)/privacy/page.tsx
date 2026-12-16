@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 import AdPrivacySettings from '@/components/site/AdPrivacySettings';
 export const metadata = {
   title: 'Privacy and cookie choices',
@@ -94,7 +94,7 @@ export default function Privacy() {
       <h2>Your questions</h2>
       <p>
         Ask us before posting sensitive information. If a community account control is unavailable,
-        use the <Link href="/contact">contact and correction page</Link>. We update this notice when
+        use the <EditionLink href="/contact">contact and correction page</EditionLink>. We update this notice when
         the service changes.
       </p>
     </div>

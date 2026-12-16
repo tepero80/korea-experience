@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 export const metadata = {
   title: 'Terms of use and community rules',
   alternates: { canonical: 'https://koreaexperience.com/terms' },
@@ -18,7 +18,7 @@ export default function Terms() {
         Calculations depend on your inputs and the assumptions shown. They are not live quotes,
         bookings or a guarantee of availability. Maps show overview markers unless explicitly
         verified otherwise. Older archive guides may await a fresh review.{' '}
-        <Link href="/editorial-policy">Our editorial policy</Link> explains sources, corrections and
+        <EditionLink href="/editorial-policy">Our editorial policy</EditionLink> explains sources, corrections and
         imagery.
       </p>
       <h2>Community participation</h2>
@@ -45,7 +45,7 @@ export default function Terms() {
       <p>
         You may share links and the supplied summary cards with their original attribution and
         destination link. Third-party photographs retain the specific licenses listed in{' '}
-        <Link href="/image-credits">image credits</Link>; those licenses govern their reuse. Paid
+        <EditionLink href="/image-credits">image credits</EditionLink>; those licenses govern their reuse. Paid
         links are labeled. Advertisements do not establish an editorial endorsement or change the
         need to check the provider’s conditions.
       </p>
@@ -53,7 +53,7 @@ export default function Terms() {
       <p>
         Free services and external operators can change or become unavailable. We aim to correct
         material errors and keep core guides accessible. Send disputes, rights requests or
-        corrections through <Link href="/contact">contact</Link>. These terms do not remove rights
+        corrections through <EditionLink href="/contact">contact</EditionLink>. These terms do not remove rights
         that applicable law gives you.
       </p>
     </div>

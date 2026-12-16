@@ -1,5 +1,7 @@
 'use client';
 
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import { useState, useRef } from 'react';
 import ToolLayout from '@/components/ToolLayout';
 import { 
@@ -404,12 +406,12 @@ export default function KoreanZodiacFortunePage() {
             <p className="text-gray-600 mb-4">
               Discover your Korean name, ideal partner, K-drama character, and more!
             </p>
-            <a
+            <EditionLink
               href="/tools"
               className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition-opacity"
             >
-              Browse All Tools
-            </a>
+              <ControlText name="allTools" />
+            </EditionLink>
           </div>
         </div>
       )}

@@ -29,6 +29,14 @@ const messages = {
   olderGuides: ['More from the archive', '이전 가이드 더 보기', '過去のガイドをもっと見る', '更多往期指南', '更多過往指南', 'Xem thêm bài cũ', 'Lihat arsip lainnya', 'ดูบทความเก่าเพิ่มเติม'],
   olderTitle: ['Browse {count} earlier guides', '이전 글 {count}편 보기', '過去の記事{count}件を見る', '查看 {count} 篇往期指南', '查看 {count} 篇過往指南', 'Xem {count} bài cũ', 'Lihat {count} panduan lama', 'ดูคู่มือเก่า {count} บทความ'],
   question: ['Choose your question', '궁금한 주제 선택', '知りたいテーマを選ぶ', '选择感兴趣的话题', '選擇感興趣的主題', 'Chọn chủ đề bạn quan tâm', 'Pilih topik yang diminati', 'เลือกเรื่องที่อยากรู้'],
+  backTools: ['Back to Tools', '여행 도구로 돌아가기', '旅行ツールに戻る', '返回旅行工具', '返回旅行工具', 'Quay lại công cụ', 'Kembali ke alat perjalanan', 'กลับไปยังเครื่องมือวางแผน'],
+  allTools: ['Explore All Tools', '여행 도구 전체 보기', '旅行ツールをすべて見る', '查看全部旅行工具', '查看所有旅行工具', 'Xem tất cả công cụ', 'Lihat semua alat perjalanan', 'ดูเครื่องมือวางแผนทั้งหมด'],
+  moreTools: ['More Tools', '다른 여행 도구 더 보기', 'ほかの旅行ツール', '更多旅行工具', '更多旅行工具', 'Công cụ khác', 'Alat perjalanan lain', 'เครื่องมืออื่น ๆ'],
+  readGuides: ['Read Guides', '가이드 읽기', 'ガイドを読む', '阅读指南', '閱讀指南', 'Đọc cẩm nang', 'Baca panduan', 'อ่านคู่มือ'],
+  findTrip: ['Find my day in Korea', '나에게 맞는 여행 찾기', '自分に合うコースを探す', '寻找适合我的行程', '尋找適合我的行程', 'Tìm hành trình phù hợp', 'Temukan perjalanan yang cocok', 'หาทริปที่เหมาะกับฉัน'],
+  questions: ['Frequently Asked Questions', '자주 묻는 질문', 'よくある質問', '常见问题', '常見問題', 'Câu hỏi thường gặp', 'Pertanyaan umum', 'คำถามที่พบบ่อย'],
+  moreQuestions: ['Have more questions?', '더 궁금한 점이 있나요?', 'ほかに質問はありますか？', '还有疑问吗？', '還有其他問題嗎？', 'Bạn còn câu hỏi nào không?', 'Masih ada pertanyaan?', 'มีคำถามเพิ่มเติมไหม'],
+  contact: ['Contact us', '문의하기', 'お問い合わせ', '联系我们', '聯絡我們', 'Liên hệ', 'Hubungi kami', 'ติดต่อเรา'],
 } as const;
 
 export function controlsCopy(locale: Locale) {

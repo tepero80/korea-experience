@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 export const metadata = {
   title: 'Contact & corrections',
   description:
@@ -46,9 +46,9 @@ export default function Contact() {
           Official emergency information ↗
         </a>
       </aside>
-      <Link href="/editorial-policy" className="text-link">
+      <EditionLink href="/editorial-policy" className="text-link">
         How we review corrections ↗
-      </Link>
+      </EditionLink>
     </div>
   );
 }

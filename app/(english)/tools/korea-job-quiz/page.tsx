@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import { QUIZ_QUESTIONS, JobResult } from '@/lib/job-quiz-data';
 import { calculateJobResult, getProgress, getTopMatches, generateShareText } from '@/lib/job-quiz';
 
@@ -132,15 +133,15 @@ export default function KoreaJobQuizPage() {
       {/* Header */}
       <div className="archive-heading">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <Link
+          <EditionLink
             href="/tools"
             className="inline-flex items-center gap-2 text-white/90 hover:text-white mb-6 transition-colors"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            Back to Tools
-          </Link>
+            <ControlText name="backTools" />
+          </EditionLink>
           
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             💼 What Would Your Job Be in Korea?
@@ -399,12 +400,12 @@ export default function KoreaJobQuizPage() {
               <p className="text-gray-700 mb-6">
                 Discover more about your Korean identity
               </p>
-              <Link
+              <EditionLink
                 href="/tools"
                 className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity"
               >
-                Explore All Tools
-              </Link>
+                <ControlText name="allTools" />
+              </EditionLink>
             </div>
           </div>
         )}

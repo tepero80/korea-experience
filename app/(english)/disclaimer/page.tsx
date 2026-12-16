@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 export const metadata = {
   title: 'Travel, safety and medical information',
   alternates: { canonical: 'https://koreaexperience.com/disclaimer' },
@@ -29,8 +29,8 @@ export default function Safety() {
       </p>
       <h2>Corrections</h2>
       <p>
-        Report a material error through <Link href="/contact">contact and corrections</Link>. The{' '}
-        <Link href="/editorial-policy">editorial policy</Link> explains how we distinguish official
+        Report a material error through <EditionLink href="/contact">contact and corrections</EditionLink>. The{' '}
+        <EditionLink href="/editorial-policy">editorial policy</EditionLink> explains how we distinguish official
         facts, estimates and recommendations.
       </p>
     </div>

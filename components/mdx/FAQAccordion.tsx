@@ -7,6 +7,8 @@
  */
 
 import { useId, useState } from 'react';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import { renderInlineMarkdown } from './utils';
 
 interface FAQItem {
@@ -30,13 +32,14 @@ interface FAQAccordionProps {
 }
 
 export default function FAQAccordion({
-  title = 'Frequently Asked Questions',
+  title,
   items,
   questions,
   defaultOpen,
   variant = 'default',
 }: FAQAccordionProps) {
   const data = items ?? questions ?? [];
+  const heading = title ?? <ControlText name="questions" />;
   const accordionId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpen ?? null);
 
@@ -48,9 +51,9 @@ export default function FAQAccordion({
   if (variant === 'minimal') {
     return (
       <div className="my-8">
-        {title && (
+        {heading && (
           <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-            <span>❓</span> {title}
+            <span>❓</span> {heading}
           </h3>
         )}
         <div className="space-y-3">
@@ -90,7 +93,7 @@ export default function FAQAccordion({
           className="text-xl font-bold text-white m-0 p-0 border-none flex items-center gap-2"
           style={{ color: 'white', margin: 0, padding: 0, border: 'none', fontSize: '1.25rem' }}
         >
-          <span>❓</span> {title}
+          <span>❓</span> {heading}
         </h3>
       </div>
 
@@ -155,10 +158,10 @@ export default function FAQAccordion({
       {/* Footer */}
       <div className="bg-gray-50 border-t border-gray-100 px-6 py-4 text-center">
         <p className="text-sm text-gray-600 m-0">
-          Have more questions?
-          <a href="/contact" className="text-amber-700 hover:underline ml-1 font-medium">
-            Contact us →
-          </a>
+          <ControlText name="moreQuestions" />
+          <EditionLink href="/contact" className="text-amber-700 hover:underline ml-1 font-medium">
+            <ControlText name="contact" /> →
+          </EditionLink>
         </p>
       </div>
     </div>

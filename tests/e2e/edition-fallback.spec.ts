@@ -177,3 +177,38 @@ test('Korean guide sharing uses its article summary, keeps the local link and dr
   expect(text).toContain('https://koreaexperience.com' + path);
   expect(text).not.toContain('PRIVATE');
 });
+
+test('archived activities and editorial pages hand back to the chosen edition', async ({
+  page,
+}) => {
+  for (const slug of ['korean-name', 'kpop-stage-name', 'medical-cost-estimator']) {
+    await page.goto('/tools/' + slug + '?lang=ko&email=PRIVATE');
+    const main = page.getByRole('main');
+    await expect(page.getByRole('banner')).toHaveAttribute('lang', 'ko');
+    await expect(main.locator('a[href="/ko/tools"]').first()).toContainText('여행 도구');
+    await expect(main.locator('a[href="/tools"]')).toHaveCount(0);
+    await main.locator('a[href="/ko/tools"]').first().click();
+    await expect(page).toHaveURL('/ko/tools');
+  }
+  await page.goto('/editorial-policy?lang=ja&note=PRIVATE');
+  await page.locator('main a[href="/contact?lang=ja"]').first().click();
+  await expect(page).toHaveURL('/contact?lang=ja');
+  await expect(page.getByRole('banner')).toHaveAttribute('lang', 'ja');
+});
+
+test('older FAQ contact and inline article links retain the edition', async ({ page }) => {
+  await page.goto('/blog/korean-dessert-trends-2026?lang=ko');
+  const article = page.locator('article.article-body');
+  await expect(article.locator('a[href="/contact"]')).toHaveCount(0);
+  const contact = article.locator('a[href="/contact?lang=ko"]');
+  await expect(contact).toContainText('문의하기');
+  await contact.click();
+  await expect(page).toHaveURL('/contact?lang=ko');
+  await page.goto('/blog/seouls-hidden-lp-bars-2026?lang=ko');
+  await expect(
+    article
+      .locator('a.inline-content-link')
+      .filter({ hasText: /Lovely Runner/ })
+      .first(),
+  ).toHaveAttribute('href', '/ko/blog/lovely-runner-filming-locations-2026');
+});

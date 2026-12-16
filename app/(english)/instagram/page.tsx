@@ -1,3 +1,5 @@
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import type { Metadata } from 'next';
 import { activeCampaigns, socialQueue } from '@/lib/social-queue';
 import { getPostBySlug } from '@/lib/posts';
@@ -39,12 +41,12 @@ export default function InstagramGuides() {
       </header>
       <GuideLinks links={links} />
       <nav className="button-row" aria-label="More travel ideas">
-        <a href="/tools/trip-finder" className="button">
-          Find my day in Korea
-        </a>
-        <a href="/blog" className="button button-light">
-          All guides
-        </a>
+        <EditionLink href="/tools/trip-finder" className="button">
+          <ControlText name="findTrip" />
+        </EditionLink>
+        <EditionLink href="/blog" className="button button-light">
+          <ControlText name="allGuides" />
+        </EditionLink>
       </nav>
     </div>
   );

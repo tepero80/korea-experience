@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 import Icon from '@/components/site/Icon';
 import { GUIDE_FEED_TYPES, SITE_CONFIG } from '@/lib/constants';
 import PrintKit from './PrintKit';
@@ -103,9 +103,9 @@ export default function Advertise() {
               <span aria-hidden="true">0{index + 1}</span>
               <h3>{name}</h3>
               <p>{fit}</p>
-              <Link className="text-link" href={`/blog/${slug}`}>
+              <EditionLink className="text-link" href={`/blog/${slug}`}>
                 {guide} <Icon name="next" />
-              </Link>
+              </EditionLink>
             </li>
           ))}
         </ol>
@@ -130,9 +130,9 @@ export default function Advertise() {
             rankings and corrections. We don’t sell reviews, member data or space in planning tools
             or community discussions.
           </p>
-          <Link className="text-link" href="/editorial-policy">
+          <EditionLink className="text-link" href="/editorial-policy">
             Read our editorial standards <Icon name="next" />
-          </Link>
+          </EditionLink>
         </section>
       </div>
 

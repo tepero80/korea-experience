@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import ToolLayout from '@/components/ToolLayout';
 import { quizQuestions, calculateCharacterType, type CharacterResult } from '@/lib/kdrama-character-quiz';
 
@@ -374,12 +375,12 @@ export default function KDramaCharacterQuiz() {
             <p className="text-gray-700 mb-6">
               Discover more about your Korean identity
             </p>
-            <Link
+            <EditionLink
               href="/tools"
               className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity"
             >
-              Explore All Tools
-            </Link>
+              <ControlText name="allTools" />
+            </EditionLink>
           </div>
         </div>
       )}

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import ToolLayout from '@/components/ToolLayout';
 import { generateKpopStageName, StageNameResult } from '@/lib/kpop-stage-name';
 
@@ -316,12 +317,12 @@ export default function KpopStageNamePage() {
           <div className="bg-gradient-to-r from-amber-100 to-orange-100 rounded-2xl p-8 text-center border-2 border-amber-200 mt-6">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Try More Interactive Tools!</h3>
             <p className="text-gray-700 mb-6">Discover more about your Korean identity</p>
-            <Link
+            <EditionLink
               href="/tools"
               className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity"
             >
-              Explore All Tools
-            </Link>
+              <ControlText name="allTools" />
+            </EditionLink>
           </div>
         </div>
       )}

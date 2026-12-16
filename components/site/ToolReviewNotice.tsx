@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import { TOOL_REVIEWS, type ReviewedToolSlug } from '@/lib/tool-review';
 
 export default function ToolReviewNotice({ slug }: { slug: ReviewedToolSlug }) {
@@ -19,9 +20,9 @@ export default function ToolReviewNotice({ slug }: { slug: ReviewedToolSlug }) {
         <p>
           Notice updated <time dateTime="2026-10-31">31 October 2026</time>.
         </p>
-        <Link href="/tools" className="button">
-          Explore travel planning tools
-        </Link>
+        <EditionLink href="/tools" className="button">
+          <ControlText name="allTools" />
+        </EditionLink>
       </div>
     </div>
   );

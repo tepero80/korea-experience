@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import { generateMultipleNames, type GeneratedKoreanName } from '@/lib/name-generator';
 
 export default function KoreanNameGeneratorPage() {
@@ -135,15 +136,15 @@ export default function KoreanNameGeneratorPage() {
       <section className="archive-heading">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
-            <Link
+            <EditionLink
               href="/tools"
               className="inline-flex items-center gap-2 text-white/90 hover:text-white font-semibold mb-6 group"
             >
               <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
-              Back to Tools
-            </Link>
+              <ControlText name="backTools" />
+            </EditionLink>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
               Korean Name Generator
@@ -448,12 +449,12 @@ export default function KoreanNameGeneratorPage() {
                   <p className="text-gray-700 mb-6">
                     Discover more about your Korean identity
                   </p>
-                  <Link
+                  <EditionLink
                     href="/tools"
                     className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity"
                   >
-                    Explore All Tools
-                  </Link>
+                    <ControlText name="allTools" />
+                  </EditionLink>
                 </div>
               </>
             )}
@@ -500,7 +501,7 @@ export default function KoreanNameGeneratorPage() {
               Discover comprehensive guides about Korea, K-pop, travel tips, and more!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
+              <EditionLink
                 href="/tools"
                 className="
                   inline-flex items-center justify-center gap-2
@@ -511,9 +512,9 @@ export default function KoreanNameGeneratorPage() {
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
                 </svg>
-                More Tools
-              </Link>
-              <Link
+                <ControlText name="moreTools" />
+              </EditionLink>
+              <EditionLink
                 href="/blog"
                 className="
                   inline-flex items-center justify-center gap-2
@@ -524,8 +525,8 @@ export default function KoreanNameGeneratorPage() {
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
                 </svg>
-                Read Guides
-              </Link>
+                <ControlText name="readGuides" />
+              </EditionLink>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 export const metadata = {
   title: 'Editorial standards & corrections',
   description:
@@ -40,9 +40,9 @@ export default function Policy() {
         evidence. Map pins are overview references; confirm the entrance, accessibility and current
         route in a local map or with the operator.
       </p>
-      <Link href="/image-credits" className="text-link">
+      <EditionLink href="/image-credits" className="text-link">
         Photography credits ↗
-      </Link>
+      </EditionLink>
       <h2>Dates that mean something</h2>
       <p>
         Publication, substantive update and source-check dates are different. We change an update
@@ -67,9 +67,9 @@ export default function Policy() {
         useful corrections, merge duplicate information into a relevant guide, and remove material
         that no longer serves travelers. We preserve useful public URLs where possible.
       </p>
-      <Link href="/contact" className="button button-dark">
+      <EditionLink href="/contact" className="button button-dark">
         Send a correction ↗
-      </Link>
+      </EditionLink>
     </div>
   );
 }

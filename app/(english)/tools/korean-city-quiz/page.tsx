@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import { ControlText } from '@/components/localized/Reading';
 import { quizQuestions, cityResults, calculateCityResult } from '@/lib/korean-city-quiz';
 
 export default function KoreanCityQuizPage() {
@@ -62,15 +63,15 @@ export default function KoreanCityQuizPage() {
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
-            <Link
+            <EditionLink
               href="/tools"
               className="inline-flex items-center gap-2 text-white/90 hover:text-white mb-6 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
-              Back to Tools
-            </Link>
+              <ControlText name="backTools" />
+            </EditionLink>
             <div className="text-6xl mb-4">🏙️</div>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
               Your Perfect Korean City
@@ -261,12 +262,12 @@ export default function KoreanCityQuizPage() {
             <p className="text-gray-700 mb-6">
               Discover more about your Korean identity
             </p>
-            <Link
+            <EditionLink
               href="/tools"
               className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity"
             >
-              Explore All Tools
-            </Link>
+              <ControlText name="allTools" />
+            </EditionLink>
           </div>
         </div>
       </div>
@@ -278,15 +279,15 @@ export default function KoreanCityQuizPage() {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <Link
+          <EditionLink
             href="/tools"
             className="inline-flex items-center gap-2 text-white/90 hover:text-white mb-6 transition-colors"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            Back to Tools
-          </Link>
+            <ControlText name="backTools" />
+          </EditionLink>
           <div className="text-6xl mb-4">🏙️</div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Which Korean City Should You Live In?

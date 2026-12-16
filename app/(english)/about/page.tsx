@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 import { SITE_CONFIG } from '@/lib/constants';
 import { guideCollectionMetadata } from '@/lib/seo';
 
@@ -15,7 +15,7 @@ export default function About() {
       <p className="eyebrow">Independent travel guides & planning tools</p>
       <h1 className="section-title">{title}</h1>
       <p>
-        <Link className="inline-content-link" href="/">{SITE_CONFIG.domain}</Link> is the home of Korea Experience,
+        <EditionLink className="inline-content-link" href="/">{SITE_CONFIG.domain}</EditionLink> is the home of Korea Experience,
         an independent, English-first travel publication for people planning or taking a trip to South Korea.
       </p>
       <p>
@@ -41,12 +41,12 @@ export default function About() {
         rather improve or retire a weak guide than keep a large collection for its own sake.
       </p>
       <div className="button-row">
-        <Link href="/editorial-policy" className="button button-dark">
+        <EditionLink href="/editorial-policy" className="button button-dark">
           Our editorial standards ↗
-        </Link>
-        <Link href="/contact" className="text-link">
+        </EditionLink>
+        <EditionLink href="/contact" className="text-link">
           Contact us ↗
-        </Link>
+        </EditionLink>
       </div>
     </div>
   );
