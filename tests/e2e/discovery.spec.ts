@@ -41,6 +41,28 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test('the footer and publisher identify the same three official profiles', async ({ page }, info) => {
+  await open(page, '/');
+  const profiles = [
+    ['Instagram', 'https://www.instagram.com/koreaexperiencecom/'],
+    ['Threads', 'https://www.threads.com/@koreaexperiencecom'],
+    ['Pinterest', 'https://www.pinterest.com/koreaexperiencecom/'],
+  ];
+  const follow = page.getByRole('navigation', { name: 'Follow Korea Experience' });
+  await expect(follow.getByRole('link')).toHaveCount(profiles.length);
+  for (const [name, url] of profiles) {
+    const link = follow.getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', url);
+    await expect(link).toHaveAttribute('rel', /\bnoreferrer\b/);
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  const publisher = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+    nodes.map((node) => JSON.parse(node.textContent!)).find((entry) => entry['@type'] === 'Organization'),
+  );
+  expect(publisher.sameAs).toEqual(profiles.map(([, url]) => url));
+  await page.locator('.footer-about').screenshot({ path: info.outputPath('official-profiles.png') });
+});
+
 test('the home opening gives first-trip and photo-led destination discovery equal space', async ({ page }, info) => {
   await open(page, '/');
   const starting = page.getByRole('navigation', { name: 'Start exploring Korea', exact: true });

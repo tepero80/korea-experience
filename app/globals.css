@@ -1135,6 +1135,20 @@ p {
 .footer-grid nav > a:hover {
   color: var(--ke-amber);
 }
+.footer-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  margin-top: 12px;
+}
+.footer-grid .footer-profiles > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .footer-bottom {
   padding-block: 24px;
   border-top: 1px solid #cdd6c8;

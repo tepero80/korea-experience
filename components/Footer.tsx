@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FOOTER_LINKS, SITE_CONFIG } from '@/lib/constants';
+import { FOOTER_LINKS, OFFICIAL_PROFILES, SITE_CONFIG } from '@/lib/constants';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import CookieSettings from './site/CookieSettings';
 export default function Footer() {
@@ -14,6 +14,13 @@ export default function Footer() {
           <Link href="/editorial-policy" className="text-link">
             How we research our guides <span aria-hidden="true">↗</span>
           </Link>
+          <nav className="footer-profiles" aria-label="Follow Korea Experience">
+            {OFFICIAL_PROFILES.map(({ name, href }) => (
+              <a key={href} href={href} rel="me noreferrer">
+                {name}
+              </a>
+            ))}
+          </nav>
         </div>
         <nav aria-label="Explore Korea">
           <h2>Find your way</h2>

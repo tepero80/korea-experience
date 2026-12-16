@@ -8,7 +8,7 @@ import LanguageMenu from '@/components/localized/LanguageMenu';
 import Footer from '@/components/Footer';
 import ConsentManager from '@/components/site/ConsentManager';
 import ProductionServices from '@/components/site/ProductionServices';
-import { GUIDE_FEED_TYPES, SITE_CONFIG } from '@/lib/constants';
+import { GUIDE_FEED_TYPES, OFFICIAL_PROFILES, SITE_CONFIG } from '@/lib/constants';
 import { HOME_FEATURE } from '@/lib/home-feature';
 import { searchVisibility } from '@/lib/search-visibility';
 export const metadata: Metadata = {
@@ -57,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     url: SITE_CONFIG.url + '/',
     description: SITE_CONFIG.description,
     logo: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
+    sameAs: OFFICIAL_PROFILES.map((profile) => profile.href),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'editorial corrections',

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { CATEGORY_HUBS, SITE_CONFIG } from '../lib/constants';
+import { CATEGORY_HUBS, OFFICIAL_PROFILES, SITE_CONFIG } from '../lib/constants';
 import { getAllPosts } from '../lib/posts';
 import { getDestinations } from '../lib/destinations';
 import { guideHeroPhotograph, mediaFor } from '../lib/media';
@@ -62,7 +62,8 @@ if (
   publisher.name !== SITE_CONFIG.name ||
   publisher.alternateName !== site.alternateName ||
   publisher.url !== homeUrl ||
-  publisher.logo !== SITE_CONFIG.url + SITE_CONFIG.logo
+  publisher.logo !== SITE_CONFIG.url + SITE_CONFIG.logo ||
+  JSON.stringify(publisher.sameAs) !== JSON.stringify(OFFICIAL_PROFILES.map((profile) => profile.href))
 ) errors.push('Homepage website or publisher identity mismatch');
 if (
   homeMetadata.get('icon') !== '/favicon.ico' ||

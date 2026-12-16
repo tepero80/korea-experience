@@ -1,5 +1,10 @@
 import { TRAVEL_CATEGORIES, LEGACY_CATEGORY_HUBS } from './taxonomy';
 export const GUIDE_FEED_TYPES = { 'application/rss+xml': '/feed' };
+export const OFFICIAL_PROFILES = [
+  { name: 'Instagram', href: 'https://www.instagram.com/koreaexperiencecom/' },
+  { name: 'Threads', href: 'https://www.threads.com/@koreaexperiencecom' },
+  { name: 'Pinterest', href: 'https://www.pinterest.com/koreaexperiencecom/' },
+];
 export const GUIDE_LIBRARY_DESCRIPTION =
   'Find Korea travel guides for arrival, transport, accommodation, routes, food, shopping, and everyday essentials.';
 
