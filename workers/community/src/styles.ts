@@ -37,4 +37,52 @@ header nav a:focus-visible,header summary:focus-visible,header .account-language
   .account-language summary span{display:none}
   .account-language summary b{display:block;border-bottom:1px solid;font-size:14px}
 }
+
+.skip-link:not(:focus){clip-path:inset(50%)}
+.account-page :is(main,footer){width:min(740px,calc(100% - 40px));overflow-wrap:anywhere}
+.account-page main{padding-block:clamp(26px,5vw,60px) 40px}
+.account-page h1{color:var(--post-blue);margin:0 0 24px;text-wrap:balance;line-height:1.25}
+.account-page h2{margin:0 0 12px;color:var(--post-blue)}
+.account-page h3{margin-top:0}
+.account-page :is(#my-plans, #my-contributions) small{display:block;color:var(--ke-muted);margin-bottom:9px}
+.account-page main summary{gap:8px;color:var(--post-blue);font-weight:650}
+.account-page main summary::before{content:'';width:7px;height:7px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.account-page main details[open]>summary::before{transform:rotate(45deg)}
+.account-page main details[open]>summary{margin-bottom:12px}
+.account-page main a[data-editor]{display:flex;margin-bottom:8px}
+.account-page #sign-out{background:transparent;color:var(--post-blue)}
+.account-page #sign-out:hover{background:var(--post-sky)}
+.account-page #login-panel .spam-check+p{font-size:15px}
+.account-page #login-panel :is(form>p,#login-status):empty{margin:0}
+.account-page #auth-notice[hidden]{display:none}
+.account-page .panel{border:1px solid var(--post-rule);border-radius:4px;background:#fffef9;padding:clamp(16px,4vw,30px);box-shadow:5px 6px 0 var(--post-sky)}
+.account-page .panel .panel{box-shadow:none;background:#fff;margin-block:16px}
+.account-page :is(input,textarea){border:1px solid #657ba0;border-radius:4px;max-width:100%}
+.account-page main :is(a,button){max-width:100%;min-height:44px;overflow-wrap:anywhere}
+.account-page :is(main,footer) a{display:inline-flex;align-items:center}
+.account-page :is(main,footer) :focus-visible{outline:3px solid var(--post-red);outline-offset:3px}
+.account-page footer a{min-height:44px;margin-inline-end:14px;font-size:16px}
+.account-page footer p{margin:6px 0}
+.account-page button:disabled{opacity:1;background:#536786;color:white}
+.account-page #login-panel>p{margin-block:8px 16px}
+.account-page #login-panel button{font-weight:650;margin:0}
+.account-page #login-panel form{border-top:1px solid var(--post-rule);margin-top:22px;padding-top:18px}
+.account-page .spam-check:not(:empty){margin-bottom:14px}
+.account-page [role=status]:empty{margin:0;min-height:0}
+.account-page [role=alert]{color:#872d10}
+.account-page .account-deletion h2{color:var(--post-red)}
+.account-page fieldset{padding:0;margin:0 0 20px;border:0;min-inline-size:0}
+.account-page legend{font-weight:700;margin-bottom:6px;padding:0}
+.account-page fieldset label{display:flex;align-items:center;gap:11px;min-height:44px;padding-block:6px;cursor:pointer}
+.account-page fieldset input[type=radio]{width:20px;min-height:20px;flex:none;margin:0;padding:0;accent-color:var(--post-blue)}
+.account-page fieldset p{margin:6px 0 0;font-size:16px}
+.account-page :is(.account-deletion button,button[data-account-label="deletePlan"],button[data-account-label="deletePost"]){background:#fff;border-color:var(--post-red);color:var(--post-red)}
+.account-page :is(.account-deletion button,button[data-account-label="deletePlan"],button[data-account-label="deletePost"]):hover{background:var(--post-red);color:#fff}
+.account-page:lang(ko) main{word-break:keep-all}
+.account-page:lang(th) :is(h1,h2,h3,button,legend,label){line-height:1.55;letter-spacing:normal}
+@media(max-width:520px){
+ .account-page :is(main,footer){width:calc(100% - 32px)}
+ .account-page main button{margin-right:0}
+ .account-page #login-panel button{width:100%}
+}
 `;

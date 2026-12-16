@@ -8,7 +8,8 @@ import contentIds from '../../../data/content-ids.json';
 import { safeReturnTo } from '../../../lib/return-to';
 import { communityStyles } from './styles';
 import { accountLanguage, AccountLanguageTemplates, ReaderHeader } from './navigation';
-import { accountPath, type Locale } from '../../../lib/i18n';
+import { accountPath, LANGUAGES, type Locale } from '../../../lib/i18n';
+import { accountCopy, type AccountLabel } from './account-copy';
 import {
   accountPlanData,
   normalizePlan,
@@ -587,7 +588,7 @@ function Shell({
   preview?: { url: string; title?: string; description: string; image?: string };
 }) {
   return (
-    <html lang="en">
+    <html lang={LANGUAGES[accountLocale ?? 'en'].tag}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -624,9 +625,9 @@ function Shell({
         <link rel="icon" type="image/svg+xml" href="https://koreaexperience.com/icon.svg" />
         <link rel="stylesheet" href="/api/community.css" />
       </head>
-      <body>
+      <body className={accountLocale ? 'account-page' : undefined}>
         <a href="#main-content" className="skip-link">
-          Skip to content
+          {accountLocale ? accountLabel(accountLocale)('skip') : 'Skip to content'}
         </a>
         <ReaderHeader accountLocale={accountLocale} />
         <main id="main-content" tabIndex={-1}>
@@ -634,38 +635,85 @@ function Shell({
           <p id="member-status" role="status" hidden />
           {children}
         </main>
-        <footer>
-          <a href="https://koreaexperience.com/editorial-policy">Editorial policy</a> ·{' '}
-          <a href="https://koreaexperience.com/privacy">Privacy</a> ·{' '}
-          <a href="https://koreaexperience.com/terms">Terms</a>
-          <p>
-            Questions, reports and updates are reviewed before publication. Do not post personal
-            documents, private contact details or booking codes.
-          </p>
-        </footer>
-        <script src="/api/community-client.js" defer />
+        {accountLocale ? (
+          <AccountFooter locale={accountLocale} />
+        ) : (
+          <footer>
+            <a href="https://koreaexperience.com/editorial-policy">Editorial policy</a> ·{' '}
+            <a href="https://koreaexperience.com/privacy">Privacy</a> ·{' '}
+            <a href="https://koreaexperience.com/terms">Terms</a>
+            <p>
+              Questions, reports and updates are reviewed before publication. Do not post personal
+              documents, private contact details or booking codes.
+            </p>
+          </footer>
+        )}
+        <script
+          src={accountLocale ? '/api/community-client.js?account=1' : '/api/community-client.js'}
+          defer
+        />
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer />
       </body>
     </html>
   );
 }
-function Login({ returnTo = '/community/account' }: { returnTo?: string } = {}) {
+function accountLabel(locale: Locale) {
+  const t = accountCopy(locale);
+  return (key: AccountLabel) => <span data-account-label={key}>{t(key)}</span>;
+}
+
+function AccountFooter({ locale }: { locale: Locale }) {
+  const label = accountLabel(locale);
+  const policy = (path: string) =>
+    'https://koreaexperience.com/' + path + (locale === 'en' ? '' : '?lang=' + locale);
   return (
-    <section className="panel" id="login-panel" data-return-to={returnTo}>
-      <h2>Sign in to your account</h2>
-      <p>Google or a single-use email link. Reading does not require an account.</p>
+    <footer>
+      <a href={policy('editorial-policy')} data-policy="" hreflang="en">
+        {label('editorial')}
+      </a>{' '}
+      <a href={policy('privacy')} data-policy="" hreflang="en">
+        {label('privacy')}
+      </a>{' '}
+      <a href={policy('terms')} data-policy="" hreflang="en">
+        {label('terms')}
+      </a>
+      <p>{label('privacyHint')}</p>
+    </footer>
+  );
+}
+
+function Login({
+  returnTo = '/community/account',
+  locale,
+  ordinary,
+}: { returnTo?: string; locale?: Locale; ordinary?: boolean } = {}) {
+  const label = accountLabel(locale ?? 'en');
+  return (
+    <section
+      className="panel"
+      id="login-panel"
+      data-return-to={returnTo}
+      data-ordinary={ordinary ? 'true' : undefined}
+    >
+      <h2>{locale ? label('signIn') : 'Sign in to your account'}</h2>
+      <p>
+        {locale
+          ? label('intro')
+          : 'Google or a single-use email link. Reading does not require an account.'}
+      </p>
       <button id="google-login" type="button" disabled>
-        Continue with Google
+        {label('google')}
       </button>
       <form data-action="email">
         <label>
-          Email
+          {label('email')}
           <input name="email" type="email" required autoComplete="email" maxLength={254} />
         </label>
         <div className="spam-check" />
         <button type="submit" disabled>
-          Email a sign-in link
+          {label('emailLink')}
         </button>
+        <p role="status" />
       </form>
       <p role="status" id="login-status" />
     </section>
@@ -915,73 +963,78 @@ app.get('/community/account', (c) => {
   const locale = accountLanguage(c.req.queries('lang'));
   const returnTo = safeReturnTo(c.req.query('returnTo'), c.env.SITE_URL);
   const hasReturn = returnTo !== '/community/account';
+  const label = accountLabel(locale);
   return c.html(
-    <Shell title="Your travel account" accountLocale={locale}>
-      <h1>Your travel account</h1>
-      {hasReturn ? (
-        <>
-          <AccountLanguageTemplates locale={locale} />
-          <p>
-            <a className="return-to-guide" href={returnTo}>
-              Return to your guide or trip board →
-            </a>
-          </p>
-        </>
-      ) : null}
-      <Login returnTo={hasReturn ? returnTo : accountPath(locale)} />
+    <Shell title={accountCopy(locale)('title')} accountLocale={locale}>
+      <h1>{label('title')}</h1>
+      <AccountLanguageTemplates locale={locale} />
+      {hasReturn && (
+        <p>
+          <a className="return-to-guide" href={returnTo}>
+            {label('returnTo')} →
+          </a>
+        </p>
+      )}
+      <Login
+        locale={locale}
+        returnTo={hasReturn ? returnTo : accountPath(locale)}
+        ordinary={!hasReturn}
+      />
       <section className="panel" data-member-only hidden>
-        <h2>Profile</h2>
+        <h2>{label('profile')}</h2>
         <form data-action="profile">
           <label>
-            Public display name
+            {label('displayName')}
             <input name="name" minLength={2} maxLength={50} required />
           </label>
-          <button>Update name</button>
+          <button>{label('updateName')}</button>
           <p role="status" />
         </form>
-        <button id="sign-out">Sign out</button>
+        <button id="sign-out">{label('signOut')}</button>
+        <p id="sign-out-status" role="status" />
       </section>
       <section className="panel" data-member-only hidden>
-        <h2>Your contributions</h2>
-        <div id="my-contributions">Sign in to manage your contributions.</div>
+        <h2>{label('contributions')}</h2>
+        <div id="my-contributions">{label('loading')}</div>
       </section>
       <section className="panel" data-member-only hidden>
-        <h2>Private plans</h2>
-        <p>
-          Plans are private until you explicitly create a public link. Revoke it at any time. Anyone
-          with that link can read the fields you select in the preview. Later private edits do not
-          change the shared snapshot.
-        </p>
-        <div id="my-plans" />
+        <h2>{label('plans')}</h2>
+        <p>{label('planPrivacy')}</p>
+        <div id="my-plans">{label('loading')}</div>
         <form data-action="plan">
           <label>
-            Plan title
+            {label('planTitle')}
             <input name="title" required maxLength={100} />
           </label>
           <label>
-            Plan notes
+            {label('planNotes')}
             <textarea name="notes" required maxLength={10000} />
           </label>
-          <button>Save a private plan</button>
+          <button>{label('savePlan')}</button>
           <p role="status" />
         </form>
       </section>
-      <section className="panel" data-member-only hidden>
-        <h2>Delete account</h2>
-        <p>Removes sessions, profile, saved items, private plans and all shared links.</p>
+      <section className="panel account-deletion" data-member-only hidden>
+        <h2>{label('deleteAccount')}</h2>
+        <p>{label('deleteInfo')}</p>
         <form data-action="delete-account">
+          <fieldset>
+            <legend>{label('postChoice')}</legend>
+            <label>
+              <input type="radio" name="contributions" value="anonymize" checked required />
+              {label('anonymize')}
+            </label>
+            <label>
+              <input type="radio" name="contributions" value="delete" />
+              {label('removeAll')}
+            </label>
+            <p>{label('unpublished')}</p>
+          </fieldset>
           <label>
-            Public contributions
-            <select name="contributions">
-              <option value="anonymize">Keep reviewed contributions anonymously</option>
-              <option value="delete">Delete contributions</option>
-            </select>
+            {label('typeDelete')}
+            <input name="confirm" required pattern="DELETE MY ACCOUNT" autoComplete="off" />
           </label>
-          <label>
-            Type DELETE MY ACCOUNT
-            <input name="confirm" required pattern="DELETE MY ACCOUNT" />
-          </label>
-          <button>Delete my account permanently</button>
+          <button>{label('permanently')}</button>
           <p role="status" />
         </form>
       </section>
@@ -1004,9 +1057,11 @@ app.get('/community/moderation', async (c) => {
 app.get('/api/community.css', (c) =>
   c.text(communityStyles, 200, { 'Content-Type': 'text/css; charset=utf-8' }),
 );
-import { clientScript } from './ui-client';
+import { accountClientScript, clientScript } from './ui-client';
 app.get('/api/community-client.js', (c) =>
-  c.text(clientScript, 200, { 'Content-Type': 'application/javascript; charset=utf-8' }),
+  c.text(c.req.query('account') === '1' ? accountClientScript : clientScript, 200, {
+    'Content-Type': 'application/javascript; charset=utf-8',
+  }),
 );
 app.notFound((c) => c.json({ error: 'Not found.' }, 404));
 export { app };

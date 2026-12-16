@@ -130,7 +130,8 @@ test('community account keeps its CSP and opts out of edge HTML transforms', asy
   );
   assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
   const html = await response.text();
-  const menus = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g) ?? [];
+  const visible = html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, '');
+  const menus = visible.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g) ?? [];
   assert.equal(menus.length, 2);
   for (const menu of menus) {
     assert.doesNotMatch(menu, /href="\/community"/);
@@ -183,7 +184,8 @@ test('the account header keeps all eight editions and sends no sign-in query to 
       assert.equal(hrefs.filter((href) => href === env.SITE_URL + prefix + path).length, 2);
     }
     assert.doesNotMatch(header, /PRIVATE|returnTo=|token=|href="\/community"/);
-    assert.equal((header.match(/hreflang="en"/g) ?? []).length, 7);
+    assert.equal((header.match(/hreflang="/g) ?? []).length, 7);
+    assert.equal((header.match(/hreflang="en"/g) ?? []).length, prefix ? 1 : 0);
     if (locale === 'ko')
       assert.match(
         header,

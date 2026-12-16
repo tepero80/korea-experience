@@ -1,5 +1,5 @@
 import { readerIcons } from '../../../lib/reader-icons';
-import { navCopy } from '../../../data/localization/navigation';
+import { languageControlName, navCopy } from '../../../data/localization/navigation';
 import { NAV_LINKS, SITE_CONFIG } from '../../../lib/constants';
 import {
   accountPath,
@@ -17,8 +17,7 @@ export function accountLanguage(values?: string[]): Locale {
 
 const languages = ['en', ...TRANSLATED_LOCALES] as const;
 
-// On a sign-in handoff, change only the menu. Keep the validated destination on
-// the original form, out of language URLs, cookies and browser storage.
+// Swapping only the header keeps unsent edits and the challenge widget in place.
 export function AccountLanguageTemplates({ locale }: { locale: Locale }) {
   return (
     <>
@@ -94,6 +93,7 @@ export function ReaderHeader({ accountLocale }: { accountLocale?: Locale }) {
       id="reader-header"
       lang={LANGUAGES[locale].tag}
       data-account-path={accountLocale && accountPath(accountLocale)}
+      data-edition={accountLocale}
     >
       <a href={home('/')} className="wordmark" aria-label={'Korea Experience ' + t('home')}>
         <img
@@ -110,7 +110,7 @@ export function ReaderHeader({ accountLocale }: { accountLocale?: Locale }) {
       </nav>
       {accountLocale && (
         <details className="account-language" name="reader-menu">
-          <summary aria-label={t('language') + ' ' + LANGUAGES[locale].label}>
+          <summary aria-label={languageControlName(locale)}>
             <span>{LANGUAGES[locale].label}</span>
             <b aria-hidden="true">{LANGUAGE_CODES[locale]}</b>
           </summary>
@@ -120,7 +120,7 @@ export function ReaderHeader({ accountLocale }: { accountLocale?: Locale }) {
                 {lang === locale ? (
                   <span aria-current="page">{LANGUAGES[lang].label}</span>
                 ) : (
-                  <a href={accountPath(lang)} hreflang="en">
+                  <a href={accountPath(lang)} hreflang={LANGUAGES[lang].tag}>
                     {LANGUAGES[lang].label}
                   </a>
                 )}

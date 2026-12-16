@@ -2,7 +2,7 @@
 
 import { type MouseEvent, useRef, useState } from 'react';
 import { pendingSaves } from '@/lib/saved';
-import { navCopy } from '@/data/localization/navigation';
+import { languageControlName } from '@/data/localization/navigation';
 import { LANGUAGES, LANGUAGE_CODES } from '@/lib/i18n';
 import { useEdition, useLanguageSwitch } from './Edition';
 import styles from './Localized.module.css';
@@ -36,7 +36,7 @@ export default function LanguageMenu() {
       name="publication-navigation"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary aria-label={`${navCopy(locale)('language')} ${current.label}`}>
+      <summary aria-label={languageControlName(locale)}>
         <span className={styles.languageName} data-code={LANGUAGE_CODES[locale]} lang={current.tag}>
           {current.label}
         </span>
