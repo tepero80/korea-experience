@@ -14,13 +14,18 @@ const original = Buffer.from('first stamp');
 const revised = Buffer.from('revised stamp');
 
 test('the shared postage print includes ink crossing the left edge of the stamp', async () => {
-  const { data, info } = await sharp(previewStamp).extractChannel('alpha').raw()
+  const { data, info } = await sharp(previewStamp)
+    .extractChannel('alpha')
+    .raw()
     .toBuffer({ resolveWithObject: true });
   // The cancellation waves and ring must reach the stamp, with no blank column in between.
   for (let x = Math.floor(info.width * 0.08); x < info.width * 0.8; x++) {
     let ink = false;
     for (let y = Math.floor(info.height * 0.34); y < info.height * 0.82; y++) {
-      if (data[y * info.width + x] > 80) { ink = true; break; }
+      if (data[y * info.width + x] > 80) {
+        ink = true;
+        break;
+      }
     }
     assert(ink, 'A transparent column separates the ink from the stamp at ' + x);
   }

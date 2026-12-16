@@ -4,6 +4,10 @@ import { mediaFor, type EditorialMedia } from '@/lib/media';
 import { SITE_CONFIG } from '@/lib/constants';
 import { languageMetadata } from '@/lib/localized-seo';
 import { searchVisibility } from '@/lib/search-visibility';
+import { cityScenes } from '@/lib/city-scenes';
+import { featuredCities } from '@/lib/postcards';
+import CityGallery from '@/components/postcards/CityGallery';
+import Icon from '@/components/site/Icon';
 import LanguageMenu from '@/components/localized/LanguageMenu';
 import styles from '../destinations.module.css';
 
@@ -33,9 +37,11 @@ function CardPhoto({ photo, onward = false }: { photo: EditorialMedia; onward?: 
       className={styles.cardPhoto}
       src={photo.src}
       srcSet={photo.srcSet}
-      sizes={onward
-        ? '(max-width: 600px) calc(100vw - 40px), (max-width: 900px) 46vw, 390px'
-        : '(max-width: 760px) calc(100vw - 40px), (max-width: 1039px) 46vw, 420px'}
+      sizes={
+        onward
+          ? '(max-width: 600px) calc(100vw - 40px), (max-width: 900px) 46vw, 390px'
+          : '(max-width: 760px) calc(100vw - 40px), (max-width: 1039px) 46vw, 420px'
+      }
       alt=""
       width={photo.width}
       height={photo.height}
@@ -92,15 +98,18 @@ export default async function Destination({ params }: { params: Params }) {
   const posts = region.posts;
   const isGyeongju = id === 'gyeongju';
   const arrival = posts.find((post) => post.slug === (region.arrivalGuide ?? arrivalGuides[id]));
-  const cover = mediaFor(region.coverMediaId);
+  const featured = featuredCities.find((c) => c.id === region.id);
+  const slides = cityScenes(region);
   const ranked = region.highlights?.flatMap((slug) => {
     const post = posts.find((guide) => guide.slug === slug);
     return post ? [post] : [];
   });
-  const highlights = (ranked?.length ? ranked : posts).flatMap((post) => {
-    const photo = destinationGuidePhoto(post);
-    return photo ? [{ post, photo }] : [];
-  }).slice(0, 6);
+  const highlights = (ranked?.length ? ranked : posts)
+    .flatMap((post) => {
+      const photo = destinationGuidePhoto(post);
+      return photo ? [{ post, photo }] : [];
+    })
+    .slice(0, 6);
   if (isGyeongju) {
     const night = highlights.findIndex(({ post }) => post.slug === gyeongjuNight);
     if (night > 0) highlights.unshift(...highlights.splice(night, 1));
@@ -115,61 +124,36 @@ export default async function Destination({ params }: { params: Params }) {
       return other ? [{ destination: other, reason, photo: mediaFor(other.coverMediaId) }] : [];
     }) ?? [];
   return (
-    <div className={`wrap editorial-travel-surface ${styles.hub}`}>
-      <LanguageMenu locale="en" path={`/destinations/${id}`} />
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/destinations">Destinations</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{region.name}</span>
-      </nav>
-      <header className={styles.hubHero}>
-        <div className={styles.hubIntro}>
-          <p className={styles.koreanName} lang="ko">
-            {region.nameKo}
-          </p>
-          <h1 className={styles.title}>{region.name}</h1>
-          <p className={styles.dek}>
-            {isGyeongju
-              ? 'Walk among the Silla tombs, then stay for the city’s illuminated ponds and bridges.'
-              : region.intro}
-          </p>
-          {arrival || highlights.length ? (
-            <nav className={styles.hubActions} aria-label={`Plan a trip to ${region.name}`}>
-              {arrival ? <a href={`/blog/${arrival.slug}`}>Getting here</a> : null}
-              {highlights.length ? <a href="#plan-your-visit">Plan your visit</a> : null}
-            </nav>
-          ) : null}
-        </div>
-        {cover ? (
-          <figure className={styles.hubCover}>
-            <img
-              src={cover.src}
-              srcSet={cover.srcSet}
-              sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1200px) 55vw, 696px"
-              alt={cover.alt}
-              width={cover.width}
-              height={cover.height}
-              style={{ objectPosition: cover.focal }}
-              fetchPriority="high"
-              decoding="async"
-            />
-            <figcaption>
-              <span>{isGyeongju ? 'Daereungwon Tomb Complex' : cover.alt}</span>
-              <a href={`/image-credits#${cover.id}`}>Photo credit</a>
-            </figcaption>
-          </figure>
-        ) : null}
-      </header>
-      <aside className={styles.tripNote}>
-        <p>{region.tip}</p>
-      </aside>
-      {highlights.length ? (
-        <section className={styles.plans} aria-labelledby="plan-your-visit">
-          <h2 className={styles.sectionTitle} id="plan-your-visit" tabIndex={-1}>
-            Choose a plan
+    <div className="editorial-travel-surface">
+      <CityGallery
+        city={id}
+        title={featured?.name ?? region.name}
+        secondaryTitle={region.nameKo.split('·')[0]}
+        backHref={featured ? '/#map-' + id : '/destinations'}
+        slides={slides}
+      >
+        <LanguageMenu locale="en" path={`/destinations/${id}`} align="end" />
+      </CityGallery>
+      <div className={`wrap ${styles.hub}`}>
+        <header className={styles.hubIntro}>
+          <h2 className={styles.sectionTitle} id="city-guides">
+            {featured?.name ?? region.name} guides
           </h2>
-          <div className={`guide-grid ${styles.plansGrid}`}>
-            {highlights.map(({ post, photo }) => (
+          <nav className={styles.hubActions} aria-label={`Plan a trip to ${region.name}`}>
+            {arrival && (
+              <a href={`/blog/${arrival.slug}`}>
+                Getting here <Icon name="arrow" />
+              </a>
+            )}
+            <a href="#plan-your-visit">
+              Plan your visit <Icon name="next" />
+            </a>
+          </nav>
+        </header>
+        {highlights.length ? (
+          <section className={styles.plans} aria-labelledby="city-guides">
+            <div className={`guide-grid ${styles.plansGrid}`}>
+              {highlights.map(({ post, photo }) => (
                 <a
                   href={`/blog/${post.slug}`}
                   className={`guide-card ${styles.hubCard}`}
@@ -182,52 +166,73 @@ export default async function Destination({ params }: { params: Params }) {
                     <p>{post.excerpt}</p>
                   </div>
                 </a>
-            ))}
+              ))}
+            </div>
+          </section>
+        ) : null}
+        {more.length ? (
+          <details className={`guide-directory destination-directory ${styles.moreGuides}`}>
+            <summary>
+              Explore {more.length} more reviewed guides for {region.name}
+            </summary>
+            <ul>
+              {more.map((p) => (
+                <li key={p.id}>
+                  <a href={`/blog/${p.slug}`}>
+                    <span>{p.category}</span>
+                    {p.title} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+        <aside className={styles.tripNote}>
+          <div>
+            <h2 className={styles.sectionTitle} id="plan-your-visit" tabIndex={-1}>
+              Planning a trip to {region.name}
+            </h2>
+            <nav className="breadcrumbs" aria-label="Breadcrumb">
+              <a href="/destinations">Destinations</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{region.name}</span>
+            </nav>
           </div>
-        </section>
-      ) : null}
-      {more.length ? (
-        <details className={`guide-directory destination-directory ${styles.moreGuides}`}>
-          <summary>
-            Explore {more.length} more reviewed guides for {region.name}
-          </summary>
-          <ul>
-            {more.map((p) => (
-              <li key={p.id}>
-                <a href={`/blog/${p.slug}`}>
-                  <span>{p.category}</span>
-                  {p.title} ↗
+          <div>
+            <p>{region.intro}</p>
+            <p>{region.tip}</p>
+          </div>
+        </aside>
+        {onward.length ? (
+          <section
+            className={`destination-onward ${styles.onward}`}
+            aria-labelledby="destination-onward"
+          >
+            <h2 className={styles.sectionTitle} id="destination-onward">
+              Plan your next stop
+            </h2>
+            <div className={styles.onwardGrid}>
+              {onward.map(({ destination, reason, photo }) => (
+                <a
+                  href={`/destinations/${destination.id}`}
+                  className={styles.hubCard}
+                  key={destination.id}
+                >
+                  {photo?.credit.kind === 'photograph' ? <CardPhoto photo={photo} onward /> : null}
+                  <div className={styles.cardCopy}>
+                    <h3>{destination.name}</h3>
+                    <span aria-hidden="true">↗</span>
+                    <p>{reason}</p>
+                  </div>
                 </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
-      {onward.length ? (
-        <section
-          className={`destination-onward ${styles.onward}`}
-          aria-labelledby="destination-onward"
-        >
-          <h2 className={styles.sectionTitle} id="destination-onward">
-            Plan your next stop
-          </h2>
-          <div className={styles.onwardGrid}>
-            {onward.map(({ destination, reason, photo }) => (
-              <a href={`/destinations/${destination.id}`} className={styles.hubCard} key={destination.id}>
-                {photo?.credit.kind === 'photograph' ? <CardPhoto photo={photo} onward /> : null}
-                <div className={styles.cardCopy}>
-                  <h3>{destination.name}</h3>
-                  <span aria-hidden="true">↗</span>
-                  <p>{reason}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      ) : null}
-      <a className={styles.creditsLink} href="/image-credits">
-        Destination photo credits
-      </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
+        <a className={styles.creditsLink} href="/image-credits">
+          Destination photo credits
+        </a>
+      </div>
     </div>
   );
 }

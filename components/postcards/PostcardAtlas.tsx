@@ -17,7 +17,9 @@ const english = {
 };
 
 export default function PostcardAtlas({
-  cities, labels = english, children,
+  cities,
+  labels = english,
+  children,
 }: {
   cities: Postcard[];
   labels?: typeof english;
@@ -63,7 +65,9 @@ export default function PostcardAtlas({
                   key={spot.id}
                   id={'map-' + spot.id}
                   href={spot.href}
-                  ref={(el) => { pins.current[i] = el; }}
+                  ref={(el) => {
+                    pins.current[i] = el;
+                  }}
                   className={styles.pin}
                   role="button"
                   aria-pressed={i === index}
@@ -79,8 +83,13 @@ export default function PostcardAtlas({
                   onKeyDown={(event) => {
                     if (event.altKey || event.ctrlKey || event.metaKey) return;
                     const keys: Record<string, number> = {
-                      ArrowLeft: i - 1, ArrowUp: i - 1, ArrowRight: i + 1, ArrowDown: i + 1,
-                      Home: 0, End: cities.length - 1, ' ': i,
+                      ArrowLeft: i - 1,
+                      ArrowUp: i - 1,
+                      ArrowRight: i + 1,
+                      ArrowDown: i + 1,
+                      Home: 0,
+                      End: cities.length - 1,
+                      ' ': i,
                     };
                     if (Object.hasOwn(keys, event.key)) {
                       event.preventDefault();
@@ -88,7 +97,8 @@ export default function PostcardAtlas({
                     }
                   }}
                 >
-                  <span>{spot.label}</span><i aria-hidden="true" />
+                  <span>{spot.label}</span>
+                  <i aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -100,12 +110,17 @@ export default function PostcardAtlas({
                 <DiscoveryLink href={city.href} className={styles.view} event="home_destination">
                   <img
                     key={city.id}
-                    src={city.photo.src} srcSet={city.photo.srcSet}
-                    width={city.photo.width} height={city.photo.height}
+                    src={city.photo.src}
+                    srcSet={city.photo.srcSet}
+                    width={city.photo.width}
+                    height={city.photo.height}
                     sizes="(max-width: 760px) 87vw, (max-width: 1620px) 48vw, 755px"
-                    alt={city.photo.alt} fetchPriority="high"
+                    alt={city.photo.alt}
+                    fetchPriority="high"
                   />
-                  <span className={styles.script} lang="en">{city.name}</span>
+                  <span className={styles.script} lang="en">
+                    {city.name}
+                  </span>
                 </DiscoveryLink>
                 <div className={styles.copy}>
                   <h2>
@@ -118,13 +133,23 @@ export default function PostcardAtlas({
                   </DiscoveryLink>
                 </div>
               </div>
-              <img className={styles.stamp} src="/brand/postage.webp" width="900" height="620" alt="" />
+              <img
+                className={styles.stamp}
+                src="/brand/postage.webp"
+                width="900"
+                height="620"
+                alt=""
+              />
             </div>
             <div className={styles.pager}>
               <button type="button" aria-label={labels.previous} onClick={() => select(index - 1)}>
                 <Icon name="next" />
               </button>
-              <a href={'/image-credits#' + city.photo.id} hrefLang="en" aria-label={city.place + ' · ' + labels.credits}>
+              <a
+                href={'/image-credits#' + city.photo.id}
+                hrefLang="en"
+                aria-label={city.place + ' · ' + labels.credits}
+              >
                 <Icon name="pin" width="15" height="15" />
                 <span>{city.place}</span>
               </a>
@@ -146,23 +171,43 @@ export default function PostcardAtlas({
           {city.guides.map(({ photo, title, href, englishFallback }) => (
             <a href={href} key={href} hrefLang={englishFallback ? 'en' : undefined}>
               <img
-                src={photo.src} srcSet={photo.srcSet} width={photo.width} height={photo.height}
+                src={photo.src}
+                srcSet={photo.srcSet}
+                width={photo.width}
+                height={photo.height}
                 sizes="(max-width: 610px) 90vw, (max-width: 1600px) 29vw, 453px"
-                alt={photo.alt} style={{ objectPosition: photo.focal }} loading="lazy" decoding="async"
+                alt={photo.alt}
+                style={{ objectPosition: photo.focal }}
+                loading="lazy"
+                decoding="async"
               />
-              <h3><span>{title}{englishFallback && <small> ({labels.english})</small>}</span><Icon name="arrow" /></h3>
+              <h3>
+                <span>
+                  {title}
+                  {englishFallback && <small> ({labels.english})</small>}
+                </span>
+                <Icon name="arrow" />
+              </h3>
             </a>
           ))}
         </div>
         <details className="home-photo-credits">
-          <summary>{city.label} · {labels.credits}</summary>
+          <summary>
+            {city.label} · {labels.credits}
+          </summary>
           <ul>
             {[city.photo, ...city.guides.map((g) => g.photo)].map((photo) => (
               <li key={photo.id}>
-                <a href={'/image-credits#' + photo.id} hrefLang="en">{photo.byline} · {photo.alt}</a>
+                <a href={'/image-credits#' + photo.id} hrefLang="en">
+                  {photo.byline} · {photo.alt}
+                </a>
               </li>
             ))}
-            <li><a href="/image-credits#postage-stamp" hrefLang="en">Korea Experience · Natural Earth</a></li>
+            <li>
+              <a href="/image-credits#postage-stamp" hrefLang="en">
+                Korea Experience · Natural Earth
+              </a>
+            </li>
           </ul>
         </details>
       </section>
