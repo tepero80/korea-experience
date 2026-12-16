@@ -1,10 +1,10 @@
 'use client';
 
 import { EditionLink, useEdition, usePublicToolResult } from '@/components/localized/Edition';
-import { localizedShareUrl } from '@/components/localized-tools/copy';
 import { navCopy } from '@/data/localization/navigation';
 import { finderCopy } from '@/data/localization/finder';
-import { LANGUAGES } from '@/lib/i18n';
+import type { finderGuideText } from '@/components/localized-tools/finder-guide';
+import { LANGUAGES, localizedShareUrl } from '@/lib/i18n';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { EditorialMedia } from '@/lib/media';
 import {
@@ -18,12 +18,9 @@ import { useToolCompletion } from './ToolMeasurement';
 import ToolResultShare from './ToolResultShare';
 import styles from './TripFinder.module.css';
 
-type Guide = {
+type Guide = ReturnType<typeof finderGuideText> & {
   region: string;
   destination: string;
-  title: string;
-  native: boolean;
-  answer: string;
   photo: Pick<EditorialMedia, 'id' | 'src' | 'srcSet' | 'width' | 'height' | 'alt' | 'focal'>;
 };
 
@@ -255,14 +252,16 @@ function Recommendation({
           {t('edit')}
         </button>
       </div>
-      <ToolResultShare
-        slug="trip-finder"
-        title={title}
-        summary={trip.kind === 'concert' ? t('gate') : guide.title}
-        facts={trip.kind === 'concert' ? [trip.arrival, trip.home] : [guide.answer, t('confirm')]}
-        locale={locale}
-        url={localizedShareUrl(locale, tripFinderShareUrl(input))}
-      />
+      {guide.canShare && (
+        <ToolResultShare
+          slug="trip-finder"
+          title={title}
+          summary={trip.kind === 'concert' ? t('gate') : guide.title}
+          facts={trip.kind === 'concert' ? [trip.arrival, trip.home] : [guide.answer, t('confirm')]}
+          locale={locale}
+          url={localizedShareUrl(locale, tripFinderShareUrl(input))}
+        />
+      )}
     </section>
   );
 }

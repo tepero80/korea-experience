@@ -7,8 +7,8 @@ import { Problem, hash, isSameOrigin, rate, text, turnstile, uid } from './secur
 import contentIds from '../../../data/content-ids.json';
 import { safeReturnTo } from '../../../lib/return-to';
 import { communityStyles } from './styles';
-import { accountLanguage, ReaderHeader } from './navigation';
-import type { Locale } from '../../../lib/i18n';
+import { accountLanguage, AccountLanguageTemplates, ReaderHeader } from './navigation';
+import { accountPath, type Locale } from '../../../lib/i18n';
 import {
   accountPlanData,
   normalizePlan,
@@ -90,7 +90,9 @@ async function session(c: C) {
   return result;
 }
 async function member(c: C, allowBlocked = false) {
-  const s = await session(c);
+  return memberProfile(c, await session(c), allowBlocked);
+}
+async function memberProfile(c: C, s: Awaited<ReturnType<typeof session>>, allowBlocked = false) {
   let p = await c.env.DB.prepare('SELECT id,name,blocked FROM profile WHERE auth_user_id=?')
     .bind(s.user.id)
     .first<Profile>();
@@ -332,8 +334,20 @@ app.delete('/api/reactions/:id', async (c) => {
     .run();
   return c.json({ ok: true });
 });
+// A queued edit must not follow the browser's cookies into another session.
+// This comparison tag is not a credential and never replaces the session check.
+async function savedMember(c: C) {
+  const current = await session(c);
+  const tag = await hash('saved-session:v1:' + current.session.id);
+  const expected = c.req.header('X-Saved-Session');
+  if (expected !== undefined && expected !== tag)
+    throw new Problem(409, 'Your sign-in changed. Reopen your saved guides.');
+  const profile = await memberProfile(c, current);
+  c.header('X-Saved-Session', tag);
+  return profile;
+}
 app.get('/api/saved', async (c) => {
-  const p = await member(c);
+  const p = await savedMember(c);
   return c.json({
     items: (
       await c.env.DB.prepare('SELECT guide_id FROM saved WHERE profile_id=?').bind(p.id).all()
@@ -341,7 +355,7 @@ app.get('/api/saved', async (c) => {
   });
 });
 app.put('/api/saved/:id', async (c) => {
-  const p = await member(c),
+  const p = await savedMember(c),
     id = guide(c.req.param('id'));
   await c.env.DB.prepare('INSERT OR IGNORE INTO saved(profile_id,guide_id) VALUES (?,?)')
     .bind(p.id, id)
@@ -349,11 +363,11 @@ app.put('/api/saved/:id', async (c) => {
   return c.json({ ok: true });
 });
 app.delete('/api/saved/:id', async (c) => {
-  const p = await member(c);
-  await c.env.DB.prepare('DELETE FROM saved WHERE profile_id=? AND guide_id=?')
+  const p = await savedMember(c);
+  const result = await c.env.DB.prepare('DELETE FROM saved WHERE profile_id=? AND guide_id=?')
     .bind(p.id, c.req.param('id'))
     .run();
-  return c.json({ ok: true });
+  return c.json({ ok: true, removed: result.meta.changes > 0 });
 });
 app.get('/api/plans', async (c) => {
   const p = await member(c);
@@ -897,21 +911,24 @@ app.get('/community/shared', async (c) => {
     </Shell>,
   );
 });
-app.get('/community/account', (c) =>
-  c.html(
-    <Shell title="Your travel account" accountLocale={accountLanguage(c.req.queries('lang'))}>
+app.get('/community/account', (c) => {
+  const locale = accountLanguage(c.req.queries('lang'));
+  const returnTo = safeReturnTo(c.req.query('returnTo'), c.env.SITE_URL);
+  const hasReturn = returnTo !== '/community/account';
+  return c.html(
+    <Shell title="Your travel account" accountLocale={locale}>
       <h1>Your travel account</h1>
-      {safeReturnTo(c.req.query('returnTo'), c.env.SITE_URL) !== '/community/account' ? (
-        <p>
-          <a
-            className="return-to-guide"
-            href={safeReturnTo(c.req.query('returnTo'), c.env.SITE_URL)}
-          >
-            Return to your guide or trip board →
-          </a>
-        </p>
+      {hasReturn ? (
+        <>
+          <AccountLanguageTemplates locale={locale} />
+          <p>
+            <a className="return-to-guide" href={returnTo}>
+              Return to your guide or trip board →
+            </a>
+          </p>
+        </>
       ) : null}
-      <Login returnTo={safeReturnTo(c.req.query('returnTo'), c.env.SITE_URL)} />
+      <Login returnTo={hasReturn ? returnTo : accountPath(locale)} />
       <section className="panel" data-member-only hidden>
         <h2>Profile</h2>
         <form data-action="profile">
@@ -969,8 +986,8 @@ app.get('/community/account', (c) =>
         </form>
       </section>
     </Shell>,
-  ),
-);
+  );
+});
 app.get('/community/moderation', async (c) => {
   await admin(c);
   return c.html(

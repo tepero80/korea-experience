@@ -9,45 +9,16 @@ import { track } from '@/lib/analytics';
 import {
   findGuideMatches,
   guideQueryTerms,
-  indexGuides,
+  loadGuideIndex,
   type SearchGuide,
-  type SearchTranslation,
 } from '@/lib/guide-search';
-import { LANGUAGES, type Locale } from '@/lib/i18n';
+import { LANGUAGES } from '@/lib/i18n';
 import { searchIntent } from '@/lib/search-intents';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import { EditionLink, useEdition } from './localized/Edition';
 import Icon from './site/Icon';
 
-type GuideIndex = ReturnType<typeof indexGuides>;
-const indexes = new Map<Locale, Promise<GuideIndex>>();
-let sourceGuides: Promise<SearchGuide[]> | undefined;
-
-async function fetchGuides<T>(path: string): Promise<T[]> {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error('Search unavailable');
-  return response.json();
-}
-
-function loadGuideIndex(locale: Locale) {
-  const cached = indexes.get(locale);
-  if (cached) return cached;
-  sourceGuides ??= fetchGuides<SearchGuide>('/search-index.json').catch((error: unknown) => {
-    sourceGuides = undefined;
-    throw error;
-  });
-  const request = Promise.all([
-    sourceGuides,
-    locale === 'en' ? [] : fetchGuides<SearchTranslation>(`/search-index-${locale}.json`),
-  ])
-    .then(([guides, translations]) => indexGuides(guides, translations))
-    .catch((error: unknown) => {
-      indexes.delete(locale);
-      throw error;
-    });
-  indexes.set(locale, request);
-  return request;
-}
+type GuideIndex = Awaited<ReturnType<typeof loadGuideIndex>>;
 
 export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero' }) {
   const { locale, link } = useEdition();

@@ -57,7 +57,7 @@ export default function SaveButton({
     track(save ? 'guide_save' : 'guide_unsave', { content_id: id, category: categoryId });
     const change = { save, result: 'local' } as const;
     setFeedback(change);
-    void syncAccountSave(id, save ? 'PUT' : 'DELETE').then((result) => {
+    void syncAccountSave(id, save ? 'PUT' : 'DELETE').then(({ result }) => {
       setFeedback((current) => (current === change ? { save, result } : current));
     });
   }

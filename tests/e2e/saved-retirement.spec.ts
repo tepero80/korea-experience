@@ -5,10 +5,17 @@ test('account-only retired guides stay visible and removal can be undone locally
   page,
 }) => {
   await page.route('**/api/saved', (route) =>
-    route.fulfill({ json: { items: [{ guide_id: 'guide:retired-example' }] } }),
+    route.fulfill({
+      headers: { 'X-Saved-Session': 'test-session' },
+      json: { items: [{ guide_id: 'guide:retired-example' }] },
+    }),
   );
   await page.route('**/api/saved/**', (route) =>
-    route.fulfill({ status: route.request().method() === 'PUT' ? 400 : 200, json: {} }),
+    route.fulfill({
+      status: route.request().method() === 'PUT' ? 400 : 200,
+      headers: { 'X-Saved-Session': 'test-session' },
+      json: { removed: true },
+    }),
   );
   await page.goto('/saved');
   await expect(page.getByRole('heading', { name: 'Unavailable saved guide' })).toBeVisible();

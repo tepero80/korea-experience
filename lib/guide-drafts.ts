@@ -19,8 +19,11 @@ function read(store: Store, now: number): Draft[] {
     )
     .map((d: Draft) => ({ guideId: d.guideId, body: d.body, updatedAt: d.updatedAt }));
 }
+export function guideDraftRevision(store: Store, guideId: string, now = Date.now()) {
+  return read(store, now).find((d) => d.guideId === guideId);
+}
 export function readGuideDraft(store: Store, guideId: string, now = Date.now()) {
-  return read(store, now).find((d) => d.guideId === guideId)?.body || '';
+  return guideDraftRevision(store, guideId, now)?.body || '';
 }
 export function writeGuideDraft(store: Store, guideId: string, body: string, now = Date.now()) {
   if (body.length > 5000) throw Error('Draft is too long.');

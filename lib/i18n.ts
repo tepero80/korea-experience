@@ -30,3 +30,10 @@ export const LANGUAGE_CODES: Record<Locale, string> = {
 export function accountPath(locale: Locale) {
   return locale === 'en' ? '/community/account' : '/community/account?lang=' + locale;
 }
+
+export function localizedShareUrl(locale: Locale, url: string) {
+  if (locale === 'en') return url;
+  const destination = new URL(url);
+  destination.pathname = localePath(locale, destination.pathname);
+  return destination.href;
+}

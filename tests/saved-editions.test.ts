@@ -43,13 +43,61 @@ test('an account removal finishes before Undo, even when the response is delayed
   const removal = Promise.withResolvers<Response>();
   t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit) => {
     sent.push(`${init.method} ${url}`);
+    if (init.method === 'PUT')
+      assert.equal(new Headers(init.headers).get('X-Saved-Session'), 'test-session');
     return init.method === 'DELETE' ? removal.promise : new Response(null, { status: 401 });
   });
   const remove = syncAccountSave('guide:old', 'DELETE');
   const undo = syncAccountSave('guide:old', 'PUT');
   assert.deepEqual(sent, ['DELETE /api/saved/guide%3Aold']);
-  removal.resolve(new Response(null, { status: 200 }));
-  assert.equal(await remove, 'confirmed');
-  assert.equal(await undo, 'guest');
+  removal.resolve(
+    Response.json({ ok: true, removed: true }, { headers: { 'X-Saved-Session': 'test-session' } }),
+  );
+  assert.equal((await remove).result, 'confirmed');
+  assert.equal((await undo).result, 'guest');
   assert.deepEqual(sent, ['DELETE /api/saved/guide%3Aold', 'PUT /api/saved/guide%3Aold']);
+});
+
+test('Undo sends no account PUT when the browser has no proof of a removed row', async (t) => {
+  const sent: string[] = [];
+  t.mock.method(globalThis, 'fetch', async (_url: string, init: RequestInit) => {
+    sent.push(String(init.method));
+    return Response.json(
+      { ok: true, removed: false },
+      { headers: { 'X-Saved-Session': 'session-fixture' } },
+    );
+  });
+  const receipt = syncAccountSave('guide:guest', 'DELETE');
+  assert.equal((await receipt).result, 'local');
+  assert.equal((await syncAccountSave('guide:guest', 'PUT', { undo: receipt })).result, 'local');
+  assert.equal(
+    (await syncAccountSave('guide:unknown', 'DELETE', { session: null })).result,
+    'unconfirmed',
+  );
+  assert.deepEqual(sent, ['DELETE']);
+});
+
+test('a stalled mutation releases its queue, never replays an unconfirmed Undo and permits a fresh save', async (t) => {
+  const controller = new AbortController();
+  const sent: string[] = [];
+  t.mock.method(AbortSignal, 'timeout', (ms: number) => {
+    assert.ok(ms > 0 && ms <= 10_000);
+    return controller.signal;
+  });
+  t.mock.method(globalThis, 'fetch', async (_url: string, init: RequestInit) => {
+    sent.push(String(init.method));
+    if (sent.length === 1)
+      return new Promise<Response>((_, reject) => {
+        init.signal!.addEventListener('abort', () => reject(init.signal!.reason), { once: true });
+      });
+    return Response.json({ ok: true }, { headers: { 'X-Saved-Session': 'next-session' } });
+  });
+  const remove = syncAccountSave('guide:stalled', 'DELETE', { session: 'original-session' });
+  const undo = syncAccountSave('guide:stalled', 'PUT', { undo: remove });
+  controller.abort();
+  assert.equal((await remove).result, 'unconfirmed');
+  assert.equal((await undo).result, 'local');
+  assert.deepEqual(sent, ['DELETE']);
+  assert.equal((await syncAccountSave('guide:stalled', 'PUT')).result, 'confirmed');
+  assert.deepEqual(sent, ['DELETE', 'PUT']);
 });

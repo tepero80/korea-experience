@@ -6,7 +6,7 @@ import {
   type PassInput,
   type AirportInput,
   validateArrival,
-} from './travel-tools';
+} from './travel-calculations';
 const passKeys = [
   'days',
   'journeys',

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
 import config from '@/data/community-config.json';
-import { readGuideDraft, writeGuideDraft } from '@/lib/guide-drafts';
+import { guideDraftRevision, readGuideDraft, writeGuideDraft } from '@/lib/guide-drafts';
 type Comment = { id: string; body: string; name: string | null; created_at: string };
 declare global {
   interface Window {
@@ -34,6 +34,7 @@ function Discussion({ id, slug }: GuideRef) {
     [signed, setSigned] = useState<boolean | null>(null),
     [count, setCount] = useState(0),
     [liked, setLiked] = useState(false),
+    [voting, setVoting] = useState(false),
     [body, setBody] = useState(''),
     [status, setStatus] = useState(''),
     [token, setToken] = useState(''),
@@ -48,6 +49,7 @@ function Discussion({ id, slug }: GuideRef) {
     ),
     [spamError, setSpamError] = useState(false),
     [spamStatus, setSpamStatus] = useState('');
+  const edits = useRef(0);
   const box = useRef<HTMLDivElement>(null),
     widget = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -169,6 +171,8 @@ function Discussion({ id, slug }: GuideRef) {
     };
   }, [signed, key, retry]);
   async function helpful() {
+    if (voting) return;
+    setVoting(true);
     try {
       const r = await fetch('/api/reactions/' + encodeURIComponent(id), {
         method: liked ? 'DELETE' : 'PUT',
@@ -186,6 +190,8 @@ function Discussion({ id, slug }: GuideRef) {
       setStatus(liked ? 'Helpful mark removed.' : 'Marked helpful.');
     } catch (e) {
       setStatus((e as Error).message);
+    } finally {
+      setVoting(false);
     }
   }
   return (
@@ -201,7 +207,7 @@ function Discussion({ id, slug }: GuideRef) {
         className="action-button"
         onClick={helpful}
         aria-pressed={liked}
-        disabled={apiState !== 'ready'}
+        disabled={apiState !== 'ready' || voting}
       >
         {liked ? 'Marked helpful' : 'This helped me'}
         {apiState === 'ready' ? ` · ${count}` : ''}
@@ -243,6 +249,12 @@ function Discussion({ id, slug }: GuideRef) {
           e.preventDefault();
           if (!signed || !token || submitting) return;
           setSubmitting(true);
+          const revision = edits.current;
+          let savedAt: number | undefined;
+          try {
+            const draft = guideDraftRevision(localStorage, id);
+            if (draft?.body === body) savedAt = draft.updatedAt;
+          } catch {}
           try {
             const r = await fetch('/api/contributions', {
               method: 'POST',
@@ -256,9 +268,12 @@ function Discussion({ id, slug }: GuideRef) {
                   ? result.error
                   : result.error?.message || 'The comment could not be submitted.',
               );
-            setBody('');
+            if (revision === edits.current) setBody('');
+            // Another editor may have reopened this thread while the request was in flight.
             try {
-              writeGuideDraft(localStorage, id, '');
+              const draft = guideDraftRevision(localStorage, id);
+              if (draft?.body === body && draft.updatedAt === savedAt)
+                writeGuideDraft(localStorage, id, '');
             } catch {}
             setStatus('Received for review. Your comment will appear after moderation.');
           } catch (e) {
@@ -280,6 +295,7 @@ function Discussion({ id, slug }: GuideRef) {
             maxLength={5000}
             value={body}
             onChange={(e) => {
+              edits.current++;
               setBody(e.target.value);
               try {
                 writeGuideDraft(localStorage, id, e.target.value);
@@ -356,6 +372,7 @@ function Discussion({ id, slug }: GuideRef) {
               if (!confirm('Discard this local draft?')) return;
               try {
                 writeGuideDraft(localStorage, id, '');
+                edits.current++;
                 setBody('');
                 setStatus('Draft discarded.');
               } catch {

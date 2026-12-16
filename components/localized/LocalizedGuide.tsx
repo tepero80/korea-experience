@@ -5,6 +5,7 @@ import type { ComponentProps } from 'react';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import articleStyles from '@/app/(english)/blog/[slug]/article-editorial.module.css';
+import { PlaceActions, TripBoardLink } from '@/components/site/PlaceMap';
 import ShareActions from '@/components/site/ShareActions';
 import { homeCategories } from '@/data/localization/home';
 import { readingCopy } from '@/data/localization/reading';
@@ -198,7 +199,9 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
             <nav className="breadcrumbs" aria-label={nav('breadcrumb')}>
               <Link href={home}>{t.home}</Link>
               <span aria-hidden="true">/</span>
-              <Link href={localePath(locale, '/blog')}>{nav('guides')}</Link>
+              <Link prefetch={false} href={localePath(locale, '/blog')}>
+                {nav('guides')}
+              </Link>
             </nav>
           </div>
           <div className={articleStyles.opening}>
@@ -321,6 +324,7 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
           <section
             className={`article-body ${styles.section}`}
             id="places-and-map"
+            tabIndex={-1}
             aria-labelledby="guide-places-title"
           >
             <h2 id="guide-places-title">{t.places}</h2>
@@ -333,7 +337,15 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
                       {place.nameKo}
                     </h3>
                     {place.address && <p lang="ko">{place.address}</p>}
-                    <div className="place-actions">
+                    <PlaceActions
+                      guideId={post.id}
+                      place={{
+                        id: place.id,
+                        name: place.name,
+                        nameKo: place.nameKo,
+                        address: place.address,
+                      }}
+                    >
                       <MapLinks place={place} />
                       {place.officialUrl && (
                         <GuideLink locale={locale} href={place.officialUrl}>
@@ -357,7 +369,7 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
                           {labels.accessibility}
                         </GuideLink>
                       )}
-                    </div>
+                    </PlaceActions>
                     {(place.description || place.accessibilityNote) && (
                       <details>
                         <summary>
@@ -371,6 +383,7 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
                 </article>
               ))}
             </div>
+            <TripBoardLink />
           </section>
         )}
         {!!editorial?.sources.length && (

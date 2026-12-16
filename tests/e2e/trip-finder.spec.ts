@@ -71,6 +71,60 @@ test('invalid finder choices leave the questions available without sharing an in
   await expect(page.getByRole('button', { name: 'Find my day' })).toBeEnabled();
 });
 
+test('Korean concert and market guides add the same stops to one local board', async ({ page }) => {
+  const stops = [
+    {
+      query: 'interest=concert&venue=kspo&return=transit',
+      slug: 'kspo-dome-olympic-park-station-concert-route',
+      placeId: 'kspo-dome-olympic-park',
+      sourceGuideId: 'transport-kspo-dome-olympic-park-station',
+      name: 'KSPO Dome',
+      nameKo: '올림픽체조경기장 (KSPO DOME)',
+    },
+    {
+      query: 'interest=food&area=capital&pace=single',
+      slug: 'gwangjang-market-complete-food-guide',
+      placeId: 'gwangjang-market',
+      sourceGuideId: 'food-market',
+      name: 'Gwangjang Market',
+      nameKo: '광장시장',
+    },
+  ];
+  for (const stop of stops) {
+    const path = '/ko/tools/trip-finder?v=1&' + stop.query;
+    await page.goto(path);
+    await expect(page.locator('#trip-title')).toBeVisible();
+    if (process.env.KE_LOCALIZATION_PREVIEW === '1') {
+      await expect(page.locator('.share-box')).toHaveCount(0);
+    } else {
+      await expect(page.locator('.share-source-url')).toHaveAttribute(
+        'href',
+        'https://koreaexperience.com' + path,
+      );
+    }
+    await page.getByRole('link', { name: '지도에서 보고 장소 저장하기' }).click();
+    await expect(page).toHaveURL('/ko/blog/' + stop.slug + '#places-and-map');
+    const places = page.locator('#places-and-map');
+    await expect(places.locator('#guide-place-' + stop.placeId)).toHaveText(stop.nameKo);
+    const add = places.getByRole('button', { name: '일정표에 추가: ' + stop.nameKo, exact: true });
+    await add.click();
+    await expect(places.getByRole('status')).toContainText(stop.nameKo + ' 추가 완료');
+    await add.click();
+    await expect(places.getByRole('status')).toContainText('이미 일정표에 있는 장소');
+    await places.getByRole('link', { name: '내 일정표 열기' }).click();
+    await expect(page).toHaveURL('/ko/tools/itinerary');
+    await expect(page.locator('.itinerary-list h4')).toContainText([stop.name]);
+  }
+  await page.reload();
+  await expect(page.locator('.itinerary-list h4')).toHaveText(stops.map((stop) => stop.name));
+  const savedStops = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('ke-itinerary-v2')!).plan.items,
+  );
+  expect(savedStops).toMatchObject(
+    stops.map(({ placeId, sourceGuideId }) => ({ placeId, sourceGuideId })),
+  );
+});
+
 test('budget sharing follows recalculation and the packing link can omit travel needs', async ({
   page,
 }) => {

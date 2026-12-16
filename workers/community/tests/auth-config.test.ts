@@ -168,6 +168,9 @@ test('the account header keeps all eight editions and sends no sign-in query to 
     const html = await response.text();
     const header = html.match(/<header\b[^>]*>[\s\S]+?<\/header>/)?.[0] ?? '';
     const prefix = ['en', 'invalid', 'ko&lang=ja'].includes(locale) ? '' : '/' + locale;
+    const account = '/community/account' + (prefix ? '?lang=' + locale : '');
+    assert.ok(html.includes('data-return-to="' + account + '"'), 'default callback for ' + locale);
+    assert.doesNotMatch(html, /class="return-to-guide"/);
     const hrefs = [...header.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
     for (const path of [
       '/blog/category/plan-your-trip',
@@ -186,5 +189,32 @@ test('the account header keeps all eight editions and sends no sign-in query to 
         header,
         /여행 계획.+여행지.+가이드.+여행 도구.+가이드 검색.+저장한 가이드.+내 계정/,
       );
+  }
+});
+
+test('account language choices preserve a public return outside their links on sign-in and retry', async () => {
+  const env = {
+    SITE_URL: 'https://koreaexperience.com',
+    COMMUNITY_ENABLED: 'true',
+    BETTER_AUTH_SECRET: 'isolated-account-language-callback-fixture',
+  } as Env;
+  for (const [input, expected] of [
+    ['/blog/arrival-guide?token=PRIVATE#discussion', '/blog/arrival-guide#discussion'],
+    ['/ko/tools/itinerary?plan=PRIVATE#account-plan=PRIVATE', '/ko/tools/itinerary'],
+  ]) {
+    const url = new URL('/community/account?lang=ja&error=expired&token=PRIVATE', env.SITE_URL);
+    url.searchParams.set('returnTo', input);
+    const html = await (await app.request(url.href, {}, env)).text();
+    assert.ok(html.includes('data-return-to="' + expected + '"'));
+    assert.ok(html.includes('class="return-to-guide" href="' + expected + '"'));
+    assert.doesNotMatch(html, /PRIVATE|returnTo=|token=/);
+    const menus = html.match(/<details class="account-language"[\s\S]*?<\/details>/g) ?? [];
+    assert.equal(menus.length, 8);
+    for (const menu of menus) {
+      const links = [...menu.matchAll(/href="([^"]+)"/g)];
+      assert.equal(links.length, 7);
+      for (const [, href] of links)
+        assert.match(href, /^\/community\/account(?:\?lang=(?:ko|ja|zh-hans|zh-hant|vi|id|th))?$/);
+    }
   }
 });

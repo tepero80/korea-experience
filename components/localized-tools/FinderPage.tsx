@@ -4,10 +4,11 @@ import ToolMeasurement from '@/components/site/ToolMeasurement';
 import { getDestinations } from '@/lib/destinations';
 import { guideHeroPhotograph } from '@/lib/media';
 import { localizedToolMetadata } from './labels';
-import { getLocalizedGuide } from '@/lib/localized-content';
+import { getLocalizedGuide, isLocalizationPreview } from '@/lib/localized-content';
 import { localePath, type Locale } from '@/lib/i18n';
 import { destinationCopy, isLocalizedDestinationId } from '@/data/localization/destinations';
 import { finderCopy } from '@/data/localization/finder';
+import { finderGuideText } from './finder-guide';
 import { navCopy } from '@/data/localization/navigation';
 import { tripFinderGuides } from '@/lib/trip-finder';
 
@@ -15,6 +16,7 @@ export default function FinderPage({ locale }: { locale: Locale }) {
   const nav = navCopy(locale);
   const t = finderCopy(locale);
   const { title } = localizedToolMetadata(locale, 'trip-finder');
+  const preview = isLocalizationPreview();
   const destinations = getDestinations().filter((destination) => destination.indexable);
   const guides = Object.fromEntries(
     tripFinderGuides.map((slug) => {
@@ -38,12 +40,15 @@ export default function FinderPage({ locale }: { locale: Locale }) {
         {
           region: region.id,
           destination,
-          native: locale === 'en' || Boolean(translation),
-          title: translation?.title ?? post.title,
-          answer: translation?.excerpt ?? post.editorial.answer,
+          ...finderGuideText(
+            locale,
+            { title: post.title, answer: post.editorial.answer },
+            translation,
+            preview,
+          ),
           photo: { id, src, srcSet, width, height, alt, focal },
         },
-      ];
+      ] as const;
     }),
   );
   return (

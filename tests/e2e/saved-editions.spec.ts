@@ -157,7 +157,10 @@ test('a late login snapshot cannot undo a browser removal or hide another member
   const methods: string[] = [];
   await page.route('**/api/saved/**', (route) => {
     methods.push(route.request().method());
-    return route.fulfill({ json: {} });
+    return route.fulfill({
+      headers: { 'X-Saved-Session': 'test-session' },
+      json: { ok: true, removed: true },
+    });
   });
   await page.goto('/saved');
   const first = page.locator(`.saved-list a[href="${guide}"]`);
@@ -183,7 +186,11 @@ test('a quick second press removes the guide even if the account save returns la
     const method = route.request().method();
     methods.push(method);
     if (method === 'PUT') await delayed.promise;
-    await route.fulfill({ status: method === 'PUT' ? 200 : 401, json: {} });
+    await route.fulfill({
+      status: method === 'PUT' ? 200 : 401,
+      headers: { 'X-Saved-Session': 'test-session' },
+      json: {},
+    });
   });
   await page.goto(guide);
   const button = page.locator('.save-action button');
@@ -212,7 +219,10 @@ test('a member can undo a browser-only removal without uploading earlier guest h
   await page.route('**/api/saved', (route) => route.fulfill({ json: { items: [] } }));
   await page.route('**/api/saved/**', (route) => {
     methods.push(route.request().method());
-    return route.fulfill({ json: {} });
+    return route.fulfill({
+      headers: { 'X-Saved-Session': 'test-session' },
+      json: { ok: true, removed: true },
+    });
   });
   await page.goto('/saved');
   await expect(page.locator('#account [role="status"]')).toHaveText('Signed in.');

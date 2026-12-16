@@ -3,11 +3,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { EditionLink, useEdition } from '@/components/localized/Edition';
 import community from '@/data/community-config.json';
+import { headerCopy } from '@/data/localization/header';
 import { navCopy } from '@/data/localization/navigation';
 import { savedCopy } from '@/data/localization/saved';
 import { accountPath, LANGUAGES } from '@/lib/i18n';
 import {
   mergeAccountSaves,
+  onAccountChange,
+  pendingSaves,
+  savedSessionHeader,
   readSaved,
   subscribeSaved,
   syncAccountSave,
@@ -15,28 +19,40 @@ import {
   type GuideSummary,
   type SavedGuide,
   type SyncResult,
+  type SaveReceipt,
 } from '@/lib/saved';
 import styles from './SavedGuides.module.css';
 
 type Account = {
   status: 'loading' | 'member' | 'guest' | 'unavailable';
   ids: string[];
+  session?: string | null;
 };
 type Change = {
   item: SavedGuide;
   local: boolean;
   restore: boolean;
   result: SyncResult | 'pending';
+  receipt: Promise<SaveReceipt>;
 };
 const initialAccount: Account = { status: community.enabled ? 'loading' : 'unavailable', ids: [] };
 
 async function loadAccount(signal: AbortSignal): Promise<Account> {
-  const response = await fetch('/api/saved', { signal, cache: 'no-store' });
+  // A save may still be running when the article hands off to this list.
+  await pendingSaves();
+  const response = await fetch('/api/saved', {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
+    cache: 'no-store',
+  });
   if (response.status === 401) return { status: 'guest', ids: [] };
   if (!response.ok) throw new Error();
   const data = await response.json();
   if (!Array.isArray(data.items)) throw new Error();
-  return { status: 'member', ids: data.items.map((item: { guide_id: string }) => item?.guide_id) };
+  return {
+    status: 'member',
+    session: response.headers.get(savedSessionHeader),
+    ids: data.items.map((item: { guide_id: string }) => item?.guide_id),
+  };
 }
 
 export default function SavedGuides({ titles = {} }: { titles?: Record<string, string> }) {
@@ -45,6 +61,7 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
   const nav = navCopy(locale);
   const [local, setLocal] = useState<SavedGuide[] | null>([]);
   const [catalog, setCatalog] = useState<GuideSummary[] | null>();
+  const [catalogAttempt, retryCatalog] = useState(0);
   const [account, setAccount] = useState<Account>(initialAccount);
   const [changes, setChanges] = useState<Change[]>([]);
   const [writeFailed, setWriteFailed] = useState(false);
@@ -54,28 +71,42 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    void fetch('/content-catalog.json', { signal })
+    void fetch('/content-catalog.json', {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
+    })
       .then(async (response) => {
         if (!response.ok) throw new Error();
         const guides = await response.json();
-        if (!Array.isArray(guides)) throw new Error();
+        if (
+          !Array.isArray(guides) ||
+          !guides.length ||
+          guides.some(
+            (guide) =>
+              typeof guide?.id !== 'string' ||
+              typeof guide.title !== 'string' ||
+              typeof guide.slug !== 'string',
+          )
+        )
+          throw new Error();
         if (!signal.aborted) setCatalog(guides);
       })
       .catch(() => {
         if (!signal.aborted) setCatalog(null);
       });
     return () => controller.abort();
-  }, []);
+  }, [catalogAttempt]);
 
   useEffect(() => {
     if (!community.enabled) return;
-    let controller: AbortController;
+    let controller: AbortController | undefined;
     function refresh() {
       controller?.abort();
-      controller = new AbortController();
-      const { signal } = controller;
       setAccount(initialAccount);
       setChanges([]);
+      setLocal(readSaved());
+      if (document.hidden) return;
+      controller = new AbortController();
+      const { signal } = controller;
       void loadAccount(signal)
         .catch((): Account => ({ status: 'unavailable', ids: [] }))
         .then((snapshot) => {
@@ -84,16 +115,19 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
         });
     }
     function onShow(event: PageTransitionEvent) {
-      if (event.persisted) {
-        setLocal(readSaved());
-        refresh();
-      }
+      if (event.persisted) refresh();
     }
+    const stop = onAccountChange(refresh);
     refresh();
     window.addEventListener('pageshow', onShow);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
     return () => {
-      controller.abort();
+      controller?.abort();
+      stop();
       window.removeEventListener('pageshow', onShow);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
     };
   }, []);
 
@@ -106,7 +140,7 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
   const localIds = new Set(local?.map((item) => item.id));
   const loadingDetails = catalog === undefined && accountIds.size > 0;
   const guides = useMemo(() => new Map(catalog?.map((guide) => [guide.id, guide])), [catalog]);
-  const items = loadingDetails
+  const items = !catalog
     ? (local ?? [])
     : mergeAccountSaves(local ?? [], [...accountIds], guides, '');
 
@@ -117,7 +151,8 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
     return current?.title ?? (item.unavailable ? t('retiredTitle') : item.title);
   }
 
-  function edit(item: SavedGuide, restore: boolean) {
+  function edit(item: SavedGuide, undo?: Change) {
+    const restore = Boolean(undo);
     const browser = readSaved();
     if (!browser) return setWriteFailed(true);
     const local = restore || browser.some((entry) => entry.id === item.id);
@@ -131,15 +166,25 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
       }
     }
     setWriteFailed(false);
-    const pending: Change = { item, restore, local, result: 'pending' };
+    const restoring = changes.some(
+      (change) => change.item.id === item.id && change.restore && change.result === 'pending',
+    );
+    let receipt: Promise<SaveReceipt>;
+    if (undo) {
+      receipt = syncAccountSave(item.id, 'PUT', { undo: undo.receipt });
+    } else if (
+      account.status === 'guest' ||
+      (account.status === 'member' && !accountIds.has(item.id) && !restoring)
+    ) {
+      receipt = Promise.resolve({ result: 'local' });
+    } else if (account.status === 'unavailable') {
+      receipt = Promise.resolve({ result: 'unconfirmed' });
+    } else {
+      receipt = syncAccountSave(item.id, 'DELETE', { session: account.session });
+    }
+    const pending: Change = { item, restore, local, result: 'pending', receipt };
     setChanges((previous) => [pending, ...previous.filter((change) => change.item.id !== item.id)]);
-    // Undoing a browser-only removal must not upload an older guest save to a new account.
-    const operation =
-      account.status === 'member' && !account.ids.includes(item.id)
-        ? Promise.resolve('local' as const)
-        : syncAccountSave(item.id, restore ? 'PUT' : 'DELETE');
-    void operation.then((result) => {
-      if (result === 'guest') setAccount({ status: 'guest', ids: [] });
+    void receipt.then(({ result }) => {
       setChanges((previous) => {
         if (!previous.includes(pending)) return previous;
         return previous.map((change) => (change === pending ? { ...change, result } : change));
@@ -148,8 +193,7 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
   }
 
   const latest = changes[0];
-  const accountOnlyFailure =
-    latest && !latest.local && ['unconfirmed', 'guest'].includes(latest.result);
+  const canUndo = latest && !latest.restore && (latest.local || latest.result === 'confirmed');
   function feedback({ local, restore, result }: Change) {
     if (restore) {
       if (result === 'unconfirmed') return t('restoreFailed');
@@ -189,7 +233,21 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
           {t('explore')} ↗
         </EditionLink>
       </div>
-      {catalog === null && <p role="status">{t('catalogError')}</p>}
+      {catalog === null && (
+        <div>
+          <p role="status">{t('catalogError')}</p>
+          <button
+            type="button"
+            className="action-button"
+            onClick={() => {
+              setCatalog(undefined);
+              retryCatalog((n) => n + 1);
+            }}
+          >
+            {headerCopy(locale)('retry')}
+          </button>
+        </div>
+      )}
       {(!local || writeFailed) && <p role="alert">{t('storageError')}</p>}
       <div className={latest ? styles.confirmation : undefined}>
         <p role="status">
@@ -199,12 +257,12 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
             </>
           )}
         </p>
-        {latest && !latest.restore && !accountOnlyFailure && (
+        {canUndo && (
           <button
             type="button"
             className="action-button"
             autoFocus
-            onClick={() => edit(latest.item, true)}
+            onClick={() => edit(latest.item, latest)}
           >
             {t('undo')}
           </button>
@@ -212,6 +270,7 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
       </div>
       {items.length === 0 ? (
         account.status !== 'loading' &&
+        catalog !== null &&
         !loadingDetails &&
         local && <p className={styles.empty}>{t('empty')}</p>
       ) : (
@@ -254,7 +313,7 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
                   className="action-button"
                   aria-describedby={titleId}
                   autoFocus={latest?.restore && latest.item.id === item.id}
-                  onClick={() => edit(item, false)}
+                  onClick={() => edit(item)}
                 >
                   {t('remove')}
                 </button>

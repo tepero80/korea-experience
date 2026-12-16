@@ -15,6 +15,24 @@ export function accountLanguage(values?: string[]): Locale {
   return values?.length === 1 && isLocalizedLocale(values[0]) ? values[0] : 'en';
 }
 
+const languages = ['en', ...TRANSLATED_LOCALES] as const;
+
+// On a sign-in handoff, change only the menu. Keep the validated destination on
+// the original form, out of language URLs, cookies and browser storage.
+export function AccountLanguageTemplates({ locale }: { locale: Locale }) {
+  return (
+    <>
+      {languages
+        .filter((lang) => lang !== locale)
+        .map((lang) => (
+          <template data-account-language="">
+            <ReaderHeader accountLocale={lang} />
+          </template>
+        ))}
+    </>
+  );
+}
+
 function MenuIcon({ name }: { name: 'search' | 'bookmark' | 'account' | 'menu' }) {
   return (
     <svg
@@ -37,7 +55,6 @@ export function ReaderHeader({ accountLocale }: { accountLocale?: Locale }) {
   const locale = accountLocale ?? 'en';
   const t = navCopy(locale);
   const home = (path: string) => SITE_CONFIG.url + localePath(locale, path);
-  const languages = ['en', ...TRANSLATED_LOCALES] as const;
   const links = (desktop = false) => (
     <>
       {NAV_LINKS.map(({ label, href }) => (
@@ -73,7 +90,11 @@ export function ReaderHeader({ accountLocale }: { accountLocale?: Locale }) {
   );
 
   return (
-    <header id="reader-header" lang={LANGUAGES[locale].tag}>
+    <header
+      id="reader-header"
+      lang={LANGUAGES[locale].tag}
+      data-account-path={accountLocale && accountPath(accountLocale)}
+    >
       <a href={home('/')} className="wordmark" aria-label={'Korea Experience ' + t('home')}>
         <img
           src="https://koreaexperience.com/brand/stamp-small.webp"

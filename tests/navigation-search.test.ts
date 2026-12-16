@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { filterLocalizedGuides } from '../components/localized/guide-filter';
 import { findGuideMatches, indexGuides } from '../lib/guide-search';
 
 const guides = [
@@ -40,12 +41,38 @@ test('the localized title and summary match substrings without requiring spaces 
     ['在广藏市场吃饭', '市场'],
     ['在廣藏市場吃飯', '市場'],
     ['Ăn trưa ở chợ', 'an trua o cho'],
+    ['Đi đường nào?', 'di duong'],
     ['Makanan di pasar', 'akanan'],
     ['ชิมอาหารที่ตลาดกวางจัง', 'ที่ตลาด'],
   ]) {
     const index = indexGuides(guides, [{ slug: 'market', title, excerpt: '' }]);
     assert.equal(findGuideMatches(index, query)[0]?.title, title, query);
   }
+});
+
+test('Japanese width variants find the same guide in the header and home filter', () => {
+  const guide = {
+    slug: 'walk',
+    href: '/ja/blog/walk',
+    title: 'ソウルのKTX',
+    excerpt: 'バスで行く',
+  };
+  const index = indexGuides(guides, [guide]);
+  for (const query of ['ＫＴＸ', 'ｿｳﾙ', 'ﾊﾞｽ', 'ハ\u3099ス']) {
+    assert.deepEqual(
+      findGuideMatches(index, query).map(({ slug }) => slug),
+      ['walk'],
+      query,
+    );
+    assert.deepEqual(filterLocalizedGuides([guide], query), [guide], query);
+  }
+  assert.deepEqual(findGuideMatches(index, 'ハ'), []);
+  assert.deepEqual(filterLocalizedGuides([guide], 'ハ'), []);
+});
+
+test('full-width terms match English source tokens even without a translated guide', () => {
+  const source = { ...guides[0], title: 'KTX tickets' };
+  assert.deepEqual(findGuideMatches(indexGuides([source]), 'ＫＴＸ'), [source]);
 });
 
 test('an exact guide title outranks broad airport suggestions in either language', () => {

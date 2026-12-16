@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Place } from '@/lib/content-types';
 import { track } from '@/lib/analytics';
 import PlaceDirections from './PlaceDirections';
@@ -20,7 +20,6 @@ export default function PlaceMap({
   const t = mapCopy(locale);
   const [active, setActive] = useState(false);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!active || !container.current || !places.length) return;
@@ -65,41 +64,6 @@ export default function PlaceMap({
     };
   }, [active, places, locale]);
   if (!places.length) return null;
-  async function copy(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      setMessage(t('copied'));
-    } catch {
-      setMessage(t('blocked'));
-    }
-  }
-  function add(place: Place) {
-    try {
-      const plan = readLocalPlan(localStorage);
-      if (plan.items.length >= 150) return setMessage(t('full'));
-      if (plan.items.some((s) => s.placeId === place.id)) {
-        setMessage(t('duplicate'));
-        return;
-      }
-      const stop: ItineraryStop = {
-        id: crypto.randomUUID(),
-        day: 1,
-        time: '',
-        place: place.name,
-        address: place.address || place.nameKo,
-        note: '',
-        durationMinutes: null,
-        travelBufferMinutes: null,
-        placeId: place.id,
-        ...(guideId ? { sourceGuideId: guideId } : {}),
-      };
-      writeLocalPlan(localStorage, { ...plan, items: [...plan.items, stop] });
-      setMessage(t('added', { place: locale === 'ko' ? place.nameKo : place.name }));
-      track('itinerary_place_add', { place_id: place.id });
-    } catch (error) {
-      setMessage((locale === 'en' ? (error as Error).message + ' ' : '') + t('notSaved'));
-    }
-  }
   return (
     <section lang={LANGUAGES[locale].tag} className="place-map-section" id={id} tabIndex={-1}>
       <div className="section-heading">
@@ -145,7 +109,7 @@ export default function PlaceMap({
                   <strong>{t('access')}</strong> <span lang="en">{p.accessibilityNote}</span>
                 </p>
               ) : null}
-              <div className="place-actions">
+              <PlaceActions place={p} guideId={guideId}>
                 <PlaceDirections place={p} />
                 <a href={p.officialUrl} target="_blank" rel="noopener noreferrer">
                   {t('reference')} ↗
@@ -164,26 +128,87 @@ export default function PlaceMap({
                     {t('help')} ↗
                   </a>
                 ) : null}
-                <button onClick={() => copy(`${p.nameKo}${p.address ? '\n' + p.address : ''}`)}>
-                  {t(p.address ? 'copy' : 'query')}
-                </button>
-                <button
-                  onClick={() => add(p)}
-                  aria-label={t('add') + ': ' + (locale === 'ko' ? p.nameKo : p.name)}
-                >
-                  {t('add')}
-                </button>
-              </div>
+              </PlaceActions>
             </div>
           </div>
         ))}
       </div>
-      <p role="status" className="photo-credit">
+      <TripBoardLink />
+    </section>
+  );
+}
+
+export function TripBoardLink() {
+  const { locale } = useEdition();
+  return (
+    <p>
+      <EditionLink href="/tools/itinerary">{mapCopy(locale)('open')} →</EditionLink>
+    </p>
+  );
+}
+
+export function PlaceActions({
+  place,
+  guideId,
+  children,
+}: {
+  place: Pick<Place, 'id' | 'name' | 'nameKo' | 'address'>;
+  guideId?: string;
+  children: ReactNode;
+}) {
+  const { locale } = useEdition();
+  const t = mapCopy(locale);
+  const [message, setMessage] = useState('');
+  const name = locale === 'ko' ? place.nameKo : place.name;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText([place.nameKo, place.address].filter(Boolean).join('\n'));
+      setMessage(t('copied'));
+    } catch {
+      setMessage(t('blocked'));
+    }
+  }
+  function add() {
+    try {
+      const plan = readLocalPlan(localStorage);
+      if (plan.items.length >= 150) return setMessage(t('full'));
+      if (plan.items.some((s) => s.placeId === place.id)) {
+        setMessage(t('duplicate'));
+        return;
+      }
+      const stop: ItineraryStop = {
+        id: crypto.randomUUID(),
+        day: 1,
+        time: '',
+        place: place.name,
+        address: place.address || place.nameKo,
+        note: '',
+        durationMinutes: null,
+        travelBufferMinutes: null,
+        placeId: place.id,
+        ...(guideId ? { sourceGuideId: guideId } : {}),
+      };
+      writeLocalPlan(localStorage, { ...plan, items: [...plan.items, stop] });
+      setMessage(t('added', { place: name }));
+      track('itinerary_place_add', { place_id: place.id });
+    } catch (error) {
+      setMessage((locale === 'en' ? (error as Error).message + ' ' : '') + t('notSaved'));
+    }
+  }
+  return (
+    <>
+      <div className="place-actions">
+        {children}
+        <button type="button" onClick={copy}>
+          {t(place.address ? 'copy' : 'query')}
+        </button>
+        <button type="button" onClick={add} aria-label={t('add') + ': ' + name}>
+          {t('add')}
+        </button>
+      </div>
+      <p role="status" className={message ? 'photo-credit' : 'sr-only'}>
         {message}
       </p>
-      <p>
-        <EditionLink href="/tools/itinerary">{t('open')} →</EditionLink>
-      </p>
-    </section>
+    </>
   );
 }

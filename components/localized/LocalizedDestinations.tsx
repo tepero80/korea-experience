@@ -199,7 +199,7 @@ export function LocalizedDestination({ locale, region }: { locale: LocalizedLoca
               <li key={post.slug}>{guideLink(post)}</li>
             ))}</ul>
           </details>}
-          <p><Link className={hubStyles.creditsLink} href={localePath(locale, '/blog')}>{t.listAll}</Link></p>
+          <p><Link prefetch={false} className={hubStyles.creditsLink} href={localePath(locale, '/blog')}>{t.listAll}</Link></p>
         </section>
         <section className={`article-body ${styles.planning}`} id="travel-plans" aria-labelledby="travel-tips-title">
           <h2 id="travel-tips-title">{t.travelTips}</h2>

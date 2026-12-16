@@ -1,3 +1,5 @@
+import type { Locale } from './i18n';
+
 export type SearchGuide = {
   slug: string;
   title: string;
@@ -60,7 +62,7 @@ const ignoredWords = new Set([
 function words(value: string) {
   return (
     value
-      .normalize('NFC')
+      .normalize('NFKC')
       .toLowerCase()
       .match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) ?? []
   );
@@ -70,10 +72,10 @@ export function guideQueryTerms(query: string) {
   return [...new Set(words(query).filter((word) => !ignoredWords.has(word)))];
 }
 
-function normalized(value: string) {
+export function normalizeSearch(value: string) {
   return value
+    .normalize('NFKD')
     .toLowerCase()
-    .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd')
     .normalize('NFC');
@@ -88,16 +90,55 @@ export function indexGuides(
     const translation = bySlug.get(guide.slug);
     return {
       guide: translation ? { ...guide, ...translation } : guide,
-      sourceTitle: normalized(guide.title),
+      sourceTitle: normalizeSearch(guide.title),
       title: new Set(words(guide.title)),
       excerpt: new Set(words(guide.excerpt)),
       body: new Set(words(guide.content ?? '')),
       translation: translation && {
-        title: normalized(translation.title),
-        excerpt: normalized(translation.excerpt),
+        title: normalizeSearch(translation.title),
+        excerpt: normalizeSearch(translation.excerpt),
       },
     };
   });
+}
+
+const indexes = new Map<Locale, Promise<IndexedGuide[]>>();
+let sourceGuides: Promise<SearchGuide[]> | undefined;
+
+async function fetchGuides<T>(path: string): Promise<T[]> {
+  const controller = new AbortController();
+  const request = fetch(path, { signal: controller.signal }).then((response) => {
+    if (!response.ok) throw new Error('Search unavailable');
+    return response.json();
+  });
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error('Search timed out'));
+    }, 10_000);
+  });
+  return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
+}
+
+export function loadGuideIndex(locale: Locale) {
+  const cached = indexes.get(locale);
+  if (cached) return cached;
+  sourceGuides ??= fetchGuides<SearchGuide>('/search-index.json').catch((error: unknown) => {
+    sourceGuides = undefined;
+    throw error;
+  });
+  const request = Promise.all([
+    sourceGuides,
+    locale === 'en' ? [] : fetchGuides<SearchTranslation>(`/search-index-${locale}.json`),
+  ])
+    .then(([guides, translations]) => indexGuides(guides, translations))
+    .catch((error: unknown) => {
+      indexes.delete(locale);
+      throw error;
+    });
+  indexes.set(locale, request);
+  return request;
 }
 
 function preferredGuide(phrase: string) {
@@ -311,8 +352,8 @@ export function findGuideMatches(
 ) {
   if (!terms.length) return [];
   const phrase = words(query).join(' ');
-  const translatedTerms = terms.map(normalized);
-  const fullQuery = normalized(query.trim());
+  const translatedTerms = terms.map(normalizeSearch);
+  const fullQuery = normalizeSearch(query.trim());
   const exact = index.filter(
     ({ sourceTitle, translation }) => sourceTitle === fullQuery || translation?.title === fullQuery,
   );

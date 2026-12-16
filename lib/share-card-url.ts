@@ -1,5 +1,5 @@
 import { isLocalizedLocale } from './i18n';
-import { readTripFinderShare, tripFinderShareUrl } from './trip-finder';
+import { readTripFinderShare, tripFinderShareUrl } from './trip-finder-share';
 import {
   airportShareUrl,
   budgetShareUrl,
