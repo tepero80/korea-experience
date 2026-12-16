@@ -253,9 +253,16 @@
   width: clamp(74px, 8.7vw, 130px);
   aspect-ratio: 900 / 620;
   margin: 0 0 6px 12px;
-  background: image-set(url('/brand/postage-small.webp') 1x, url('/brand/postage.webp') 2x) center /
-    contain no-repeat;
+  background: url('/brand/postage-small.webp') center / contain no-repeat;
   pointer-events: none;
+}
+
+@media (min-width: 1035px) and (resolution > 2dppx), (resolution > 3.6dppx) {
+  .leadVisual figcaption::before,
+  .copy:only-child :global(.answer-box)::before,
+  .route:only-child::before {
+    background-image: url('/brand/postage.webp');
+  }
 }
 
 .leadVisual :global(.hero-caption) {
