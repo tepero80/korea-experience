@@ -10,6 +10,8 @@ import { mediaFor } from '@/lib/media';
 import { getDestinations } from '@/lib/destinations';
 import { HOME_DESCRIPTION, HOME_FEATURE, HOME_TITLE } from '@/lib/home-feature';
 import { languageMetadata } from '@/lib/localized-seo';
+import { homePostcards } from '@/lib/postcards';
+import PostcardAtlas from '@/components/postcards/PostcardAtlas';
 
 const featuredGuides = [
   {
@@ -146,19 +148,21 @@ export default function Home() {
           }).replace(/</g, '\\u003c'),
         }}
       />
-      <section className="magazine-opening wrap" aria-labelledby="home-title">
+      <PostcardAtlas cities={homePostcards()}>
+        <nav aria-label="Start exploring Korea">
+          <DiscoveryLink event="home_first_trip" href="/blog/first-trip-to-korea-planning-guide">
+            Plan your first trip
+          </DiscoveryLink>
+          <DiscoveryLink event="home_destinations" href="#explore-destinations">
+            Explore destinations
+          </DiscoveryLink>
+        </nav>
+      </PostcardAtlas>
+      <section className="magazine-opening wrap" aria-labelledby="search-heading">
         <div className="magazine-heading">
-          <h1 id="home-title">{HOME_TITLE}</h1>
+          <h2 className="section-title" id="search-heading">{HOME_TITLE}</h2>
           <p>{HOME_DESCRIPTION}</p>
           <div className="home-hero-actions">
-            <nav className="home-entry-links" aria-label="Start exploring Korea">
-              <DiscoveryLink event="home_first_trip" href="/blog/first-trip-to-korea-planning-guide">
-                Plan your first trip
-              </DiscoveryLink>
-              <DiscoveryLink event="home_destinations" href="#explore-destinations">
-                Explore destinations
-              </DiscoveryLink>
-            </nav>
             <Search variant="hero" />
           </div>
         </div>
@@ -173,7 +177,7 @@ export default function Home() {
                 width={featurePhoto.width}
                 height={featurePhoto.height}
                 style={{ objectPosition: featurePhoto.focal }}
-                fetchPriority="high"
+                loading="lazy"
               />
               <figcaption>
                 <span>{HOME_FEATURE.place}</span>

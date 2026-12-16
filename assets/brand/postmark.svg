@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 90" color="#062857">
+  <defs><path id="wave" d="M2 9c18-12 26-12 45 0s32 12 54 0"/></defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <use href="#wave" y="12"/>
+    <use href="#wave" y="19"/>
+    <use href="#wave" y="26"/>
+    <use href="#wave" y="33"/>
+    <use href="#wave" y="40"/>
+    <circle cx="133" cy="44" r="39"/><circle cx="133" cy="44" r="33"/>
+    <path d="M101 36h64m-64 16h64"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle" font-family="Arial,sans-serif">
+    <text x="133" y="48" font-size="11" font-weight="bold" letter-spacing="2">KOREA</text>
+    <path d="m132 12 3 7 7 1-5 5 1 7-6-4-7 4 2-7-6-5 8-1z"/>
+    <text x="133" y="67" font-size="12">한국</text>
+  </g>
+</svg>

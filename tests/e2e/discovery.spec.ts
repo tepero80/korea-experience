@@ -313,9 +313,48 @@ for (const [name, guide, hrefs] of [
   });
 }
 
+test('the postcard map changes the photograph, city link and three guide picks together', async ({ page }, info) => {
+  await open(page, '/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where to in Korea?');
+  const map = page.getByRole('group', { name: 'Choose a destination' });
+  const card = page.locator('#postcard');
+  await expect(map.getByRole('button', { pressed: true })).toHaveText('Busan');
+  await expect(card.locator('img').first()).toBeInViewport();
+  const photos = new Set<string>();
+  for (const [city, place] of [
+    ['Busan', 'Haeundae Beach'], ['Seoul', 'Eunpyeong Hanok Village'],
+    ['Gyeongju', 'Wolji Pond'], ['Jeonju', 'Hanok Village'],
+    ['Jeju', 'Hamdeok Beach'], ['Sokcho', 'Seoraksan National Park'],
+  ]) {
+    const pin = map.getByRole('button', { name: city, exact: true });
+    await pin.press('Enter');
+    await expect(pin).toBeFocused();
+    await expect(pin).toHaveAttribute('aria-pressed', 'true');
+    await expect(map.getByRole('button', { pressed: true })).toHaveCount(1);
+    await expect(card.getByRole('link', { name: 'Explore ' + city })).toHaveAttribute('href', '/destinations/' + city.toLowerCase());
+    await expect(page.getByText(place, { exact: true }).first()).toBeVisible();
+    const guides = page.getByRole('region', { name: city + ' guides', exact: true });
+    await expect(guides.locator('a[href^="/blog/"]')).toHaveCount(3);
+    const img = card.locator('img').first();
+    photos.add(await img.evaluate(async (i: HTMLImageElement) => { await i.decode(); return i.currentSrc; }));
+    await expect(page.locator('body')).toHaveJSProperty('scrollWidth', page.viewportSize()!.width);
+  }
+  expect(photos.size).toBe(6);
+  await page.getByRole('button', { name: 'Next destination' }).click();
+  await expect(map.getByRole('button', { pressed: true })).toHaveText('Busan');
+  await page.getByRole('button', { name: 'Previous destination' }).click();
+  await expect(map.getByRole('button', { pressed: true })).toHaveText('Sokcho');
+  await card.getByRole('link', { name: 'Explore Sokcho' }).click();
+  await expect(page).toHaveURL(/\/destinations\/sokcho$/);
+  await page.goBack();
+  await expect(map.getByRole('button', { pressed: true })).toHaveText('Sokcho');
+  await page.screenshot({ path: info.outputPath('postcard-return.png') });
+});
+
 test('the featured photograph leads to a real evening route and directions', async ({ page }, info) => {
   await open(page, '/');
   await expect(page.getByRole('heading', { name: 'Find your Korea.', exact: true })).toBeVisible();
+  await page.locator('.magazine-feature img').scrollIntoViewIfNeeded();
   await expect(page.locator('.magazine-feature img')).toBeInViewport();
   await page.locator('.magazine-feature img').evaluate(async (image: HTMLImageElement) => image.decode());
   await page.screenshot({ path: info.outputPath('magazine-home.jpg'), type: 'jpeg', quality: 85 });
