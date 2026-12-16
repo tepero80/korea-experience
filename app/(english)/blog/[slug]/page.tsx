@@ -18,6 +18,7 @@ import DiscoveryLink from '@/components/site/DiscoveryLink';
 import Icon from '@/components/site/Icon';
 import { generatedArchiveCoverHash, mediaFor, mediaForSource } from '@/lib/media';
 import { getDestinations } from '@/lib/destinations';
+import campaigns from '@/data/social-queue.json';
 import { isInRegion } from '@/lib/regions';
 import PlaceDirections from '@/components/site/PlaceDirections';
 import LanguageMenu from '@/components/localized/LanguageMenu';
@@ -43,6 +44,9 @@ export default async function Guide({ params }: { params: Params }) {
   const post = getPostBySlug((await params).slug);
   if (!post) notFound();
   const e = post.editorial;
+  const campaign = campaigns.find((entry) =>
+    entry.slug === post.slug && entry.approved && entry.rightsApproved,
+  );
   const compiled = await compileGuideContent(post.content);
   const hero = mediaFor(e?.heroMediaId) || mediaForSource(post.image);
   const generatedArchiveCover = Boolean(generatedArchiveCoverHash(post.slug, post.image));
@@ -88,7 +92,7 @@ export default async function Guide({ params }: { params: Params }) {
           <span>/</span>
           <Link href={`/blog/category/${post.categoryId}`}>{post.category}</Link>
         </nav>
-        <header className="article-header">
+        <header className="article-header" data-campaign-id={campaign?.contentId}>
           <div className="eyebrow">
             {post.category}
             <span className="meta-dot" />

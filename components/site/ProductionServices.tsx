@@ -12,6 +12,7 @@ import {
   ANALYTICS_ORIGIN,
   ANALYTICS_READY_EVENT,
   publicAnalyticsPath,
+  socialLanding,
 } from '@/lib/analytics-policy';
 export default function ProductionServices() {
   const path = usePathname();
@@ -109,7 +110,12 @@ export default function ProductionServices() {
           });
         }
         if (!visit.viewed) {
-          window.gtag('event', 'page_view', { ...context, page_title: document.title });
+          const id = document.querySelector<HTMLElement>('header[data-campaign-id]')?.dataset.campaignId;
+          window.gtag('event', 'page_view', {
+            ...context,
+            ...socialLanding(location.search, id),
+            page_title: document.title,
+          });
           visit.viewed = true;
         }
         if (accepted) window.dispatchEvent(new Event(ANALYTICS_READY_EVENT));

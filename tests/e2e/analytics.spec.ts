@@ -91,6 +91,26 @@ async function events(page: Page, name: string) {
     name,
   );
 }
+test('social landing attributes only a verified campaign and keeps the page URL clean', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  const landing = origin + '/blog/seoul-in-winter-complete-guide-ice-skating-and-more-2026';
+  const query = '?utm_campaign=ke90&utm_medium=social&utm_source=pinterest&utm_content=winter-seoul';
+  await page.goto(landing + query + '&email=PRIVATE#SECRET');
+  await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);
+  const [event] = await events(page, 'page_view');
+  expect(event[2]).toMatchObject({
+    page_location: landing,
+    campaign_source: 'pinterest',
+    campaign_medium: 'social',
+    campaign_name: 'ke90',
+    campaign_content: 'winter-seoul',
+  });
+  expect(JSON.stringify(event)).not.toMatch(/PRIVATE|SECRET|utm_/);
+  await page.goto(landing + query + '&utm_content=PRIVATE');
+  await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);
+  expect(JSON.stringify(await events(page, 'page_view'))).not.toMatch(/campaign_|PRIVATE/);
+});
+
 test('a public view queues with storage denied before a choice and is not repeated on opt-in', async ({
   page,
 }) => {

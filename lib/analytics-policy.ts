@@ -14,6 +14,25 @@ export const DISCOVERY_EVENTS = [
 ] as const;
 export type DiscoveryEvent = (typeof DISCOVERY_EVENTS)[number];
 
+/** Only the public campaign printed on this landing page can be attributed. */
+export function socialLanding(search: string, id: string | undefined) {
+  if (!id || !/^[a-z0-9-]{1,64}$/.test(id)) return;
+  const query = new URLSearchParams(search);
+  const source = query.get('utm_source');
+  if (!source || !['pinterest', 'instagram', 'threads'].includes(source)) return;
+  const expected = { utm_source: source, utm_medium: 'social', utm_campaign: 'ke90', utm_content: id };
+  for (const [key, value] of Object.entries(expected)) {
+    const values = query.getAll(key);
+    if (values.length !== 1 || values[0] !== value) return;
+  }
+  return {
+    campaign_source: source,
+    campaign_medium: 'social',
+    campaign_name: 'ke90',
+    campaign_content: id,
+  };
+}
+
 const tools = new Set([
   'airport-transfer',
   'transit-pass',
