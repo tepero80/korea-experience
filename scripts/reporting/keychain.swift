@@ -1,7 +1,6 @@
 import Foundation
 import Security
 
-// Only the reporting CLI calls this helper. Credentials travel on private pipes.
 let args = CommandLine.arguments
 guard args.count == 3, ["oauth", "desktop"].contains(args[2]) else { exit(2) }
 let query: [String: Any] = [

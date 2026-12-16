@@ -89,6 +89,12 @@ The due inspection report compares Google's last recorded crawl with the latest 
 
 ## Private 90-day growth report
 
+The two 28-day reports show GA4 active users for each whole period, page views, popular English guides and search totals separately. The ranking accepts only published slugs from the catalog. Compare dates, region, hostname and the consent regime before interpreting changes. The weekly growth multiple uses the eligible seven-day average and time left until the last assessment. It is a calculation of the pace required.
+
+Review the [AdSense platform and country dimensions](https://developers.google.com/adsense/management/metrics-dimensions) separately. Each segment's RPM uses 1,000 times its total estimated USD earnings divided by its total views. Absent or truncated evidence stays unverified. These breakdowns share the comparison windows and do not determine campaign earnings.
+
+The export check saves measured image widths to `.private/reports/guide-image-preview.json`. Check rendered cover photos, generic site cards and per-guide link previews separately. A large-image directive or a wide card cannot prove Discover distribution.
+
 The campaign runs from 2026-12-17 through 2027-03-16. These figures are objectives. Read the measured result, gap and evidence warnings in `.private/reports/growth-90-latest.md`. The adjacent JSON file contains the same assessment for local analysis. Both stay out of Git and the public export.
 
 - `npm run metrics` requests official reports, updates the dashboard and retains `growth90` and the underlying `growthReports` in dated private metrics. Access errors leave the source unavailable. Last successful reads retain their own dates.
@@ -116,7 +122,7 @@ Record only reports actually seen in a signed-in dashboard. Each top-level secti
 | `ga4` | `observedAt`, `hostname` equal to `koreaexperience.com`, `timeZone` equal to `Asia/Seoul`, and `days` with one `date` and `activeUsers` per day. Include at least seven consecutive dates. Optional `channels` has `startDate`, `endDate` and `rows` containing an English default `channel`, `sessions` and `engagedSessions` per group. |
 | `gsc` | `observedAt`, `site` equal to `sc-domain:koreaexperience.com`, `timeZone` equal to `America/Los_Angeles`, `startDate`, `endDate`, Web `clicks`, `impressions` and optional `position`. |
 | `adsense` | `observedAt`, `domain` equal to `koreaexperience.com`, `timeZone` equal to `America/Los_Angeles` and `currency` equal to `USD`. Supply `days` with `date`, `estimatedUsd` and `pageViews` for all 30 dates, or a single domain `period` with `startDate`, `endDate`, `estimatedUsd`, `pageViews`, optional `impressions` and `activeViewPercent` from 0 to 100. |
-| `fx` | `date`, positive `krwPerUsd` and a public `source` label for the rate used. No default exchange rate applies. |
+| `fx` | `date` inside the scored 30-day window, positive `krwPerUsd` and the public `source` of the rate used. No default exchange rate applies. |
 | `direct` | `observedAt`, `startDate`, `endDate` and `earned`. Consolidate confirmed amounts into one row per opaque `advertiserId` with positive whole `earnedKrw` and `status` equal to `confirmed-earned`. Empty, duplicate and unconfirmed-only records leave the direct total unknown. |
 
 When API access is unavailable, only eligible observations for the matching scope and dates can substitute for a full series. Provisional captures remain provisional even after time passes. Reopen the report after settlement to obtain fresh evidence. In particular, keep the December 9–15 audience baseline and November 16–December 15 domain baseline dated separately from the March targets.

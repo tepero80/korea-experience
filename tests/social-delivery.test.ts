@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test, { type TestContext } from 'node:test';
+import { productionProof } from '../scripts/growth/deployment';
+import { campaigns } from '../scripts/social/campaign';
 import { runSocial } from '../scripts/social/delivery';
+import { discoverAccounts } from '../scripts/social/buffer';
+import { verifyGuide } from '../scripts/social/verification';
 
 const day = '2099-12-31';
 const slug = 'first-trip-to-korea-planning-guide';
@@ -12,6 +16,12 @@ const origin = 'https://koreaexperience.com';
 const photo = '/images/editorial/seoul-station-exterior-1280.webp';
 const route = '/blog/' + slug;
 const commit = 'c'.repeat(40);
+const host = 'abcdef12.korea-experience.pages.dev';
+const links = [
+  'https://www.pinterest.com/pin/123/',
+  'https://www.instagram.com/p/Abc123/',
+  'https://www.threads.com/@example/post/123',
+];
 const env = { KE_SOCIAL_PUBLISH: '1', BUFFER_ACCESS_TOKEN: 'fixture-secret' };
 const entry = {
   slug,
@@ -28,6 +38,36 @@ const entry = {
   threads: 'Count the full days you have before booking timed visits.',
 };
 const networks = ['pinterest', 'instagram', 'threads'];
+
+test('account discovery reads the candidate board without enabling other channels', async (t) => {
+  t.mock.method(globalThis, 'fetch', async (url: string, request: RequestInit) => {
+    assert.equal(url, 'https://api.buffer.com');
+    const { query, variables } = JSON.parse(String(request.body));
+    assert.doesNotMatch(query, /mutation/);
+    if (query.includes('query Organizations')) {
+      return Response.json({ data: { account: { organizations: [{ id: 'one', name: 'Test' }] } } });
+    }
+    assert.equal(variables.organizationId, 'one');
+    return Response.json({
+      data: {
+        channels: [
+          {
+            service: 'pinterest',
+            id: 'pin',
+            metadata: { boards: [{ name: 'Travel', serviceId: 'board' }] },
+          },
+          { service: 'facebook', id: 'other' },
+        ],
+      },
+    });
+  });
+  const [org] = await discoverAccounts('mock');
+  assert.deepEqual(
+    org.candidates.map((item) => item.id),
+    ['pin'],
+  );
+  assert.equal(org.candidates[0].metadata?.boards?.[0].serviceId, 'board');
+});
 const config = {
   organizationId: 'org',
   pinterest: { id: 'pin', serviceId: 'owner-pin', boardServiceId: 'board' },
@@ -38,6 +78,7 @@ interface Remote {
   id: string;
   channelId: string;
   dueAt: string;
+  sentAt?: string | null;
   text: string;
   status: string;
   schedulingType: string;
@@ -55,6 +96,7 @@ interface CreateInput extends Remote {
 }
 
 function setup(t: TestContext) {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2099-12-19T00:00:00Z') });
   const root = process.cwd();
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'ke-buffer-'));
   t.after(() => {
@@ -71,7 +113,12 @@ function setup(t: TestContext) {
     commit,
     branch: 'main',
     domain: origin,
-    deployment: { provider: 'Cloudflare Pages', environment: 'production', status: 'success' },
+    deployment: {
+      provider: 'Cloudflare Pages',
+      environment: 'production',
+      status: 'success',
+      host,
+    },
     checks: [{ route, status: 200, canonical: true, ok: true }],
   };
   write('.private/reports/release-latest.json', report);
@@ -105,7 +152,8 @@ function setup(t: TestContext) {
       photo +
       '"></figure>' +
       '<article class="article-body">Reviewed content</article></body></html>',
-    dirty: false,
+    dirty: '',
+    proof: productionProof(commit, host),
     badImage: false,
     reject: false,
     loseResponse: false,
@@ -117,9 +165,11 @@ function setup(t: TestContext) {
     organizationChannels: 3,
     durableIntent: true,
   };
-  t.mock.method(childProcess, 'execFileSync', (_tool: string, args: string[]) =>
-    args.includes('rev-parse') ? commit : fixture.dirty ? ' M data/social-queue.json' : '',
-  );
+  t.mock.method(childProcess, 'execFileSync', (_tool: string, args: string[]) => {
+    if (args.includes('rev-parse')) return commit;
+    if (!fixture.dirty || (args.includes('--') && !args.includes(fixture.dirty))) return '';
+    return ' M ' + fixture.dirty;
+  });
   t.mock.method(globalThis, 'fetch', async (input: URL | string, init: RequestInit = {}) => {
     const url = new URL(input);
     const auth = new Headers(init.headers).get('authorization');
@@ -127,6 +177,7 @@ function setup(t: TestContext) {
     if (auth !== (api ? 'Bearer fixture-secret' : null)) fixture.authLeak = true;
     fixture.calls.push(url.href);
     if (url.origin === origin) {
+      if (url.pathname === '/release-proof.txt') return new Response(fixture.proof);
       if (url.pathname === route)
         return new Response(fixture.html, { headers: { 'Content-Type': 'text/html' } });
       if (url.pathname === photo)
@@ -197,14 +248,16 @@ function setup(t: TestContext) {
         return Response.json({
           data: {
             posts: {
-              edges: fixture.remote.slice(from, end).map((node) => ({ node })),
+              edges: fixture.remote.slice(from, end).map((node) => ({
+                node: { ...node, sentAt: query.includes('sentAt') ? node.sentAt : undefined },
+              })),
               pageInfo: { hasNextPage: end < fixture.remote.length, endCursor: String(end) },
             },
           },
         });
       }
     }
-    if (url.href === 'https://www.instagram.com/p/Abc123/')
+    if (links.includes(url.href))
       return new Response(
         fixture.publicPost
           ? '<meta property="og:url" content="' + url.href + '">'
@@ -234,9 +287,11 @@ test('publish requires the switch, exact release, clean inputs, working canonica
     await assert.rejects(runSocial('publish', env), /release|production/i);
   }
   f.write('.private/reports/release-latest.json', f.report);
-  f.dirty = true;
-  await assert.rejects(runSocial('publish', env), /clean|commit/i);
-  f.dirty = false;
+  for (const file of ['data/social-queue.json', 'lib/social-link.ts', 'other-file.ts']) {
+    f.dirty = file;
+    await assert.rejects(runSocial('publish', env), /clean|commit/i, file);
+  }
+  f.dirty = '';
   const html = f.html;
   for (const pattern of [
     'rel="canonical"',
@@ -258,6 +313,37 @@ test('publish requires the switch, exact release, clean inputs, working canonica
   await assert.rejects(runSocial('publish', env), /public/i);
   assert.equal(f.uploads.length + f.creates.length, 0);
   assert.equal(f.authLeak, false);
+});
+
+test('an older production deployment cannot authorize the campaign even with matching HTML', async (t) => {
+  const f = setup(t);
+  f.proof = productionProof(commit, '12345678.korea-experience.pages.dev');
+  await assert.rejects(runSocial('publish', env), /production|release/i);
+  assert.equal(f.uploads.length + f.creates.length, 0);
+});
+
+test('the approved destination is checked independently of the campaign link generator', async (t) => {
+  setup(t);
+  const campaign = campaigns()[0];
+  const [pin, , threads] = campaign.posts;
+  const { url } = pin;
+  for (const invalid of [
+    url.replace(origin, 'https://other.example'),
+    url.replace(slug, 'other-guide'),
+    url.replace('source=pinterest', 'source=threads'),
+    url.replace('medium=social', 'medium=other'),
+    url.replace('campaign=ke90', 'campaign=other'),
+    url.replace('content=first-trip', 'content=other'),
+    url + '&extra=field',
+    url + '&utm_content=other',
+    url + '#anchor',
+  ]) {
+    pin.url = invalid;
+    await assert.rejects(verifyGuide(campaign), /destination|link/i, invalid);
+  }
+  pin.url = url;
+  threads.text += '#anchor';
+  await assert.rejects(verifyGuide(campaign), /destination|link/i);
 });
 
 test('sends the approved image through the upload service and schedules each automatic channel once', async (t) => {
@@ -354,12 +440,20 @@ test('lost mutation response is reconciled from remote evidence with no blind re
   assert.equal(f.creates.length, 3);
 });
 
+function markSent(posts: Remote[]) {
+  for (const [i, post] of posts.entries()) {
+    post.status = 'sent';
+    post.sentAt = post.dueAt;
+    post.externalLink = links[i];
+  }
+}
+
 test('provider delivery is distinct from an actual public URL and notification delivery never qualifies', async (t) => {
   const f = setup(t);
   await runSocial('publish', env);
-  for (const post of f.remote) post.status = 'sent';
+  markSent(f.remote);
+  t.mock.timers.setTime(Date.parse(day + 'T23:10:00Z'));
   f.remote[0].externalLink = 'https://www.pinterest.com.evil.example/pin/123';
-  f.remote[1].externalLink = 'https://www.instagram.com/p/Abc123/';
   f.remote[2].schedulingType = 'notification';
   f.write('data/social-queue.json', [{ ...entry, day: '2001-01-01', expires: '2001-01-02' }]);
   const login = await runSocial('reconcile', env);
@@ -379,6 +473,72 @@ test('provider delivery is distinct from an actual public URL and notification d
     false,
   );
   assert.equal(f.authLeak, false);
+});
+
+test('sent posts must match the approved copy, destination, channel and slot even by ID', async (t) => {
+  const f = setup(t);
+  await runSocial('publish', env);
+  f.publicPost = true;
+  markSent(f.remote);
+  const approved = structuredClone(f.remote);
+  const expectUnverified = async () => {
+    const result = await runSocial('publish', env);
+    assert.deepEqual(
+      result.posts.map((p) => p.status),
+      ['unverified', 'unverified', 'unverified'],
+    );
+    assert.equal(f.creates.length, 3);
+    assert.equal(
+      f.calls.some((url) => links.includes(url)),
+      false,
+    );
+  };
+  await expectUnverified();
+  t.mock.timers.setTime(Date.parse(day + 'T23:10:00Z'));
+  f.remote[0].sentAt = day + 'T03:59:59Z';
+  f.remote[1].sentAt = null;
+  f.remote[2].sentAt = day + 'T23:10:01Z';
+  await expectUnverified();
+  f.remote = structuredClone(approved);
+  f.remote[0].metadata!.url += '&extra=field';
+  f.remote[1].text = 'Edited copy\n' + f.remote[1].text;
+  f.remote[2].dueAt = day + 'T22:00:00Z';
+  await expectUnverified();
+  f.remote = structuredClone(approved);
+  f.remote[0].channelId = 'ig';
+  f.remote[1].schedulingType = 'notification';
+  f.remote[2].text = f.remote[2].text.replace('ke90', 'other');
+  await expectUnverified();
+  f.remote = approved;
+  const verified = await runSocial('reconcile', env);
+  assert.equal(verified.posts.filter((p) => p.status === 'published').length, 3);
+  assert.equal(f.creates.length, 3);
+});
+
+test('multiple remote matches after a lost response remain ambiguous without resubmission', async (t) => {
+  const f = setup(t);
+  f.loseResponse = true;
+  await runSocial('publish', env);
+  f.loseResponse = false;
+  f.remote.push(...f.remote.map((post) => ({ ...post, id: 'duplicate-' + post.id })));
+  const result = await runSocial('publish', env);
+  assert.equal(result.posts.filter((p) => p.status === 'unknown').length, 3);
+  assert.equal(f.creates.length, 3);
+});
+
+test('a later Buffer edit invalidates the old delivery receipt without another submission', async (t) => {
+  const f = setup(t);
+  await runSocial('publish', env);
+  f.publicPost = true;
+  markSent(f.remote);
+  t.mock.timers.setTime(Date.parse(day + 'T23:10:00Z'));
+  const verified = await runSocial('reconcile', env);
+  assert.equal(verified.posts.filter((p) => p.status === 'published').length, 3);
+  f.remote[0].metadata!.url = 'https://other.example';
+  const result = await runSocial('publish', env);
+  assert.equal(result.posts.find((p) => p.channel === 'pinterest')?.status, 'unverified');
+  assert.equal(result.posts.filter((p) => p.status === 'published').length, 2);
+  assert.equal(f.creates.length, 3);
 });
 
 test('a confirmed refusal retries at most three times, after checking remote history on each run', async (t) => {
@@ -457,5 +617,71 @@ test('an unresolved delivery reserves its queue slot even if the provider has no
       schedulingType: 'automatic',
     });
   await runSocial('publish', env);
+  assert.equal(f.creates.length, 1);
+});
+
+test('a different remote post reserves its exact channel and time without blocking other channels', async (t) => {
+  const f = setup(t);
+  f.remote.push({
+    id: 'other',
+    channelId: 'ig',
+    status: 'scheduled',
+    dueAt: day + 'T20:00:00+09:00',
+    text: 'Other campaign',
+    schedulingType: 'automatic',
+  });
+  const result = await runSocial('publish', env);
+  assert.equal(result.posts.find((p) => p.channel === 'instagram')?.status, 'held');
+  assert.deepEqual(
+    f.creates.map((p) => p.channelId),
+    ['pin', 'th'],
+  );
+});
+
+test('a replacement cannot reuse scheduled or uncertain ledger slots even when the remote queue changes', async (t) => {
+  const f = setup(t);
+  await runSocial('publish', env);
+  f.remote.pop();
+  f.remote[1].dueAt = day + 'T12:00:00Z';
+  f.write('data/social-queue.json', [{ ...entry, version: 2 }]);
+  const result = await runSocial('publish', env);
+  assert.deepEqual(
+    result.posts.filter((p) => p.version === 2).map((p) => p.status),
+    ['held', 'held', 'held'],
+  );
+  assert.equal(f.creates.length, 3);
+  assert.equal(f.uploads.length, 1);
+});
+
+test('a refused version cannot claim the replacement post in the same slot', async (t) => {
+  const f = setup(t);
+  f.write('.private/social/accounts.json', { organizationId: 'org', threads: config.threads });
+  f.reject = true;
+  await runSocial('publish', env);
+  f.reject = false;
+  f.write('data/social-queue.json', [{ ...entry, version: 2 }]);
+  await runSocial('publish', env);
+  const result = await runSocial('reconcile', env);
+  assert.deepEqual(
+    result.posts.map((p) => [p.version, p.status]),
+    [
+      [1, 'rejected'],
+      [2, 'scheduled'],
+    ],
+  );
+  assert.equal(f.creates.length, 2);
+});
+
+test('a rescheduled Buffer ID cannot be claimed by a new version at the new time', async (t) => {
+  const f = setup(t);
+  f.write('.private/social/accounts.json', { organizationId: 'org', threads: config.threads });
+  await runSocial('publish', env);
+  f.remote[0].dueAt = '2099-12-30T23:00:00Z';
+  f.write('data/social-queue.json', [{ ...entry, version: 2, day: '2099-12-30' }]);
+  const result = await runSocial('publish', env);
+  assert.deepEqual(
+    result.posts.filter((p) => p.channel === 'threads').map((p) => p.status),
+    ['unverified', 'held'],
+  );
   assert.equal(f.creates.length, 1);
 });

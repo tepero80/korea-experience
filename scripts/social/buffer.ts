@@ -35,12 +35,13 @@ export interface RemotePost {
   status: string;
   schedulingType: string;
   dueAt: string | null;
+  sentAt: string | null;
   text: string;
   externalLink?: string;
   metadata?: { url?: string };
 }
 
-const fields = `id channelId status schedulingType dueAt text externalLink
+const fields = `id channelId status schedulingType dueAt sentAt text externalLink
   metadata { ... on PinterestPostMetadata { url } }`;
 const accountQuery = `query Accounts($organizationId: OrganizationId!) {
   account { organizations { id limits { channels scheduledPosts } } }
@@ -97,6 +98,46 @@ async function send(token: string, url: string, headers: Record<string, string>,
   return response;
 }
 
+async function queryBuffer<T>(token: string, query: string, variables: unknown): Promise<T> {
+  const response = await send(
+    token,
+    'https://api.buffer.com',
+    { 'Content-Type': 'application/json' },
+    JSON.stringify({ query, variables }),
+  );
+  const result = await response.json();
+  if (!result.data || result.errors?.length)
+    throw new SocialError('Buffer GraphQL request failed.');
+  return result.data;
+}
+
+export async function discoverAccounts(token: string) {
+  const { account } = await queryBuffer<{
+    account: { organizations: { id: string; name: string }[] };
+  }>(token, 'query Organizations { account { organizations { id name } } }', {});
+  const organizations = [];
+  for (const org of account.organizations) {
+    const { channels: candidates } = await queryBuffer<{
+      channels: (Connection & { name: string })[];
+    }>(
+      token,
+      `query AvailableChannels($organizationId: OrganizationId!) {
+        channels(input: {organizationId: $organizationId}) {
+          id name service serviceId type isDisconnected isLocked
+          metadata { ... on PinterestMetadata { boards { name serviceId } } }
+        }
+      }`,
+      { organizationId: org.id },
+    );
+    organizations.push({
+      organizationId: org.id,
+      name: org.name,
+      candidates: candidates.filter((item) => channels.some((channel) => item.service === channel)),
+    });
+  }
+  return organizations;
+}
+
 export async function connect(token: string) {
   const configFile = directory + '/accounts.json';
   if (!fs.existsSync(configFile))
@@ -107,18 +148,7 @@ export async function connect(token: string) {
   if (!organizationId || !accountIds.length || new Set(accountIds).size !== accountIds.length)
     throw new SocialError('Invalid Buffer account allowlist.');
 
-  async function graph<T>(query: string, variables: unknown): Promise<T> {
-    const response = await send(
-      token,
-      'https://api.buffer.com',
-      { 'Content-Type': 'application/json' },
-      JSON.stringify({ query, variables }),
-    );
-    const result = await response.json();
-    if (!result.data || result.errors?.length)
-      throw new SocialError('Buffer GraphQL request failed.');
-    return result.data;
-  }
+  const graph = <T>(query: string, variables: unknown) => queryBuffer<T>(token, query, variables);
 
   const data = await graph<{
     account: {

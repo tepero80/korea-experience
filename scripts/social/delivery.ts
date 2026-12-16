@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { connect, Rejected, type RemotePost } from './buffer';
-import { campaigns, directory, renderCard, SocialError, type CampaignPost } from './campaign';
+import { renderCard } from './card';
+import { campaigns, directory, SocialError, type CampaignPost } from './campaign';
 import { publicPost, verifyGuide } from './verification';
 
 type Status =
@@ -10,6 +11,7 @@ interface RecordEntry extends CampaignPost {
   attempts: number;
   status: Status;
   postId?: string;
+  sentAt?: string;
   externalLink?: string;
   verifiedAt?: string;
   reason?: string;
@@ -19,6 +21,10 @@ type Outcome = Pick<CampaignPost, 'contentId' | 'channel' | 'version' | 'dueAt'>
   status: Status | 'missed' | 'held';
   reason?: string;
 };
+
+export function incompleteDelivery({ status }: Outcome) {
+  return !['published', 'scheduled', 'sending'].includes(status);
+}
 
 const state = directory + '/state.json';
 const lock = directory + '/delivery.lock';
@@ -36,6 +42,11 @@ function ledger() {
   const records = new Map(rows.map((row) => [key(row), row]));
   if (records.size !== rows.length) throw new SocialError('Duplicate private delivery records.');
   function save(row: RecordEntry) {
+    if (row.status !== 'published') {
+      delete row.sentAt;
+      delete row.externalLink;
+      delete row.verifiedAt;
+    }
     records.set(key(row), row);
     fs.writeFileSync(state + '.tmp', JSON.stringify([...records.values()], null, 2), {
       mode: 0o600,
@@ -46,39 +57,54 @@ function ledger() {
   return { records, save };
 }
 
+function sameSlot(record: RecordEntry, other: Pick<RemotePost, 'channelId' | 'dueAt'>) {
+  return (
+    record.channelId === other.channelId &&
+    other.dueAt !== null &&
+    Date.parse(record.dueAt) === Date.parse(other.dueAt)
+  );
+}
+
+function hasDestination(record: RecordEntry, remote: RemotePost) {
+  return record.channel === 'pinterest'
+    ? remote.metadata?.url === record.url
+    : remote.text.split('\n\n').includes(record.url);
+}
+
 async function observe(record: RecordEntry, remote: RemotePost) {
   record.postId = remote.id;
   delete record.reason;
-  if (remote.channelId !== record.channelId || remote.schedulingType !== 'automatic') {
-    record.status = 'failed';
-    record.reason = 'Verify the unexpected account or publishing mode in Buffer.';
-  } else if (remote.status === 'sent') {
+  if (
+    !sameSlot(record, remote) ||
+    remote.schedulingType !== 'automatic' ||
+    remote.text !== record.text ||
+    !hasDestination(record, remote)
+  ) {
     record.status = 'unverified';
-    if (await publicPost(record.channel, remote.externalLink)) {
+    record.reason = 'Check the Buffer account, mode, slot, copy and destination against approval.';
+  } else if (remote.status === 'sent') {
+    const sent = Date.parse(remote.sentAt ?? '');
+    if (!remote.sentAt || !(sent >= Date.parse(record.dueAt) && sent <= Date.now())) {
+      record.status = 'unverified';
+      record.reason = 'Check the actual send time against the approved slot.';
+    } else if (
+      record.status === 'published' &&
+      record.sentAt === remote.sentAt &&
+      record.externalLink === remote.externalLink
+    ) {
+      return;
+    } else if (await publicPost(record.channel, remote.externalLink)) {
       record.status = 'published';
+      record.sentAt = remote.sentAt;
       record.externalLink = remote.externalLink;
       record.verifiedAt = new Date().toISOString();
-    }
+    } else record.status = 'unverified';
   } else if (remote.status === 'scheduled' || remote.status === 'sending') {
     record.status = remote.status;
   } else {
     record.status = 'failed';
     record.reason = 'Check the existing Buffer post before taking action.';
   }
-}
-
-function matching(posts: RemotePost[], record: RecordEntry) {
-  return posts.filter(
-    (p) =>
-      p.channelId === record.channelId &&
-      (record.postId
-        ? p.id === record.postId
-        : p.dueAt &&
-          Date.parse(p.dueAt) === Date.parse(record.dueAt) &&
-          (p.text === record.text ||
-            p.text.includes(record.url) ||
-            p.metadata?.url === record.url)),
-  );
 }
 
 async function deliver(command: 'publish' | 'reconcile', token: string) {
@@ -92,16 +118,27 @@ async function deliver(command: 'publish' | 'reconcile', token: string) {
   const deferred = [...records.values()].find((p) => p.retryAt && p.retryAt > Date.now());
   if (deferred) throw new SocialError(deferred.reason ?? 'Buffer request limit reached.');
   const buffer = await connect(token);
-  // Keep following accepted posts even after the manifest or the seasonal campaign expires.
+  function matching(record: RecordEntry) {
+    // Recover a lost response only from a post that another version has not already claimed.
+    return buffer.posts.filter((p) =>
+      record.postId
+        ? p.id === record.postId
+        : sameSlot(record, p) &&
+          (p.text === record.text || hasDestination(record, p)) &&
+          !records.values().some((row) => row.postId === p.id),
+    );
+  }
   for (const record of records.values()) {
-    if (record.status !== 'published') {
-      const matches = matching(buffer.posts, record);
+    // A definitive refusal has no post to reconcile. A replacement may now own that slot.
+    if (record.status !== 'rejected') {
+      const before = JSON.stringify(record);
+      const matches = matching(record);
       if (matches.length === 1) await observe(record, matches[0]);
-      else if (matches.length || record.status !== 'rejected') {
+      else if (matches.length || record.status !== 'published' || !record.sentAt) {
         record.status = 'unknown';
         record.reason = 'Review missing or ambiguous delivery in Buffer.';
       }
-      save(record);
+      if (JSON.stringify(record) !== before) save(record);
     }
     report(record, record.status, record.reason);
   }
@@ -135,17 +172,26 @@ async function deliver(command: 'publish' | 'reconcile', token: string) {
         attempts: previous?.attempts ?? 0,
         status: 'unknown',
       };
-      const existing = matching(buffer.posts, record);
+      const ledgerRows = [...records.values()];
+      if (ledgerRows.some((p) => p.status !== 'rejected' && sameSlot(record, p))) {
+        report(post, 'held', 'Another campaign already reserves this channel and time.');
+        continue;
+      }
+      const existing = matching(record);
       if (existing.length) {
         if (existing.length === 1) await observe(record, existing[0]);
         save(record);
         report(record, record.status, record.reason);
         continue;
       }
+      if (buffer.posts.some((p) => sameSlot(record, p))) {
+        report(post, 'held', 'Buffer already has a post for this channel and time.');
+        continue;
+      }
       const pending = buffer.posts.filter(
         (p) => p.channelId === account.id && ['scheduled', 'sending'].includes(p.status),
       );
-      const uncertain = [...records.values()].filter(
+      const uncertain = ledgerRows.filter(
         (p) => p.channelId === account.id && p.status === 'unknown',
       );
       if (pending.length + uncertain.length >= 10) {
@@ -166,7 +212,6 @@ async function deliver(command: 'publish' | 'reconcile', token: string) {
           report(post, 'missed', 'Slot passed during verification.');
           continue;
         }
-        // Persist uncertainty before the mutation. Even a crash between send and reply cannot unlock a retry.
         save(record);
         submitted = true;
         const result = await buffer.schedule(account, campaign, post, image ? assetId : undefined);

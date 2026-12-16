@@ -22,12 +22,15 @@ test('coverage joins only observed Google examples to current canonical URLs', (
   assert.equal(result.byLocale.ja.discovered, 1);
   assert.equal(result.byLocale.en.crawled, 1);
   assert.equal(result.byLocale.ko.unknown, 1);
-  assert.equal(result.rows.find(row => row.path === '/ja/blog/trip')?.lastCrawl, null);
-  assert.equal(result.rows.find(row => row.path === '/blog/trip')?.lastCrawl, '2026-12-03');
+  assert.equal(result.rows.find((row) => row.path === '/ja/blog/trip')?.lastCrawl, null);
+  assert.equal(result.rows.find((row) => row.path === '/blog/trip')?.lastCrawl, '2026-12-03');
   assert.equal(result.byLocale.en.unknown, 1);
   assert.equal(classifyCoverage(paths).indexedSubmittedUrls, null);
   assert.throws(() => classifyCoverage(paths, { ...evidence, property: 'sc-domain:wrong.org' }));
-  assert.throws(() => classifyCoverage(paths, {
-    ...evidence, groups: { ...evidence.groups, crawled: evidence.groups.indexed },
-  }));
+  assert.throws(() =>
+    classifyCoverage(paths, {
+      ...evidence,
+      groups: { ...evidence.groups, crawled: evidence.groups.indexed },
+    }),
+  );
 });

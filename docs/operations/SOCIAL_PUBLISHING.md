@@ -4,7 +4,7 @@ Use the owner’s new, verified Korea Experience accounts on Buffer Free. Keep t
 
 ## Prepare the queue
 
-Only the entries in [the social queue](../../data/social-queue.json) are candidates. An absent or empty queue selects nothing. The publisher never sweeps the article archive. Keep a single active entry per guide and campaign key.
+Only the entries in [the social queue](../../data/social-queue.json) are candidates. An absent or empty queue selects nothing. The publisher never sweeps the article archive. Keep a single active entry per guide, campaign key and Korean calendar day. Add each approved campaign key and guide slug to [the attribution history](../../data/social-history.json). Keep the mapping when the queue changes so historical reports retain that traffic. An expired edition no longer owns the guide header. To reuse a scheduled time, resolve the existing reservation in both Buffer and the delivery ledger first.
 
 | Field | Editorial decision |
 | --- | --- |
@@ -13,6 +13,7 @@ Only the entries in [the social queue](../../data/social-queue.json) are candida
 | `version` | Positive integer. Increment only for a deliberately approved new edition. The private ledger uses the guide’s stable inventory ID, channel and version. |
 | `day`, `expires` | Calendar dates in Korea, formatted as `YYYY-MM-DD`. The inclusive expiry must cover the following morning. For seasonal material use the last valid date. Give evergreen material a review deadline. |
 | `title` | Optional short card and Pin title. Defaults to the article title. |
+| `tip` | Optional verified action for the person reading the card, up to 95 characters. Inspect the preview before scheduling. |
 | `heroMediaId` | Current registered article hero. Changing the hero requires a new review. |
 | `photoMediaId` | Optional registered photograph in this guide’s gallery or a `GuidePhoto` in its body. Otherwise the card uses the hero. |
 | `pinterest`, `instagram`, `threads` | Three distinct English captions. Check the facts against the current guide and its primary sources. Leave out URLs and photo credits. |
@@ -31,6 +32,10 @@ Run `npm run social -- preview` from the project root with Node 24. This is also
 Each URL points to the guide under `https://koreaexperience.com/blog/`, with the lowercase channel as `utm_source`, `utm_medium=social`, `utm_campaign=ke90` and the public key as `utm_content`. Confirm attribution separately in consented analytics. A share action or scheduled post provides no evidence of visits.
 
 ## Connect the approved accounts
+
+Use `https://koreaexperience.com/instagram` as the Instagram profile link. It lists in-date, reviewed cards and their tracked English guides. The listing is a link directory, not proof of a social publication. Connect Threads with the same brand's Instagram login, and select a public Korea travel board on Pinterest.
+
+After connecting, run `npm run social -- accounts` with the local API key. This read-only lookup saves channel candidates to `.private/social/candidates.json`. It never activates them. Select only the owner-confirmed organization and public accounts for the allowlist below. The API explorer is an alternative for inspecting IDs.
 
 1. Use a dedicated [Buffer Free organization](https://support.buffer.com/en-us/articles/buffer-pricing-and-features-6pJrOPuzIt) with no purchases, trials, upgrades or prepaid credits. The free queue holds [ten scheduled posts per channel](https://support.buffer.com/articles/how-many-posts-can-i-schedule-in-advance-Kmy2IEecqm). Confirm each profile and the Pinterest board belong to the publication.
 2. Keep the personal [Buffer API key](https://developers.buffer.com/guides/authentication.html) in the local environment as `BUFFER_ACCESS_TOKEN`. Use `account:read`, `posts:read`, `posts:write` and `assets:write`. Keep it out of Git, public variables, command arguments, screenshots and shared logs. API keys can reach more than one organization.
@@ -56,16 +61,16 @@ After verifying the exact Cloudflare Pages production commit and public routes, 
   "commit": "<full 40-character Git HEAD>",
   "branch": "main",
   "domain": "https://koreaexperience.com",
-  "deployment": { "provider": "Cloudflare Pages", "environment": "production", "status": "success" },
+  "deployment": { "provider": "Cloudflare Pages", "environment": "production", "status": "success", "host": "<production deployment host>" },
   "checks": [{ "route": "/blog/<slug>", "status": 200, "ok": true, "canonical": true }]
 }
 ```
 
-Keep the published checkout clean. The command rechecks the release, public English HTML, self-canonical URL, title, campaign marker, article body, hero and selected image bytes. It sends the approved JPEG directly to [Buffer’s upload service](https://developers.buffer.com/guides/hosting-media.html), then schedules the asset by ID. An expired entry is ignored. A missed slot is never sent immediately or automatically moved.
+Keep the published checkout clean. The command rechecks the live production build, public English HTML, self-canonical URL, title, campaign marker, article body, hero and selected image bytes. It sends the approved JPEG directly to [Buffer’s upload service](https://developers.buffer.com/guides/hosting-media.html), then schedules the asset by ID. An expired entry is ignored. A missed slot is never sent immediately or automatically moved.
 
 - Run `npm run social -- reconcile` to read Buffer history and update the private ledger. This issues no remote mutations and works after a manifest entry expires or leaves the queue.
 - Run `KE_SOCIAL_PUBLISH=1 npm run social -- publish` only for the authorized operation. Keep the switch out of persistent shell defaults. The command reconciles first and schedules eligible future slots. It can change the remote queue even if another channel later fails.
-- Inspect the returned statuses and the exit code. A nonzero exit can reflect a held channel or unavailable evidence. Verify successful delivery separately after the due time.
+- Inspect the returned statuses and the exit code. A nonzero exit can reflect a held channel or unavailable evidence. Verify successful delivery separately after the due time. A matching ID reserves the post. Edited copy, a different URL, a changed schedule or an absent or premature Buffer `sentAt` field requires review and cannot earn delivery credit.
 
 ## Recovery
 

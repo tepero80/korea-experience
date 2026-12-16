@@ -1,3 +1,5 @@
+import { isSocialSource, socialCampaign, socialMedium } from './social-link';
+
 export const ANALYTICS_ORIGIN = 'https://koreaexperience.com';
 export const ANALYTICS_ID = 'G-8D8HNVWDR9';
 export const ANALYTICS_READY_EVENT = 'ke-analytics-ready';
@@ -19,21 +21,27 @@ export function socialLanding(search: string, id: string | undefined) {
   if (!id || !/^[a-z0-9-]{1,64}$/.test(id)) return;
   const query = new URLSearchParams(search);
   const source = query.get('utm_source');
-  if (!source || !['pinterest', 'instagram', 'threads'].includes(source)) return;
-  const expected = { utm_source: source, utm_medium: 'social', utm_campaign: 'ke90', utm_content: id };
+  if (!isSocialSource(source)) return;
+  const expected = {
+    utm_source: source,
+    utm_medium: socialMedium,
+    utm_campaign: socialCampaign,
+    utm_content: id,
+  };
   for (const [key, value] of Object.entries(expected)) {
     const values = query.getAll(key);
     if (values.length !== 1 || values[0] !== value) return;
   }
   return {
     campaign_source: source,
-    campaign_medium: 'social',
-    campaign_name: 'ke90',
+    campaign_medium: socialMedium,
+    campaign_name: socialCampaign,
     campaign_content: id,
   };
 }
 
 const tools = new Set([
+  'trip-finder',
   'airport-transfer',
   'transit-pass',
   'trip-budget',

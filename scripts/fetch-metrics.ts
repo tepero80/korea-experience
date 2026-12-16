@@ -11,7 +11,7 @@ import { summarizeDiscovery } from './reporting/discovery';
 import {
   gscReport,
   gaReport,
-  adsenseReportUrl,
+  adsenseReport,
   readOfficial,
   type ReportResult,
 } from './reporting/client';
@@ -49,10 +49,19 @@ async function main() {
       gscReport('GSC site totals', dates, [], tokens.gsc),
       gscReport('GSC pages', dates, ['page'], tokens.gsc),
       gscReport('GSC queries by country/device', dates, ['query', 'country', 'device'], tokens.gsc),
+      gaReport('GA4 audience and views', dates, [], ['activeUsers', 'screenPageViews'], tokens.ga),
+      gaReport('GA4 guide views', dates, ['pagePath'], ['screenPageViews'], tokens.ga),
       gaReport(
         'GA4 acquisition channels',
         dates,
         ['sessionDefaultChannelGroup'],
+        ['sessions', 'engagedSessions'],
+        tokens.ga,
+      ),
+      gaReport(
+        'GA4 social campaign landings',
+        dates,
+        ['sessionManualCampaignName', 'sessionManualSource', 'sessionManualAdContent'],
         ['sessions', 'engagedSessions'],
         tokens.ga,
       ),
@@ -76,12 +85,11 @@ async function main() {
         ['eventCount', 'totalUsers'],
         tokens.ga,
       ),
-      readOfficial('AdSense site revenue', adsenseReportUrl(dates), tokens.ads),
+      adsenseReport('AdSense site revenue', dates, 'platform', tokens.ads),
+      adsenseReport('AdSense country revenue', dates, 'country', tokens.ads),
     ]);
     for (const result of results) {
-      if (result.name === 'AdSense site revenue' && result.status === 'observed') {
-        result.truncated =
-          Number(result.data?.totalMatchedRows || 0) > (result.data?.rows?.length || 0);
+      if (result.name.startsWith('AdSense ') && result.status === 'observed') {
         result.coverage =
           'Apex domain only; USD; explicitly GOOGLE_TIME_ZONE (America/Los_Angeles). Account-home browser cards may use a different timezone/scope.';
       }
@@ -188,12 +196,25 @@ async function main() {
       window,
       result: report,
     })),
-    ...([['growth', growth], ['growth-expansion', growthExpansion]] as const).flatMap(
-      ([key, comparison]) => 'periods' in comparison
+    ...(
+      [
+        ['growth', growth],
+        ['growth-expansion', growthExpansion],
+      ] as const
+    ).flatMap(([key, comparison]) =>
+      'periods' in comparison
         ? comparison.periods.flatMap(({ dates, gsc, ga4, landing }) =>
-            [gsc, ga4, landing].flatMap(({ report }) => report
-              ? [{ key: `${key}/${dates.startDate}/${report.name}`, window: dates, result: report }]
-              : []),
+            [gsc, ga4, landing].flatMap(({ report }) =>
+              report
+                ? [
+                    {
+                      key: `${key}/${dates.startDate}/${report.name}`,
+                      window: dates,
+                      result: report,
+                    },
+                  ]
+                : [],
+            ),
           )
         : [],
     ),

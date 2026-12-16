@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileWarning, fileBlock } from './export-limits.mjs';
 const root = path.resolve('out');
 if (!fs.existsSync(root)) throw Error('No clean export found.');
 const files = [];
@@ -35,6 +36,6 @@ fs.writeFileSync('.private/reports/export-budget.json', JSON.stringify(report, n
 console.log(JSON.stringify(report, null, 2));
 if (largest.some((f) => f.bytes > 25 * 1024 * 1024))
   throw Error('A deployment file exceeds 25MiB.');
-if (count >= 20000 || (count >= 16000 && count > baseline.files))
+if (count >= 20000 || (count >= fileBlock && count > baseline.files))
   throw Error('Hosting file budget exceeded. Reduce exported files before ordinary deployment.');
-if (count >= 14000) console.warn('Export warning: at least 14,000 files. Review six-month growth.');
+if (count >= fileWarning) console.warn('Export warning: at least 14,000 files. Review six-month growth.');

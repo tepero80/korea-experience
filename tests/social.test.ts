@@ -102,6 +102,34 @@ test('no card is rendered when rights, hero identity or approval is missing', (t
   }
 });
 
+test('an empty queue selects nothing and an omitted title uses the guide title', (t) => {
+  const { write, run } = fixture(t);
+  write('data/social-queue.json', []);
+  assert.deepEqual(JSON.parse(run().stdout).posts, []);
+  write('data/social-queue.json', [{ ...entry, title: undefined }]);
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(
+    JSON.parse(result.stdout).posts[0].title,
+    'Your First Korea Trip: A Practical Plan Before You Book',
+  );
+});
+
+test('two reviewed guides cannot share a Korean posting day even before card rendering', (t) => {
+  const { cwd, write, run, card } = fixture(t);
+  const slug = 'korea-winter-packing-checklist';
+  const source = 'content/posts/' + slug + '.md';
+  fs.copyFileSync(source, path.join(cwd, source));
+  write('data/social-queue.json', [
+    entry,
+    { ...entry, slug, contentId: 'packing', heroMediaId: 'seoul-forest-snow-walk' },
+  ]);
+  const result = run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /one campaign per.*day/i);
+  assert.equal(fs.existsSync(card), false);
+});
+
 test('a reviewed in-article photo can replace the hero, with its own attribution only', (t) => {
   const { write, run, card } = fixture(t);
   write('data/social-queue.json', [{ ...entry, photoMediaId: 'bukchon' }]);

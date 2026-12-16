@@ -21,6 +21,8 @@ Read `docs/roadmap/COMMERCIAL_REBUILD.md` and the current content registries bef
 
 ## Maintenance
 
+During the owner-approved 2026-12-17 through 2027-03-16 growth period (Korea time), use [the daily growth procedure](../../../docs/roadmap/GROWTH_90_DAYS.md). At the start of the existing daily task, inspect the private release ledger and run `npm run growth:daily`. Select at most one new English guide for the Korean day, including any manual releases. Check the editorial calendar, search demand and publication evidence. On Monday review up to five substantive updates for the week including any already released. For each verified release use the preflight, deployment and post-release sequence. No live social writes without confirmed brand channels, approved copy and photo rights and a locally authorized publisher. No unsolicited messages to prospective sponsors.
+
 Daily10:00KST: deployment, canonical URLs, sitemap, moderation, quotas and AdSense policy/delivery anomalies. Monday10:30: search/AI/behavior/revenue, improve or retire up to5 existing guides. First monthly week: aged-unindexed review, ads experiments, regions/languages and storage forecast. No unsolicited new articles. Report meaningful changes/failures/user actions; otherwise remain quiet.
 
 Do not infer zero traffic from inaccessible reports. Use official read APIs when configured and authenticated browser reports as supplementary evidence. Missing/expired access means unverified. Never click live ads or manufacture traffic. Automation needs the local host/app running; do not label a missed run successful.

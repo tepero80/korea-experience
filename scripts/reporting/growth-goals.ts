@@ -1,21 +1,14 @@
-import { adsenseReportUrl, gaReport, readOfficial, type ReportResult } from './client';
+import { adsenseReport, gaReport, type ReportResult } from './client';
+
+import { analyticsZone, localDate } from '../../lib/reporting-date';
+export { analyticsZone, localDate };
 
 const dayMs = 86_400_000;
 const week = 7;
 const period = 28;
 export const dailyAudienceTarget = 10_000;
 const revenueGoalUsd = 100;
-export const analyticsZone = 'Asia/Seoul';
 export const adsZone = 'America/Los_Angeles';
-
-export function localDate(now: Date, timeZone: string) {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now);
-}
 
 export function shiftDate(date: string, offset: number) {
   return new Date(Date.parse(date + 'T00:00:00Z') + offset * dayMs).toISOString().slice(0, 10);
@@ -109,15 +102,25 @@ function change(before: number | null, after: number | null) {
   return before === null || after === null ? null : after - before;
 }
 
-export function visitorsForDays(dates: string[], report: ReportResult) {
-  const metadata = report.data?.metadata;
-  const qualified =
-    report.status === 'observed' &&
-    !report.truncated &&
+export function eligibleAudienceMetadata(metadata?: {
+  timeZone?: string;
+  subjectToThresholding?: boolean;
+  dataLossFromOtherRow?: boolean;
+  samplingMetadatas?: unknown[];
+}) {
+  return (
     metadata?.timeZone === analyticsZone &&
     !metadata.subjectToThresholding &&
     !metadata.dataLossFromOtherRow &&
-    !metadata.samplingMetadatas?.length;
+    !metadata.samplingMetadatas?.length
+  );
+}
+
+export function visitorsForDays(dates: string[], report: ReportResult) {
+  const qualified =
+    report.status === 'observed' &&
+    !report.truncated &&
+    eligibleAudienceMetadata(report.data?.metadata);
   const records: DailyValue[] = (report.data?.rows ?? []).map(
     (row: { dimensionValues?: { value?: string }[]; metricValues?: { value?: string }[] }) => ({
       date: (row.dimensionValues?.[0]?.value ?? '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'),
@@ -159,17 +162,8 @@ export async function observeGrowthGoals(
   const adsWindow = { startDate: adsDays[0], endDate: adsDays.at(-1)! };
   const [ga, ads] = await Promise.all([
     gaReport('GA4 daily active users', gaWindow, ['date'], ['activeUsers'], tokens.ga, transport),
-    readOfficial(
-      'AdSense daily domain revenue',
-      adsenseReportUrl(adsWindow, 'day'),
-      tokens.ads,
-      undefined,
-      transport,
-    ),
+    adsenseReport('AdSense daily domain revenue', adsWindow, 'day', tokens.ads, transport),
   ]);
-  if (ads.status === 'observed') {
-    ads.truncated = Number(ads.data?.totalMatchedRows ?? 0) > (ads.data?.rows?.length ?? 0);
-  }
   return {
     visitors: {
       ...visitorsForDays(gaDays, ga),

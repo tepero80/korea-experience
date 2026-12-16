@@ -1,7 +1,8 @@
 import childProcess from 'node:child_process';
 import fs from 'node:fs';
 import { parse, type DefaultTreeAdapterTypes as Tree } from 'parse5';
-import { manifest, origin, SocialError, type Campaign, type Channel } from './campaign';
+import { assertProductionProof } from '../growth/deployment';
+import { origin, SocialError, type Campaign, type Channel } from './campaign';
 
 function* elements(node: Tree.Node): Generator<Tree.Element> {
   if ('tagName' in node) yield node;
@@ -62,29 +63,23 @@ export async function verifyGuide({ guide, photo, posts }: Campaign) {
     throw new SocialError(
       'Check the production release commit and canonical route for ' + guide.slug + '.',
     );
-  if (
-    git(
-      'status',
-      '--porcelain',
-      '--untracked-files=all',
-      '--',
-      manifest,
-      'data/media.json',
-      'data/editorial.json',
-      'content/posts/' + guide.slug + '.md',
-      'content/deep-dive/' + guide.slug + '.md',
-      'public' + guide.image,
-      'public' + photo.src,
-      'scripts/social',
-      'lib/posts.ts',
-      'lib/media.ts',
-      'lib/editorial.ts',
-      'data/retirements.json',
-    )
-  )
-    throw new SocialError('Publish only from clean, committed social and guide inputs.');
-
+  if (git('status', '--porcelain', '--untracked-files=all'))
+    throw new SocialError('Publish only from a clean, committed checkout.');
   const url = origin + route;
+  for (const post of posts) {
+    // Check the final destination independently of the link generator, including duplicate fields.
+    const expected = `${url}?utm_source=${post.channel}&utm_medium=social&utm_campaign=ke90&utm_content=${posts[0].contentId}`;
+    if (
+      post.url !== expected ||
+      (post.channel !== 'pinterest' && !post.text.split('\n\n').includes(expected))
+    )
+      throw new SocialError('Check the approved social destination and tracking link.');
+  }
+  try {
+    await assertProductionProof(release.commit, release.deployment.host);
+  } catch {
+    throw new SocialError('Confirm the production domain serves the reported release.');
+  }
   try {
     const nodes = await page(url);
     const canonical = nodes.filter((n) => n.tagName === 'link' && attr(n, 'rel') === 'canonical');
@@ -110,11 +105,11 @@ export async function verifyGuide({ guide, photo, posts }: Campaign) {
         (n) => n.tagName === 'header' && attr(n, 'data-campaign-id') === posts[0].contentId,
       ) ||
       !body ||
-      ![...elements(body)].some((n) =>
+      !elements(body).some((n) =>
         n.childNodes.some((child) => 'value' in child && child.value.trim()),
       ) ||
       !hero ||
-      ![...elements(hero)].some((n) => n.tagName === 'img' && attr(n, 'src') === guide.image) ||
+      !elements(hero).some((n) => n.tagName === 'img' && attr(n, 'src') === guide.image) ||
       !nodes.some((n) => n.tagName === 'img' && attr(n, 'src') === photo.src)
     )
       throw new SocialError('The public guide or photo does not match.');

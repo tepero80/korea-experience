@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import { CATEGORY_HUBS, SITE_CONFIG } from '../lib/constants';
 import { getAllPosts } from '../lib/posts';
 import { getDestinations } from '../lib/destinations';
-import { mediaFor } from '../lib/media';
+import { guideHeroPhotograph, mediaFor } from '../lib/media';
+import { guidePreviewImage } from '../lib/seo';
 import { TOOL_PREVIEWS, toolPreviewImage } from '../lib/tool-preview';
 import { parse, type DefaultTreeAdapterTypes as Tree } from 'parse5';
 import { imageSize } from 'image-size';
@@ -21,9 +22,11 @@ for (const [, location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 
 function exportedMetadata(html: string) {
   const tags = new Map<string, string>();
-  const visit = (node: Tree.Node) => {
+  const visit = (node: Tree.Node, inCover = false) => {
     if ('tagName' in node) {
       const attrs = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
+      if (node.tagName === 'figure') inCover = attrs.class?.split(/\s+/).includes('article-cover');
+      if (inCover && node.tagName === 'img') tags.set('cover-src', attrs.src);
       if (node.tagName === 'meta') tags.set(attrs.property || attrs.name, attrs.content);
       if (node.tagName === 'link' && attrs.rel === 'canonical') tags.set('canonical', attrs.href);
       if (node.tagName === 'link' && attrs.rel === 'icon')
@@ -35,7 +38,7 @@ function exportedMetadata(html: string) {
         );
       }
     }
-    if ('childNodes' in node) for (const child of node.childNodes) visit(child);
+    if ('childNodes' in node) for (const child of node.childNodes) visit(child, inCover);
   };
   visit(parse(html));
   return tags;
@@ -91,6 +94,12 @@ for (const file of [
 if (!fs.readFileSync('out/_headers', 'utf8').includes('/feed\n  Content-Type: application/rss+xml')) {
   errors.push('RSS Content-Type missing from Pages headers');
 }
+const previewRows = [];
+const widths = new Map<string, number>();
+function widthOf(src: string) {
+  if (!widths.has(src)) widths.set(src, imageSize(fs.readFileSync('out' + src)).width);
+  return widths.get(src)!;
+}
 for (const p of posts) {
   const file = `out/blog/${p.slug}.html`;
   if (!fs.existsSync(file)) {
@@ -103,6 +112,22 @@ for (const p of posts) {
   const canonical = SITE_CONFIG.url + '/blog/' + p.slug;
   const tags = exportedMetadata(html);
   if (tags.get('canonical') !== canonical) errors.push('Canonical mismatch ' + p.slug);
+  const cover = tags.get('cover-src');
+  const preview = guidePreviewImage(p);
+  if (cover !== p.image) errors.push('Rendered cover mismatch ' + p.slug);
+  if (['og:image', 'twitter:image'].some(key => tags.get(key) !== SITE_CONFIG.url + preview))
+    errors.push('Rendered guide preview mismatch ' + p.slug);
+  const previewWidth = widthOf(preview);
+  if (p.reviewed && previewWidth < 1200) errors.push('Undersized guide preview ' + p.slug);
+  const coverWidth = cover ? widthOf(cover) : null;
+  previewRows.push({
+    slug: p.slug,
+    largePreviewAllowed: tags.get('googlebot')?.split(/,\s*/).includes('max-image-preview:large') ?? false,
+    previewWidth,
+    siteCard: preview === '/images/cards/korea-experience.jpg',
+    coverWidth,
+    registeredPhotograph: Boolean(cover && guideHeroPhotograph(p.editorial?.heroMediaId, cover)),
+  });
   const robots = new Set(tags.get('robots')?.split(',').map((value) => value.trim()));
   if (p.indexable && !tags.get('googlebot')?.split(/,\s*/).includes('max-image-preview:large'))
     errors.push('Large Google image preview missing ' + p.slug);
@@ -129,6 +154,20 @@ for (const p of posts) {
   if (!fs.existsSync(`out/images/cards/${p.slug}.jpg`))
     errors.push('Missing preview image ' + p.slug);
 }
+const previewSummary = {
+  guides: previewRows.length,
+  largePreviewAllowed: previewRows.filter(r => r.largePreviewAllowed).length,
+  previewAtLeast1200: previewRows.filter(r => r.previewWidth >= 1200).length,
+  genericSiteCards: previewRows.filter(r => r.siteCard).length,
+  coverAtLeast1200: previewRows.filter(r => (r.coverWidth ?? 0) >= 1200).length,
+  photographsAtLeast1200: previewRows.filter(r => r.registeredPhotograph && (r.coverWidth ?? 0) >= 1200).length,
+  withoutCover: previewRows.filter(r => r.coverWidth === null).length,
+};
+fs.mkdirSync('.private/reports', { recursive: true });
+fs.writeFileSync('.private/reports/guide-image-preview.json', JSON.stringify({
+  at: new Date().toISOString(), summary: previewSummary, rows: previewRows,
+}, null, 2) + '\n', { mode: 0o600 });
+console.log('Rendered English image previews', previewSummary);
 const directory = fs.readFileSync('out/destinations.html', 'utf8');
 const directoryTags = exportedMetadata(directory);
 const directoryUrl = SITE_CONFIG.url + '/destinations';

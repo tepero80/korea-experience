@@ -35,7 +35,8 @@ export default function Privacy() {
         including the page address and referring site, without reading or writing analytics cookies.
         Google can use these signals to estimate traffic. Choosing Essential only stops further
         Google Analytics measurement. Choosing Allow analytics enables analytics cookies and lets
-        us measure actions such as completing a tool or opening a sharing option. We exclude names,
+        us measure actions such as completing a tool or opening a sharing option. Links from our
+        social accounts can identify the channel and the public guide campaign. We exclude names,
         emails, private notes and search text from our analytics events.
       </p>
       <p>

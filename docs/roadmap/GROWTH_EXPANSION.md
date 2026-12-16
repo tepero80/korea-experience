@@ -1,5 +1,7 @@
 # Korea Experience growth expansion
 
+For the campaign starting December 17, 2026, use [the 90-day operating targets and release process](GROWTH_90_DAYS.md). The November benchmarks below are historical.
+
 Owner scope confirmed on 2026-11-23. This expands the existing visitor recovery goal and uses the publication, photo-rights and production checks in [Traveler Experience Upgrade](TRAVELER_EXPERIENCE_UPGRADE.md).
 
 ## Delivery and business targets

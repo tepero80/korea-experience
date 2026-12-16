@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs/promises';
 import { existsSync, statSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { activeCampaigns, socialQueue } from '../../lib/social-queue';
+import { getPostBySlug } from '../../lib/posts';
 
 const origin = 'https://koreaexperience.com';
 test.afterEach(async ({ page }) => {
@@ -91,20 +93,45 @@ async function events(page: Page, name: string) {
     name,
   );
 }
+const campaign = activeCampaigns(socialQueue).find((entry) => entry.approved && entry.rightsApproved);
+test('the Instagram bio page opens the selected guide with its reviewed campaign code', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  if (campaign) await page.clock.setFixedTime(new Date(campaign.day + 'T12:00:00+09:00'));
+  const response = await page.goto(origin + '/instagram');
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  if (!campaign) {
+    await expect(page.locator('main a[href*="utm_source=instagram"]')).toHaveCount(0);
+    await expect(page.locator('main a[href="/tools/trip-finder"]')).toBeVisible();
+    return;
+  }
+  const link = page.getByRole('link', { name: campaign.title ?? getPostBySlug(campaign.slug)!.title, exact: true });
+  await expect(link).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await link.click();
+  await expect(page).toHaveURL(new RegExp('/blog/' + campaign.slug + '\\?utm_source=instagram'));
+  await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);
+  expect((await events(page, 'page_view'))[0][2]).toMatchObject({
+    campaign_source: 'instagram', campaign_content: campaign.contentId,
+  });
+});
+
 test('social landing attributes only a verified campaign and keeps the page URL clean', async ({ page }) => {
   await isolatedProductionOrigin(page);
-  const landing = origin + '/blog/seoul-in-winter-complete-guide-ice-skating-and-more-2026';
-  const query = '?utm_campaign=ke90&utm_medium=social&utm_source=pinterest&utm_content=winter-seoul';
+  const landing = origin + '/blog/' + (campaign?.slug ?? 'first-trip-to-korea-planning-guide');
+  const query = '?utm_campaign=ke90&utm_medium=social&utm_source=pinterest&utm_content=' + (campaign?.contentId ?? 'unapproved');
   await page.goto(landing + query + '&email=PRIVATE#SECRET');
   await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);
   const [event] = await events(page, 'page_view');
-  expect(event[2]).toMatchObject({
-    page_location: landing,
-    campaign_source: 'pinterest',
-    campaign_medium: 'social',
-    campaign_name: 'ke90',
-    campaign_content: 'winter-seoul',
-  });
+  expect(event[2]).toMatchObject({page_location: landing});
+  if (campaign) {
+    expect(event[2]).toMatchObject({
+      campaign_source: 'pinterest',
+      campaign_medium: 'social',
+      campaign_name: 'ke90',
+      campaign_content: campaign.contentId,
+    });
+  } else expect(JSON.stringify(event)).not.toMatch(/campaign_/);
   expect(JSON.stringify(event)).not.toMatch(/PRIVATE|SECRET|utm_/);
   await page.goto(landing + query + '&utm_content=PRIVATE');
   await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);

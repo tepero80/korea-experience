@@ -25,6 +25,11 @@ function markdown(report: Dashboard) {
     rows
       ?.map((r) => `${r.channel} ${number(r.sessions)} / ${number(r.engagedSessions)}`)
       .join(' · ') || 'unverified';
+  const segments = (rows: Dashboard['acquisition']['current']['byPlatform']) =>
+    rows
+      ?.slice(0, 10)
+      .map((r) => r.key + ' ' + number(r.pageViews) + ' / $' + number(r.rpmUsd))
+      .join(' · ') || 'unverified';
   const lines = [
     '# Korea Experience · private growth report',
     '',
@@ -49,19 +54,52 @@ function markdown(report: Dashboard) {
     delivery &&
       `- Ad delivery · ${delivery.source} · ${number(delivery.requests)} requests, ${number(delivery.matched)} matched, ${number(delivery.impressions)} impressions, coverage ${percent(delivery.coveragePercent)}, Active View ${percent(delivery.activeViewPercent)}`,
     '',
+    audience.weeklyMultiplierNeeded !== null &&
+      '- Required weekly growth in the seven-day mean through the final week · ' +
+        number(audience.weeklyMultiplierNeeded) +
+        '× at a constant rate. This is a target calculation.',
+    '',
     report.warnings.length ? '## Evidence gaps and delivery checks' : null,
     '',
     ...report.warnings.map((warning) => '- ' + warning),
     '',
     '## Search and acquisition',
     '',
-    'GSC final Web totals use Pacific dates. GA4 session groups show sessions / engaged sessions in Korea. Privacy and consent affect coverage.',
+    'GSC final Web totals and AdSense use Pacific dates. GA4 counts active users across each 28-day window in Korea. Session groups show sessions / engaged sessions. Ad segments show page views / estimated USD page RPM, ordered by views. Privacy and consent affect coverage.',
     '',
     ...Object.entries(report.acquisition).flatMap(([key, period]) =>
       period.window
         ? [
             `- ${key} · ${dates(period.window)} · GSC ${search(period.search)}`,
-            `- ${key} · GA4 ${channels(period.channels)}`,
+            '- ' +
+              key +
+              ' · GA4 active users ' +
+              number(period.audience?.activeUsers) +
+              ' · page views ' +
+              number(period.audience?.pageViews),
+            '- ' + key + ' · GA4 ' + channels(period.channels),
+            '- ' +
+              key +
+              ' · Most viewed English guides · ' +
+              (period.popular
+                ?.map(
+                  (row) =>
+                    '[' +
+                    row.slug +
+                    '](https://koreaexperience.com/blog/' +
+                    row.slug +
+                    ') ' +
+                    number(row.views),
+                )
+                .join(' · ') || 'unverified'),
+            '- ' + key + ' · AdSense by platform · ' + segments(period.byPlatform),
+            '- ' + key + ' · AdSense by country · ' + segments(period.byCountry),
+            ...(period.socialRows?.length
+              ? period.socialRows.map(
+                  (r: { source: string; content: string; sessions: number; engaged: number }) =>
+                    `- ${key} · ${r.source} / ${r.content} · ${number(r.sessions)} sessions / ${number(r.engaged)} engaged`,
+                )
+              : [`- ${key} · Campaign attribution unverified`]),
           ]
         : [],
     ),
@@ -84,6 +122,18 @@ function markdown(report: Dashboard) {
     operations
       ? `As of ${operations.at} · ${number(operations.newGuides)} new guides, ${number(operations.improvedGuides)} improved, ${number(operations.socialPosts)} social posts. Submitted URLs ${number(operations.submittedUrls)}. Indexed among submissions ${number(operations.indexedSubmittedUrls)} as of ${operations.indexingAsOf ?? 'unverified'}.`
       : 'Operations ledger unverified.',
+    operations &&
+      operations.updatedThisWeek !== null &&
+      'Since Monday, including any prelaunch work · ' +
+        number(operations.updatedThisWeek) +
+        ' updates · ' +
+        number(operations.updatesRemainingThisWeek) +
+        ' still available this week.',
+    operations && operations.submittedUrls && operations.indexedSubmittedUrls !== null
+      ? 'Submitted URLs indexed · ' +
+        percent((operations.indexedSubmittedUrls * 100) / operations.submittedUrls) +
+        ' against a target of 80%.'
+      : null,
     '',
     '## Audience checks',
     '',

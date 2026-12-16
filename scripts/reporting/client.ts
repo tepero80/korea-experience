@@ -158,10 +158,9 @@ export const deliveryMetrics = [
   'ACTIVE_VIEW_VIEWABILITY',
 ];
 
-export function adsenseReportUrl(
-  dates: WindowDates,
-  breakdown: 'platform' | 'day' | 'delivery' = 'platform',
-) {
+type AdBreakdown = 'platform' | 'country' | 'day' | 'delivery';
+
+export function adsenseReportUrl(dates: WindowDates, breakdown: AdBreakdown = 'platform') {
   const start = new Date(dates.startDate + 'T00:00:00Z'),
     end = new Date(dates.endDate + 'T00:00:00Z');
   const params = new URLSearchParams({
@@ -179,6 +178,7 @@ export function adsenseReportUrl(
   if (breakdown !== 'delivery') params.append('dimensions', 'DATE');
   params.append('dimensions', 'DOMAIN_NAME');
   if (breakdown === 'platform') params.append('dimensions', 'PLATFORM_TYPE_CODE');
+  if (breakdown === 'country') params.append('dimensions', 'COUNTRY_CODE');
   const metrics =
     breakdown === 'delivery'
       ? deliveryMetrics
@@ -186,4 +186,24 @@ export function adsenseReportUrl(
   for (const name of metrics) params.append('metrics', name);
   params.append('filters', 'DOMAIN_NAME==koreaexperience.com');
   return `https://adsense.googleapis.com/v2/${REPORTING_TARGETS.adsense}/reports:generate?${params}`;
+}
+
+export async function adsenseReport(
+  name: string,
+  dates: WindowDates,
+  breakdown: AdBreakdown,
+  token: string | undefined | null,
+  transport: typeof fetch = fetch,
+) {
+  const report = await readOfficial(
+    name,
+    adsenseReportUrl(dates, breakdown),
+    token,
+    undefined,
+    transport,
+  );
+  if (report.status === 'observed')
+    report.truncated =
+      Number(report.data?.totalMatchedRows ?? 0) > (report.data?.rows?.length ?? 0);
+  return report;
 }

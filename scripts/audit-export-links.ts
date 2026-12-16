@@ -83,7 +83,7 @@ const redirects = new Map(
     }),
 );
 const errors: { page: string; type: string; target: string }[] = [];
-const incoming = new Map<string, Set<string>>();
+const incoming = new Map<string, number>();
 const external = new Set<string>(),
   dynamic = new Set<string>();
 const resolve = (pathname: string) => {
@@ -92,6 +92,7 @@ const resolve = (pathname: string) => {
   return target;
 };
 for (const p of pages.values()) {
+  const linkedPages = new Set<string>();
   if (/^\/blog\/[^/]+$/.test(p.url) && p.titleHeadings !== 1)
     errors.push({
       page: p.url,
@@ -128,9 +129,9 @@ for (const p of pages.values()) {
       }
       const resolved = resolve(pathname),
         article = pages.get(resolved);
-      if (kind === 'link' && article && resolved !== p.url) {
-        if (!incoming.has(resolved)) incoming.set(resolved, new Set());
-        incoming.get(resolved)!.add(p.url);
+      if (kind === 'link' && article && resolved !== p.url && !linkedPages.has(resolved)) {
+        linkedPages.add(resolved);
+        incoming.set(resolved, (incoming.get(resolved) ?? 0) + 1);
       }
       const asset = path.resolve(root, '.' + resolved);
       if (
@@ -162,7 +163,7 @@ const report = {
   at: new Date().toISOString(),
   baseline,
   pages: pages.size,
-  incomingPages: Object.fromEntries([...pages.keys()].map(url => [url, incoming.get(url)?.size ?? 0])),
+  incomingPages: Object.fromEntries([...pages.keys()].map(url => [url, incoming.get(url) ?? 0])),
   renderedLinks: [...pages.values()].reduce((n, p) => n + p.links.length, 0),
   externalLinks: [...external],
   dynamicRoutesNeedingWorkerChecks: [...dynamic],

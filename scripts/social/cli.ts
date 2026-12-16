@@ -1,20 +1,32 @@
-import { runSocial } from './delivery';
-import { campaigns, renderCard, SocialError } from './campaign';
+import fs from 'node:fs';
+import { previewCampaigns } from './card';
+import { incompleteDelivery, runSocial } from './delivery';
+import { discoverAccounts } from './buffer';
+import { directory, SocialError } from './campaign';
 
 async function main() {
   const [command = 'preview', ...extra] = process.argv.slice(2);
-  if (extra.length || !['preview', 'publish', 'reconcile'].includes(command))
-    throw new SocialError('Use preview, publish or reconcile.');
+  if (extra.length || !['preview', 'accounts', 'publish', 'reconcile'].includes(command))
+    throw new SocialError('Use preview, accounts, publish or reconcile.');
+  if (command === 'accounts') {
+    if (!process.env.BUFFER_ACCESS_TOKEN) throw new SocialError('Missing BUFFER_ACCESS_TOKEN.');
+    const companies = await discoverAccounts(process.env.BUFFER_ACCESS_TOKEN);
+    fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+    const file = directory + '/candidates.json';
+    fs.writeFileSync(file, JSON.stringify(companies, null, 2), { mode: 0o600 });
+    console.log(
+      'Review official channel IDs and boards in ' + file + ' before updating accounts.json.',
+    );
+    return;
+  }
   if (command === 'publish' || command === 'reconcile') {
     const { KE_SOCIAL_PUBLISH, BUFFER_ACCESS_TOKEN } = process.env;
     const result = await runSocial(command, { KE_SOCIAL_PUBLISH, BUFFER_ACCESS_TOKEN });
     console.log(JSON.stringify(result, null, 2));
-    if (result.posts.some((p) => !['scheduled', 'sending', 'published'].includes(p.status)))
-      process.exitCode = 1;
+    if (result.posts.some(incompleteDelivery)) process.exitCode = 1;
     return;
   }
-  const queue = campaigns();
-  for (const campaign of queue) await renderCard(campaign);
+  const queue = await previewCampaigns();
   console.log(
     JSON.stringify(
       {

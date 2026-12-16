@@ -2,6 +2,10 @@
 
 Accepted 2026-10-30 (Asia/Seoul). This is the implementation record, not a claim that pending features are live.
 
+## Growth campaign
+
+The [December 2026 to March 2027 plan](GROWTH_90_DAYS.md) governs the owner-approved daily guide, weekly improvements, distribution checks, advertising tests and separate direct contracts. The campaign includes a private dated report, release ledger and delivery checks. Verify today's Google access, scheduler, brand channels and production deployment on the current machine. The October account and automation checks below describe their original environment.
+
 ## Traveler upgrade checkpoint
 
 The traveler-focused upgrade is published at 40e7926. See [its acceptance record](../operations/TRAVELER_ACCEPTANCE.md) and the private exact-release/coverage records for actual scope and evidence. Inline stop-removal undo follows the same regression, visual and actual-deployment checks. Earlier launch counts below are historical baselines, not current media/viewport coverage.

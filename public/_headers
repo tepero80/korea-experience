@@ -6,6 +6,10 @@
 https://korea-experience.pages.dev/*
   X-Robots-Tag: noindex
 
+/release-proof.txt
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
 /fonts/*
   Access-Control-Allow-Origin: *
 

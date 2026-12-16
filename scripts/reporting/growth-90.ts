@@ -1,9 +1,11 @@
+import { periodPerformance } from './period-performance';
 import { REPORTING_TARGETS } from './auth';
+import { isSocialSource, socialCampaign } from '../../lib/social-link';
+import socialHistory from '../../data/social-history.json';
 import {
-  adsenseReportUrl,
+  adsenseReport,
   deliveryMetrics,
   gaReport,
-  readOfficial,
   type ReportResult,
   type WindowDates,
 } from './client';
@@ -11,6 +13,7 @@ import {
   adsZone,
   analyticsZone,
   datesEnding,
+  eligibleAudienceMetadata,
   localDate,
   numberFromProvider,
   revenueForDays,
@@ -18,8 +21,8 @@ import {
   visitorsForDays,
 } from './growth-goals';
 
-const periodStart = '2026-12-17';
-const periodEnd = '2027-03-16';
+export const periodStart = '2026-12-17';
+export const periodEnd = '2027-03-16';
 const milestones = [
   [7, 30],
   [14, 100],
@@ -68,26 +71,9 @@ export async function observeGrowth90(
   const ads = range(endDate(now, adsZone), 30);
   const [ga4, adsense, delivery] = await Promise.all([
     gaReport('Campaign daily GA4 audience', ga, ['date'], ['activeUsers'], tokens.ga, transport),
-    readOfficial(
-      'Campaign AdSense daily revenue',
-      adsenseReportUrl(ads, 'day'),
-      tokens.ads,
-      undefined,
-      transport,
-    ),
-    readOfficial(
-      'Campaign AdSense delivery',
-      adsenseReportUrl(ads, 'delivery'),
-      tokens.ads,
-      undefined,
-      transport,
-    ),
+    adsenseReport('Campaign AdSense daily revenue', ads, 'day', tokens.ads, transport),
+    adsenseReport('Campaign AdSense delivery', ads, 'delivery', tokens.ads, transport),
   ]);
-  for (const report of [adsense, delivery]) {
-    if (report.status === 'observed')
-      report.truncated =
-        Number(report.data?.totalMatchedRows ?? 0) > (report.data?.rows?.length ?? 0);
-  }
   return {
     ga4: { window: ga, report: ga4 },
     adsense: { window: ads, report: adsense },
@@ -102,7 +88,13 @@ type Metrics = {
   windows?: Record<string, WindowDates>;
 };
 type AdsValue = { estimatedUsd: number; pageViews: number };
-type AdsPeriod = WindowDates & AdsValue & { impressions?: number; activeViewPercent?: number };
+type AdsPeriod = WindowDates &
+  AdsValue & {
+    requests?: number;
+    matched?: number;
+    impressions?: number;
+    activeViewPercent?: number;
+  };
 type Channel = { channel: string; sessions: number; engagedSessions: number };
 type Search = { clicks: number; impressions: number; position?: number };
 type Manual = {
@@ -161,7 +153,6 @@ function searchTotals(row?: Search) {
   };
 }
 
-// Display Google's session groups only. Source/medium, queries and URLs stay in the raw report.
 const channelGroups = new Set([
   'Affiliates',
   'AI Assistant',
@@ -212,13 +203,8 @@ function acquisition(metrics: Metrics, key: string) {
     reports?.find((r) => r.name === name && r.status === 'observed' && !r.truncated)?.data;
   const search = get('GSC site totals');
   const ga = get('GA4 acquisition channels');
-  const metadata = ga?.metadata;
   const channels =
-    metadata?.timeZone === analyticsZone &&
-    !metadata.subjectToThresholding &&
-    !metadata.dataLossFromOtherRow &&
-    !metadata.samplingMetadatas?.length &&
-    Array.isArray(ga?.rows)
+    eligibleAudienceMetadata(ga?.metadata) && Array.isArray(ga?.rows)
       ? channelTotals(
           ga.rows.map(
             (row: { dimensionValues: { value: string }[]; metricValues: { value: string }[] }) => ({
@@ -229,7 +215,34 @@ function acquisition(metrics: Metrics, key: string) {
           ),
         )
       : null;
-  return { window: window ?? null, search: searchTotals(search?.rows?.[0]), channels };
+  const social = get('GA4 social campaign landings');
+  const socialRows =
+    eligibleAudienceMetadata(social?.metadata) && Array.isArray(social?.rows)
+      ? social.rows.flatMap(
+          (row: { dimensionValues: { value: string }[]; metricValues: { value: string }[] }) => {
+            const [name, source, content] = (row.dimensionValues ?? []).map((item) => item.value);
+            if (
+              name !== socialCampaign ||
+              !isSocialSource(source) ||
+              typeof content !== 'string' ||
+              !Object.hasOwn(socialHistory, content)
+            )
+              return [];
+            const sessions = numberFromProvider(row.metricValues?.[0]?.value, true);
+            const engaged = numberFromProvider(row.metricValues?.[1]?.value, true);
+            return sessions === null || engaged === null || engaged > sessions
+              ? []
+              : [{ source, content, sessions, engaged }];
+          },
+        )
+      : null;
+  return {
+    window: window ?? null,
+    search: searchTotals(search?.rows?.[0]),
+    channels,
+    socialRows,
+    ...periodPerformance(get, window),
+  };
 }
 
 function observedRange(range: WindowDates | undefined, observedAt: Date | null, zone: string) {
@@ -256,6 +269,8 @@ function operationsSummary(input: unknown, now: Date) {
     periodEnd: string;
     newGuides: number;
     improvedGuides: number;
+    updatedThisWeek: number;
+    updatesRemainingThisWeek: number;
     socialPosts: number;
     submittedUrls: number;
     indexedSubmittedUrls: number;
@@ -277,6 +292,10 @@ function operationsSummary(input: unknown, now: Date) {
     at: ledger.at,
     newGuides: count(ledger.newGuides) ? ledger.newGuides : null,
     improvedGuides: count(ledger.improvedGuides) ? ledger.improvedGuides : null,
+    updatedThisWeek: count(ledger.updatedThisWeek) ? ledger.updatedThisWeek : null,
+    updatesRemainingThisWeek: count(ledger.updatesRemainingThisWeek)
+      ? ledger.updatesRemainingThisWeek
+      : null,
     socialPosts: count(ledger.socialPosts) ? ledger.socialPosts : null,
     submittedUrls,
     indexingAsOf,
@@ -418,6 +437,11 @@ function manualReports(now: Date, manual: Manual) {
         endDate: adsLast ?? null,
         estimatedUsd: total?.estimatedUsd ?? null,
         pageViews: total?.pageViews ?? null,
+        requests: count(total?.requests) ? total.requests : null,
+        matched:
+          count(total?.matched) && count(total?.requests) && total.matched <= total.requests
+            ? total.matched
+            : null,
         impressions: count(total?.impressions) ? total.impressions : null,
         activeViewPercent: percent(total?.activeViewPercent),
       },
@@ -526,6 +550,10 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
     timeZone: analyticsZone,
     ...week,
     ...score(week.average, 1_000_000),
+    weeklyMultiplierNeeded:
+      week.average && week.average < 1_000_000 && gaEnd < periodEnd
+        ? (1_000_000 / week.average) ** (7 / (90 - campaignDay(gaEnd)))
+        : null,
     source: useGa ? 'api' : week.observedDays ? 'browser' : 'unavailable',
   };
   const amount = useAds
@@ -545,7 +573,8 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
   const fx =
     rate &&
     validDate(rate.date) &&
-    rate.date <= localDate(now, analyticsZone) &&
+    rate.date >= shiftDate(adsEnd, -29) &&
+    rate.date <= adsEnd &&
     typeof rate.source === 'string' &&
     rate.source.trim() &&
     Number.isFinite(rate.krwPerUsd) &&
@@ -557,12 +586,17 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
   const observed = browser.summary.adsense;
   const browserDelivery =
     observed.status === 'eligible' &&
-    (observed.impressions !== null || observed.activeViewPercent !== null)
+    (observed.requests !== null ||
+      observed.impressions !== null ||
+      observed.activeViewPercent !== null)
       ? {
           source: 'browser',
-          requests: null,
-          matched: null,
-          coveragePercent: null,
+          requests: observed.requests,
+          matched: observed.matched,
+          coveragePercent:
+            observed.requests && observed.matched !== null
+              ? (100 * observed.matched) / observed.requests
+              : null,
           impressions: observed.impressions,
           activeViewPercent: observed.activeViewPercent,
         }
@@ -601,15 +635,7 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
     if (check.status === 'pending' || (d === 90 && adsEnd < periodEnd)) status = 'pending';
     return { ...check, status, recommendation };
   });
-  const scores = [
-    audience,
-    adsense.estimatedKrw,
-    adsense.pageViews,
-    adsense.pageRpmKrw,
-    direct.earnedKrw,
-    direct.advertisers,
-    combinedKrw,
-  ];
+  const scores = [audience, combinedKrw];
   const status =
     gaEnd < periodEnd || adsEnd < periodEnd
       ? 'awaiting-settlement'

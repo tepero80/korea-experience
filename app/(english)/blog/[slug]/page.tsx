@@ -12,13 +12,14 @@ import Contents from '@/components/site/Contents';
 import PlaceMap from '@/components/site/PlaceMap';
 import PhotoCredit from '@/components/site/PhotoCredit';
 import AdSlot from '@/components/site/AdSlot';
+import { adSchedule, placementFor } from '@/lib/placements';
 import GuideCommunity from '@/components/site/GuideCommunity';
 import GuideSignals from '@/components/site/GuideSignals';
 import DiscoveryLink from '@/components/site/DiscoveryLink';
 import Icon from '@/components/site/Icon';
 import { generatedArchiveCoverHash, mediaFor, mediaForSource } from '@/lib/media';
 import { getDestinations } from '@/lib/destinations';
-import campaigns from '@/data/social-queue.json';
+import { activeCampaigns, socialQueue } from '@/lib/social-queue';
 import { isInRegion } from '@/lib/regions';
 import PlaceDirections from '@/components/site/PlaceDirections';
 import LanguageMenu from '@/components/localized/LanguageMenu';
@@ -44,10 +45,15 @@ export default async function Guide({ params }: { params: Params }) {
   const post = getPostBySlug((await params).slug);
   if (!post) notFound();
   const e = post.editorial;
-  const campaign = campaigns.find((entry) =>
-    entry.slug === post.slug && entry.approved && entry.rightsApproved,
+  const campaign = activeCampaigns(socialQueue).find(
+    (entry) => entry.slug === post.slug && entry.approved === true && entry.rightsApproved === true,
   );
-  const compiled = await compileGuideContent(post.content);
+  const placement = placementFor(post, adSchedule.sponsors, adSchedule.trial);
+  const compiled = await compileGuideContent(post.content,
+    placement && placement.kind !== 'sponsor'
+      ? { before: placement.heading, content: <AdSlot placement={placement} inline /> }
+      : undefined,
+  );
   const hero = mediaFor(e?.heroMediaId) || mediaForSource(post.image);
   const generatedArchiveCover = Boolean(generatedArchiveCoverHash(post.slug, post.image));
   const heroCaption = e?.heroCaption ?? hero?.caption;
@@ -310,7 +316,7 @@ export default async function Guide({ params }: { params: Params }) {
                 {firstTripGuide && regionalLinks}
               </ul>
             </nav>
-            <AdSlot key={post.id} />
+            <AdSlot key={post.id} placement={placement} />
             <PlaceMap places={places} guideId={post.id} />
             {e?.sources.length ? (
               <section className="source-box" id="sources-and-checks">

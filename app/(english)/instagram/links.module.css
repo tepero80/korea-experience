@@ -1,0 +1,22 @@
+:global(.document-page) ul.list {
+  list-style: none;
+  padding: 0;
+  margin-block: 28px;
+}
+.list li {
+  padding-top: 16px;
+  border-top: 1px solid var(--editorial-line, #ded9ce);
+}
+.list li a:first-child {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  gap: 15px;
+  align-items: center;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--editorial-ink, #27251e);
+}
+.list li a:first-child:hover { text-decoration: underline; }
+.list img { height: 80px; object-fit: cover; border-radius: 8px; }
+.list li a:last-child { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }

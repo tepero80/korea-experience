@@ -76,6 +76,48 @@ test('terminal audience uses seven GA4 daily counts, summed AdSense USD and conf
   assert.equal(summarizeGrowth90(new Date('2027-06-18'), {}, manual).status, 'reached');
 });
 
+test('the audience and combined revenue determine success even if the ad mix differs', () => {
+  const single = { ...direct, earned: [{ ...earned[0], earnedKrw: 55_000_000 }] };
+  const report = summarizeGrowth90(
+    now,
+    {},
+    {
+      ...manual,
+      direct: single,
+      adsense: { ...adsense, period: { ...period, estimatedUsd: 30_000 } },
+    },
+  );
+  assert.equal(report.direct.advertisers.status, 'below');
+  assert.equal(report.adsense.estimatedKrw.status, 'below');
+  assert.equal(report.status, 'reached');
+});
+
+test('verified browser ad requests distinguish coverage from ad visibility', () => {
+  const report = summarizeGrowth90(
+    now,
+    {},
+    {
+      adsense: {
+        ...adsense,
+        period: { ...period, requests: 40, matched: 12 },
+      },
+    },
+  );
+  assert.equal(report.adsense.delivery?.coveragePercent, 30);
+  assert.equal(report.adsense.delivery?.activeViewPercent, 55);
+  const bad = summarizeGrowth90(
+    now,
+    {},
+    {
+      adsense: {
+        ...adsense,
+        period: { ...period, requests: 5, matched: 11 },
+      },
+    },
+  );
+  assert.equal(bad.adsense.delivery?.coveragePercent, null);
+});
+
 test('fresh or stale observations remain separate from their independently settled windows', () => {
   const at = new Date('2026-12-16T05:00:00Z');
   const before = summarizeGrowth90(
@@ -113,6 +155,7 @@ test('no currency, scope, date or identity substitution and no inferred zero or 
   for (const invalid of [
     {},
     { fx: { ...fx, date: '2027-02-29' } },
+    { fx: { ...fx, date: '2026-12-16' } },
     { fx: { ...fx, source: '' } },
   ]) {
     const report = summarizeGrowth90(now, {}, { ga4, adsense, direct, ...invalid });
