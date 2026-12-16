@@ -148,10 +148,11 @@ export default function LoveCompatibilityPage() {
             
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="person-1-name" className="block text-sm font-semibold text-gray-700 mb-2">
                   Name *
                 </label>
                 <input
+                  id="person-1-name"
                   type="text"
                   value={person1.name}
                   onChange={(e) => setPerson1({ ...person1, name: e.target.value })}
@@ -162,11 +163,12 @@ export default function LoveCompatibilityPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <p className="block text-sm font-semibold text-gray-700 mb-2">
                   Birth Date
-                </label>
-                <div className="grid grid-cols-3 gap-2">
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <select
+                    aria-label="Person 1 birth year"
                     value={person1.birthYear}
                     onChange={(e) => setPerson1({ ...person1, birthYear: parseInt(e.target.value) })}
                     className="px-3 py-3 border-2 border-gray-200 rounded-lg focus:border-orange-500 outline-none"
@@ -176,6 +178,7 @@ export default function LoveCompatibilityPage() {
                     ))}
                   </select>
                   <select
+                    aria-label="Person 1 birth month"
                     value={person1.birthMonth}
                     onChange={(e) => setPerson1({ ...person1, birthMonth: parseInt(e.target.value) })}
                     className="px-3 py-3 border-2 border-gray-200 rounded-lg focus:border-orange-500 outline-none"
@@ -185,6 +188,7 @@ export default function LoveCompatibilityPage() {
                     ))}
                   </select>
                   <select
+                    aria-label="Person 1 birth day"
                     value={person1.birthDay}
                     onChange={(e) => setPerson1({ ...person1, birthDay: parseInt(e.target.value) })}
                     className="px-3 py-3 border-2 border-gray-200 rounded-lg focus:border-orange-500 outline-none"
@@ -197,14 +201,15 @@ export default function LoveCompatibilityPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <p className="block text-sm font-semibold text-gray-700 mb-2">
                   Blood Type
-                </label>
-                <div className="grid grid-cols-4 gap-2">
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {bloodTypes.map(type => (
                     <button
                       key={type}
                       type="button"
+                      aria-pressed={person1.bloodType === type}
                       onClick={() => setPerson1({ ...person1, bloodType: type })}
                       className={`py-3 rounded-lg font-semibold transition-all ${
                         person1.bloodType === type
@@ -233,10 +238,11 @@ export default function LoveCompatibilityPage() {
             
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="person-2-name" className="block text-sm font-semibold text-gray-700 mb-2">
                   Name *
                 </label>
                 <input
+                  id="person-2-name"
                   type="text"
                   value={person2.name}
                   onChange={(e) => setPerson2({ ...person2, name: e.target.value })}
@@ -247,11 +253,12 @@ export default function LoveCompatibilityPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <p className="block text-sm font-semibold text-gray-700 mb-2">
                   Birth Date
-                </label>
-                <div className="grid grid-cols-3 gap-2">
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <select
+                    aria-label="Person 2 birth year"
                     value={person2.birthYear}
                     onChange={(e) => setPerson2({ ...person2, birthYear: parseInt(e.target.value) })}
                     className="px-3 py-3 border-2 border-gray-200 rounded-lg focus:border-amber-500 outline-none"
@@ -261,6 +268,7 @@ export default function LoveCompatibilityPage() {
                     ))}
                   </select>
                   <select
+                    aria-label="Person 2 birth month"
                     value={person2.birthMonth}
                     onChange={(e) => setPerson2({ ...person2, birthMonth: parseInt(e.target.value) })}
                     className="px-3 py-3 border-2 border-gray-200 rounded-lg focus:border-amber-500 outline-none"
@@ -270,6 +278,7 @@ export default function LoveCompatibilityPage() {
                     ))}
                   </select>
                   <select
+                    aria-label="Person 2 birth day"
                     value={person2.birthDay}
                     onChange={(e) => setPerson2({ ...person2, birthDay: parseInt(e.target.value) })}
                     className="px-3 py-3 border-2 border-gray-200 rounded-lg focus:border-amber-500 outline-none"
@@ -282,14 +291,15 @@ export default function LoveCompatibilityPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <p className="block text-sm font-semibold text-gray-700 mb-2">
                   Blood Type
-                </label>
-                <div className="grid grid-cols-4 gap-2">
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {bloodTypes.map(type => (
                     <button
                       key={type}
                       type="button"
+                      aria-pressed={person2.bloodType === type}
                       onClick={() => setPerson2({ ...person2, bloodType: type })}
                       className={`py-3 rounded-lg font-semibold transition-all ${
                         person2.bloodType === type
@@ -308,7 +318,7 @@ export default function LoveCompatibilityPage() {
           {/* Calculate Button */}
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-amber-600 via-orange-600 to-amber-600 text-white py-4 rounded-xl font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+            className="w-full bg-gradient-to-r from-amber-600 via-orange-600 to-amber-600 text-white px-2 py-4 rounded-xl font-bold text-base sm:text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
           >
             💕 Calculate Love Compatibility
           </button>

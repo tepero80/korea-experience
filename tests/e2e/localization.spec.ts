@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { toolCopy } from '../../components/localized-tools/copy';
 import { destinationCopy } from '../../data/localization/destinations';
 import release from '../../data/localization/release.json';
@@ -40,6 +41,8 @@ for (const locale of TRANSLATED_LOCALES) {
     await expect(page.locator('main #featured-guides-title')).toBeVisible();
     await expect(page.locator('main #winter-trip-planning')).toBeVisible();
     await expect(page.locator('main #home-categories-title')).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include('main').withRules(['color-contrast']).analyze();
+    expect(violations).toEqual([]);
     await page.waitForLoadState('load');
     const layout = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,

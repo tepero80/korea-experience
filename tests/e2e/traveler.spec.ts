@@ -91,6 +91,8 @@ for (const path of new Set([
   '/tools/trip-budget',
   '/tools/itinerary',
   '/tools/medical-cost-estimator',
+  '/tools/kpop-stage-name',
+  '/tools/love-compatibility',
   '/tools/airport-transfer',
   '/tools/packing-checklist',
   '/tools/rainy-day',

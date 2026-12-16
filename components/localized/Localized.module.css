@@ -150,6 +150,7 @@
 .section > header { margin-block-end: 14px; }
 .section > header > p { margin-block-start: 6px; }
 .fallback { display: inline-block; font-size: .8em; }
+:global(.button) .fallback { color: inherit; }
 .cards p { display: block; }
 .cards h3 { line-height: 1.3; }
 .cards .fallback { margin-block-start: .5rem; }

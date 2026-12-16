@@ -593,6 +593,8 @@ button:disabled {
 .photo-credit summary {
   cursor: pointer;
   padding-block: 4px;
+  min-height: 44px;
+  align-content: center;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1202,7 +1204,8 @@ button:disabled {
 }
 .budget-assumptions summary {
   cursor: pointer;
-  min-height: 36px;
+  min-height: 44px;
+  align-content: center;
   font-weight: 600;
 }
 .budget-assumptions p {
