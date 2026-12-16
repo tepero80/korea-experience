@@ -27,7 +27,7 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     [submitting, setSubmitting] = useState(false),
     [retry, setRetry] = useState(0),
     [dataRetry, setDataRetry] = useState(0);
-  const [apiState, setApiState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle'),
+  const [apiState, setApiState] = useState<'idle' | 'loading' | 'ready' | 'error' | 'unlisted'>('idle'),
     [spamError, setSpamError] = useState(false),
     [spamStatus, setSpamStatus] = useState('');
   const box = useRef<HTMLDivElement>(null),
@@ -56,24 +56,37 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     const session = fetch('/api/me').then((r) =>
       r.ok ? true : r.status === 401 ? false : Promise.reject(),
     );
+    const discussion = fetch('/api/community?guide=' + encodeURIComponent(id)).then(async (r) => {
+      if (r.status === 400) return null;
+      if (!r.ok) throw Error('Discussion unavailable.');
+      const data = await r.json();
+      if (!Array.isArray(data?.items)) throw Error('Missing discussion items.');
+      return data.items as Comment[];
+    });
     void Promise.allSettled([
-      fetch('/api/community?guide=' + encodeURIComponent(id)).then((r) =>
-        r.ok ? r.json() : Promise.reject(),
-      ),
+      discussion,
       fetch('/api/reactions/' + encodeURIComponent(id)).then((r) =>
         r.ok ? r.json() : Promise.reject(),
       ),
       session,
-      session.then(async (signedIn) => {
-        if (!signedIn || !live) return '';
+      Promise.all([session, discussion]).then(async ([signedIn, comments]) => {
+        if (!signedIn || !comments || !live) return '';
         const response = await fetch('/api/config');
         if (!response.ok) throw Error('Community configuration unavailable.');
         return (await response.json()).turnstileSiteKey;
       }),
     ]).then(([comments, reactions, me, settings]) => {
       if (!live) return;
-      if (comments.status === 'fulfilled' && Array.isArray(comments.value.items))
-        setItems(comments.value.items);
+      if (comments.status === 'fulfilled') {
+        if (comments.value === null) {
+          setApiState('unlisted');
+          setSigned(null);
+          setKey('');
+          setStatus('');
+          return;
+        }
+        setItems(comments.value);
+      }
       if (reactions.status === 'fulfilled') {
         setCount(reactions.value.count);
         setLiked(reactions.value.mine === true);
@@ -170,7 +183,7 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     <section className="guide-discussion no-print" id="discussion">
       <p className="eyebrow">Questions & useful updates</p>
       <h2>What would help your trip?</h2>
-      {apiState === 'error' ? (
+      {apiState === 'error' || apiState === 'unlisted' ? (
         <button type="button" className="action-button" onClick={() => setDataRetry((n) => n + 1)}>
           Retry community
         </button>
@@ -190,7 +203,17 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
           {apiState === 'ready' ? ` · ${count}` : ''}
         </button>
       )}
-      {items.length ? (
+      {apiState === 'unlisted' && (
+        <div>
+          <p role="status">
+            Questions and votes are not open on this guide yet. Copy your draft before leaving.
+          </p>
+          <a href="/community" className="button button-light">
+            Ask the travel community
+          </a>
+        </div>
+      )}
+      {items.length > 0 && (
         <ol className="discussion-list">
           {items.map((c) => (
             <li key={c.id}>
@@ -202,7 +225,8 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
             </li>
           ))}
         </ol>
-      ) : (
+      )}
+      {!items.length && apiState !== 'unlisted' && (
         <p>
           {apiState === 'ready'
             ? 'No reviewed questions yet. Share a specific question or a dated correction.'
@@ -312,7 +336,8 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
           >
             Save draft & sign in with Google or email
           </a>
-        ) : (
+        ) : null}
+        {signed === null && apiState !== 'unlisted' && (
           <p role="status">
             {apiState === 'idle'
               ? 'Start writing to see sign-in options.'

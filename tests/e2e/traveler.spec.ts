@@ -223,6 +223,45 @@ test('reading a guide offline needs no community requests until the reader opens
   await expect(page.locator('article.article-body')).toBeVisible();
 });
 
+test('a new guide awaiting community registration keeps drafts and offers general questions', async ({ page }, info) => {
+  let listed = false;
+  const requests: string[] = [];
+  await page.route('**/api/**', (route) => {
+    const path = new URL(route.request().url()).pathname;
+    requests.push(route.request().method() + ' ' + path);
+    if (path === '/api/community')
+      return listed
+        ? route.fulfill({ json: { items: [] } })
+        : route.fulfill({ status: 400, json: { error: 'Unknown guide.' } });
+    if (path === '/api/me') return route.fulfill({ status: listed ? 401 : 200, json: {} });
+    return route.fulfill({ json: { count: 0, mine: false } });
+  });
+  await page.goto(prototypes[0]);
+  const section = page.locator('#discussion');
+  const draft = section.getByLabel('Your question or update');
+  await draft.fill('Which airport stop is closest to my hotel?');
+  await expect(section.getByRole('button', { name: 'Retry community' })).toBeVisible();
+  const general = section.getByRole('link', { name: 'Ask the travel community' });
+  await expect(general).toHaveAttribute('href', '/community');
+  await expect(section.getByText('This helped me')).toBeDisabled();
+  await expect(section.getByRole('button', { name: 'Send for review' })).toHaveCount(0);
+  await expect(section.getByRole('link', { name: /sign in/i })).toHaveCount(0);
+  expect(requests).not.toContain('GET /api/config');
+  expect(requests.every((call) => call.startsWith('GET '))).toBe(true);
+  await page.mouse.move(0, 0);
+  await section.screenshot({ path: info.outputPath('registration-pending.jpg') });
+  await page.route('**/api/me', (route) => route.fulfill({ status: 401, json: {} }));
+  await page.reload();
+  await draft.focus();
+  await expect(general).toBeVisible();
+  await expect(section.getByRole('link', { name: /sign in/i })).toHaveCount(0);
+  listed = true;
+  await section.getByRole('button', { name: 'Retry community' }).click();
+  await expect(section.getByRole('link', { name: /Save draft & sign in/ })).toBeVisible();
+  await expect(general).toHaveCount(0);
+  await expect(draft).toHaveValue('Which airport stop is closest to my hotel?');
+});
+
 test('community retry distinguishes unknown sign-in from signed out and retains the question', async ({
   page,
 }) => {
