@@ -22,6 +22,12 @@ export default function BlogCard({
   const generatedArchiveCover = Boolean(generatedArchiveCoverHash(post.slug, image));
   // Home visitors can arrive at a fragment before choosing a guide. Retain that position on Back.
   const CardLink = feature ? 'a' : Link;
+  const heading = (
+    <>
+      <span className="eyebrow">{post.category}</span>
+      <h3>{feature?.title ?? post.title}</h3>
+    </>
+  );
   return (
     <CardLink href={`/blog/${post.slug}`} className="guide-card">
       {image ? (
@@ -47,17 +53,10 @@ export default function BlogCard({
           ) : null}
         </div>
       ) : (
-        <div className="guide-card-noimage" aria-hidden="true">
-          <span>
-            Korea
-            <br />
-            <em>Experience</em>
-          </span>
-        </div>
+        <div className="guide-card-letter">{heading}</div>
       )}
       <div className="guide-card-copy">
-        <span className="eyebrow">{post.category}</span>
-        <h3>{feature?.title ?? post.title}</h3>
+        {image ? heading : null}
         <p>{feature?.summary ?? post.excerpt}</p>
         {feature ? null : (
           <div className="guide-card-bottom">

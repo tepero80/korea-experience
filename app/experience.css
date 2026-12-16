@@ -466,6 +466,40 @@ button:disabled {
   aspect-ratio: 3/2;
   overflow: hidden;
 }
+.guide-card-letter {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 3 / 2;
+  flex: none;
+  background: var(--post-sky);
+  color: var(--post-blue);
+  overflow-wrap: anywhere;
+}
+.guide-card-letter > .eyebrow {
+  margin: 3cqi 4cqi 0 6cqi;
+  font-size: clamp(11px, 3.2cqi, 13px);
+  letter-spacing: 0.08em;
+}
+.guide-card-letter .eyebrow::after {
+  content: '';
+  flex: 0 0 25%;
+  margin-left: auto;
+  aspect-ratio: 900 / 620;
+  background: url('/brand/postage-small.webp') center / contain no-repeat;
+}
+.guide-card .guide-card-letter h3 {
+  margin: 4cqi 6cqi 7cqi;
+  font: 400 clamp(27px, 9.7cqi, 49px)/1.05 var(--font-scene);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.guide-card:is(:hover, :focus-visible) .guide-card-letter h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.12em;
+}
 .guide-card-image-label {
   position: absolute;
   inset: 10px auto auto 10px;
