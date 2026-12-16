@@ -1,6 +1,8 @@
 # Social publishing
 
-Use the owner’s new, verified Korea Experience accounts on Buffer Free. Keep the API key, account IDs, delivery records and generated JPEGs on one private operations machine. The local command runs once per invocation. A successful preview confirms only the local copy and card. A successful scheduling response confirms only a Buffer queue entry.
+Use the owner’s new, verified Korea Experience accounts on Buffer Free. Keep the API key, account IDs, delivery records and generated JPEGs on one private operations machine. The local command runs once per invocation. A successful preview confirms only the local copy and card. A successful scheduling response confirms only a Buffer queue entry. The description includes the card title, printed travel tip and photograph description. Check the tip in the image description when it adds instructions missing from the post text.
+
+Before sending a new campaign, the publisher records the expected JPEG digest and description with the private slot. It checks the returned image against that record after scheduling and on reconciliation. The provider can allocate different IDs to the uploaded file and the attachments on the three networks. An absent, changed or unreadable image leaves the slot unverified and reserved. Inspect the existing post before making any correction. Earlier ledger entries without image evidence retain their original scope. Verify media separately before adding evidence for an approved edit. Never put a signed media URL in the ledger or a public report.
 
 ## Prepare the queue
 

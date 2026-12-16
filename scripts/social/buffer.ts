@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  cardAltText,
   channels,
   directory,
   SocialError,
@@ -38,10 +39,19 @@ export interface RemotePost {
   sentAt: string | null;
   text: string;
   externalLink?: string;
+  assets?: {
+    id?: string;
+    type?: string;
+    mimeType?: string;
+    status?: string;
+    source?: string;
+    image?: { altText?: string };
+  }[];
   metadata?: { url?: string };
 }
 
 const fields = `id channelId status schedulingType dueAt sentAt text externalLink
+  assets { ... on ImageAsset { id type mimeType status source image { altText } } }
   metadata { ... on PinterestPostMetadata { url } }`;
 const accountQuery = `query Accounts($organizationId: OrganizationId!) {
   account { organizations { id limits { channels scheduledPosts } } }
@@ -287,7 +297,7 @@ export async function connect(token: string) {
         {
           image: {
             id: assetId,
-            metadata: { altText: campaign.title + '. ' + campaign.photo.alt },
+            metadata: { altText: cardAltText(campaign) },
           },
         },
       ],

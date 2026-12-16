@@ -33,6 +33,17 @@ export interface CampaignPost {
   text: string;
 }
 
+export function cardDescription({ tip, guide, photo }: Campaign) {
+  return tip || (photo.src === guide.image && guide.editorial?.cardImageLabel) || photo.alt;
+}
+
+export function cardAltText(campaign: Campaign) {
+  const lines = [campaign.title, cardDescription(campaign), campaign.photo.alt];
+  return [...new Set(lines.map((line) => line.trim()))]
+    .map((line) => (/[.!?]$/.test(line) ? line : line + '.'))
+    .join(' ');
+}
+
 function validCopy(value: string) {
   return typeof value === 'string' && value.trim() && !/https?:\/\/|www\./i.test(value);
 }

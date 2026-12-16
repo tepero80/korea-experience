@@ -7,6 +7,8 @@ import test, { type TestContext } from 'node:test';
 import { productionProof } from '../scripts/growth/deployment';
 import { campaigns } from '../scripts/social/campaign';
 import { runSocial } from '../scripts/social/delivery';
+import { renderCard } from '../scripts/social/card';
+import sharp from 'sharp';
 import { discoverAccounts } from '../scripts/social/buffer';
 import { verifyGuide } from '../scripts/social/verification';
 
@@ -33,6 +35,7 @@ const entry = {
   heroMediaId: 'seoul-station-exterior',
   rightsApproved: true,
   title: 'Your first Korea trip',
+  tip: 'Take Exit 7 to reach the venue.',
   pinterest: 'Save this checklist before booking.',
   instagram: 'Allow time to get from your airport to your hotel.',
   threads: 'Count the full days you have before booking timed visits.',
@@ -74,6 +77,15 @@ const config = {
   instagram: { id: 'ig', serviceId: 'owner-ig' },
   threads: { id: 'th', serviceId: 'owner-th' },
 };
+type Attachment = {
+  id: string;
+  type: string;
+  status: string;
+  mimeType: string;
+  source: string;
+  image: { altText: string };
+};
+const storedPhoto = 'https://buffer-media-uploads.s3.amazonaws.com/example/card.jpg';
 interface Remote {
   id: string;
   channelId: string;
@@ -84,8 +96,9 @@ interface Remote {
   schedulingType: string;
   externalLink?: string;
   metadata?: { url: string };
+  assets?: Attachment[];
 }
-interface CreateInput extends Remote {
+interface CreateInput extends Omit<Remote, 'assets'> {
   mode: string;
   assets: { image: { id: string; metadata: { altText: string } } }[];
   metadata: {
@@ -164,6 +177,9 @@ function setup(t: TestContext) {
     rateLimit: false,
     organizationChannels: 3,
     durableIntent: true,
+    omitImage: false,
+    wrongBytes: false,
+    noImageAccess: false,
   };
   t.mock.method(childProcess, 'execFileSync', (_tool: string, args: string[]) => {
     if (args.includes('rev-parse')) return commit;
@@ -184,6 +200,11 @@ function setup(t: TestContext) {
         return new Response(fixture.badImage ? 'broken' : fs.readFileSync('public' + photo), {
           headers: { 'Content-Type': 'image/webp' },
         });
+    }
+    if (url.origin === new URL(storedPhoto).origin) {
+      if (fixture.noImageAccess) throw Error('private-signed-url');
+      const bytes = fixture.wrongBytes ? new Uint8Array([1, 2, 3]) : fixture.uploads.at(-1)!.body;
+      return new Response(bytes, { headers: { 'Content-Type': 'image/jpeg' } });
     }
     if (url.href === 'https://uploads.buffer.com/uploads') {
       fixture.uploads.push(init);
@@ -222,6 +243,19 @@ function setup(t: TestContext) {
           status: 'scheduled',
           schedulingType: request.schedulingType,
           metadata: request.metadata?.pinterest,
+          assets:
+            fixture.omitImage || !query.includes('ImageAsset')
+              ? []
+              : [
+                  {
+                    id: 'stored-' + request.channelId,
+                    type: 'image',
+                    status: 'ready',
+                    mimeType: 'image/jpeg',
+                    source: storedPhoto + '?signed=private-signed-url',
+                    image: { altText: request.assets[0].image.metadata.altText },
+                  },
+                ],
         };
         fixture.remote.push(post);
         if (fixture.loseResponse) throw new Error('fixture-secret');
@@ -249,7 +283,11 @@ function setup(t: TestContext) {
           data: {
             posts: {
               edges: fixture.remote.slice(from, end).map((node) => ({
-                node: { ...node, sentAt: query.includes('sentAt') ? node.sentAt : undefined },
+                node: {
+                  ...node,
+                  sentAt: query.includes('sentAt') ? node.sentAt : undefined,
+                  assets: query.includes('ImageAsset') ? node.assets : undefined,
+                },
               })),
               pageInfo: { hasNextPage: end < fixture.remote.length, endCursor: String(end) },
             },
@@ -369,6 +407,7 @@ test('sends the approved image through the upload service and schedules each aut
     assert.equal(p.assets.length, 1, p.channelId);
     assert.equal(p.assets[0].image.id, 'media');
     assert.match(p.assets[0].image.metadata.altText, /Seoul Station/);
+    assert.match(p.assets[0].image.metadata.altText, /Take Exit 7 to reach the venue/);
   }
   assert.equal(f.creates[0].metadata.pinterest!.boardServiceId, 'board');
   assert.match(f.creates[0].metadata.pinterest!.url, /utm_source=pinterest/);
@@ -386,6 +425,27 @@ test('sends the approved image through the upload service and schedules each aut
   const ledger = fs.readFileSync('.private/social/state.json', 'utf8');
   assert.match(ledger, /plan-first-trip/);
   assert.doesNotMatch(ledger, /fixture-secret/);
+});
+
+test('printed author and credit URL respond to separate photo changes below the travel tip', async (t) => {
+  setup(t);
+  const [original] = campaigns();
+  const render = async (author: string, id: string) => {
+    const photo = { ...original.photo, id, credit: { ...original.photo.credit, author } };
+    const buffer = await renderCard({ ...original, photo });
+    return sharp(buffer)
+      .extract({ left: 70, top: 1184, width: 940, height: 86 })
+      .greyscale()
+      .raw()
+      .toBuffer();
+  };
+  const baseline = await render('First photographer', 'guide-a');
+  const authorChange = await render('Other photographer', 'guide-a');
+  const linkChange = await render('First photographer', 'guide-b');
+  const differences = (next: Buffer) =>
+    baseline.reduce((n, p, i) => n + Number(Math.abs(next[i] - p) > 50), 0);
+  assert.ok(differences(authorChange) > 50, 'The photographer credit is missing.');
+  assert.ok(differences(linkChange) > 10, 'The image-specific credit link is missing.');
 });
 
 test('ignores personal Instagram, mismatched account and missing Pinterest board and never falls back to reminders', async (t) => {
@@ -441,6 +501,72 @@ test('lost mutation response is reconciled from remote evidence with no blind re
   const recovered = await runSocial('reconcile', env);
   assert.equal(recovered.posts.filter((p) => p.status === 'scheduled').length, 3);
   assert.equal(f.creates.length, 3);
+});
+
+test('a scheduled response without the required image reserves the slot but is unverified', async (t) => {
+  const f = setup(t);
+  f.omitImage = true;
+  const result = await runSocial('publish', env);
+  assert.equal(result.posts.filter((p) => p.status === 'unverified').length, 3);
+  await runSocial('publish', env);
+  assert.equal(f.creates.length, 3);
+  assert.equal(f.uploads.length, 1);
+});
+
+test('recovery checks the actual uploaded card after a lost response and never creates a duplicate', async (t) => {
+  const f = setup(t);
+  f.loseResponse = true;
+  await runSocial('publish', env);
+  const thread = f.remote.find((post) => post.channelId === 'th')!;
+  const saved = structuredClone(thread.assets!);
+  f.loseResponse = false;
+  f.write('data/social-queue.json', []);
+  const check = async (expected: string) => {
+    const result = await runSocial('reconcile', env);
+    assert.equal(result.posts.find((p) => p.channel === 'threads')?.status, expected);
+    assert.equal(f.creates.length, 3);
+    assert.equal(f.uploads.length, 1);
+    const ledger = fs.readFileSync('.private/social/state.json', 'utf8');
+    assert.doesNotMatch(ledger + JSON.stringify(result), /private-signed-url|fixture-secret/);
+  };
+  thread.assets = [];
+  await check('unverified');
+  thread.assets = saved;
+  f.wrongBytes = true;
+  await check('unverified');
+  f.wrongBytes = false;
+  f.noImageAccess = true;
+  await check('unverified');
+  f.noImageAccess = false;
+  await check('scheduled');
+  thread.assets = [{ ...saved[0], image: { altText: 'Another card' } }];
+  await check('unverified');
+  thread.assets = [saved[0], saved[0]];
+  await check('unverified');
+  thread.assets = [
+    { ...saved[0], source: 'https://buffer-media-uploads.s3.amazonaws.com.evil.example/file' },
+  ];
+  await check('unverified');
+  assert.ok(!f.calls.some((url) => url.includes('evil.example')));
+  thread.assets = saved;
+  await check('scheduled');
+  assert.equal(f.authLeak, false);
+  t.mock.timers.setTime(Date.parse(day + 'T23:10:00Z'));
+  markSent(f.remote);
+  f.publicPost = true;
+  thread.assets = [];
+  await check('unverified');
+});
+
+test('an existing text-only post cannot satisfy image-bearing campaign recovery without a ledger', async (t) => {
+  const f = setup(t);
+  await runSocial('publish', env);
+  fs.unlinkSync('.private/social/state.json');
+  f.remote[2].assets = [];
+  const result = await runSocial('publish', env);
+  assert.equal(result.posts.find((p) => p.channel === 'threads')?.status, 'unverified');
+  assert.equal(f.creates.length, 3);
+  assert.equal(f.uploads.length, 1);
 });
 
 function markSent(posts: Remote[]) {

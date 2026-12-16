@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { connect, Rejected, type RemotePost } from './buffer';
 import { renderCard } from './card';
-import { campaigns, directory, SocialError, type CampaignPost } from './campaign';
+import { campaigns, cardAltText, directory, SocialError, type CampaignPost } from './campaign';
 import { publicPost, verifyGuide } from './verification';
 
 type Status =
@@ -11,6 +12,7 @@ interface RecordEntry extends CampaignPost {
   attempts: number;
   status: Status;
   postId?: string;
+  media?: { sha256: string; altText: string; verifiedAssetId?: string };
   sentAt?: string;
   externalLink?: string;
   verifiedAt?: string;
@@ -71,6 +73,47 @@ function hasDestination(record: RecordEntry, remote: RemotePost) {
     : remote.text.split('\n\n').includes(record.url);
 }
 
+const cardHash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+
+async function matchesCard(record: RecordEntry, remote: RemotePost) {
+  // Older receipts predate image-bearing Threads posts. Never infer their artwork after the fact.
+  const expected = record.media;
+  if (expected === undefined) return true;
+  const photo = remote.assets?.[0];
+  if (
+    remote.assets?.length !== 1 ||
+    !photo?.id ||
+    photo.type !== 'image' ||
+    photo.mimeType !== 'image/jpeg' ||
+    photo.status !== 'ready' ||
+    !expected.altText ||
+    photo.image?.altText !== expected.altText ||
+    !photo.source
+  )
+    return false;
+  // Buffer creates a separate asset ID per post, even if all three use the same upload.
+  const url = URL.parse(photo.source);
+  if (
+    url?.protocol !== 'https:' ||
+    url.origin !== 'https://buffer-media-uploads.s3.amazonaws.com' ||
+    url.username ||
+    url.password
+  )
+    return false;
+  if (record.status === 'published' && expected.verifiedAssetId === photo.id) return true;
+  try {
+    const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
+    if (!response.ok || !response.headers.get('content-type')?.startsWith('image/jpeg'))
+      return false;
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (cardHash(bytes) !== expected.sha256) return false;
+    expected.verifiedAssetId = photo.id;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function observe(record: RecordEntry, remote: RemotePost) {
   record.postId = remote.id;
   delete record.reason;
@@ -82,6 +125,9 @@ async function observe(record: RecordEntry, remote: RemotePost) {
   ) {
     record.status = 'unverified';
     record.reason = 'Check the Buffer account, mode, slot, copy and destination against approval.';
+  } else if (!(await matchesCard(record, remote))) {
+    record.status = 'unverified';
+    record.reason = 'Check the existing Buffer postcard, image description and media status.';
   } else if (remote.status === 'sent') {
     const sent = Date.parse(remote.sentAt ?? '');
     if (!remote.sentAt || !(sent >= Date.parse(record.dueAt) && sent <= Date.now())) {
@@ -146,6 +192,12 @@ async function deliver(command: 'publish' | 'reconcile', token: string) {
   for (const campaign of queue) {
     let verified = false;
     let assetId: string | undefined;
+    let bytes: Buffer | undefined;
+    async function prepareCard(record: RecordEntry) {
+      bytes ??= await renderCard(campaign);
+      record.media = { sha256: cardHash(bytes), altText: cardAltText(campaign) };
+      return bytes;
+    }
     for (const post of campaign.posts) {
       const previous = records.get(key(post));
       if (previous && previous.status !== 'rejected') continue;
@@ -179,6 +231,7 @@ async function deliver(command: 'publish' | 'reconcile', token: string) {
       }
       const existing = matching(record);
       if (existing.length) {
+        await prepareCard(record);
         if (existing.length === 1) await observe(record, existing[0]);
         save(record);
         report(record, record.status, record.reason);
@@ -205,7 +258,8 @@ async function deliver(command: 'publish' | 'reconcile', token: string) {
       let submitted = false;
       record.attempts++;
       try {
-        assetId ??= await buffer.upload(await renderCard(campaign), campaign.card);
+        const image = await prepareCard(record);
+        assetId ??= await buffer.upload(image, campaign.card);
         if (Date.parse(post.dueAt) <= Date.now()) {
           report(post, 'missed', 'Slot passed during verification.');
           continue;

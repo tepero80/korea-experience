@@ -2,7 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { SITE_CONFIG } from '../../lib/constants';
-import { campaigns, creditLine, directory, SocialError, type Campaign } from './campaign';
+import {
+  campaigns,
+  cardDescription,
+  creditLine,
+  directory,
+  SocialError,
+  type Campaign,
+} from './campaign';
 
 export async function previewCampaigns() {
   const queue = campaigns();
@@ -85,11 +92,10 @@ async function photograph({ photo, guide }: Campaign, width: number, height: num
 }
 
 export async function renderCard(campaign: Campaign) {
-  const { guide, photo, card, title, tip } = campaign;
+  const { photo, card, title } = campaign;
   const portrait = photo.height > photo.width;
   const heading = title.replace(/\b(in|at|to|for|near) (\S+)$/i, '$1\u00a0$2');
-  const description =
-    tip || (photo.src === guide.image && guide.editorial?.cardImageLabel) || photo.alt;
+  const description = cardDescription(campaign);
   const copyWidth = portrait ? 368 : 914;
   const [brand, stamp, headline, caption, credit, source] = await Promise.all([
     label(SITE_CONFIG.name, 'script', ink, 528, 108, 90, 46),
