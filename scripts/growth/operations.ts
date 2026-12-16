@@ -8,26 +8,50 @@ import { writeGrowthDashboard } from '../reporting/growth-dashboard';
 import { reviewPlacement } from '../../lib/placements';
 import type { ReleaseDay } from './publication';
 
-type Delivery = { status: string; dueAt: string; verifiedAt?: string; externalLink?: string };
+type Delivery = {
+  status: string;
+  dueAt: string;
+  postId?: string;
+  verifiedAt?: string;
+  externalLink?: string;
+};
 const inPeriod = (date: string) => date >= periodStart && date <= periodEnd;
+
+function distribution(now: Date, posts?: Delivery[]) {
+  const scheduled = new Set<string>();
+  const awaiting = new Set<string>();
+  const published = new Set<string>();
+  for (const post of posts ?? []) {
+    if (post.status === 'rejected') continue;
+    const due = Date.parse(post.dueAt);
+    if (!Number.isFinite(due) || !inPeriod(localDate(new Date(due), analyticsZone))) continue;
+    if (due > now.getTime()) {
+      if (post.status === 'scheduled' && post.postId) scheduled.add(post.postId);
+      continue;
+    }
+    const verified = Date.parse(post.verifiedAt ?? '');
+    if (
+      post.status === 'published' &&
+      post.externalLink &&
+      verified >= due &&
+      verified <= now.getTime()
+    ) {
+      published.add(post.externalLink);
+    } else {
+      awaiting.add(post.postId || post.dueAt);
+    }
+  }
+  return {
+    socialPosts: posts ? published.size : null,
+    socialScheduled: posts ? scheduled.size : null,
+    socialAwaitingVerification: posts ? awaiting.size : null,
+  };
+}
 
 export function operationsForDay(now: Date, releases: ReleaseDay[], posts?: Delivery[]) {
   const today = localDate(now, analyticsZone);
   const verified = releases.filter((r) => inPeriod(r.day) && r.day <= today);
   const changes = verified.flatMap((r) => r.guides);
-  const published = new Set(
-    posts
-      ?.filter(
-        (post) =>
-          post.status === 'published' &&
-          post.verifiedAt &&
-          Date.parse(post.verifiedAt) <= now.getTime() &&
-          Date.parse(post.dueAt) <= now.getTime() &&
-          inPeriod(localDate(new Date(post.dueAt), analyticsZone)),
-      )
-      .map((post) => post.externalLink)
-      .filter(Boolean),
-  );
   const firstDay = shiftDate(today, -((new Date(today).getUTCDay() + 6) % 7));
   const weeklyUpdates = new Set(
     releases
@@ -45,7 +69,7 @@ export function operationsForDay(now: Date, releases: ReleaseDay[], posts?: Deli
     updatesRemainingThisWeek: Math.max(0, 5 - weeklyUpdates.size),
     newGuides: new Set(changes.filter((g) => g.type === 'new').map((g) => g.id)).size,
     improvedGuides: new Set(changes.filter((g) => g.type === 'update').map((g) => g.id)).size,
-    socialPosts: posts ? published.size : null,
+    ...distribution(now, posts),
     upcoming: calendar
       .filter((item) => item.day > today || (!done && item.day === today))
       .slice(0, 7),

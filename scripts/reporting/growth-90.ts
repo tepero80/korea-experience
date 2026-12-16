@@ -272,6 +272,8 @@ function operationsSummary(input: unknown, now: Date) {
     updatedThisWeek: number;
     updatesRemainingThisWeek: number;
     socialPosts: number;
+    socialScheduled: number;
+    socialAwaitingVerification: number;
     submittedUrls: number;
     indexedSubmittedUrls: number;
     indexingAsOf: string;
@@ -297,6 +299,10 @@ function operationsSummary(input: unknown, now: Date) {
       ? ledger.updatesRemainingThisWeek
       : null,
     socialPosts: count(ledger.socialPosts) ? ledger.socialPosts : null,
+    socialScheduled: count(ledger.socialScheduled) ? ledger.socialScheduled : null,
+    socialAwaitingVerification: count(ledger.socialAwaitingVerification)
+      ? ledger.socialAwaitingVerification
+      : null,
     submittedUrls,
     indexingAsOf,
     indexedSubmittedUrls:

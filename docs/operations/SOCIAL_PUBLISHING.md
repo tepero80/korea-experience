@@ -54,6 +54,8 @@ The publisher checks account mappings, permissions, paused or locked queues, con
 
 ## Verify the release and run
 
+On the owner's Mac, use the verified local Keychain launcher when it is installed. Read the private operator notes in `.private/social/운영방법.md` first. Run `node .private/social/buffer-run.mjs daily` in place of `npm run growth:daily` and `node .private/social/buffer-run.mjs after-release` in place of `npm run growth:after-release`. Both check the queue without scheduling. Only the explicit `KE_SOCIAL_PUBLISH=1 node .private/social/buffer-run.mjs publish` command schedules posts through this launcher. Reconcile afterwards, then run `npm run growth:today` to refresh the private summary. If the launcher is unavailable, the credential-free checks still run through npm.
+
 After verifying the exact Cloudflare Pages production commit and public routes, include the following fields in the existing ignored `.private/reports/release-latest.json`. Preserve the rest of the release evidence. Record one successful check for each candidate, using real observed values.
 
 ```json
@@ -86,3 +88,5 @@ Back up `.private/social/state.json` privately. Use one operations machine and o
 | `failed`, `held`, `missed` | Inspect the account, permissions, free capacity, timing or existing Buffer post. Never use a new version or clear the ledger to bypass uncertain delivery. |
 
 If a scheduled fact changes or rights are withdrawn, pause the publisher and review the queued item directly in Buffer. Removing the local manifest entry does not cancel a remote schedule. The CLI has no cancellation, account creation, billing or plan-change operation.
+
+After a profile rename, compare the live profile, Buffer channel and selected board before posting. A reconnect can remove reservations and change the channel ID. Back up both the delivery ledger and the remote queue first. If reconnection is authorized, reconcile unaffected channels by post ID and verify which entries are actually absent. Restore only confirmed missing future slots with their original copy, destination, rights and time. Keep both sets of receipts private.

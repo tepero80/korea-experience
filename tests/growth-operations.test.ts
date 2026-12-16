@@ -40,9 +40,49 @@ test('only dated releases and verified social links count, and the Korean day cl
   ]);
   assert.equal(report.newGuides, 1);
   assert.equal(report.socialPosts, 1);
+  assert.equal(report.socialScheduled, 0);
+  assert.equal(report.socialAwaitingVerification, 1);
   assert.equal(report.today, '2026-12-18');
   assert.equal(report.newGuideDue, false);
   assert.equal(operationsForDay(now, [], undefined).newGuideDue, true);
   assert.equal(operationsForDay(now, [], undefined).socialPosts, null);
+  assert.equal(operationsForDay(now, [], undefined).socialScheduled, null);
+  assert.equal(operationsForDay(now, [], undefined).socialAwaitingVerification, null);
   assert.equal(operationsForDay(new Date('2027-03-17T04:00:00Z'), [], []).newGuideDue, false);
+});
+
+test('the private ledger separates unique reservations, due checks and public links', () => {
+  const now = new Date('2026-12-17T04:00:00Z');
+  const upcoming = { status: 'scheduled', dueAt: '2026-12-17T11:00:00Z', postId: 'future' };
+  const report = operationsForDay(now, [], [
+    upcoming,
+    upcoming,
+    { ...upcoming, dueAt: now.toISOString(), postId: 'due' },
+    { ...upcoming, status: 'unknown', postId: 'ambiguous' },
+    { ...upcoming, dueAt: '2027-03-17T04:00:00Z', postId: 'outside' },
+    { ...upcoming, dueAt: 'bad timestamp', postId: 'invalid' },
+    { ...upcoming, postId: undefined },
+    { status: 'unverified', dueAt: '2026-12-17T03:30:00Z', postId: 'sent' },
+    { status: 'failed', dueAt: '2026-12-16T11:00:00Z' },
+  ]);
+  assert.equal(report.socialScheduled, 1);
+  assert.equal(report.socialAwaitingVerification, 2);
+  assert.equal(report.socialPosts, 0);
+  assert.equal(JSON.stringify(report).includes('ambiguous'), false);
+});
+
+test('a definitive refusal leaves no outstanding post when a replacement goes public', () => {
+  const dueAt = '2026-12-17T04:00:00Z';
+  const report = operationsForDay(new Date('2026-12-17T04:05:00Z'), [], [
+    { dueAt, status: 'rejected' },
+    {
+      dueAt,
+      status: 'published',
+      postId: 'replacement',
+      externalLink: 'https://www.pinterest.com/pin/123/',
+      verifiedAt: '2026-12-17T04:03:00Z',
+    },
+  ]);
+  assert.equal(report.socialPosts, 1);
+  assert.equal(report.socialAwaitingVerification, 0);
 });

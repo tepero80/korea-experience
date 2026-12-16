@@ -120,8 +120,10 @@ function markdown(report: Dashboard) {
     '## Publishing and distribution',
     '',
     operations
-      ? `As of ${operations.at} · ${number(operations.newGuides)} new guides, ${number(operations.improvedGuides)} improved, ${number(operations.socialPosts)} social posts. Submitted URLs ${number(operations.submittedUrls)}. Indexed among submissions ${number(operations.indexedSubmittedUrls)} as of ${operations.indexingAsOf ?? 'unverified'}.`
+      ? `As of ${operations.at} · ${number(operations.newGuides)} new guides, ${number(operations.improvedGuides)} improved. Submitted URLs ${number(operations.submittedUrls)}. Indexed among submissions ${number(operations.indexedSubmittedUrls)} as of ${operations.indexingAsOf ?? 'unverified'}.`
       : 'Operations ledger unverified.',
+    operations &&
+      `Social ledger · ${number(operations.socialScheduled)} scheduled for later · ${number(operations.socialPosts)} verified public posts · ${number(operations.socialAwaitingVerification)} due without public confirmation.`,
     operations &&
       operations.updatedThisWeek !== null &&
       'Since Monday, including any prelaunch work · ' +

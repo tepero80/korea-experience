@@ -313,6 +313,8 @@ test('acquisition and the operations ledger stay separately dated and contain no
     newGuides: 4,
     improvedGuides: 6,
     socialPosts: null,
+    socialScheduled: 18,
+    socialAwaitingVerification: -1,
     submittedUrls: 4,
     indexedSubmittedUrls: 2,
     indexingAsOf: '2027-03-14',
@@ -323,6 +325,8 @@ test('acquisition and the operations ledger stay separately dated and contain no
   assert.deepEqual(result.manual.channels?.rows, rows);
   assert.equal(result.operations?.improvedGuides, 6);
   assert.equal(result.operations?.socialPosts, null);
+  assert.equal(result.operations?.socialScheduled, 18);
+  assert.equal(result.operations?.socialAwaitingVerification, null);
   assert.equal(result.operations?.indexedSubmittedUrls, 2);
   assert.equal(JSON.stringify(result).includes('sensitive'), false);
   const bad = summarizeGrowth90(

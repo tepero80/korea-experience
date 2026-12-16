@@ -230,6 +230,7 @@ test('a URL cannot establish a social release before both public verification an
   for (const change of [
     { status: 'scheduled' },
     { verifiedAt: undefined },
+    { verifiedAt: '2026-12-18T03:59:59Z' },
     { verifiedAt: '2026-12-18T14:00:00Z' },
     { dueAt: '2026-12-18T15:00:00Z' },
     { externalLink: undefined },
