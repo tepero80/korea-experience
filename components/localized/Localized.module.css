@@ -94,6 +94,20 @@
 .home :global(#postcard) h2 { line-height: 1.2; letter-spacing: -.03em; }
 .home :global(#postcard) p, .home :global(#regional-guides) h3 { line-height: 1.4; }
 .home :global(.magazine-feature) figcaption { flex-wrap: wrap; gap: 2px 12px; padding-block: 8px; }
+.guide .localizedTitle :global(.article-byline) {
+  align-items: center;
+  padding-bottom: 8px;
+}
+.guide .localizedTitle :global(.article-byline) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.guide :global(.place-card) summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
 .guide .localizedTitle h1 {
   font: 800 clamp(30px, 3.6vw, 56px)/1.18 var(--font-display);
   letter-spacing: -.03em;

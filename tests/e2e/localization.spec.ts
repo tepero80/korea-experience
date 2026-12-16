@@ -260,3 +260,20 @@ test('an English checklist keeps its local progress across editions without leak
   await expect(page.getByLabel(/여권과 방문일/)).toBeChecked();
   expect(new URL(page.url()).search).toBe('');
 });
+
+test('the English original link and save action are separate touch targets on a translated guide', async ({ page }) => {
+  for (const locale of TRANSLATED_LOCALES) {
+    await page.goto('/' + locale + '/blog/a-guide-to-korean-regional-flavors-jeolla-do-vs-gyeongsang-do-2026');
+    const original = page.locator('article .article-byline a[hreflang="en"]');
+    const save = page.locator('article .save-action button');
+    await expect(original).toBeVisible();
+    await expect(save).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const a = await original.boundingBox();
+    const b = await save.boundingBox();
+    expect(a!.height).toBeGreaterThanOrEqual(44);
+    expect(b!.y - (a!.y + a!.height)).toBeGreaterThanOrEqual(8);
+    const audit = await new AxeBuilder({page}).include('.article-header').withRules(['target-size']).analyze();
+    expect(audit.violations).toEqual([]);
+  }
+});
