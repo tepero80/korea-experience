@@ -4,6 +4,8 @@ import { reportingWindows, contentForReportUrl } from './reporting/report-policy
 import { retainObservedReports, type ReportHistory } from './reporting/history';
 import { compareGrowth } from './reporting/growth-comparison';
 import { observeGrowthGoals } from './reporting/growth-goals';
+import { observeGrowth90 } from './reporting/growth-90';
+import { writeGrowthDashboard } from './reporting/growth-dashboard';
 import { cloudflareVisitsSnapshot, summarizeCloudflareVisits } from './reporting/cloudflare-visits';
 import { summarizeDiscovery } from './reporting/discovery';
 import {
@@ -24,7 +26,7 @@ async function main() {
     if (offlineToken)
       authorization = {
         status: 'observed',
-        source: 'Windows-protected offline OAuth refresh credentials; no token output',
+        source: 'OS-protected offline OAuth refresh credentials. Tokens stay private.',
       };
   } catch (error) {
     authorization = safeReportingError(error);
@@ -47,6 +49,13 @@ async function main() {
       gscReport('GSC site totals', dates, [], tokens.gsc),
       gscReport('GSC pages', dates, ['page'], tokens.gsc),
       gscReport('GSC queries by country/device', dates, ['query', 'country', 'device'], tokens.gsc),
+      gaReport(
+        'GA4 acquisition channels',
+        dates,
+        ['sessionDefaultChannelGroup'],
+        ['sessions', 'engagedSessions'],
+        tokens.ga,
+      ),
       gaReport(
         'GA4 landing/source/country/device',
         dates,
@@ -79,7 +88,7 @@ async function main() {
     }
     periods[period] = results;
   }
-  const [policy, alerts, sitemaps, growthGoals] = await Promise.all([
+  const [policy, alerts, sitemaps, growthGoals, growthReports] = await Promise.all([
     readOfficial(
       'AdSense policy issues',
       `https://adsense.googleapis.com/v2/${REPORTING_TARGETS.adsense}/policyIssues`,
@@ -96,6 +105,7 @@ async function main() {
       tokens.gsc,
     ),
     observeGrowthGoals(now, tokens),
+    observeGrowth90(now, tokens),
   ]);
   let visitsSnapshot: unknown = undefined;
   if (fs.existsSync(cloudflareVisitsSnapshot)) {
@@ -173,6 +183,11 @@ async function main() {
       window,
       result: report,
     })),
+    ...Object.entries(growthReports).map(([name, { report, window }]) => ({
+      key: `growth-90/${name}`,
+      window,
+      result: report,
+    })),
     ...([['growth', growth], ['growth-expansion', growthExpansion]] as const).flatMap(
       ([key, comparison]) => 'periods' in comparison
         ? comparison.periods.flatMap(({ dates, gsc, ga4, landing }) =>
@@ -183,6 +198,12 @@ async function main() {
         : [],
     ),
   ]);
+  const growth90 = writeGrowthDashboard(now, {
+    at: now.toISOString(),
+    windows,
+    periods,
+    growthReports,
+  });
   const report = {
     at: now.toISOString(),
     windows,
@@ -200,7 +221,13 @@ async function main() {
     sitemaps,
     growth,
     growthExpansion,
-    growthGoals: { ...growthGoals, cloudflareVisits },
+    growthGoals: {
+      ...growthGoals,
+      cloudflareVisits,
+      scope: 'Legacy daily benchmarks only. See growth90 for the current goals.',
+    },
+    growthReports,
+    growth90,
     lastSuccess: Object.fromEntries(
       Object.entries(successes).map(([key, value]) => [
         key,
@@ -228,7 +255,10 @@ async function main() {
   console.log(`Fixed growth comparison: ${growth.status}`);
   console.log(`Additional guide expansion comparison: ${growthExpansion.status}`);
   console.log(
-    `Daily growth goals: Cloudflare browser snapshot ${cloudflareVisits.status}; GA4 consenting active users ${growthGoals.visitors.status}; AdSense ${growthGoals.revenue.status}.`,
+    `Legacy daily benchmarks: Cloudflare browser snapshot ${cloudflareVisits.status}; GA4 consenting active users ${growthGoals.visitors.status}; AdSense ${growthGoals.revenue.status}.`,
+  );
+  console.log(
+    'Current goals and evidence gaps saved privately in .private/reports/growth-90-latest.md.',
   );
 }
 main().catch(() => {

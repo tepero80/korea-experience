@@ -49,11 +49,11 @@ Save the four observed totals in `.private/reports/cloudflare-visits-latest.json
 }
 ```
 
-The example includes one synthetic range only. Copy provider display text as shown, including abbreviated totals such as `1.55k`. Weekly changes and daily averages based on abbreviated values are approximate. Leave missing ranges absent. If the dashboard is inaccessible, preserve the previous capture and record the access problem. `npm run metrics` reads the local observation and labels missing, incomplete and stale ranges. The command does not fetch Cloudflare automatically. Keep actual dashboard capture time and report generation time separate. Use the existing check schedule and browser session for this observation. The output is `growthGoals.cloudflareVisits`, a broad audience trend and operational proxy for the 10,000 daily audience goal. Keep it separate from `growthGoals.visitors` (GA4 consenting active users) and `growthGoals.revenue` (AdSense). Cloudflare’s bot filter and sampling affect coverage. Counting browser visits cannot establish that 10,000 distinct people visited.
+The example includes one synthetic range only. Copy provider display text as shown, including abbreviated totals such as `1.55k`. Weekly changes and daily averages based on abbreviated values are approximate. Leave missing ranges absent. If the dashboard is inaccessible, preserve the previous capture and record the access problem. `npm run metrics` reads the local observation and labels missing, incomplete and stale ranges. The command does not fetch Cloudflare automatically. Keep actual dashboard capture time and report generation time separate. Use the existing check schedule and browser session for this observation. The output is `growthGoals.cloudflareVisits`, a legacy traffic trend. Cloudflare’s bot filter and sampling affect coverage. Keep visits separate from GA4 daily active users and AdSense domain page views. Only GA4 counts toward the current audience target.
 
 The local reporting project is separate from public sign-in. Scopes are exactly GSC, Analytics and AdSense read-only; OAuth permissions themselves can cover reports the owner can access. Code further restricts requests to `sc-domain:koreaexperience.com`, GA4 property522514411 with exact apex-host filter and AdSense `accounts/pub-7793293419727384` with apex-domain revenue filter. No write, billing or public-login scope is requested.
 
-Use the official `google-auth-library`. Windows user DPAPI encrypts refresh credentials; a current-user-only ACL restricts `.private/integrations/google-reporting`. No credentials belong in Git, command arguments, logs, Worker bindings or browser storage. The downloaded Desktop JSON is transient setup material; protect it promptly and remove the task-created plaintext copy after confirmed encrypted storage. Never print provider errors that may contain tokens.
+Use the official `google-auth-library` and follow the [platform setup instructions](SETUP.md) for protected credentials. Windows uses user DPAPI and a current-user-only ACL for `.private/integrations/google-reporting`. No credentials belong in Git, command arguments, logs, Worker bindings or browser storage. The downloaded Desktop JSON is transient setup material; protect it promptly and remove the task-created plaintext copy after confirmed encrypted storage. Never print provider errors that may contain tokens.
 
 Commands:
 
@@ -77,13 +77,49 @@ An active comparison in `.private/reports/growth-comparison.json` adds two adjac
 
 Use `.private/reports/growth-expansion-comparison.json` for the additional 50-guide release. Take its date from the last new guide’s verified public release and list all 50 canonical guide paths. The same weekly metrics run reports this comparison separately as `growthExpansion`. Its search landing data are limited to those paths. Analytics totals and the separate AdSense daily goal report cover the site.
 
-Every `npm run metrics` run also updates `growthGoals` in the timestamped private report and in `metrics-latest.json`. This tracks the 10,000 daily visitors and US$100 daily ad revenue targets. GA4 uses `activeUsers` per date for the exact apex hostname in Asia/Seoul. Treat it as an audience estimate with consent and analytics coverage limits. AdSense uses domain/date estimated earnings in USD and page views in America/Los_Angeles. Its weekly page RPM divides the sum of earnings by the sum of reported page views and multiplies by 1,000. [GA4 data schema](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema) · [AdSense reporting](https://developers.google.com/adsense/management/reference/rest/v2/accounts.reports/generate)
+### Legacy comparisons
+
+Every `npm run metrics` run retains `growthGoals` in the timestamped private report and in `metrics-latest.json` for historical comparisons. The former 10,000 daily visitors and US$100 daily ad revenue benchmarks do not determine the 90-day outcome. GA4 uses `activeUsers` per date for the exact apex hostname in Asia/Seoul. Treat it as an audience estimate with consent and analytics coverage limits. AdSense uses domain/date estimated earnings in USD and page views in America/Los_Angeles. Its weekly page RPM divides the sum of earnings by the sum of reported page views and multiplies by 1,000. [GA4 data schema](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema) · [AdSense reporting](https://developers.google.com/adsense/management/reference/rest/v2/accounts.reports/generate)
 
 Each provider gets its own rolling 28-day window after three full local days have passed. Read each series with its stated dates and coverage. The report shows the latest eligible day's target gap and compares it with the same weekday a week earlier. It also compares the latest seven days with the previous seven. A weekly audience average is a mean of daily active users. Weekly averages and counts of goal-reaching days require all seven daily values. Missing rows, wrong units or dates, duplicate days, and GA4 sampling or thresholding leave affected results unknown. Report access failures stay `unavailable` and preserve the previous successful API read separately. Recurring checks use the existing scheduler and local reporting environment.
 
 Pagination is bounded at100,000 rows and explicitly partial when capped. Actual URL inspection describes Google's indexed version, not a live crawl or indexing request. Unknown backlinks and first-public dates still block retirement. Keep dated browser snapshots as supplementary evidence rather than silently merging periods/scopes.
 
 The due inspection report compares Google's last recorded crawl with the latest verified release for each URL. Read the crawl and index findings together. At the 28-day review, prioritize guides where Google reports a crawl after deployment and a continuing exclusion. Keep missing release dates, unavailable reads and older crawls separate from that review queue.
+
+## Private 90-day growth report
+
+The campaign runs from 2026-12-17 through 2027-03-16. These figures are objectives. Read the measured result, gap and evidence warnings in `.private/reports/growth-90-latest.md`. The adjacent JSON file contains the same assessment for local analysis. Both stay out of Git and the public export.
+
+- `npm run metrics` requests official reports, updates the dashboard and retains `growth90` and the underlying `growthReports` in dated private metrics. Access errors leave the source unavailable. Last successful reads retain their own dates.
+- `npm run growth:dashboard` rebuilds only the two dashboard files offline. It reads the latest metrics, optional `growth-observations.json` and optional `growth-operations-latest.json` under `.private/reports/`. It never refreshes authorization or alters the input files. Run this after recording authenticated observations or changing the operations ledger.
+- The report distinguishes new guides, improvements, social posts, submitted URLs and verified indexing among submissions. Indexing needs a dated observation. Submission alone establishes no index status.
+
+| Goal | Evidence and calculation |
+| --- | --- |
+| 1,000,000 daily active users | Mean of seven separate GA4 `activeUsers` counts on the exact apex hostname, March 10–16 in Asia/Seoul. A user active on two dates can count on each. Never divide the deduplicated weekly total by seven. |
+| KRW 60,000,000 in AdSense estimates | Domain estimated USD earnings from February 15 through March 16 in America/Los_Angeles, converted with an explicit dated KRW/USD rate. The result is an estimate, subject to provider adjustments. |
+| 30,000,000 AdSense page views and KRW 2,000 page RPM | Sum the same domain's page views. Divide the period KRW estimate by page views and multiply by 1,000. Zero page views leave RPM unknown. |
+| KRW 40,000,000 from eight advertisers | Count private, confirmed earned direct advertising for the same 30 dates. Exclude proposals, pipeline, bookings without earned income and duplicate advertisers. |
+| KRW 100,000,000 combined | Add the AdSense estimate and confirmed direct earnings only when both are known. Keep the two components visible. |
+
+Interim assessments use the latest eligible seven and thirty days, capped at March 16. Leave three full local calendar dates after the end of each window. The final GA4 window becomes eligible on March 20 KST and the AdSense window on March 20 Pacific time. A missing date, duplicate day, currency or scope mismatch, sampled GA4 report or missing exchange rate leaves affected results unknown. Browser input cannot fill individual holes in an observed API series. Explicit measured zeros remain zeros.
+
+The dashboard compares seven-day means at each milestone and lists decisions on days 14, 30, 45, 60, 75 and 90. Pending or unverified checkpoints require evidence before acting. Review finalized GSC Web totals and GA4 [session channel groups](https://support.google.com/analytics/answer/9756891?hl=en) over the existing two adjacent 28-day windows. Keep manually dated periods separate. Compare requests, matches, impressions and provider-wide [Active View metrics](https://developers.google.com/adsense/management/reference/rest/v2/Metric) for the same domain and dates before diagnosing delivery. A failed delivery read leaves the revenue assessment independent. Never test by clicking live ads.
+
+### Optional authenticated observations
+
+Record only reports actually seen in a signed-in dashboard. Each top-level section is optional. Use UTC timestamps ending in `Z`, inclusive provider dates in `YYYY-MM-DD`, exact numeric values and the stated scopes. Omit unavailable fields. Keep private identifiers, source files, advertiser names, tokens, user data and raw queries out of tracked files. Preserve evidence and previous snapshots privately.
+
+| Section in `growth-observations.json` | Required fields |
+| --- | --- |
+| `ga4` | `observedAt`, `hostname` equal to `koreaexperience.com`, `timeZone` equal to `Asia/Seoul`, and `days` with one `date` and `activeUsers` per day. Include at least seven consecutive dates. Optional `channels` has `startDate`, `endDate` and `rows` containing an English default `channel`, `sessions` and `engagedSessions` per group. |
+| `gsc` | `observedAt`, `site` equal to `sc-domain:koreaexperience.com`, `timeZone` equal to `America/Los_Angeles`, `startDate`, `endDate`, Web `clicks`, `impressions` and optional `position`. |
+| `adsense` | `observedAt`, `domain` equal to `koreaexperience.com`, `timeZone` equal to `America/Los_Angeles` and `currency` equal to `USD`. Supply `days` with `date`, `estimatedUsd` and `pageViews` for all 30 dates, or a single domain `period` with `startDate`, `endDate`, `estimatedUsd`, `pageViews`, optional `impressions` and `activeViewPercent` from 0 to 100. |
+| `fx` | `date`, positive `krwPerUsd` and a public `source` label for the rate used. No default exchange rate applies. |
+| `direct` | `observedAt`, `startDate`, `endDate` and `earned`. Consolidate confirmed amounts into one row per opaque `advertiserId` with positive whole `earnedKrw` and `status` equal to `confirmed-earned`. Empty, duplicate and unconfirmed-only records leave the direct total unknown. |
+
+When API access is unavailable, only eligible observations for the matching scope and dates can substitute for a full series. Provisional captures remain provisional even after time passes. Reopen the report after settlement to obtain fresh evidence. In particular, keep the December 9–15 audience baseline and November 16–December 15 domain baseline dated separately from the March targets.
 
 ## Performance and social evidence
 

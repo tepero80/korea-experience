@@ -5,24 +5,32 @@ const week = 7;
 const period = 28;
 export const dailyAudienceTarget = 10_000;
 const revenueGoalUsd = 100;
-const analyticsZone = 'Asia/Seoul';
-const adsZone = 'America/Los_Angeles';
+export const analyticsZone = 'Asia/Seoul';
+export const adsZone = 'America/Los_Angeles';
 
-export function settledDates(now: Date, timeZone: string) {
-  const today = new Intl.DateTimeFormat('en-CA', {
+export function localDate(now: Date, timeZone: string) {
+  return new Intl.DateTimeFormat('en-CA', {
     timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
   }).format(now);
-  // The report end has three complete local dates between it and today.
-  const end = Date.parse(today + 'T00:00:00Z') - 4 * dayMs;
-  return Array.from({ length: period }, (_, index) =>
-    new Date(end - (period - 1 - index) * dayMs).toISOString().slice(0, 10),
-  );
 }
 
-function numberFromProvider(value: unknown, tally = false) {
+export function shiftDate(date: string, offset: number) {
+  return new Date(Date.parse(date + 'T00:00:00Z') + offset * dayMs).toISOString().slice(0, 10);
+}
+
+export function datesEnding(end: string, count: number) {
+  return Array.from({ length: count }, (_, index) => shiftDate(end, index - count + 1));
+}
+
+export function settledDates(now: Date, timeZone: string) {
+  // The report end has three complete local dates between it and today.
+  return datesEnding(shiftDate(localDate(now, timeZone), -4), period);
+}
+
+export function numberFromProvider(value: unknown, tally = false) {
   if (typeof value !== 'string' || !/^\d+(?:\.\d+)?$/.test(value)) return null;
   const parsed = Number(value);
   return (tally ? Number.isSafeInteger(parsed) : Number.isFinite(parsed)) ? parsed : null;
@@ -101,7 +109,7 @@ function change(before: number | null, after: number | null) {
   return before === null || after === null ? null : after - before;
 }
 
-function visitorsForDays(dates: string[], report: ReportResult) {
+export function visitorsForDays(dates: string[], report: ReportResult) {
   const metadata = report.data?.metadata;
   const qualified =
     report.status === 'observed' &&
@@ -119,13 +127,14 @@ function visitorsForDays(dates: string[], report: ReportResult) {
   return goalsForDays(dates, dailyAudienceTarget, report, records, qualified);
 }
 
-function revenueForDays(dates: string[], report: ReportResult) {
+export function revenueForDays(dates: string[], report: ReportResult) {
   const headers: { name: string; currencyCode?: string }[] = report.data?.headers ?? [];
   const expected = ['DATE', 'DOMAIN_NAME', 'ESTIMATED_EARNINGS', 'PAGE_VIEWS', 'PAGE_VIEWS_RPM'];
   const rows: { cells?: { value?: string }[] }[] = report.data?.rows ?? [];
   const qualified =
     report.status === 'observed' &&
     !report.truncated &&
+    Number(report.data?.totalMatchedRows ?? rows.length) === rows.length &&
     headers.length === expected.length &&
     headers.every((header, index) => header.name === expected[index]) &&
     headers[2]?.currencyCode === 'USD' &&

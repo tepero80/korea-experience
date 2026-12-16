@@ -1,0 +1,662 @@
+import { REPORTING_TARGETS } from './auth';
+import {
+  adsenseReportUrl,
+  deliveryMetrics,
+  gaReport,
+  readOfficial,
+  type ReportResult,
+  type WindowDates,
+} from './client';
+import {
+  adsZone,
+  analyticsZone,
+  datesEnding,
+  localDate,
+  numberFromProvider,
+  revenueForDays,
+  shiftDate,
+  visitorsForDays,
+} from './growth-goals';
+
+const periodStart = '2026-12-17';
+const periodEnd = '2027-03-16';
+const milestones = [
+  [7, 30],
+  [14, 100],
+  [28, 1_000],
+  [42, 10_000],
+  [56, 50_000],
+  [60, 100_000],
+  [74, 250_000],
+  [83, 500_000],
+  [90, 1_000_000],
+];
+const decisions = [
+  [14, 100, 'Change social creative and search titles, then check acquisition again.'],
+  [30, 1_000, 'Drop low-signal topics from the queue. Prioritize leading topics and partners.'],
+  [45, 10_000, 'Prioritize distribution partnerships and reader sharing.'],
+  [60, 100_000, 'Reforecast the audience gap and assess ad revenue feasibility.'],
+  [75, 500_000, 'Concentrate on the strongest channels and revise the revenue forecast.'],
+  [90, 1_000_000, 'Verify the final audience and both revenue streams against their targets.'],
+] as const;
+
+function endDate(now: Date, zone: string) {
+  const last = shiftDate(localDate(now, zone), -4);
+  return last < periodEnd ? last : periodEnd;
+}
+
+function range(endDate: string, length: number) {
+  return { startDate: shiftDate(endDate, 1 - length), endDate };
+}
+
+function campaignDay(date: string) {
+  return (Date.parse(date) - Date.parse(periodStart)) / 86_400_000 + 1;
+}
+
+function campaignDates(now: Date) {
+  const end = endDate(now, analyticsZone);
+  return datesEnding(end, Math.max(28, campaignDay(end)));
+}
+
+export async function observeGrowth90(
+  now: Date,
+  tokens: { ga?: string; ads?: string },
+  transport: typeof fetch = fetch,
+) {
+  const dates = campaignDates(now);
+  const ga = { startDate: dates[0], endDate: dates.at(-1)! };
+  const ads = range(endDate(now, adsZone), 30);
+  const [ga4, adsense, delivery] = await Promise.all([
+    gaReport('Campaign daily GA4 audience', ga, ['date'], ['activeUsers'], tokens.ga, transport),
+    readOfficial(
+      'Campaign AdSense daily revenue',
+      adsenseReportUrl(ads, 'day'),
+      tokens.ads,
+      undefined,
+      transport,
+    ),
+    readOfficial(
+      'Campaign AdSense delivery',
+      adsenseReportUrl(ads, 'delivery'),
+      tokens.ads,
+      undefined,
+      transport,
+    ),
+  ]);
+  for (const report of [adsense, delivery]) {
+    if (report.status === 'observed')
+      report.truncated =
+        Number(report.data?.totalMatchedRows ?? 0) > (report.data?.rows?.length ?? 0);
+  }
+  return {
+    ga4: { window: ga, report: ga4 },
+    adsense: { window: ads, report: adsense },
+    delivery: { window: ads, report: delivery },
+  };
+}
+
+type Metrics = {
+  at?: string;
+  growthReports?: Awaited<ReturnType<typeof observeGrowth90>>;
+  periods?: Record<string, ReportResult[]>;
+  windows?: Record<string, WindowDates>;
+};
+type AdsValue = { estimatedUsd: number; pageViews: number };
+type AdsPeriod = WindowDates & AdsValue & { impressions?: number; activeViewPercent?: number };
+type Channel = { channel: string; sessions: number; engagedSessions: number };
+type Search = { clicks: number; impressions: number; position?: number };
+type Manual = {
+  ga4?: {
+    observedAt: string;
+    hostname: string;
+    timeZone: string;
+    days?: { date: string; activeUsers: number }[];
+    channels?: WindowDates & { rows: Channel[] };
+  };
+  gsc?: WindowDates & Search & { site: string; observedAt: string; timeZone: string };
+  adsense?: {
+    observedAt: string;
+    domain: string;
+    timeZone: string;
+    currency: string;
+    period?: AdsPeriod;
+    days?: (AdsValue & { date: string })[];
+  };
+  direct?: WindowDates & {
+    observedAt: string;
+    earned: { advertiserId: string; earnedKrw: number; status: string }[];
+  };
+  fx?: { date: string; source: string; krwPerUsd: number };
+};
+
+function validDate(value: string) {
+  return (
+    typeof value === 'string' &&
+    /^\d{4}-\d\d-\d\d$/.test(value) &&
+    Number.isFinite(Date.parse(value)) &&
+    shiftDate(value, 0) === value
+  );
+}
+
+function captured(at: string | undefined, now: Date): at is string {
+  return (
+    typeof at === 'string' &&
+    /^\d{4}-\d\d-\d\dT.*Z$/.test(at) &&
+    validDate(at.slice(0, 10)) &&
+    Date.parse(at) <= now.getTime()
+  );
+}
+
+function count(value: number | undefined): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+function searchTotals(row?: Search) {
+  if (!row || !count(row.clicks) || !count(row.impressions)) return null;
+  return {
+    clicks: row.clicks,
+    impressions: row.impressions,
+    ctrPercent: row.impressions ? (100 * row.clicks) / row.impressions : null,
+    position: Number.isFinite(row.position) ? row.position : null,
+  };
+}
+
+// Display Google's session groups only. Source/medium, queries and URLs stay in the raw report.
+const channelGroups = new Set([
+  'Affiliates',
+  'AI Assistant',
+  'Audio',
+  'Cross-network',
+  'Direct',
+  'Display',
+  'Email',
+  'Mobile Push Notifications',
+  'Organic Search',
+  'Organic Shopping',
+  'Organic Social',
+  'Organic Video',
+  'Paid Other',
+  'Paid Search',
+  'Paid Shopping',
+  'Paid Social',
+  'Paid Video',
+  'Referral',
+  'SMS',
+  'Unassigned',
+  'Video',
+]);
+
+function channelTotals(rows?: Channel[]) {
+  if (
+    !Array.isArray(rows) ||
+    !rows.length ||
+    rows.some(
+      (row) =>
+        !channelGroups.has(row?.channel) ||
+        !count(row.sessions) ||
+        !count(row.engagedSessions) ||
+        row.engagedSessions > row.sessions,
+    ) ||
+    new Set(rows.map((r) => r.channel)).size !== rows.length
+  )
+    return null;
+  return rows
+    .map(({ channel, sessions, engagedSessions }) => ({ channel, sessions, engagedSessions }))
+    .sort((a, b) => b.sessions - a.sessions);
+}
+
+function acquisition(metrics: Metrics, key: string) {
+  const reports = metrics.periods?.[key];
+  const window = metrics.windows?.[key];
+  const get = (name: string) =>
+    reports?.find((r) => r.name === name && r.status === 'observed' && !r.truncated)?.data;
+  const search = get('GSC site totals');
+  const ga = get('GA4 acquisition channels');
+  const metadata = ga?.metadata;
+  const channels =
+    metadata?.timeZone === analyticsZone &&
+    !metadata.subjectToThresholding &&
+    !metadata.dataLossFromOtherRow &&
+    !metadata.samplingMetadatas?.length &&
+    Array.isArray(ga?.rows)
+      ? channelTotals(
+          ga.rows.map(
+            (row: { dimensionValues: { value: string }[]; metricValues: { value: string }[] }) => ({
+              channel: row.dimensionValues?.[0]?.value,
+              sessions: numberFromProvider(row.metricValues?.[0]?.value, true) ?? NaN,
+              engagedSessions: numberFromProvider(row.metricValues?.[1]?.value, true) ?? NaN,
+            }),
+          ),
+        )
+      : null;
+  return { window: window ?? null, search: searchTotals(search?.rows?.[0]), channels };
+}
+
+function observedRange(range: WindowDates | undefined, observedAt: Date | null, zone: string) {
+  if (
+    !range ||
+    !observedAt ||
+    !validDate(range.startDate) ||
+    !validDate(range.endDate) ||
+    range.startDate > range.endDate ||
+    range.endDate > localDate(observedAt, zone)
+  )
+    return null;
+  return {
+    startDate: range.startDate,
+    endDate: range.endDate,
+    observedAt: observedAt.toISOString(),
+  };
+}
+
+function operationsSummary(input: unknown, now: Date) {
+  const ledger = input as {
+    at: string;
+    periodStart: string;
+    periodEnd: string;
+    newGuides: number;
+    improvedGuides: number;
+    socialPosts: number;
+    submittedUrls: number;
+    indexedSubmittedUrls: number;
+    indexingAsOf: string;
+  };
+  if (
+    !captured(ledger?.at, now) ||
+    ledger.periodStart !== periodStart ||
+    ledger.periodEnd !== periodEnd
+  )
+    return null;
+  const indexingAsOf =
+    validDate(ledger.indexingAsOf) &&
+    ledger.indexingAsOf <= localDate(new Date(ledger.at), analyticsZone)
+      ? ledger.indexingAsOf
+      : null;
+  const submittedUrls = count(ledger.submittedUrls) ? ledger.submittedUrls : null;
+  return {
+    at: ledger.at,
+    newGuides: count(ledger.newGuides) ? ledger.newGuides : null,
+    improvedGuides: count(ledger.improvedGuides) ? ledger.improvedGuides : null,
+    socialPosts: count(ledger.socialPosts) ? ledger.socialPosts : null,
+    submittedUrls,
+    indexingAsOf,
+    indexedSubmittedUrls:
+      indexingAsOf &&
+      submittedUrls !== null &&
+      count(ledger.indexedSubmittedUrls) &&
+      ledger.indexedSubmittedUrls <= submittedUrls
+        ? ledger.indexedSubmittedUrls
+        : null,
+  };
+}
+
+function validAds(row: AdsValue) {
+  return Number.isFinite(row?.estimatedUsd) && row.estimatedUsd >= 0 && count(row.pageViews);
+}
+
+function daysMap<T extends { date: string }>(
+  rows: T[] | undefined,
+  latest: string,
+  valid: (row: T) => boolean,
+) {
+  if (!Array.isArray(rows) || !rows.length) return null;
+  const result = new Map<string, T>();
+  for (const row of rows) {
+    if (!validDate(row?.date) || row.date > latest || result.has(row.date) || !valid(row))
+      return null;
+    result.set(row.date, row);
+  }
+  return result;
+}
+
+function audienceWeek(end: string, values: Map<string, number>) {
+  const known = datesEnding(end, 7).flatMap((date) =>
+    values.has(date) ? [values.get(date)!] : [],
+  );
+  return {
+    ...range(end, 7),
+    observedDays: known.length,
+    average: known.length === 7 ? known.reduce((a, b) => a + b, 0) / 7 : null,
+  };
+}
+
+function adPeriod(end: string, rows: Map<string, AdsValue>): AdsPeriod | null {
+  let estimatedUsd = 0,
+    pageViews = 0;
+  for (const date of datesEnding(end, 30)) {
+    const row = rows.get(date);
+    if (!row) return null;
+    estimatedUsd += row.estimatedUsd;
+    pageViews += row.pageViews;
+  }
+  return { ...range(end, 30), estimatedUsd, pageViews };
+}
+
+function manualReports(now: Date, manual: Manual) {
+  const { ga4, adsense, gsc } = manual;
+  const gaAt =
+    ga4 &&
+    captured(ga4.observedAt, now) &&
+    ga4.hostname === REPORTING_TARGETS.host &&
+    ga4.timeZone === analyticsZone
+      ? new Date(ga4.observedAt)
+      : null;
+  const adsAt =
+    adsense &&
+    captured(adsense.observedAt, now) &&
+    adsense.domain === REPORTING_TARGETS.host &&
+    adsense.timeZone === adsZone &&
+    adsense.currency === 'USD'
+      ? new Date(adsense.observedAt)
+      : null;
+  const ga =
+    gaAt && daysMap(ga4?.days, localDate(gaAt, analyticsZone), (row) => count(row.activeUsers));
+  const ads = adsAt && daysMap(adsense?.days, localDate(adsAt, adsZone), validAds);
+  const period = adsense?.period;
+  const validPeriod =
+    adsAt &&
+    period &&
+    validDate(period.endDate) &&
+    period.endDate <= localDate(adsAt, adsZone) &&
+    period.startDate === shiftDate(period.endDate, -29) &&
+    validAds(period);
+  const gaValues = new Map(Array.from(ga ?? [], ([date, row]) => [date, row.activeUsers]));
+  const adsValues = new Map<string, AdsValue>(ads);
+  const gaLast = [...gaValues.keys()].sort().at(-1);
+  const adsLast = validPeriod ? period.endDate : [...adsValues.keys()].sort().at(-1);
+  const recent = gaLast ? audienceWeek(gaLast, gaValues) : null;
+  const total = validPeriod ? period : adsLast ? adPeriod(adsLast, adsValues) : null;
+  const state = (
+    provided: boolean,
+    at: Date | null,
+    zone: string,
+    last?: string,
+    complete?: boolean,
+  ) => {
+    if (!provided) return 'unavailable';
+    if (!at || !last) return 'invalid';
+    if (!complete) return 'partial';
+    if (last > endDate(at, zone)) return 'provisional';
+    return last < endDate(now, zone) ? 'stale' : 'eligible';
+  };
+  const capturedThrough = gaAt ? endDate(gaAt, analyticsZone) : '';
+  const eligible = new Map([...gaValues].filter(([date]) => date <= capturedThrough));
+  const adsEnd = endDate(now, adsZone);
+  const gscAt =
+    gsc &&
+    gsc.site === REPORTING_TARGETS.site &&
+    gsc.timeZone === adsZone &&
+    captured(gsc.observedAt, now)
+      ? new Date(gsc.observedAt)
+      : null;
+  const searchWindow = observedRange(gsc, gscAt, adsZone);
+  const search = searchTotals(gsc);
+  const channelWindow = observedRange(ga4?.channels, gaAt, analyticsZone);
+  const rows = channelTotals(ga4?.channels?.rows);
+  return {
+    eligible,
+    ads:
+      adsAt && adsEnd <= endDate(adsAt, adsZone)
+        ? validPeriod && period.endDate === adsEnd
+          ? period
+          : adPeriod(adsEnd, adsValues)
+        : null,
+    summary: {
+      gsc: searchWindow && search ? { ...searchWindow, ...search } : null,
+      channels: channelWindow && rows ? { ...channelWindow, rows } : null,
+      ga4: {
+        observedAt: gaAt?.toISOString() ?? null,
+        status: state(!!ga4, gaAt, analyticsZone, gaLast, recent?.average != null),
+        startDate: recent?.startDate ?? null,
+        endDate: recent?.endDate ?? null,
+        average: recent?.average ?? null,
+      },
+      adsense: {
+        observedAt: adsAt?.toISOString() ?? null,
+        status: state(!!adsense, adsAt, adsZone, adsLast, !!total),
+        startDate: total?.startDate ?? null,
+        endDate: adsLast ?? null,
+        estimatedUsd: total?.estimatedUsd ?? null,
+        pageViews: total?.pageViews ?? null,
+        impressions: count(total?.impressions) ? total.impressions : null,
+        activeViewPercent: percent(total?.activeViewPercent),
+      },
+    },
+  };
+}
+
+function percent(value: number | undefined) {
+  return value !== undefined && Number.isFinite(value) && value >= 0 && value <= 100 ? value : null;
+}
+
+function deliveryDetails(report?: ReportResult) {
+  const data = report?.data;
+  if (
+    report?.status !== 'observed' ||
+    report.truncated ||
+    data?.rows?.length !== 1 ||
+    data.headers?.map((h: { name: string }) => h.name).join() !==
+      ['DOMAIN_NAME', ...deliveryMetrics].join()
+  )
+    return null;
+  const cells = data.rows[0].cells;
+  if (cells?.[0]?.value !== REPORTING_TARGETS.host) return null;
+  const requests = numberFromProvider(cells[1]?.value, true);
+  const matched = numberFromProvider(cells[2]?.value, true);
+  const impressions = numberFromProvider(cells[3]?.value, true);
+  const view = numberFromProvider(cells[4]?.value);
+  return {
+    source: 'api',
+    requests,
+    matched,
+    impressions,
+    coveragePercent: requests && matched !== null ? percent((matched / requests) * 100) : null,
+    activeViewPercent: view === null ? null : percent(view * 100),
+  };
+}
+
+function score(actual: number | null, goal: number) {
+  return {
+    actual,
+    goal,
+    gap: actual === null ? null : Math.max(0, goal - actual),
+    status: actual === null ? 'unknown' : actual >= goal ? 'reached' : 'below',
+  };
+}
+
+function earnedRevenue(now: Date, direct: Manual['direct'], end: string) {
+  const unavailable = {
+    observedAt: null,
+    earnedKrw: score(null, 40_000_000),
+    advertisers: score(null, 8),
+  };
+  if (
+    !direct ||
+    !captured(direct.observedAt, now) ||
+    direct.endDate !== end ||
+    direct.startDate !== shiftDate(end, -29) ||
+    localDate(new Date(direct.observedAt), adsZone) <= end ||
+    !Array.isArray(direct.earned)
+  )
+    return unavailable;
+  const advertisers = new Set<string>();
+  let total = 0;
+  for (const row of direct.earned) {
+    if (row?.status !== 'confirmed-earned') continue;
+    const id = typeof row.advertiserId === 'string' ? row.advertiserId.trim().toLowerCase() : '';
+    if (!id || advertisers.has(id) || !count(row.earnedKrw) || !row.earnedKrw) return unavailable;
+    advertisers.add(id);
+    total += row.earnedKrw;
+  }
+  return advertisers.size
+    ? {
+        observedAt: direct.observedAt,
+        earnedKrw: score(total, 40_000_000),
+        advertisers: score(advertisers.size, 8),
+      }
+    : unavailable;
+}
+
+export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, ledger?: unknown) {
+  const manual = (input ?? {}) as Manual;
+  const browser = manualReports(now, manual);
+  const api = captured(metrics.at, now) ? metrics.growthReports : undefined;
+  const dates = campaignDates(now);
+  const gaEnd = dates.at(-1)!,
+    adsEnd = endDate(now, adsZone);
+  const ga = api?.ga4,
+    ads = api?.adsense;
+  const sameMonth = (window?: WindowDates) =>
+    window?.endDate === adsEnd && window.startDate === shiftDate(adsEnd, -29);
+  const useGa =
+    ga?.window?.endDate === gaEnd &&
+    ga.window.startDate === dates[0] &&
+    ga.report?.status === 'observed';
+  const useAds = ads?.report?.status === 'observed' && sameMonth(ads.window);
+  const daily = useGa
+    ? new Map(
+        visitorsForDays(dates, ga.report).days.flatMap(({ date, value }) =>
+          value === null ? [] : [[date, value] as const],
+        ),
+      )
+    : browser.eligible;
+  const week = audienceWeek(gaEnd, daily);
+  const audience = {
+    hostname: REPORTING_TARGETS.host,
+    timeZone: analyticsZone,
+    ...week,
+    ...score(week.average, 1_000_000),
+    source: useGa ? 'api' : week.observedDays ? 'browser' : 'unavailable',
+  };
+  const amount = useAds
+    ? adPeriod(
+        adsEnd,
+        new Map(
+          revenueForDays(datesEnding(adsEnd, 30), ads.report).days.flatMap(
+            ({ date, value, pageViews }) =>
+              value == null || pageViews == null
+                ? []
+                : [[date, { estimatedUsd: value, pageViews }] as const],
+          ),
+        ),
+      )
+    : browser.ads;
+  const rate = manual.fx;
+  const fx =
+    rate &&
+    validDate(rate.date) &&
+    rate.date <= localDate(now, analyticsZone) &&
+    typeof rate.source === 'string' &&
+    rate.source.trim() &&
+    Number.isFinite(rate.krwPerUsd) &&
+    rate.krwPerUsd > 0
+      ? { date: rate.date, source: rate.source, krwPerUsd: rate.krwPerUsd }
+      : null;
+  const krw = amount && fx ? amount.estimatedUsd * fx.krwPerUsd : null;
+  const delivery = sameMonth(api?.delivery?.window) ? deliveryDetails(api?.delivery?.report) : null;
+  const observed = browser.summary.adsense;
+  const browserDelivery =
+    observed.status === 'eligible' &&
+    (observed.impressions !== null || observed.activeViewPercent !== null)
+      ? {
+          source: 'browser',
+          requests: null,
+          matched: null,
+          coveragePercent: null,
+          impressions: observed.impressions,
+          activeViewPercent: observed.activeViewPercent,
+        }
+      : null;
+  const adsense = {
+    domain: REPORTING_TARGETS.host,
+    timeZone: adsZone,
+    ...range(adsEnd, 30),
+    source: useAds ? 'api' : amount ? 'browser' : 'unavailable',
+    estimatedUsd: amount?.estimatedUsd ?? null,
+    estimatedKrw: score(krw, 60_000_000),
+    pageViews: score(amount?.pageViews ?? null, 30_000_000),
+    pageRpmKrw: score(
+      krw !== null && amount?.pageViews ? (krw * 1000) / amount.pageViews : null,
+      2_000,
+    ),
+    delivery: delivery ?? browserDelivery,
+  };
+  const direct = earnedRevenue(now, manual.direct, adsEnd);
+  const combinedKrw = score(
+    krw !== null && direct.earnedKrw.actual !== null ? krw + direct.earnedKrw.actual : null,
+    100_000_000,
+  );
+  const day = Math.max(0, Math.min(90, campaignDay(localDate(now, analyticsZone))));
+  const checkpoint = (day: number, goal: number) => {
+    const date = shiftDate(periodStart, day - 1);
+    const result = score(date > gaEnd ? null : audienceWeek(date, daily).average, goal);
+    return { day, date, ...result, status: date > gaEnd ? 'pending' : result.status };
+  };
+  const checkpoints = milestones.map(([d, goal]) => checkpoint(d, goal));
+  const reviews = decisions.map(([d, goal, recommendation]) => {
+    const check = checkpoint(d, goal);
+    let status = check.status === 'below' ? 'action' : 'on-track';
+    if (check.status === 'unknown') status = 'unverified';
+    if (d === 90) status = 'review';
+    if (check.status === 'pending' || (d === 90 && adsEnd < periodEnd)) status = 'pending';
+    return { ...check, status, recommendation };
+  });
+  const scores = [
+    audience,
+    adsense.estimatedKrw,
+    adsense.pageViews,
+    adsense.pageRpmKrw,
+    direct.earnedKrw,
+    direct.advertisers,
+    combinedKrw,
+  ];
+  const status =
+    gaEnd < periodEnd || adsEnd < periodEnd
+      ? 'awaiting-settlement'
+      : scores.some((s) => s.status === 'unknown')
+        ? 'incomplete'
+        : scores.every((s) => s.status === 'reached')
+          ? 'reached'
+          : 'below';
+  const warnings = [];
+  if (audience.actual === null)
+    warnings.push('Seven eligible GA4 daily counts are unavailable or incomplete.');
+  if (!amount) warnings.push('The full 30-day AdSense domain period is unavailable or incomplete.');
+  if (!fx) warnings.push('A dated, sourced KRW per USD rate is missing or invalid.');
+  if (direct.earnedKrw.actual === null)
+    warnings.push('Confirmed earned direct ads for the matching period are unverified.');
+  if (amount?.pageViews === 0) warnings.push('Page RPM needs a positive AdSense page-view count.');
+  if (adsense.delivery?.requests == null) warnings.push('AdSense request coverage is unverified.');
+  else if (adsense.delivery.requests === 0)
+    warnings.push('No requests recorded. Check consent, eligible placements and tag delivery.');
+  else if (adsense.delivery.matched === 0)
+    warnings.push('No requests matched. Check AdSense alerts, policy and serving restrictions.');
+  else if (adsense.delivery.impressions === 0)
+    warnings.push('No impressions recorded. Check whether matched ads can render.');
+  if (adsense.delivery?.activeViewPercent == null) warnings.push('Active View is unverified.');
+  else if (adsense.delivery.activeViewPercent === 0 && adsense.delivery.impressions)
+    warnings.push('No viewability recorded. Check measured coverage and placement visibility.');
+  const current = acquisition(metrics, 'current');
+  if (!current.search && !browser.summary.gsc) warnings.push('GSC Web totals are unverified.');
+  if (!current.channels && !browser.summary.channels)
+    warnings.push('GA4 session channel groups are unverified.');
+  return {
+    at: now.toISOString(),
+    periodStart,
+    periodEnd,
+    day,
+    status,
+    audience,
+    adsense,
+    direct,
+    combinedKrw,
+    fx,
+    metricsAt: captured(metrics.at, now) ? metrics.at : null,
+    acquisition: { current, previous: acquisition(metrics, 'previous') },
+    operations: operationsSummary(ledger, now),
+    checkpoints,
+    reviews,
+    manual: browser.summary,
+    warnings,
+  };
+}

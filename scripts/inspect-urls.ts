@@ -41,7 +41,7 @@ async function main() {
   }
   let token: string | null;
   try {
-    token = await reportingAccessToken();
+    token = (await reportingAccessToken()) || process.env.GSC_ACCESS_TOKEN || null;
   } catch (error) {
     console.log(JSON.stringify(safeReportingError(error)));
     return;

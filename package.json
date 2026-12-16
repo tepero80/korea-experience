@@ -15,10 +15,13 @@
     "check:community": "npm --prefix workers/community run check && npm --prefix workers/community run test",
     "health": "tsx scripts/health-check.ts",
     "localization:status": "tsx scripts/localization-status.ts",
-    "metrics": "node --env-file=.env.local --import tsx scripts/fetch-metrics.ts",
+    "metrics": "node --env-file-if-exists=.env.local --import tsx scripts/fetch-metrics.ts",
+    "growth:dashboard": "node --import tsx scripts/reporting/growth-dashboard.ts",
+    "growth:coverage": "node --import tsx scripts/growth/coverage.ts",
+    "social": "node --env-file-if-exists=.env.local --import tsx scripts/social/cli.ts",
     "reporting:authorize": "tsx scripts/authorize-reporting.ts",
     "reporting:refresh": "tsx scripts/authorize-reporting.ts --refresh-check",
-    "inspect:urls": "tsx scripts/inspect-urls.ts",
+    "inspect:urls": "node --env-file-if-exists=.env.local --import tsx scripts/inspect-urls.ts",
     "generate:cards": "tsx scripts/generate-cards.ts"
   },
   "dependencies": {

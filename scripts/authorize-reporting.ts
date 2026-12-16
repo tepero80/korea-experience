@@ -13,7 +13,7 @@ import {
 } from './reporting/auth';
 import {
   clearPendingAuthorization,
-  reportingStorePath,
+  reportingSecretPresent,
   pendingAuthorizationPath,
   writePendingAuthorization,
   writeReportingSecret,
@@ -137,9 +137,7 @@ async function authorize(file?: string) {
     'Loopback reporting authorization is ready. Open the private pending-authorization URL only after owner consent. No browser was opened.',
   );
   await done;
-  console.log(
-    'Reporting credentials saved with Windows user DPAPI and a current-user-only directory ACL.',
-  );
+  console.log('Reporting credentials saved in protected storage for the current user.');
 }
 
 async function main() {
@@ -163,7 +161,7 @@ async function main() {
     );
     console.log(
       JSON.stringify({
-        protectedCredentialsPresent: fs.existsSync(reportingStorePath),
+        protectedCredentialsPresent: reportingSecretPresent(),
         pendingAuthorizationPresent: fs.existsSync(pendingAuthorizationPath),
         scopes: REPORTING_SCOPES,
         targets: REPORTING_TARGETS,

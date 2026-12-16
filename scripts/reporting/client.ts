@@ -151,7 +151,17 @@ export async function gaReport(
   };
 }
 
-export function adsenseReportUrl(dates: WindowDates, breakdown: 'platform' | 'day' = 'platform') {
+export const deliveryMetrics = [
+  'AD_REQUESTS',
+  'MATCHED_AD_REQUESTS',
+  'IMPRESSIONS',
+  'ACTIVE_VIEW_VIEWABILITY',
+];
+
+export function adsenseReportUrl(
+  dates: WindowDates,
+  breakdown: 'platform' | 'day' | 'delivery' = 'platform',
+) {
   const start = new Date(dates.startDate + 'T00:00:00Z'),
     end = new Date(dates.endDate + 'T00:00:00Z');
   const params = new URLSearchParams({
@@ -166,10 +176,14 @@ export function adsenseReportUrl(dates: WindowDates, breakdown: 'platform' | 'da
     reportingTimeZone: 'GOOGLE_TIME_ZONE',
     limit: '100000',
   });
-  for (const name of ['DATE', 'DOMAIN_NAME']) params.append('dimensions', name);
+  if (breakdown !== 'delivery') params.append('dimensions', 'DATE');
+  params.append('dimensions', 'DOMAIN_NAME');
   if (breakdown === 'platform') params.append('dimensions', 'PLATFORM_TYPE_CODE');
-  for (const name of ['ESTIMATED_EARNINGS', 'PAGE_VIEWS', 'PAGE_VIEWS_RPM'])
-    params.append('metrics', name);
+  const metrics =
+    breakdown === 'delivery'
+      ? deliveryMetrics
+      : ['ESTIMATED_EARNINGS', 'PAGE_VIEWS', 'PAGE_VIEWS_RPM'];
+  for (const name of metrics) params.append('metrics', name);
   params.append('filters', 'DOMAIN_NAME==koreaexperience.com');
   return `https://adsense.googleapis.com/v2/${REPORTING_TARGETS.adsense}/reports:generate?${params}`;
 }
