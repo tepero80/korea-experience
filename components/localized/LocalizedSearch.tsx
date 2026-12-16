@@ -15,9 +15,8 @@ export default function LocalizedSearch({ items, copy }: { items: SearchableGuid
   const composing = useRef(false);
   const [value, setValue] = useState('');
   const [query, setQuery] = useState('');
-  const [isExpanded, setExpanded] = useState(false);
   const matches = query.trim() ? filterLocalizedGuides(items, query) : items;
-  const visible = !query.trim() && !isExpanded ? matches.slice(0, 8) : matches;
+  const visible = query.trim() ? matches : matches.slice(0, 8);
 
   return (
     <div className={styles.search}>
@@ -59,11 +58,21 @@ export default function LocalizedSearch({ items, copy }: { items: SearchableGuid
       ) : (
         <p>{copy.noResults} <Link href="/blog" hrefLang="en">{copy.browseEnglish}</Link></p>
       )}
-      {!query.trim() && matches.length > 8 && (
-        <button type="button" className={styles.indexButton} aria-controls={`${inputId}-results`}
-          aria-expanded={isExpanded} onClick={() => setExpanded(!isExpanded)}>
-          {isExpanded ? copy.listFewer : `${copy.listAll} (${matches.length})`}
-        </button>
+      {matches.length > visible.length && (
+        <details className={styles.directory}>
+          <summary className={styles.indexButton}>
+            <span>{copy.listAll} ({matches.length})</span>
+            <span>{copy.listFewer}</span>
+          </summary>
+          <ul className={styles.index}>
+            {matches.slice(visible.length).map((item) => (
+              <li key={item.slug}>
+                <Link href={item.href} prefetch={false}>{item.title}</Link>
+                <p>{item.excerpt}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </div>
   );

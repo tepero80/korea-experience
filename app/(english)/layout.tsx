@@ -10,6 +10,7 @@ import ConsentManager from '@/components/site/ConsentManager';
 import ProductionServices from '@/components/site/ProductionServices';
 import { GUIDE_FEED_TYPES, SITE_CONFIG } from '@/lib/constants';
 import { HOME_FEATURE } from '@/lib/home-feature';
+import { searchVisibility } from '@/lib/search-visibility';
 export const metadata: Metadata = {
   title: { default: SITE_CONFIG.title, template: '%s | Korea Experience' },
   description: SITE_CONFIG.description,
@@ -44,11 +45,7 @@ export const metadata: Metadata = {
   verification: {
     other: { 'naver-site-verification': '752414d46da5987d29ae23c93b4665e604a39109' },
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
-  },
+  robots: searchVisibility(true),
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const organization = {

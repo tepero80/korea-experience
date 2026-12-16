@@ -128,11 +128,15 @@
 }
 
 .hub > :global(.breadcrumbs) {
+  align-items: center;
   margin: 0 0 clamp(0.7rem, 1.8vw, 1.35rem);
   color: var(--editorial-muted);
 }
 
 .hub > :global(.breadcrumbs) a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
   color: var(--editorial-accent);
 }
 

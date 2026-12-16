@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { guideCollectionMetadata } from '@/lib/seo';
-import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
+import { LEGACY_CATEGORY_HUBS, TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 export const metadata = guideCollectionMetadata(
   'Korea travel guides by category',
   'Choose from eight travel collections covering plans, airports, accommodation, places, food, shopping, culture, and travel essentials.',
@@ -27,6 +27,16 @@ export default function Categories() {
           </Link>
         ))}
       </div>
+      <details className="guide-directory">
+        <summary>Earlier collections</summary>
+        <nav aria-label="Earlier collections" className="filter-links">
+          {LEGACY_CATEGORY_HUBS.map((category) => (
+            <Link key={category.slug} href={`/blog/category/${category.slug}`}>
+              {category.name}
+            </Link>
+          ))}
+        </nav>
+      </details>
     </div>
   );
 }

@@ -35,6 +35,7 @@ export default function GuideLibrary({ page = 1 }: { page?: number }) {
         <span>
           {all.length} published guides · Page {page} of {count}
         </span>
+        <Link href="/blog/category">Browse all collections</Link>
         <Link href="/editorial-policy">What “reviewed” means</Link>
       </div>
       {count > 1 ? (

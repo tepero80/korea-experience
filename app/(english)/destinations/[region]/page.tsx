@@ -3,6 +3,7 @@ import { destinationGuidePhoto, getDestinations } from '@/lib/destinations';
 import { mediaFor, type EditorialMedia } from '@/lib/media';
 import { SITE_CONFIG } from '@/lib/constants';
 import { languageMetadata } from '@/lib/localized-seo';
+import { searchVisibility } from '@/lib/search-visibility';
 import LanguageMenu from '@/components/localized/LanguageMenu';
 import styles from '../destinations.module.css';
 
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   return {
     title,
     description: region.intro,
-    robots: { index: region.indexable, follow: true },
+    robots: searchVisibility(region.indexable),
     alternates: { canonical: url, languages: languageMetadata(`/destinations/${id}`) },
     openGraph: {
       title,

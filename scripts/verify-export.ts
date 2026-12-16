@@ -104,6 +104,8 @@ for (const p of posts) {
   const tags = exportedMetadata(html);
   if (tags.get('canonical') !== canonical) errors.push('Canonical mismatch ' + p.slug);
   const robots = new Set(tags.get('robots')?.split(',').map((value) => value.trim()));
+  if (p.indexable && !tags.get('googlebot')?.split(/,\s*/).includes('max-image-preview:large'))
+    errors.push('Large Google image preview missing ' + p.slug);
   if (
     !robots.has(p.indexable ? 'index' : 'noindex') ||
     robots.has(p.indexable ? 'noindex' : 'index')

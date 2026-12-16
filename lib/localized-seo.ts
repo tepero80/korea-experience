@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SITE_CONFIG } from './constants';
 import { LANGUAGES, localePath, type LocalizedLocale } from './i18n';
 import { getPublishedAlternates, isLocalizationPreview } from './localized-content';
+import { searchVisibility } from './search-visibility';
 
 export function languageMetadata(sitePath: string) {
   const alternates = getPublishedAlternates(sitePath);
@@ -23,7 +24,7 @@ export function localizedMetadata({ locale, sitePath, title, description, image,
     title: { absolute: `${title} | Korea Experience` },
     description,
     alternates: { canonical, languages: indexable ? languageMetadata(sitePath) : undefined },
-    robots: { index: indexable, follow: !isLocalizationPreview() },
+    robots: searchVisibility(indexable, !isLocalizationPreview()),
     openGraph: {
       type: sitePath.startsWith('/blog/') ? 'article' : 'website',
       title, description, url: canonical, siteName: SITE_CONFIG.name, locale: LANGUAGES[locale].ogLocale,

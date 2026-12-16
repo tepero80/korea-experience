@@ -7,7 +7,8 @@ test('market visitor can check the source, save, share and find directions', asy
   await page.goto('/blog/jeonju-nambu-market-eating-plan');
   await page.evaluate(() => document.fonts.ready);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'recent official tourism report' })).toHaveAttribute('href', /visitkorea\.or\.kr/);
+  await expect(page.getByRole('link', { name: 'Korea Tourism Organization feature on the September 2026 all-day event' }))
+    .toHaveAttribute('href', 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1593611');
   await expect(page.getByRole('link', { name: 'Search Jeonju Nambu Market in Naver Map' })).toHaveAttribute('href', /map\.naver\.com/);
   await page.locator('main img').first().evaluate(async (img: HTMLImageElement) => img.decode());
   await page.screenshot({ path: info.outputPath('top.png') });

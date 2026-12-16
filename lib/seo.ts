@@ -4,6 +4,7 @@ import { generatedArchiveCoverHash } from './media';
 import type { PostMetadata } from './posts';
 import { toolPreviewImage, type ToolPreview } from './tool-preview';
 import { languageMetadata } from './localized-seo';
+import { searchVisibility } from './search-visibility';
 
 export function guideCollectionMetadata(title: string, description: string, path: string): Metadata {
   const canonical = SITE_CONFIG.url + path;
@@ -67,7 +68,7 @@ export function guideMetadata(post: PostMetadata): Metadata {
     title: { absolute: post.title },
     description: post.excerpt,
     alternates: { canonical, types: GUIDE_FEED_TYPES, languages: languageMetadata('/blog/' + post.slug) },
-    robots: { index: post.indexable, follow: true },
+    robots: searchVisibility(post.indexable),
     openGraph: {
       type: 'article',
       title: post.title,

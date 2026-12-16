@@ -48,6 +48,16 @@ for (const locale of TRANSLATED_LOCALES) {
     }
 
     const search = page.getByRole('searchbox', { name: copy.searchLabel });
+    const allGuides = page.locator('#guides details');
+    if (await allGuides.count()) {
+      const lastGuide = allGuides.locator('a').last();
+      await expect(lastGuide).toBeHidden();
+      await allGuides.locator('summary').click();
+      await expect(lastGuide).toBeVisible();
+      await expect(allGuides.locator('summary')).toHaveAccessibleName(copy.listFewer);
+      await allGuides.locator('summary').click();
+      await expect(lastGuide).toBeHidden();
+    }
     const guideResult = page.locator(`#guides a[href="${prefix}${firstGuide}"]`);
     const title = await guideResult.innerText();
     await search.fill('ke-no-match-7y2');

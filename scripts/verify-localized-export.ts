@@ -6,16 +6,18 @@ import { SITE_CONFIG } from '../lib/constants';
 import { getLocalizationExportPaths, getPublishedAlternates, getPublishedLocalizedPaths, localizationEnglishPaths } from '../lib/localized-content';
 
 function readMetadata(file: string) {
-  const result = { lang: '', canonical: '', robots: '', languages: {} as Record<string, string> };
+  const result = { lang: '', canonical: '', robots: '', googlebot: '', links: new Set<string>(), languages: {} as Record<string, string> };
   function visit(node: Tree.Node) {
     if ('tagName' in node) {
       const attrs = Object.fromEntries(node.attrs.map(({ name, value }) => [name, value]));
       if (node.tagName === 'html') result.lang = attrs.lang;
+      if (node.tagName === 'a' && attrs.href) result.links.add(attrs.href);
       if (node.tagName === 'link' && attrs.rel === 'canonical') result.canonical = new URL(attrs.href).href;
       if (node.tagName === 'link' && attrs.rel === 'alternate' && attrs.hreflang) {
         result.languages[attrs.hreflang] = new URL(attrs.href).href;
       }
       if (node.tagName === 'meta' && attrs.name === 'robots') result.robots = attrs.content;
+      if (node.tagName === 'meta' && attrs.name === 'googlebot') result.googlebot = attrs.content;
     }
     if ('childNodes' in node) node.childNodes.forEach(visit);
   }
@@ -55,7 +57,13 @@ for (const { locale, sitePath, indexable } of targets) {
   const info = readMetadata(`out${href}.html`);
   assert.equal(info.lang, LANGUAGES[locale].tag, href);
   assert.equal(info.canonical, SITE_CONFIG.url + href, href);
+  if (sitePath === '/' && indexable) {
+    for (const path of published.filter(path => path.startsWith(href + '/blog/')))
+      assert.ok(info.links.has(path), 'Missing crawlable directory link ' + path);
+  }
   assert.equal(info.robots.split(',').map((item) => item.trim()).includes('noindex'), !indexable, href);
+  if (sitePath.startsWith('/blog/'))
+    assert.equal(info.googlebot.split(/,\s*/).includes('max-image-preview:large'), indexable, href);
   assert.deepEqual(info.languages, indexable ? expectedAlternates(sitePath) : {}, href);
 }
 
