@@ -47,13 +47,15 @@ async function label(
   minimum: number,
 ) {
   const [family, file] = faces[face];
+  // Pango caches the first file path even after a temporary working directory is removed.
+  const fontfile = fs.realpathSync(path.join('public/fonts', file));
   const escaped = value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   for (let points = size; points >= minimum; points -= 2) {
     const { data, info } = await sharp({
       text: {
         text: `<span foreground="${color}">${escaped}</span>`,
         font: family + ' ' + points,
-        fontfile: path.resolve('public/fonts', file),
+        fontfile,
         width,
         align: 'center',
         wrap: 'word-char',
