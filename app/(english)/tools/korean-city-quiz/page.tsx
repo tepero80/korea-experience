@@ -58,7 +58,7 @@ export default function KoreanCityQuizPage() {
     const result = cityResults[resultCity];
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-600 via-orange-600 to-amber-700 py-12 px-4">
+      <div className="archive-tool archive-quiz min-h-screen py-8 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
@@ -274,7 +274,7 @@ export default function KoreanCityQuizPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-600 via-orange-600 to-amber-700 py-12 px-4">
+    <div className="archive-tool archive-quiz min-h-screen py-8 px-4">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">

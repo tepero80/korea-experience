@@ -57,6 +57,13 @@ export default function Advertise() {
       <header className={styles.opening}>
         <div>
           <p className="eyebrow">
+            <img
+              alt=""
+              src="/brand/postage-small.webp"
+              className={styles.postage}
+              width={270}
+              height={186}
+            />
             <span className="tiny-line" /> Media kit · English travel guides
           </p>
           <h1>

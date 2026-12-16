@@ -130,9 +130,9 @@ export default function KoreanNameGeneratorPage() {
   };
 
   return (
-    <div className="pt-20 min-h-screen bg-white">
+    <div className="archive-tool min-h-screen">
       {/* Header */}
-      <section className="py-12 bg-gradient-to-r from-amber-600 to-orange-600 text-white">
+      <section className="archive-heading">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
             <Link
@@ -145,7 +145,6 @@ export default function KoreanNameGeneratorPage() {
               Back to Tools
             </Link>
             
-            <div className="text-6xl mb-6 animate-bounce">🇰🇷</div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
               Korean Name Generator
             </h1>

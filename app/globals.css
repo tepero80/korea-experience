@@ -2,12 +2,9 @@
 
 /* Custom Design System for Korea Experience */
 :root {
-  /* Premium Color Palette - Warm Korean Aesthetic */
-  --color-primary: #d97706; /* Amber-600 */
-  --color-primary-dark: #b45309;
-  --color-primary-light: #fef3c7;
-  --color-secondary: #ea580c; /* Orange-600 */
-  --color-accent: #f59e0b; /* Amber-500 */
+  --color-primary-light: var(--post-sky);
+  --color-secondary: var(--post-red);
+  --color-accent: var(--post-blue);
 
   /* Neutral Palette */
   --color-gray-50: #f9fafb;
@@ -45,12 +42,8 @@ body {
 
 /* Selection Styling */
 ::selection {
-  @apply bg-amber-600 text-white;
-}
-
-/* Focus Styles */
-*:focus-visible {
-  @apply outline-none ring-2 ring-amber-500 ring-offset-2 rounded;
+  background: var(--post-blue);
+  color: white;
 }
 
 /* Headings */
@@ -468,31 +461,13 @@ code.hljs {
   animation: slide-in-right 0.3s ease-out;
 }
 
-/* Korea Experience editorial system. Shared by the static site and community. */
+/* The shared palette and typefaces live in styles/design-system.css. */
 :root {
-  --ke-ink: #20322e;
-  --ke-muted: #62716b;
-  --ke-paper: #faf9f5;
-  --ke-line: #dfe3d9;
-  --ke-amber: #b15a25;
-  --ke-sand: #eee9dd;
-  --ke-sage: #e9eee7;
+  --ke-sage: var(--post-sky);
   --ke-radius: 6px;
-}
-body {
-  background: var(--ke-paper);
-  color: var(--ke-ink);
-  font-size: 16px;
 }
 html {
   scroll-padding-top: 105px;
-}
-body,
-button,
-input,
-select,
-textarea {
-  font-family: Arial, Helvetica, sans-serif;
 }
 button,
 a,
@@ -511,17 +486,13 @@ textarea {
     background-color 0.18s,
     border-color 0.18s;
 }
-*:focus-visible {
-  outline: 3px solid #b15a25;
-  outline-offset: 4px;
-}
 button:disabled {
   cursor: wait;
   opacity: 0.65;
 }
 button,
 a {
-  -webkit-tap-highlight-color: rgba(177, 90, 37, 0.12);
+  -webkit-tap-highlight-color: #133f9f1f;
 }
 img {
   max-width: 100%;
@@ -667,7 +638,7 @@ p {
   background: var(--ke-ink);
 }
 .button-dark:hover {
-  background: #344d43;
+  background: var(--post-deep);
 }
 .button-light {
   background: white;
@@ -718,13 +689,13 @@ p {
     italic 23px/1.35 Georgia,
     serif;
   text-shadow: 0 1px 8px #000;
-  background: #20322e99;
+  background: #132c5099;
   padding: 14px 19px;
   border-radius: 3px;
 }
 .journey-band {
   border-block: 1px solid var(--ke-line);
-  background: #f0eee6;
+  background: var(--ke-sand);
 }
 .journey-band-inner {
   display: grid;
@@ -751,7 +722,7 @@ p {
   font:
     italic 24px Georgia,
     serif;
-  color: #8a9a8d;
+  color: var(--ke-muted);
 }
 .journey-band h2 {
   font-size: 13px;
@@ -774,14 +745,8 @@ p {
   margin-bottom: 32px;
 }
 .section-title {
-  font:
-    42px/1.12 Georgia,
-    'Times New Roman',
-    serif;
-  letter-spacing: -1.2px;
   margin: 14px 0 0;
-  font-weight: 400;
-  color: var(--ke-ink);
+  color: var(--post-blue);
 }
 .section-intro {
   font-size: 13px;
@@ -798,50 +763,16 @@ p {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  background: #fff;
-  border: 1px solid var(--ke-line);
-  border-radius: var(--ke-radius);
-  overflow: hidden;
-}
-.guide-card:hover {
-  border-color: #a6b2a4;
 }
 .guide-card-image {
-  aspect-ratio: 1.55;
-  overflow: hidden;
   background: var(--ke-sand);
 }
-.guide-card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s;
-}
-.guide-card:hover .guide-card-image img {
-  transform: scale(1.025);
-}
 .guide-card-copy {
-  padding: 22px;
   display: flex;
   flex: 1;
   flex-direction: column;
 }
-.guide-card-copy > .eyebrow {
-  font-size: 8px;
-  letter-spacing: 1.1px;
-}
-.guide-card h3 {
-  font:
-    23px/1.22 Georgia,
-    serif;
-  letter-spacing: -0.35px;
-  margin: 11px 0;
-  color: var(--ke-ink);
-}
 .guide-card p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--ke-muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -851,24 +782,14 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--ke-line);
-  padding-top: 16px;
-  margin-top: 22px;
-  font-size: 10px;
-  color: var(--ke-muted);
 }
 .guide-card-noimage {
-  aspect-ratio: 1.55;
-  background: var(--ke-sage);
+  aspect-ratio: 1.5;
+  background: var(--post-sky);
   display: grid;
   place-items: center;
-  font:
-    32px/1.1 Georgia,
-    serif;
-  color: var(--ke-ink);
-}
-.guide-card-noimage em {
-  color: var(--ke-amber);
+  font: 400 clamp(30px, 4vw, 44px)/1 var(--font-script);
+  color: var(--post-blue);
 }
 .section-end {
   display: flex;
@@ -893,20 +814,18 @@ p {
   margin: 24px 0;
 }
 .tool-feature-list {
-  border-top: 1px solid #c9d3c5;
+  border-top: 1px solid var(--ke-line);
 }
 .tool-feature-list > a {
   display: flex;
   gap: 20px;
   align-items: center;
   padding: 22px 0;
-  border-bottom: 1px solid #c9d3c5;
+  border-bottom: 1px solid var(--ke-line);
 }
 .tool-number {
-  font:
-    italic 23px Georgia,
-    serif;
-  color: #879783;
+  font: 400 30px/1 var(--font-scene);
+  color: var(--post-red);
 }
 .tool-feature-list h3 {
   font-size: 14px;
@@ -937,7 +856,7 @@ p {
   background: #fff8;
 }
 .category-grid > a:hover {
-  background: #eee9dd80;
+  background: var(--ke-sand);
 }
 .category-number {
   font-size: 9px;
@@ -963,7 +882,7 @@ p {
   width: 15px;
 }
 .season-section {
-  background: #f1e9dc;
+  background: var(--post-sky);
   padding-block: 65px;
 }
 .season-grid {
@@ -972,8 +891,8 @@ p {
   gap: 25px;
 }
 .season-grid > a {
-  background: #faf9f5;
-  border: 1px solid #dbd2c3;
+  background: var(--post-paper);
+  border: 1px solid var(--ke-line);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
@@ -1052,8 +971,8 @@ p {
   margin-top: 15px;
 }
 .site-footer {
-  background: #e8ece5;
-  border-top: 1px solid #d6ddd1;
+  background: var(--ke-sand);
+  border-top: 1px solid var(--ke-line);
   color: var(--ke-ink);
 }
 .footer-grid {
@@ -1099,7 +1018,7 @@ p {
 }
 .footer-bottom {
   padding-block: 24px;
-  border-top: 1px solid #cdd6c8;
+  border-top: 1px solid var(--ke-line);
   display: flex;
   justify-content: space-between;
   gap: 15px;

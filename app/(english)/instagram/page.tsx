@@ -4,6 +4,7 @@ import { getPostBySlug } from '@/lib/posts';
 import { mediaFor } from '@/lib/media';
 import { socialLink } from '@/lib/social-link';
 import GuideLinks from './GuideLinks';
+import styles from './links.module.css';
 
 export const metadata: Metadata = {
   title: 'Guides from Instagram',
@@ -31,9 +32,11 @@ export default function InstagramGuides() {
     })
     .sort((a, b) => b.day.localeCompare(a.day));
   return (
-    <div className="wrap document-page">
-      <p className="eyebrow">Korea Experience · Instagram</p>
-      <h1 className="section-title">Find a travel guide</h1>
+    <div className={`wrap document-page ${styles.paper}`}>
+      <header className={styles.heading}>
+        <p className="eyebrow">Korea Experience · Instagram</p>
+        <h1>Find a travel guide</h1>
+      </header>
       <GuideLinks links={links} />
       <nav className="button-row" aria-label="More travel ideas">
         <a href="/tools/trip-finder" className="button">

@@ -132,9 +132,9 @@ export default function KoreanAgePage() {
   const famousPeople = result ? getFamousPeople(result.birthYear) : [];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="archive-tool min-h-screen">
       {/* Header */}
-      <div className="pt-20 pb-10 bg-gradient-to-r from-amber-600 to-orange-600 text-white">
+      <div className="archive-heading">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/tools"

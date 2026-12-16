@@ -17,8 +17,7 @@ export default function GuideLibrary({ page = 1 }: { page?: number }) {
       <div className="page-intro">
         <h1 className="section-title">Korea travel guides</h1>
         <p>
-          Browse practical travel information by the decision you are making. Newly reviewed guides
-          include sources, checked dates, useful tools, and deliberate next steps.
+          Choose a topic or browse the latest guides. Reviewed guides include sources and a check date.
         </p>
       </div>
       <nav className="filter-links" aria-label="Guide categories">

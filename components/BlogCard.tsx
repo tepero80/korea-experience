@@ -37,8 +37,8 @@ export default function BlogCard({
               objectPosition: media?.focal,
               objectFit: media?.credit.kind === 'illustration' ? 'contain' : 'cover',
             }}
-            width={coverPhoto?.width ?? 960}
-            height={coverPhoto?.height ?? 640}
+            width={media?.width ?? 960}
+            height={media?.height ?? 640}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
           />

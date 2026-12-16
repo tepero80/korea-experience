@@ -21,6 +21,7 @@ test('city photos open the matching guide and the return link restores the map p
   const temple = album.getByRole('button', { name: 'Show Haedong Yonggungsa' });
   const link = album.locator('a[href^="/blog/"]');
   await expect(link).toHaveAttribute('href', '/blog/dadaepo-beach-from-busan-metro');
+  await expect(link).toHaveAccessibleDescription('Take the metro to the sand flats for sunset.');
   await previous.click();
   await expect(link).toHaveAttribute('href', '/blog/haeundae-sky-capsule-vs-beach-train');
   await next.press('Enter');
@@ -30,6 +31,7 @@ test('city photos open the matching guide and the return link restores the map p
   await temple.press('Enter');
   await expect(temple).toHaveAttribute('aria-pressed', 'true');
   await expect(link).toHaveAttribute('href', '/blog/osiria-to-haedong-yonggungsa-temple');
+  await expect(link).toHaveAccessibleDescription('Follow the path down to a temple on the rocks.');
   await temple.press('ArrowLeft');
   await expect(link).toHaveAttribute('href', '/blog/dadaepo-beach-from-busan-metro');
   await album

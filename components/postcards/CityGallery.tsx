@@ -109,11 +109,15 @@ export default function CityGallery({
       </div>
       <div className={styles.base}>
         <div aria-live="polite" aria-atomic="true" className={styles.caption}>
-          <a href={active.href} hrefLang={active.englishFallback ? 'en' : undefined}>
+          <a
+            href={active.href}
+            hrefLang={active.englishFallback ? 'en' : undefined}
+            aria-describedby={'scene-note-' + city}
+          >
             <h2>{active.title}</h2>
             <Icon name="arrow" width="28" height="28" />
           </a>
-          <p>
+          <p id={'scene-note-' + city}>
             {active.note}
             {active.englishFallback && <small> ({labels.english})</small>}
           </p>
