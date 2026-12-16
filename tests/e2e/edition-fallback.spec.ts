@@ -212,3 +212,21 @@ test('older FAQ contact and inline article links retain the edition', async ({ p
       .first(),
   ).toHaveAttribute('href', '/ko/blog/lovely-runner-filming-locations-2026');
 });
+
+test('a discussion login keeps the account edition and only the public article anchor', async ({ page }) => {
+  await page.route('**/api/**', (route) =>
+    route.fulfill({
+      status: route.request().url().endsWith('/api/me') ? 401 : 200,
+      json: { items: [], count: 0, mine: false },
+    }),
+  );
+  await page.goto(story + '?lang=ko&other=PRIVATE#discussion');
+  const draft = page.locator('#guide-comment');
+  await draft.fill('PRIVATE fixture question about the station.');
+  const login = page.locator('#discussion a[href^="/community/account"]');
+  await expect(login).toHaveAttribute('hreflang', 'ko');
+  await expect(login).toHaveAttribute(
+    'href',
+    '/community/account?lang=ko&returnTo=' + encodeURIComponent(story + '#discussion'),
+  );
+});

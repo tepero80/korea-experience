@@ -1,5 +1,5 @@
 'use client';
-import { accountPath, localePath, type Locale } from '@/lib/i18n';
+import { accountPath, LANGUAGES, signInPath, type Locale } from '@/lib/i18n';
 import { toolCopy } from '@/components/localized-tools/copy';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { googleMapsSearch } from '@/lib/google-maps';
@@ -718,7 +718,7 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
               >
                 {busy ? t('accountWorking') : remoteId ? t('accountUpdate') : t('accountSave')}
               </button>
-              <a href={accountPath(locale)} hrefLang={locale === 'en' ? undefined : 'en'}>
+              <a href={accountPath(locale)} hrefLang={LANGUAGES[locale].tag}>
                 {t('accountOpen')}
               </a>
               {remoteId ? (
@@ -740,11 +740,8 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
             {needsLogin ? (
               <p>
                 <a
-                  href={
-                    '/community/account?returnTo=' +
-                    encodeURIComponent(localePath(locale, '/tools/itinerary'))
-                  }
-                  hrefLang={locale === 'en' ? undefined : 'en'}
+                  href={signInPath(locale, 'itinerary')}
+                  hrefLang={LANGUAGES[locale].tag}
                 >
                   {t('accountSignIn')}
                 </a>

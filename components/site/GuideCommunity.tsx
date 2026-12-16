@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
+import { useEdition } from '@/components/localized/Edition';
+import { LANGUAGES, signInPath } from '@/lib/i18n';
 import config from '@/data/community-config.json';
 import { guideDraftRevision, readGuideDraft, writeGuideDraft } from '@/lib/guide-drafts';
 type Comment = { id: string; body: string; name: string | null; created_at: string };
@@ -30,6 +32,7 @@ export default function GuideCommunity(props: GuideRef) {
 }
 
 function Discussion({ id, slug }: GuideRef) {
+  const { locale } = useEdition();
   const [items, setItems] = useState<Comment[]>([]),
     [signed, setSigned] = useState<boolean | null>(null),
     [count, setCount] = useState(0),
@@ -340,7 +343,8 @@ function Discussion({ id, slug }: GuideRef) {
         ) : signed === false ? (
           <a
             className="button button-light"
-            href={`/community/account?returnTo=${encodeURIComponent('/blog/' + slug + '#discussion')}`}
+            href={signInPath(locale, { guideSlug: slug })}
+            hrefLang={LANGUAGES[locale].tag}
             onClick={(e) => {
               try {
                 writeGuideDraft(localStorage, id, body);

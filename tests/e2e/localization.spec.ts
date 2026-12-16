@@ -176,6 +176,16 @@ for (const locale of TRANSLATED_LOCALES) {
     await expect(page.getByRole('heading', { name: stop, exact: true })).toBeVisible({ timeout: 300 });
     await page.reload();
     await expect(page.getByRole('heading', { name: stop, exact: true })).toBeVisible();
+    const account = page.getByRole('link', { name: t('accountOpen'), exact: true });
+    const path = '/community/account?lang=' + locale;
+    await expect(account).toHaveAttribute('href', path);
+    await expect(account).toHaveAttribute('hreflang', LANGUAGES[locale].tag);
+    await page.route('**/api/plans', (route) => route.fulfill({ status: 401, json: {} }));
+    await page.getByRole('button', { name: t('accountSave'), exact: true }).click();
+    const signIn = page.getByRole('link', { name: t('accountSignIn'), exact: true });
+    await expect(signIn).toHaveAttribute('href', path + '&returnTo=' + encodeURIComponent(prefix + '/tools/itinerary'));
+    await expect(signIn).toHaveAttribute('hreflang', LANGUAGES[locale].tag);
+    await expect(page.getByRole('heading', { name: stop, exact: true })).toBeVisible();
     const audit = await new AxeBuilder({ page }).include('.itinerary-list')
       .withRules(['label-content-name-mismatch']).analyze();
     expect(audit.violations).toEqual([]);

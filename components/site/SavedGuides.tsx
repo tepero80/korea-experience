@@ -221,8 +221,8 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
           <p role="status">{t(loadingDetails ? 'loading' : account.status)}</p>
           <p>{t('history')}</p>
         </div>
-        <a className="button button-dark" href={accountPath(locale)} hrefLang="en">
-          {t('manage')} ({nav('english')})
+        <a className="button button-dark" href={accountPath(locale)} hrefLang={LANGUAGES[locale].tag}>
+          {t('manage')}
         </a>
       </section>
       <div className={styles.actions}>

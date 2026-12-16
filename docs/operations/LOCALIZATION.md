@@ -12,6 +12,8 @@ A language change stays on the article, destination, directory, page number or t
 
 Saved guides share IDs across languages. The account section opens at `/saved#account` or the matching edition. These personal lists stay out of the sitemap. A guest save belongs to that browser, even after a later login. An account-only entry is shown without copying it into browser storage on a visit. Only an explicit save, removal or undo changes the list. Community discovery is hidden. Existing conversation addresses and guide links ending in `#discussion` remain available.
 
+Account controls at `/community/account` use a single optional `lang` value. Check the initial page, sign-in retry, edited profile fields, private notes, confirmation controls and sign-out across all editions. Verify the original typed confirmation and stored values with disposable fixtures. Keep private text, plan references and authentication data out of language links. Before removing an English-only notice in Pages, verify the matching Worker on staging and production under the [account deployment procedure](SETUP.md).
+
 ## Preview and review
 
 `npm run localization:status` reports draft and approval counts per language. Translation files live at `content/localized/<locale>/<slug>.md`. Start each as `status: draft`, with a translated `title`, `excerpt`, and complete Markdown body. Preserve source URLs, map targets, and photo IDs. Verify names, addresses, prices, dates, operating rules, and official references against the English guide before approving.
@@ -24,7 +26,7 @@ npm.cmd run build
 npm.cmd run start
 ```
 
-The static preview serves local search, calculators, and browser-stored itineraries. Account sign-in, account storage, and public itinerary sharing use the separate Community Worker. Verify those flows in an environment where both the static pages and the updated Worker are available. Account navigation offers the same languages. The independent login, management and shared snapshot screens retain English instructions. Preview builds leave the seven public search overlays empty and disable sharing of translated guide drafts.
+The static preview serves local search, calculators, and browser-stored itineraries. Account sign-in, account storage, and public itinerary sharing use the separate Community Worker. Verify those flows in an environment where both the static pages and the updated Worker are available. Use the selected edition for sign-in and account management. A published sharing snapshot and the older forum still use English. An email or Google request uses the language selected at submission. Switching the interface updates the next attempt. A validated return to a guide or itinerary remains fixed. Preview builds leave the seven public search overlays empty and disable sharing of translated guide drafts.
 
 After review, copy the two lines printed by `npm run --silent localization:status -- --digest <slug> <locale>` into the translated frontmatter and change `status` to `approved`. If either text changes, the locale's previously published address offers the English source while awaiting a new review. The outdated address drops out of the site's hreflang links and sitemap.
 

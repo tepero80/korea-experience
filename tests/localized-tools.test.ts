@@ -171,7 +171,8 @@ test('the localized planner keeps its account controls and uses allowlisted sign
   );
   assert.match(html, /비공개 계정 사본 저장/);
   assert.match(html, /공개할 일정 미리보기/);
-  assert.match(html, /계정 열기\(영어\)/);
+  assert.match(html, /<a href="\/community\/account\?lang=ko" hreflang="ko">내 계정 열기<\/a>/i);
+  assert.doesNotMatch(html, /계정 열기\(영어\)/);
   const origin = 'https://koreaexperience.com';
   for (const locale of TRANSLATED_LOCALES) {
     const itinerary = localePath(locale, '/tools/itinerary');

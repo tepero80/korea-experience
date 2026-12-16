@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { navCopy } from '../../data/localization/navigation';
 import { savedCopy } from '../../data/localization/saved';
 import { LANGUAGES, TRANSLATED_LOCALES } from '../../lib/i18n';
 import { SAVED_KEY, type SavedGuide } from '../../lib/saved';
@@ -59,8 +58,8 @@ for (const locale of TRANSLATED_LOCALES) {
     await expect(account).toContainText(t('history'));
     const handoff = account.locator('a[href^="/community/account"]');
     await expect(handoff).toHaveAttribute('href', '/community/account?lang=' + locale);
-    await expect(handoff).toHaveAttribute('hreflang', 'en');
-    await expect(handoff).toContainText(navCopy(locale)('english'));
+    await expect(handoff).toHaveAttribute('hreflang', LANGUAGES[locale].tag);
+    await expect(handoff).toHaveAccessibleName(t('manage'));
     await expect(page.locator(`.saved-list a[href="/${locale}${guide}"]`)).toContainText(title);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(

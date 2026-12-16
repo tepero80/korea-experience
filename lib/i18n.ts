@@ -37,3 +37,12 @@ export function localizedShareUrl(locale: Locale, url: string) {
   destination.pathname = localePath(locale, destination.pathname);
   return destination.href;
 }
+
+/** Only public guide and itinerary destinations belong in an account handoff. */
+export function signInPath(locale: Locale, source: 'itinerary' | { guideSlug: string }) {
+  const target =
+    source === 'itinerary'
+      ? localePath(locale, '/tools/itinerary')
+      : '/blog/' + source.guideSlug + '#discussion';
+  return accountPath(locale) + (locale === 'en' ? '?' : '&') + 'returnTo=' + encodeURIComponent(target);
+}
