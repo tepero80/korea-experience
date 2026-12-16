@@ -11,7 +11,7 @@ for (const slug of slugs) test(`${slug}: guide, links and controls`, async ({pag
  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
  const credit=page.locator('.photo-credit details').first(); await credit.locator('summary').click(); await expect(credit).toHaveAttribute('open',''); await credit.scrollIntoViewIfNeeded(); await page.screenshot({path:info.outputPath('credit-open.png')});
  await page.getByRole('button',{name:'Save guide'}).click();await expect(page.getByRole('button',{name:'Saved',exact:true})).toHaveAttribute('aria-pressed','true');
- await page.getByRole('button',{name:'Share',exact:true}).first().click(); const shareAction = page.locator('.share-box button').first(); await shareAction.hover(); await expect(shareAction).toHaveCSS('background-color','rgb(7, 83, 79)'); await expect(shareAction).toHaveCSS('color','rgb(255, 255, 255)'); await page.screenshot({path:info.outputPath('share-open.png')}); await page.getByRole('button',{name:'Copy summary'}).click();expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('koreaexperience.com/blog/');
+ await page.getByRole('button',{name:'Share',exact:true}).first().click(); const shareAction = page.locator('.share-box button').first(); await shareAction.hover(); await expect(shareAction).toHaveCSS('background-color','rgb(11, 44, 118)'); await expect(shareAction).toHaveCSS('color','rgb(255, 255, 255)'); await page.screenshot({path:info.outputPath('share-open.png')}); await page.getByRole('button',{name:'Copy summary'}).click();expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('koreaexperience.com/blog/');
 });
 
 
