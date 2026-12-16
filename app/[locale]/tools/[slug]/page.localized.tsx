@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
-import LocalizedTool, { localizedToolMetadata } from '@/components/localized-tools/LocalizedTool';
+import LocalizedTool from '@/components/localized-tools/LocalizedTool';
+import { localizedToolMetadata } from '@/components/localized-tools/labels';
 import { isLocalizedLocale } from '@/lib/i18n';
 import { LOCALIZED_TOOL_SLUGS } from '@/lib/localized-content';
 import { localizedMetadata } from '@/lib/localized-seo';
@@ -26,6 +27,6 @@ export async function generateMetadata({ params }: { params: Params }) {
 }
 
 export default async function Tool({ params }: { params: Params }) {
-  const { locale, slug, sitePath } = await toolParams(params);
-  return <LocalizedFrame locale={locale} path={sitePath}><LocalizedTool locale={locale} slug={slug} /></LocalizedFrame>;
+  const { locale, slug } = await toolParams(params);
+  return <LocalizedFrame locale={locale}><LocalizedTool locale={locale} slug={slug} /></LocalizedFrame>;
 }

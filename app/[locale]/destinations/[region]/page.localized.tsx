@@ -31,6 +31,6 @@ export async function generateMetadata({ params }: { params: Params }) {
 }
 
 export default async function Destination({ params }: { params: Params }) {
-  const { locale, region, sitePath } = await destinationParams(params);
-  return <LocalizedFrame locale={locale} path={sitePath}><LocalizedDestination locale={locale} region={region} /></LocalizedFrame>;
+  const { locale, region } = await destinationParams(params);
+  return <LocalizedFrame locale={locale}><LocalizedDestination locale={locale} region={region} /></LocalizedFrame>;
 }

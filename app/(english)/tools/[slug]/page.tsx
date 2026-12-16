@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation';
 import { PRACTICAL_TOOLS } from '@/lib/constants';
 import { PLACES } from '@/lib/editorial';
 import TravelTool from '@/components/site/TravelTool';
-import LanguageMenu from '@/components/localized/LanguageMenu';
 import { toolMetadata } from '@/lib/seo';
 import { toolPreviewFor } from '@/lib/tool-preview';
 type Params = Promise<{ slug: string }>;
@@ -24,7 +23,6 @@ export default async function Tool({ params }: { params: Params }) {
   if (!t) notFound();
   return (
     <>
-      <LanguageMenu locale="en" path={`/tools/${slug}`} />
       <TravelTool
         slug={slug}
         title={t.title}

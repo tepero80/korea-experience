@@ -3,7 +3,6 @@ import { SITE_CONFIG } from '@/lib/constants';
 import { getDestinations } from '@/lib/destinations';
 import { mediaFor } from '@/lib/media';
 import { languageMetadata } from '@/lib/localized-seo';
-import LanguageMenu from '@/components/localized/LanguageMenu';
 import styles from './destinations.module.css';
 
 const title = 'Korea Travel Destinations by Region';
@@ -40,7 +39,6 @@ export default function Destinations() {
   }));
   return (
     <div className={`wrap editorial-travel-surface ${styles.directory}`}>
-      <LanguageMenu locale="en" path="/destinations" />
       <header className={styles.directoryIntro}>
         <h1 className={styles.title}>Where to go in Korea</h1>
         <p>Choose an area, then plan your arrival, where to stay and what fits in a day.</p>

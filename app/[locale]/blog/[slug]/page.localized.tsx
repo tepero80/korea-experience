@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import LocalizedGuide from '@/components/localized/LocalizedGuide';
 import { isLocalizedLocale, type LocalizedLocale } from '@/lib/i18n';
-import { getLocalizedGuide, getLocalizedGuideSlugs, getPendingGuide } from '@/lib/localized-content';
+import { getLocalizedGuide, getLocalizedGuideSlugs, getLocalizedLink, getPendingGuide } from '@/lib/localized-content';
 import { localizedMetadata } from '@/lib/localized-seo';
 import { guidePreviewImage } from '@/lib/seo';
 import LocalizedFrame from '../../frame';
@@ -42,11 +42,11 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function Guide({ params }: { params: Params }) {
   const { locale, guide, sitePath } = await guideParams(params);
   return (
-    <LocalizedFrame locale={locale} path={sitePath}>
+    <LocalizedFrame locale={locale}>
       {guide ? <LocalizedGuide guide={guide} /> : (
         <div className="wrap document-page">
           <h1>{pendingCopy[locale][0]}</h1>
-          <a href={sitePath} hrefLang="en">{pendingCopy[locale][1]}</a>
+          <a href={getLocalizedLink(locale, sitePath).href} hrefLang="en">{pendingCopy[locale][1]}</a>
         </div>
       )}
     </LocalizedFrame>

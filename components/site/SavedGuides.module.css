@@ -1,0 +1,110 @@
+.page {
+  max-width: 1060px;
+  overflow-wrap: anywhere;
+}
+
+.page h2 {
+  font-size: clamp(20px, 2.4vw, 26px);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.page :is(a, button) {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+.page :global(.text-link),
+.page h2 a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.account,
+.confirmation,
+.list > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account,
+.confirmation {
+  background: var(--post-sky);
+  border-block: 1px solid var(--post-rule);
+  padding: clamp(16px, 2.3vw, 28px);
+  scroll-margin-top: 110px;
+}
+
+.account:target {
+  border-color: var(--post-blue);
+}
+
+.account > div,
+.confirmation p,
+.list > li > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.account > a {
+  flex: 0 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.account p,
+.empty,
+.confirmation {
+  line-height: 1.5;
+}
+
+.account p[role='status'] {
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 28px;
+  margin: 12px 0 20px;
+}
+
+.empty,
+.list > li {
+  padding: 20px 0;
+  border-top: 1px solid var(--post-rule);
+  border-bottom: 0;
+}
+
+.list .origin {
+  color: var(--editorial-muted);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.list h2 a {
+  display: inline-block;
+  padding-block: 6px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.list h2 a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.list h2 small {
+  font-size: 16px;
+  white-space: normal;
+  font-weight: 600;
+}
+
+.page:lang(th) :is(h1, h2) {
+  line-height: 1.45;
+  letter-spacing: normal;
+}

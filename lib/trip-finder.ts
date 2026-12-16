@@ -1,6 +1,8 @@
+import { finderCopy } from '../data/localization/finder';
+import type { Locale } from './i18n';
+
 const outings = {
   food: {
-    style: { single: 'A market lunch', walk: 'A food walk' },
     capital: {
       single: 'gwangjang-market-complete-food-guide',
       walk: 'suwon-nammun-market-lunch-walk',
@@ -11,7 +13,6 @@ const outings = {
     },
   },
   history: {
-    style: { single: 'A closer look at history', walk: 'A heritage walk' },
     capital: {
       single: 'national-museum-korea-first-permanent-gallery-visit',
       walk: 'suwon-hwaseong-fortress-a-deep-dive-into-king-jeongjo-legacy-2026',
@@ -22,7 +23,6 @@ const outings = {
     },
   },
   water: {
-    style: { single: 'A quiet waterside break', walk: 'A waterfront walk' },
     capital: {
       single: 'suwon-gwanggyo-lake-park-short-walk',
       walk: 'songdo-central-park-visit-plan',
@@ -38,23 +38,14 @@ const concerts = {
   kspo: {
     name: 'KSPO Dome',
     guide: 'kspo-dome-olympic-park-station-concert-route',
-    arrival:
-      'Start at Olympic Park Station, Exit 3. Follow the signs for KSPO Dome inside the park.',
-    transit: 'Check where your train ends and the last transfer that gets you to your stay.',
   },
   gocheok: {
     name: 'Gocheok Sky Dome',
     guide: 'gocheok-sky-dome-concert-arrival-and-return',
-    arrival: 'Check that your Line 1 train stops at Guil. Start at Exit 2 and follow event signs.',
-    transit:
-      'Check the last train from Guil that reaches your stop. Save a backup ride before the show.',
   },
   inspire: {
     name: 'INSPIRE Arena',
     guide: 'inspire-arena-event-shuttle-and-airport-return',
-    arrival:
-      'Use the boarding point in your show’s shuttle notice. Check whether you need a separate booking.',
-    transit: 'Confirm the return shuttle’s drop-off and the last onward connection from that stop.',
   },
 };
 
@@ -70,25 +61,23 @@ export type TripFinderInput =
   | { interest: keyof typeof outings; area: 'capital' | 'beyond'; pace: 'single' | 'walk' }
   | { interest: 'concert'; venue: keyof typeof concerts; return: 'transit' | 'ride' };
 
-export function findTrip(input: TripFinderInput) {
+export function findTrip(input: TripFinderInput, locale: Locale = 'en') {
+  const t = finderCopy(locale);
   if (input.interest !== 'concert') {
     const outing = outings[input.interest];
     return {
       kind: 'outing' as const,
       guide: outing[input.area][input.pace],
-      style: outing.style[input.pace],
+      style: t(`${input.interest}${input.pace === 'single' ? 'Single' : 'Walk'}` as const),
     };
   }
   const venue = concerts[input.venue];
   return {
     kind: 'concert' as const,
     guide: venue.guide,
-    style: `A concert night at ${venue.name}`,
-    arrival: venue.arrival,
-    home:
-      input.return === 'transit'
-        ? venue.transit
-        : 'Agree on a permitted pickup point with your driver and a backup if staff redirect the crowd.',
+    style: t('concertStyle', { venue: venue.name }),
+    arrival: t(`${input.venue}Arrival` as const),
+    home: input.return === 'transit' ? t(`${input.venue}Transit` as const) : t('pickup'),
   };
 }
 

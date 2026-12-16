@@ -7,11 +7,15 @@ export type SearchGuide = {
   content?: string;
 };
 
+export type SearchTranslation = Pick<SearchGuide, 'slug' | 'title' | 'excerpt'>;
+
 type IndexedGuide = {
   guide: SearchGuide;
+  sourceTitle: string;
   title: Set<string>;
   excerpt: Set<string>;
   body: Set<string>;
+  translation?: { title: string; excerpt: string };
 };
 
 const ignoredWords = new Set([
@@ -58,7 +62,7 @@ function words(value: string) {
     value
       .normalize('NFC')
       .toLowerCase()
-      .match(/[\p{L}\p{N}]+/gu) ?? []
+      .match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) ?? []
   );
 }
 
@@ -66,13 +70,26 @@ export function guideQueryTerms(query: string) {
   return [...new Set(words(query).filter((word) => !ignoredWords.has(word)))];
 }
 
-export function indexGuides(guides: SearchGuide[]): IndexedGuide[] {
-  return guides.map((guide) => ({
-    guide,
-    title: new Set(words(guide.title)),
-    excerpt: new Set(words(guide.excerpt)),
-    body: new Set(words(guide.content ?? '')),
-  }));
+function normalized(value: string) {
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').normalize('NFC');
+}
+
+export function indexGuides(guides: SearchGuide[], translations: SearchTranslation[] = []): IndexedGuide[] {
+  const bySlug = new Map(translations.map((guide) => [guide.slug, guide]));
+  return guides.map((guide) => {
+    const translation = bySlug.get(guide.slug);
+    return {
+      guide: translation ? { ...guide, ...translation } : guide,
+      sourceTitle: normalized(guide.title),
+      title: new Set(words(guide.title)),
+      excerpt: new Set(words(guide.excerpt)),
+      body: new Set(words(guide.content ?? '')),
+      translation: translation && {
+        title: normalized(translation.title),
+        excerpt: normalized(translation.excerpt),
+      },
+    };
+  });
 }
 
 function preferredGuide(phrase: string) {
@@ -239,6 +256,13 @@ export function findGuideMatches(
 ) {
   if (!terms.length) return [];
   const phrase = words(query).join(' ');
+  const translatedTerms = terms.map(normalized);
+  const fullQuery = normalized(query.trim());
+  // A pasted title identifies a guide more precisely than general airport or route keywords.
+  const exact = index.filter(({ sourceTitle, translation }) =>
+    sourceTitle === fullQuery || translation?.title === fullQuery,
+  );
+  if (exact.length) return exact.map(({ guide }) => guide);
   // For known travel tasks, give a short reviewed list instead of unrelated city-name matches.
   const focused = focusedGuides(phrase).flatMap((slug) => {
     const match = index.find(({ guide }) => guide.reviewed && guide.slug === slug);
@@ -249,14 +273,14 @@ export function findGuideMatches(
   const preferred = preferredGuide(phrase);
   return index
     .map((entry) => {
-      let score = 0;
+      let score = entry.translation?.title.includes(fullQuery) ? 10 : 0;
       let matched = 0;
       let summaryMatch = false;
-      for (const term of terms) {
-        if (wordMatch(entry.title, term)) {
+      for (const [i, term] of terms.entries()) {
+        if (wordMatch(entry.title, term) || entry.translation?.title.includes(translatedTerms[i])) {
           score += 8;
           summaryMatch = true;
-        } else if (wordMatch(entry.excerpt, term)) {
+        } else if (wordMatch(entry.excerpt, term) || entry.translation?.excerpt.includes(translatedTerms[i])) {
           score += 3;
           summaryMatch = true;
         } else if (wordMatch(entry.body, term)) {

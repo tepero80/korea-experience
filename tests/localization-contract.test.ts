@@ -173,3 +173,24 @@ test('only an unambiguous supported interface language and valid public tool fie
     '/blog/archive?lang=ja',
   );
 });
+
+test('the native directories have reciprocal alternates but the saved list stays out of search', () => {
+  const routes = getEditionRoutes();
+  for (const locale of TRANSLATED_LOCALES) {
+    for (const path of [
+      '/blog',
+      '/tools',
+      '/blog/category/plan-your-trip',
+      '/blog/category/shopping-kbeauty',
+    ]) {
+      const url = localePath(locale, path);
+      assert.equal(editionSwitch(routes, locale, path), url);
+      assert.equal(getPublishedAlternates(path)[LANGUAGES[locale].tag], url);
+    }
+    assert.equal(
+      editionSwitch(routes, locale, '/saved', '?token=ignored', '#account'),
+      '/' + locale + '/saved#account',
+    );
+  }
+  assert.deepEqual(getPublishedAlternates('/saved'), {});
+});

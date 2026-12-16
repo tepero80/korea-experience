@@ -1,20 +1,9 @@
 import type { LocalizedLocale } from '@/lib/i18n';
+import type { LocalizedToolSlug } from '@/lib/localized-content';
+import { PLACES } from '@/lib/editorial';
 import TravelTool from '@/components/site/TravelTool';
-import { toolCopy } from './copy';
-
-export type LocalizedToolSlug = 'transit-pass' | 'trip-budget' | 'itinerary';
-
-export function localizedToolMetadata(locale: LocalizedLocale, slug: LocalizedToolSlug) {
-  const t = toolCopy(locale);
-  switch (slug) {
-    case 'transit-pass':
-      return { title: t('transitTitle'), description: t('transitDescription') };
-    case 'trip-budget':
-      return { title: t('budgetTitle'), description: t('budgetDescription') };
-    case 'itinerary':
-      return { title: t('itineraryTitle'), description: t('itineraryDescription') };
-  }
-}
+import FinderPage from './FinderPage';
+import { localizedToolMetadata } from './labels';
 
 export default function LocalizedTool({
   locale,
@@ -23,7 +12,19 @@ export default function LocalizedTool({
   locale: LocalizedLocale;
   slug: LocalizedToolSlug;
 }) {
+  if (slug === 'trip-finder') return <FinderPage locale={locale} />;
+  const places =
+    slug === 'rainy-day'
+      ? PLACES.filter((p) =>
+          ['seoul-craft-museum', 'national-museum-korea', 'gwangjang-market'].includes(p.id),
+        )
+      : [];
   return (
-    <TravelTool {...localizedToolMetadata(locale, slug)} locale={locale} slug={slug} places={[]} />
+    <TravelTool
+      {...localizedToolMetadata(locale, slug)}
+      locale={locale}
+      slug={slug}
+      places={places}
+    />
   );
 }

@@ -1,0 +1,76 @@
+import Link from 'next/link';
+import { LEGACY_TOOLS } from '@/lib/constants';
+import { TOOL_REVIEWS } from '@/lib/tool-review';
+import { navCopy } from '@/data/localization/navigation';
+import { plannerCopy } from '@/data/localization/tools';
+import { localePath, type Locale } from '@/lib/i18n';
+import { LOCALIZED_TOOL_SLUGS, getLocalizedLink } from '@/lib/localized-content';
+import { localizedToolMetadata } from './labels';
+
+const sharing: Record<string, string> = {
+  '/tools/trip-budget': 'Compare costs and send friends an estimate they can edit.',
+  '/tools/itinerary': 'Arrange stops and preview exactly what goes into a public link.',
+  '/tools/packing-checklist': 'Share a checklist for your month. Keep your checkmarks private.',
+};
+
+export default function ToolDirectory({ locale }: { locale: Locale }) {
+  const t = plannerCopy(locale);
+  const nav = navCopy(locale);
+  const finder = localizedToolMetadata(locale, 'trip-finder');
+  const tools = LOCALIZED_TOOL_SLUGS.filter((slug) => slug !== 'trip-finder').map((slug) => {
+    const path = '/tools/' + slug;
+    const { title, description } = localizedToolMetadata(locale, slug);
+    return {
+      href: localePath(locale, path),
+      title,
+      description: locale === 'en' ? (sharing[path] ?? description) : description,
+    };
+  });
+  return (
+    <div className="wrap library-page">
+      <header className="page-intro">
+        <p className="eyebrow">{nav('tools')}</p>
+        <h1 className="section-title">{t('title')}</h1>
+        <p>{t('description')}</p>
+      </header>
+      <section className="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-[var(--ke-sand)] p-6 md:p-8">
+        <div className="max-w-2xl">
+          <h2 className="mb-2 text-2xl">{finder.title}</h2>
+          <p>{finder.description}</p>
+        </div>
+        <Link className="button" href={localePath(locale, '/tools/trip-finder')}>
+          {t('find')} →
+        </Link>
+      </section>
+      <div className="tools-grid">
+        {tools.map((t, i) => (
+          <Link className="tool-card" href={t.href} key={t.href}>
+            <span className="eyebrow">0{i + 1}</span>
+            <h2>{t.title} ↗</h2>
+            <p>{t.description}</p>
+          </Link>
+        ))}
+      </div>
+      <aside className="answer-box">
+        <h2>{t('check')}</h2>
+        <p>{t('checkText')}</p>
+      </aside>
+      <details className="archive-tools">
+        <summary>
+          {t('quizzes')}
+          {locale !== 'en' && ' (' + nav('english') + ')'}
+        </summary>
+        <p>{t('quizzesDesc')}</p>
+        <div className="archive-links">
+          {LEGACY_TOOLS.filter(
+            (t) => t.href !== '/tools/trip-budget' && !(t.href.split('/').pop()! in TOOL_REVIEWS),
+          ).map((t) => (
+            <Link href={getLocalizedLink(locale, t.href).href} key={t.href} lang="en" hrefLang="en">
+              {t.title}
+            </Link>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
+}

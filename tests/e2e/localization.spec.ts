@@ -70,7 +70,7 @@ for (const locale of TRANSLATED_LOCALES) {
     }
     await expect(page.getByRole('button', { name: busan, pressed: true, exact: true })).toBeVisible();
     await expect(postcard.locator('a').last()).toHaveAttribute('href', `${prefix}/destinations/busan`);
-    const fallback = page.locator('#regional-guides a[href="/blog/dadaepo-beach-from-busan-metro"]');
+    const fallback = page.locator(`#regional-guides a[href="/blog/dadaepo-beach-from-busan-metro?lang=${locale}"]`);
     await expect(fallback).toHaveAttribute('hreflang', 'en');
     await expect(fallback).toContainText(copy.english);
     await page.getByRole('button', { name: seoul, exact: true }).click();
@@ -195,7 +195,7 @@ test('language switching retains only validated public calculation inputs', asyn
 test('Busan recommendations and routes open full articles in Korean', async ({ page }) => {
   await page.goto('/ko/destinations/busan');
   const gallery = page.getByRole('region', { name: '부산 사진', exact: true });
-  const sunset = gallery.locator('a[href="/blog/dadaepo-beach-from-busan-metro"]');
+  const sunset = gallery.locator('a[href="/blog/dadaepo-beach-from-busan-metro?lang=ko"]');
   await expect(sunset).toHaveAttribute('hreflang', 'en');
   await expect(sunset).toContainText('다대포해수욕장');
   await expect(gallery).toContainText('(영어)');
@@ -222,4 +222,38 @@ test('Busan recommendations and routes open full articles in Korean', async ({ p
     await page.goBack();
     await expect(cards).toHaveCount(6);
   }
+});
+
+test('a language switch keeps the last confirmed calculation and ignores private or unfinished input', async ({ page }) => {
+  const shared = new URL(passShareUrl({ days: 3, journeys: 17, averageFare: 1550, needsCard: true, uncoveredCost: 0 }));
+  const menu = page.getByRole('banner').locator('details').filter({ has: page.locator('summary').getByText('한국어', { exact: true }) });
+  for (const link of [shared.pathname + shared.search + '&email=private', shared.pathname]) {
+    await page.goto('/ko' + link);
+    await page.locator('#journeys').fill('13');
+    await page.getByRole('button', { name: '내 교통비 비교하기' }).click();
+    await expect(page.locator('.tool-result')).toBeVisible();
+    await page.locator('#journeys').fill('14');
+    await menu.locator('summary').click();
+    const japanese = menu.getByRole('link', { name: '日本語', exact: true });
+    await expect(japanese).toHaveAttribute('href', /journeys=13&/);
+    await japanese.click();
+    await expect(page.locator('#journeys')).toHaveValue('13');
+    expect(new URL(page.url()).searchParams.has('email')).toBe(false);
+  }
+});
+
+test('an English checklist keeps its local progress across editions without leaking it into a link', async ({ page }) => {
+  await page.goto('/tools/packing-checklist');
+  await page.getByLabel('Visit month', { exact: true }).selectOption('7');
+  await page.getByLabel('Dietary requirements').check();
+  await page.getByLabel(/Check visa\/authorization/).check();
+  const header = page.getByRole('banner');
+  await header.locator('summary').filter({ hasText: 'English' }).click();
+  const korean = header.getByRole('link', { name: '한국어', exact: true });
+  await expect(korean).toHaveAttribute('href', '/ko/tools/packing-checklist');
+  await korean.click();
+  await expect(page.getByLabel('방문 월', { exact: true })).toHaveValue('7');
+  await expect(page.getByLabel('식단·알레르기 고려')).toBeChecked();
+  await expect(page.getByLabel(/여권과 방문일/)).toBeChecked();
+  expect(new URL(page.url()).search).toBe('');
 });

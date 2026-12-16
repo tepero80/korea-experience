@@ -66,3 +66,13 @@ test('shared trips and QR codes reopen only public choices and omit other URL da
   ])
     assert.throws(() => readTripFinderShare(query));
 });
+
+test('switching editions preserves the chosen venue, destination and personalized instructions', () => {
+  const concert = { interest: 'concert', venue: 'kspo', return: 'transit' } as const;
+  const korean = findTrip(concert, 'ko');
+  assert.equal(korean.guide, findTrip(concert).guide);
+  assert.ok(korean.kind === 'concert' && korean.arrival.includes('올림픽공원역 3번 출구') && korean.home.includes('환승'));
+  const walk = { interest: 'water', area: 'beyond', pace: 'walk' } as const;
+  assert.equal(findTrip(walk, 'ja').guide, findTrip(walk).guide);
+  assert.equal(findTrip(walk, 'ja').style, '水辺のウォーキング');
+});

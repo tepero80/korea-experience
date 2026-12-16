@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { useId, useRef, useState } from 'react';
+import { EditionLink } from './Edition';
 import { filterLocalizedGuides, type SearchableGuide } from './guide-filter';
 import styles from './Localized.module.css';
 
 type SearchCopy = {
   searchLabel: string; searchPlaceholder: string; searchPrompt: string; searchResults: string;
-  noResults: string; browseEnglish: string; listAll: string; listFewer: string;
+  noResults: string; listAll: string; listFewer: string;
 };
 
 export default function LocalizedSearch({ items, copy }: { items: SearchableGuide[]; copy: SearchCopy }) {
@@ -56,7 +57,7 @@ export default function LocalizedSearch({ items, copy }: { items: SearchableGuid
           ))}
         </ul>
       ) : (
-        <p>{copy.noResults} <Link href="/blog" hrefLang="en">{copy.browseEnglish}</Link></p>
+        <p>{copy.noResults} <EditionLink href="/blog">{copy.listAll}</EditionLink></p>
       )}
       {matches.length > visible.length && (
         <details className={styles.directory}>

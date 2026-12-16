@@ -22,7 +22,6 @@ import { getDestinations } from '@/lib/destinations';
 import { activeCampaigns, socialQueue } from '@/lib/social-queue';
 import { isInRegion } from '@/lib/regions';
 import PlaceDirections from '@/components/site/PlaceDirections';
-import LanguageMenu from '@/components/localized/LanguageMenu';
 import styles from './article-editorial.module.css';
 type Params = Promise<{ slug: string }>;
 export function generateStaticParams() {
@@ -100,7 +99,6 @@ export default async function Guide({ params }: { params: Params }) {
                 <span>/</span>
                 <Link href={`/blog/category/${post.categoryId}`}>{post.category}</Link>
               </nav>
-              <LanguageMenu locale="en" path={`/blog/${post.slug}`} align="end" />
             </div>
             <div className={e ? `article-opening ${styles.opening}` : styles.opening}>
               <div className={styles.copy}>

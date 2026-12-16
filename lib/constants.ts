@@ -394,12 +394,11 @@ export const CATEGORY_NAME_TO_SLUG: Record<string, string> = Object.fromEntries(
 );
 export const BLOG_CATEGORIES = TRAVEL_CATEGORIES.map((c) => c.name);
 export const NAV_LINKS = [
-  { href: '/blog/category/plan-your-trip', label: 'Plan your trip' },
-  { href: '/destinations', label: 'Destinations' },
-  { href: '/blog', label: 'Guides' },
-  { href: '/tools', label: 'Tools' },
-  { href: '/community', label: 'Community', fullPage: true },
-];
+  { href: '/blog/category/plan-your-trip', label: 'plan' },
+  { href: '/destinations', label: 'destinations' },
+  { href: '/blog', label: 'guides' },
+  { href: '/tools', label: 'tools' },
+] as const;
 export const FOOTER_LINKS = {
   legal: [
     { href: '/privacy', label: 'Privacy' },

@@ -1,72 +1,74 @@
 'use client';
+
 import { useEffect, useState } from 'react';
-import { readSaved, writeSaved } from '@/lib/saved';
+import { useEdition } from '@/components/localized/Edition';
+import { savedCopy } from '@/data/localization/saved';
 import { track } from '@/lib/analytics';
+import { LANGUAGES } from '@/lib/i18n';
+import {
+  readSaved,
+  subscribeSaved,
+  syncAccountSave,
+  writeSaved,
+  type GuideSummary,
+  type SyncResult,
+} from '@/lib/saved';
 import Icon from './Icon';
-import community from '@/data/community-config.json';
-export default function SaveButton({
-  id,
-  slug,
-  title,
-  category,
-}: {
-  id: string;
-  slug: string;
-  title: string;
-  category: string;
-}) {
+import styles from './SaveButton.module.css';
+
+export default function SaveButton({ id, slug, title, category }: GuideSummary) {
+  const { locale } = useEdition();
+  const t = savedCopy(locale);
   const [saved, setSaved] = useState(false);
-  const [message, setMessage] = useState('');
-  useEffect(() => {
-    const sync = () => setSaved(readSaved().some((p) => p.id === id));
-    sync();
-    window.addEventListener('storage', sync);
-    window.addEventListener('ke-saved-change', sync);
-    return () => {
-      window.removeEventListener('storage', sync);
-      window.removeEventListener('ke-saved-change', sync);
-    };
-  }, [id]);
+  const [storageError, setStorageError] = useState(false);
+  const [feedback, setFeedback] = useState<{ save: boolean; result: SyncResult } | null>(null);
+
+  useEffect(
+    () =>
+      subscribeSaved(() => {
+        const items = readSaved();
+        setSaved(Boolean(items?.some((item) => item.id === id)));
+        setStorageError(!items);
+        setFeedback(null);
+      }),
+    [id],
+  );
+
   function toggle() {
+    const items = readSaved();
+    if (!items) return setStorageError(true);
+    const save = !items.some((item) => item.id === id);
     try {
-      const items = readSaved();
       writeSaved(
-        saved
-          ? items.filter((p) => p.id !== id)
-          : [...items, { id, slug, title, category, savedAt: new Date().toISOString() }],
+        save
+          ? [...items, { id, slug, title, category, savedAt: new Date().toISOString() }]
+          : items.filter((item) => item.id !== id),
       );
-      setMessage(saved ? 'Removed from this browser.' : 'Saved in this browser.');
-      track(saved ? 'guide_unsave' : 'guide_save', { content_id: id, category });
-      if (community.enabled)
-        void fetch('/api/saved/' + encodeURIComponent(id), {
-          method: saved ? 'DELETE' : 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: '{}',
-        })
-          .then((r) =>
-            setMessage(
-              r.ok
-                ? saved
-                  ? 'Removed from this browser and your account.'
-                  : 'Saved here and in your account.'
-                : r.status === 401
-                  ? 'Saved in this browser. Sign in to sync with your account.'
-                  : 'Browser list updated; account sync could not be confirmed.',
-            ),
-          )
-          .catch(() => setMessage('Browser list updated; account sync is unavailable.'));
     } catch {
-      setMessage('This browser could not save the guide. Check storage permissions.');
+      return setStorageError(true);
     }
+    track(save ? 'guide_save' : 'guide_unsave', { content_id: id, category });
+    const change = { save, result: 'local' } as const;
+    setFeedback(change);
+    void syncAccountSave(id, save ? 'PUT' : 'DELETE').then((result) => {
+      setFeedback((current) => (current === change ? { save, result } : current));
+    });
   }
+
+  const confirmed = feedback?.result === 'confirmed';
+  const message = feedback?.save
+    ? t(confirmed ? 'savedBoth' : 'savedHere')
+    : t(confirmed ? 'removedBoth' : 'removedHere');
+
   return (
-    <div className="save-action">
-      <button className="action-button" onClick={toggle} aria-pressed={saved}>
+    <div className={`save-action ${styles.action}`} lang={LANGUAGES[locale].tag}>
+      <button type="button" className="action-button" onClick={toggle} aria-pressed={saved}>
         <Icon name={saved ? 'check' : 'bookmark'} />
-        {saved ? 'Saved' : 'Save guide'}
+        {saved ? t('saved') : t('save')}
       </button>
-      <span className="sr-only" role="status">
-        {message}
+      <span role="status" className={styles.feedback}>
+        {storageError ? t('storageError') : feedback && message}
+        {!storageError && feedback?.result === 'unconfirmed' && ` ${t('syncFailed')}`}
       </span>
     </div>
   );

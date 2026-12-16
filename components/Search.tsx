@@ -1,33 +1,55 @@
 'use client';
-import Link from 'next/link';
+
 import { useEffect, useId, useRef, useState } from 'react';
-import Icon from './site/Icon';
+import { headerCopy } from '@/data/localization/header';
+import { homeCategories } from '@/data/localization/home';
+import { navCopy } from '@/data/localization/navigation';
+import { uiCopy } from '@/data/localization/ui';
 import { track } from '@/lib/analytics';
+import {
+  findGuideMatches, guideQueryTerms, indexGuides, type SearchGuide, type SearchTranslation,
+} from '@/lib/guide-search';
+import { LANGUAGES, type Locale } from '@/lib/i18n';
 import { searchIntent } from '@/lib/search-intents';
-import { findGuideMatches, guideQueryTerms, indexGuides, type SearchGuide } from '@/lib/guide-search';
+import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
+import { EditionLink, useEdition } from './localized/Edition';
+import Icon from './site/Icon';
 
-let guideIndex: Promise<ReturnType<typeof indexGuides>> | undefined;
+type GuideIndex = ReturnType<typeof indexGuides>;
+const indexes = new Map<Locale, Promise<GuideIndex>>();
 
-function loadGuideIndex() {
-  guideIndex ??= fetch('/search-index.json')
-    .then(async (response) => {
-      if (!response.ok) throw new Error('Search unavailable');
-      const guides: SearchGuide[] = await response.json();
-      return indexGuides(guides);
-    })
+async function fetchGuides<T>(path: string): Promise<T[]> {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error('Search unavailable');
+  return response.json();
+}
+
+function loadGuideIndex(locale: Locale) {
+  const cached = indexes.get(locale);
+  if (cached) return cached;
+  const request = Promise.all([
+    fetchGuides<SearchGuide>('/search-index.json'),
+    locale === 'en' ? [] : fetchGuides<SearchTranslation>(`/search-index-${locale}.json`),
+  ]).then(([guides, translations]) => indexGuides(guides, translations))
     .catch((error: unknown) => {
-      guideIndex = undefined;
+      indexes.delete(locale);
       throw error;
     });
-  return guideIndex;
+  indexes.set(locale, request);
+  return request;
 }
 
 export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero' }) {
+  const { locale, link } = useEdition();
+  const nav = navCopy(locale);
+  const t = headerCopy(locale);
+  const ui = locale === 'en' ? undefined : uiCopy[locale];
+  const tag = LANGUAGES[locale].tag;
   const inputId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const index = useRef<ReturnType<typeof indexGuides> | null>(null);
+  const index = useRef<GuideIndex | null>(null);
   const reported = useRef(new Set<string>());
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchGuide[]>([]);
@@ -42,29 +64,28 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
     trigger.current?.focus();
   };
   useEffect(() => {
+    if (variant !== 'icon') return;
     const onKey = (event: KeyboardEvent) => {
-      if (
-        variant === 'icon' &&
-        (event.ctrlKey || event.metaKey) &&
-        event.key.toLowerCase() === 'k'
-      ) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        open();
+        if (!document.querySelector('dialog[open]')) open();
       }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [variant]);
+
   async function load() {
-    if (index.current) return;
+    if (index.current || status === 'loading') return;
     setStatus('loading');
     try {
-      index.current = await loadGuideIndex();
+      index.current = await loadGuideIndex(locale);
       setStatus('ready');
     } catch {
       setStatus('error');
     }
   }
+
   useEffect(() => {
     if (status !== 'ready') return;
     const timer = setTimeout(() => {
@@ -72,32 +93,34 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
       const found = findGuideMatches(index.current ?? [], query, terms);
       setResults(found);
       setSettledQuery(query);
+      if (locale !== 'en' || !terms.length || found.length) return;
       const intent = searchIntent(query);
-      if (terms.length && !found.length && !reported.current.has(intent)) {
-        if (track('search_no_results', { term_count: terms.length, intent }))
-          reported.current.add(intent);
-      }
+      if (!reported.current.has(intent) && track('search_no_results', { term_count: terms.length, intent }))
+        reported.current.add(intent);
     }, 160);
     return () => clearTimeout(timer);
-  }, [query, status]);
+  }, [query, status, locale]);
+
   return (
     <>
       <button
         ref={trigger}
+        lang={tag}
         onClick={open}
         className={variant === 'hero' ? 'home-search-trigger' : 'icon-button header-search'}
-        aria-label={variant === 'hero' ? 'Where do you want to go? Search guides' : 'Search guides'}
+        aria-label={variant === 'hero' ? `${t('where')} ${nav('search')}` : nav('search')}
       >
         <Icon name="search" />
         {variant === 'hero' ? (
           <>
-            <span>Where do you want to go?</span>
-            <span className="home-search-label">Search guides</span>
+            <span>{t('where')}</span>
+            <span className="home-search-label">{nav('search')}</span>
           </>
-        ) : <span>Search</span>}
+        ) : <span>{locale === 'en' ? 'Search' : nav('search')}</span>}
       </button>
       <dialog
         ref={dialog}
+        lang={tag}
         className="search-dialog"
         aria-labelledby={`${inputId}-label`}
         onCancel={() => trigger.current?.focus()}
@@ -105,12 +128,12 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
           if (event.target === dialog.current) close();
         }}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') close();
+          if (event.key === 'Escape' && !event.nativeEvent.isComposing) close();
         }}
       >
         <div className="search-dialog-top">
-          <label id={`${inputId}-label`} htmlFor={inputId}>What are you planning?</label>
-          <button className="icon-button" aria-label="Close search" onClick={close}>
+          <label id={`${inputId}-label`} htmlFor={inputId}>{t('searchHeading')}</label>
+          <button className="icon-button" aria-label={t('closeSearch')} onClick={close}>
             <Icon name="close" />
           </button>
         </div>
@@ -120,55 +143,54 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
           name="guide-search"
           type="search"
           autoComplete="off"
-          placeholder="Try airport, winter, or vegetarian…"
+          placeholder={ui?.searchPlaceholder ?? 'Try airport, winter, or vegetarian…'}
           value={query}
-          onFocus={() => void load()}
+          onFocus={load}
           onChange={(event) => setQuery(event.target.value)}
         />
         <div className="search-results" aria-live="polite">
           {status === 'loading' ? (
-            <p>Loading guides…</p>
+            <p>{t('loading')}</p>
           ) : status === 'error' ? (
-            <p>
-              Search could not load.{' '}
-              <Link href="/blog" onClick={close}>
-                Browse the guide library
-              </Link>{' '}
-              or try again later.
-            </p>
+            <div className="search-message">
+              <p>{t('unavailable')}</p>
+              <button onClick={load}>{t('retry')}</button>
+              <EditionLink href="/blog" onClick={close}>{t('allGuides')}</EditionLink>
+            </div>
           ) : query.trim() && settledQuery !== query ? (
-            <p>Finding matching guides…</p>
+            <p>{t('finding')}</p>
           ) : !query.trim() ? (
-            <p>
-              Search by question, place, or travel need. <kbd>Esc</kbd> to close.
-            </p>
+            <p>{ui?.searchPrompt ?? 'Search by question, place, or travel need.'} {t('escape')}</p>
           ) : results.length ? (
             <ul>
-              {results.map((r) => (
-                <li key={r.slug}>
-                  <Link href={`/blog/${r.slug}`} onClick={close}>
-                    <span className="eyebrow">{r.category}</span>
-                    <strong>{r.title}</strong>
-                    <span>{r.excerpt}</span>
-                    <small>
-                      {r.reviewed ? 'Reviewed guide' : 'Archive — recheck important conditions'}
-                    </small>
-                  </Link>
-                </li>
-              ))}
+              {results.map((result) => {
+                const path = `/blog/${result.slug}`;
+                const { englishFallback } = link(path);
+                const language = englishFallback ? 'en' : tag;
+                const category = TRAVEL_CATEGORIES.find(({ name }) => name === result.category);
+                return (
+                  <li key={result.slug}>
+                    <EditionLink href={path} onClick={close} prefetch={false}>
+                      <span className="eyebrow">
+                        {category && locale !== 'en' ? homeCategories[category.slug].title[locale] : result.category}
+                        {englishFallback && <small>{nav('english')}</small>}
+                      </span>
+                      <strong lang={language}>{result.title}</strong>
+                      <span lang={language}>{result.excerpt}</span>
+                      <small>{result.reviewed ? t('reviewed') : t('archive')}</small>
+                    </EditionLink>
+                  </li>
+                );
+              })}
             </ul>
           ) : (
-            <p>
-              No matching guides yet.{' '}
-              <Link href="/blog" onClick={close}>
-                Explore by category
-              </Link>{' '}
-              or{' '}
-              <Link href="/contact" onClick={close}>
-                tell us what you need
-              </Link>
-              .
-            </p>
+            <div className="search-message">
+              <p>{t('noMatches')}</p>
+              <EditionLink href="/blog" onClick={close}>{t('browse')}</EditionLink>
+              <EditionLink href="/contact" onClick={close}>
+                {t('contact')}{ui && <small> ({nav('english')})</small>}
+              </EditionLink>
+            </div>
           )}
         </div>
       </dialog>

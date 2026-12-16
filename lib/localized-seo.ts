@@ -26,7 +26,7 @@ export function localizedMetadata({ locale, sitePath, title, description, image,
     alternates: { canonical, languages: indexable ? languageMetadata(sitePath) : undefined },
     robots: searchVisibility(indexable, !isLocalizationPreview()),
     openGraph: {
-      type: sitePath.startsWith('/blog/') ? 'article' : 'website',
+      type: /^\/blog\/[a-z0-9-]+$/.test(sitePath) ? 'article' : 'website',
       title, description, url: canonical, siteName: SITE_CONFIG.name, locale: LANGUAGES[locale].ogLocale,
       images: [{ url: image || '/images/cards/korea-experience.jpg', alt: title }],
     },

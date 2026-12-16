@@ -3,34 +3,52 @@ import { notFound } from 'next/navigation';
 import hubStyles from '@/app/(english)/destinations/destinations.module.css';
 import Icon from '@/components/site/Icon';
 import { destinationConnections, destinationPlanLabels, destinationPlans } from '@/data/localization/destination-plans';
-import { destinationCopy, isLocalizedDestinationId, localizedDestinations, LOCALIZED_DESTINATION_IDS } from '@/data/localization/destinations';
+import { destinationCopy, isLocalizedDestinationId, localizedDestinations } from '@/data/localization/destinations';
+import { areaNames, libraryCopy } from '@/data/localization/library';
 import { cityGuides } from '@/data/localization/postcards';
 import { homeGuides, uiCopy } from '@/data/localization/ui';
 import { destinationGuidePhoto, getDestinations } from '@/lib/destinations';
 import { placesFor } from '@/lib/editorial';
 import { googleMapsSearch } from '@/lib/google-maps';
 import { LANGUAGES, localePath, type LocalizedLocale } from '@/lib/i18n';
-import { getLocalizedGuides } from '@/lib/localized-content';
+import { getLocalizedGuides, getLocalizedLink } from '@/lib/localized-content';
 import { mediaFor } from '@/lib/media';
 import type { PostMetadata } from '@/lib/posts';
 import { guideLabels } from './guide-copy';
 import { LocalizedImage, LocalizedPhotoCredit } from './LocalizedPhoto';
 import { LocalizedGallery } from './LocalizedPostcards';
 import styles from './Localized.module.css';
+import library from './Library.module.css';
 
-export function DestinationCards({ locale }: { locale: LocalizedLocale }) {
-  const photos = LOCALIZED_DESTINATION_IDS.map((id) => ({ id, photo: mediaFor(localizedDestinations[id].photoId) }));
+type Destinations = ReturnType<typeof getDestinations>;
+
+export function DestinationCards({ locale, regions }: { locale: LocalizedLocale; regions: Destinations }) {
+  const photos = regions.map(({ id, coverMediaId, name, nameKo, intro }) => {
+    const native = isLocalizedDestinationId(id) ? localizedDestinations[id] : undefined;
+    const link = getLocalizedLink(locale, `/destinations/${id}`);
+    return {
+      ...link,
+      id,
+      name: native?.name[locale] ?? name,
+      nameKo,
+      intro: native?.intro[locale] ?? intro,
+      photo: mediaFor(native?.photoId ?? coverMediaId),
+    };
+  });
   return (
     <>
       <ul className={`home-destination-grid ${styles.destinationCards}`}>
-        {photos.map(({ id, photo }) => {
-          const { name, intro } = destinationCopy[id][locale];
+        {photos.map(({ id, href, englishFallback, photo, name, nameKo, intro }) => {
           return (
             <li key={id}>
-              <Link className="home-destination-card" href={localePath(locale, `/destinations/${id}`)}>
+              <Link className="home-destination-card" href={href} hrefLang={englishFallback ? 'en' : undefined} prefetch={false}>
                 {photo && <LocalizedImage photo={photo} sizes="(max-width: 480px) 100vw, (max-width: 700px) 50vw, (max-width: 900px) 33vw, 305px" />}
                 <div className={`home-destination-caption ${styles.destinationCaption}`}>
-                  <span><strong>{name}</strong><span>{intro}</span></span>
+                  <span>
+                    <strong lang={englishFallback ? 'en' : undefined}>{name}</strong>
+                    {englishFallback && <small className={styles.fallback}><b lang="ko">{nameKo}</b> · {uiCopy[locale].english}</small>}
+                    <span lang={englishFallback ? 'en' : undefined}>{intro}</span>
+                  </span>
                   <Icon name="arrow" />
                 </div>
               </Link>
@@ -41,8 +59,8 @@ export function DestinationCards({ locale }: { locale: LocalizedLocale }) {
       <details className="home-photo-credits">
         <summary>{uiCopy[locale].photoCredit}</summary>
         <ul>
-          {photos.map(({ id, photo }) => photo && (
-            <li key={id}>{destinationCopy[id][locale].name} · <LocalizedPhotoCredit photo={photo} locale={locale} /></li>
+          {photos.map(({ id, photo, name, englishFallback }) => photo && (
+            <li key={id}><span lang={englishFallback ? 'en' : undefined}>{name}</span> · <LocalizedPhotoCredit photo={photo} locale={locale} /></li>
           ))}
         </ul>
       </details>
@@ -52,13 +70,27 @@ export function DestinationCards({ locale }: { locale: LocalizedLocale }) {
 
 export function LocalizedDestinations({ locale }: { locale: LocalizedLocale }) {
   const t = uiCopy[locale];
+  const destinations = getDestinations();
+  const areas = [...new Set(destinations.map((city) => city.area))].map((area) => ({
+    id: area.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    name: areaNames[area][locale],
+    regions: destinations.filter((city) => city.area === area),
+  }));
   return (
-    <div className={`wrap editorial-travel-surface ${hubStyles.directory}`}>
+    <div className={`wrap editorial-travel-surface ${hubStyles.directory} ${library.areas}`}>
       <header className={hubStyles.directoryIntro}>
         <h1 className={hubStyles.title}>{t.destinations}</h1>
         <p>{t.destinationIntro}</p>
+        <nav className={`destination-area-jump ${hubStyles.areaJump}`} aria-label={libraryCopy(locale)('areas')}>
+          {areas.map(({ id, name }) => <a key={id} href={`#${id}`}>{name}</a>)}
+        </nav>
       </header>
-      <DestinationCards locale={locale} />
+      {areas.map(({ id, name, regions }) => (
+        <section key={id} className="destination-area" aria-labelledby={id}>
+          <h2 id={id} tabIndex={-1} className={hubStyles.sectionTitle}>{name}</h2>
+          <DestinationCards locale={locale} regions={regions} />
+        </section>
+      ))}
     </div>
   );
 }
@@ -102,10 +134,10 @@ export function LocalizedDestination({ locale, region }: { locale: LocalizedLoca
   function guideDetails(post: PostMetadata) {
     const translation = translations.get(post.slug);
     const knownCopy = homeGuides.find(({ slug }) => slug === post.slug);
-    const path = `/blog/${post.slug}`;
+    const { href, englishFallback } = getLocalizedLink(locale, `/blog/${post.slug}`);
     return {
-      href: translation ? localePath(locale, path) : path,
-      language: translation ? undefined : 'en',
+      href,
+      language: englishFallback ? 'en' : undefined,
       title: translation?.title ?? knownCopy?.title[locale] ?? post.title,
       summary: translation?.excerpt ?? knownCopy?.summary[locale] ?? post.excerpt,
       titleLanguage: translation || knownCopy ? undefined : 'en',
@@ -167,7 +199,7 @@ export function LocalizedDestination({ locale, region }: { locale: LocalizedLoca
               <li key={post.slug}>{guideLink(post)}</li>
             ))}</ul>
           </details>}
-          <p><Link className={hubStyles.creditsLink} href={`/destinations/${region}`} hrefLang="en">{t.browseEnglish}</Link></p>
+          <p><Link className={hubStyles.creditsLink} href={localePath(locale, '/blog')}>{t.listAll}</Link></p>
         </section>
         <section className={`article-body ${styles.planning}`} id="travel-plans" aria-labelledby="travel-tips-title">
           <h2 id="travel-tips-title">{t.travelTips}</h2>
@@ -225,10 +257,10 @@ export function LocalizedDestination({ locale, region }: { locale: LocalizedLoca
             const nextId = isLocalizedDestinationId(next.id) ? next.id : undefined;
             const localized = nextId ? destinationCopy[nextId][locale] : undefined;
             const context = nextId ? destinationConnections[`${region}:${nextId}`]?.[locale] : undefined;
-            const path = `/destinations/${next.id}`;
+            const { href, englishFallback } = getLocalizedLink(locale, `/destinations/${next.id}`);
             return (
               <li key={next.id}>
-                <Link href={localized ? localePath(locale, path) : path} hrefLang={localized ? undefined : 'en'}>
+                <Link href={href} hrefLang={englishFallback ? 'en' : undefined}>
                   <span lang={localized ? undefined : 'en'}>{localized?.name ?? next.name}</span>
                   {!localized && <> <small className={styles.fallback}>({t.english})</small></>}
                 </Link>

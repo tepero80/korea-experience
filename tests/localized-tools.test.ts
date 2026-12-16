@@ -7,7 +7,17 @@ import { localizedShareUrl } from '../components/localized-tools/copy';
 import { TRANSLATED_LOCALES, localePath, type LocalizedLocale } from '../lib/i18n';
 import { safeReturnTo } from '../lib/return-to';
 import { shareCardUrl } from '../lib/share-card-url';
-import { passShareUrl, budgetShareUrl } from '../lib/tool-share';
+import {
+  passShareUrl,
+  budgetShareUrl,
+  airportShareUrl,
+  checklistShareUrl,
+  rainShareUrl,
+} from '../lib/tool-share';
+import { tripFinderShareUrl } from '../lib/trip-finder';
+import { PRACTICAL_TOOLS } from '../lib/constants';
+import { LOCALIZED_TOOL_SLUGS } from '../lib/localized-content';
+import { airportOptions, preparationChecklist } from '../lib/travel-tools';
 
 const examples = {
   ko: [
@@ -120,7 +130,21 @@ test('localized calculator cards reopen only their validated public inputs', () 
     oneOff: 100000,
     bufferPercent: 15,
   });
-  for (const url of [transit, budget]) {
+  for (const url of [
+    transit,
+    budget,
+    airportShareUrl({
+      terminal: 'T2',
+      readyTime: '00:20',
+      area: 'central',
+      people: 4,
+      bags: 4,
+      stepFree: true,
+    }),
+    checklistShareUrl({ month: 12, children: false, dietary: true, accessibility: false }),
+    rainShareUrl({ region: 'other', interest: 'museum' }),
+    tripFinderShareUrl({ interest: 'concert', venue: 'kspo', return: 'transit' }),
+  ]) {
     for (const locale of TRANSLATED_LOCALES) {
       const translated = localizedShareUrl(locale, url);
       assert.match(new URL(translated).pathname, new RegExp(`^/${locale}/tools/`));
@@ -165,4 +189,55 @@ test('the localized planner keeps its account controls and uses allowlisted sign
     '/community/account',
   );
   assert.equal(safeReturnTo('/not-a-locale/tools/itinerary', origin), '/community/account');
+});
+
+test('each edition covers every practical tool and retains conditional advice', () => {
+  assert.deepEqual(
+    new Set(LOCALIZED_TOOL_SLUGS.map((slug) => '/tools/' + slug)),
+    new Set(PRACTICAL_TOOLS.map(({ href }) => href)),
+  );
+  const input = {
+    terminal: 'T2',
+    readyTime: '23:10',
+    area: 'hongdae',
+    people: 4,
+    bags: 4,
+    stepFree: true,
+  } as const;
+  const needs = { children: true, dietary: true, accessibility: true };
+  const arrival = airportOptions(input);
+  for (const locale of TRANSLATED_LOCALES) {
+    const translated = airportOptions(input, locale);
+    assert.deepEqual(
+      translated.options.map(({ id }) => id),
+      ['taxi', 'rail', 'bus'],
+    );
+    assert.equal(translated.notes.length, arrival.notes.length);
+    assert.ok(translated.notes.every((note) => note && !arrival.notes.includes(note)));
+    assert.ok(translated.notes[0].includes(input.terminal));
+    for (const month of [3, 7, 11, 12]) {
+      const original = preparationChecklist(month, needs);
+      const list = preparationChecklist(month, needs, locale);
+      assert.deepEqual(
+        list.items.map(({ id }) => id),
+        original.items.map(({ id }) => id),
+      );
+      assert.ok(
+        list.items.every(({ text, group }, i) => text && group && text !== original.items[i].text),
+      );
+    }
+    for (const slug of ['airport-transfer', 'packing-checklist', 'rainy-day']) {
+      const html = renderToStaticMarkup(
+        createElement(TravelTool, {
+          slug,
+          locale,
+          title: 'Test',
+          description: 'Example',
+          places: [],
+        }),
+      );
+      assert.ok(html.includes('href="/' + locale + '/tools"'));
+      assert.doesNotMatch(html, /Arrival terminal|Visit month|Seoul base \/ preferred area/);
+    }
+  }
 });

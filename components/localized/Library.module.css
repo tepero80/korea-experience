@@ -1,0 +1,99 @@
+.library,
+.areas {
+  overflow-wrap: anywhere;
+}
+
+.library h2 {
+  margin: 1.2em 0 0.5em;
+  font: 800 clamp(1.4rem, 2.6vw, 2.4rem)/1.24 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.library :global(.guide-grid) {
+  margin-block: 1rem 0.5rem;
+}
+
+.library :global(.guide-card-copy) {
+  padding-block-end: 1rem;
+}
+
+.library :global(.guide-card-copy) > :global(.eyebrow) {
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.library :global(.guide-card) p {
+  display: block;
+  overflow: visible;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.library :global(.guide-card):is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.library:lang(th) :is(h1, h2, h3),
+.areas:lang(th) :is(h1, h2, strong) {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.directory {
+  scroll-margin-top: 6rem;
+  margin-top: 1.5rem;
+}
+
+.directory p {
+  margin: 0 0 0.6rem;
+  color: var(--post-night);
+}
+
+.directory details {
+  border-top: 1px solid var(--post-rule);
+}
+
+.directory summary {
+  color: var(--post-blue);
+}
+
+.directory summary small {
+  color: var(--post-night);
+}
+
+.directory a:hover,
+.directory summary:hover {
+  color: var(--post-red);
+}
+
+.planning {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-block: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--post-sky);
+}
+
+.planning a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--post-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.areas h2 {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 700px) {
+  .library :global(.filter-links) > a:first-child {
+    grid-column: 1 / -1;
+  }
+}

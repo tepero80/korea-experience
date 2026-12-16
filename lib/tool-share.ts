@@ -1,11 +1,11 @@
 import {
   calculateBudget,
   comparePass,
-  preparationChecklist,
+  seasonFor,
   type BudgetInput,
   type PassInput,
   type AirportInput,
-  airportOptions,
+  validateArrival,
 } from './travel-tools';
 const passKeys = [
   'days',
@@ -86,7 +86,7 @@ export interface ChecklistInput {
 }
 const checklistKeys = ['month', 'children', 'dietary', 'accessibility'] as const;
 export function checklistShareUrl(input: ChecklistInput) {
-  preparationChecklist(input.month, input);
+  seasonFor(input.month);
   if (!Number.isInteger(input.month)) throw Error('Visit month must be a whole number.');
   return url('packing-checklist', { ...input }, checklistKeys);
 }
@@ -106,7 +106,7 @@ export function readChecklistShare(search: string): ChecklistInput | null {
 }
 const airportKeys = ['terminal', 'readyTime', 'area', 'people', 'bags', 'stepFree'] as const;
 export function airportShareUrl(input: AirportInput) {
-  airportOptions(input);
+  validateArrival(input);
   return url('airport-transfer', { ...input }, airportKeys);
 }
 export function readAirportShare(search: string): AirportInput | null {
@@ -126,7 +126,7 @@ export function readAirportShare(search: string): AirportInput | null {
     bags: Number(p.get('bags')),
     stepFree: p.get('stepFree') === 'true',
   };
-  airportOptions(input);
+  validateArrival(input);
   return input;
 }
 export interface RainInput {

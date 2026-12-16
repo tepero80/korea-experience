@@ -1,3 +1,7 @@
+import type { Locale } from './i18n';
+import { packingCopy } from '../data/localization/checklist';
+import { arrivalCopy } from '../data/localization/airport';
+
 export const TRANSPORT_SOURCE = {
   url: 'https://world.seoul.go.kr/policy/transportation/climate-card/',
   title: 'Seoul Metropolitan Government — Climate Card',
@@ -111,59 +115,44 @@ export interface AirportInput {
   bags: number;
   stepFree: boolean;
 }
-export function airportOptions(input: AirportInput) {
+export function validateArrival(input: AirportInput) {
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(input.readyTime))
     throw new RangeError('Enter a valid ready-to-leave time.');
   numberInRange(input.people, 1, 15, 'Travelers');
   numberInRange(input.bags, 0, 30, 'Large bags');
-  if (!Number.isInteger(input.people) || !Number.isInteger(input.bags)) throw new RangeError('Travelers and bags must be whole numbers.');
+  if (!Number.isInteger(input.people) || !Number.isInteger(input.bags))
+    throw new RangeError('Travelers and bags must be whole numbers.');
+}
+
+export function airportOptions(input: AirportInput, locale: Locale = 'en') {
+  validateArrival(input);
+  const t = arrivalCopy(locale);
   const hour = Number(input.readyTime.slice(0, 2));
   const late = hour >= 21 || hour < 6;
   const capacity = input.people > 3 || input.bags > 2;
-  const notes: string[] = [
-    `Confirm the exact ${input.terminal} stop, boarding point and departure for your travel date.`,
-    `Use the hotel’s Korean address and verify the final walk, entrance and late check-in.`,
-  ];
-  if (late)
-    notes.push(
-      'This is a timetable-check window, not a claim that all rail services have ended. Verify both airport and onward connections.',
-    );
-  if (capacity)
-    notes.push(
-      'Confirm vehicle capacity for the whole party and luggage; one standard taxi may not fit.',
-    );
-  if (input.stepFree)
-    notes.push(
-      'Check lifts, platform access, bus boarding and vehicle accessibility directly. A route suggestion does not guarantee step-free access.',
-    );
+  const notes = [t('stop', { terminal: input.terminal }), t('address')];
+  if (late) notes.push(t('late'));
+  if (capacity) notes.push(t('capacity'));
+  if (input.stepFree) notes.push(t('access'));
+  const hongdae = input.area === 'hongdae';
   const options = [
     {
       id: 'rail',
-      title:
-        input.area === 'hongdae'
-          ? 'Check an airport rail connection to Hongik University'
-          : 'Check airport rail plus the final connection',
-      fit:
-        input.area === 'hongdae'
-          ? 'Potentially fewer changes for a Hongdae-area base.'
-          : 'Useful if the onward station and hotel walk are straightforward.',
-      verify: 'Exact service, last departure, onward connection, station exit and lifts.',
+      title: t(hongdae ? 'railHongdae' : 'rail'),
+      fit: t(hongdae ? 'railHongdaeFit' : 'railFit'),
+      verify: t('railVerify'),
     },
     {
       id: 'bus',
-      title: 'Check a limousine bus serving your hotel area',
-      fit: 'A nearby stop can avoid subway changes and long bag-carrying walks.',
-      verify:
-        'Terminal-specific route, traffic uncertainty, stop location, last service and luggage rules.',
+      title: t('bus'),
+      fit: t('busFit'),
+      verify: t('busVerify'),
     },
     {
       id: 'taxi',
-      title: capacity ? 'Compare an authorized larger taxi category' : 'Compare an authorized taxi',
-      fit:
-        late || input.stepFree
-          ? 'A possible fallback for difficult timings or the final mile.'
-          : 'Useful when the extra cost solves a real luggage or final-mile problem.',
-      verify: 'Passenger/bag capacity, tariff, tolls and time-of-night conditions before boarding.',
+      title: t(capacity ? 'bigTaxi' : 'taxi'),
+      fit: t(late || input.stepFree ? 'taxiLate' : 'taxiFit'),
+      verify: t('taxiVerify'),
     },
   ];
   // A late-evening check is not proof rail has stopped. Keep useful public
@@ -183,87 +172,26 @@ export function seasonFor(month: number) {
 export function preparationChecklist(
   month: number,
   needs: { children: boolean; dietary: boolean; accessibility: boolean },
+  locale: Locale = 'en',
 ) {
   const season = seasonFor(month);
+  const t = packingCopy(locale);
   const list = [
-    {
-      id: 'entry',
-      group: 'Before departure',
-      text: 'Check visa/authorization and arrival-declaration requirements for your passport and date.',
-    },
-    {
-      id: 'hotel',
-      group: 'Before departure',
-      text: 'Save the hotel’s Korean address, entrance instructions and late check-in contact offline.',
-    },
-    {
-      id: 'arrival',
-      group: 'Arrival',
-      text: 'Check terminal-specific transport and an independent late-arrival fallback.',
-    },
-    {
-      id: 'payment',
-      group: 'Arrival',
-      text: 'Prepare an independent second payment method and a connectivity fallback.',
-    },
-    {
-      id: 'booking',
-      group: 'Reservations',
-      text: 'Confirm actual event dates, ticket identity, cancellation and last admission.',
-    },
-    {
-      id: 'weather',
-      group: 'Weather',
-      text: 'Check the trip-date forecast near departure; climate averages are not a forecast.',
-    },
-    {
-      id: 'return',
-      group: 'Departure',
-      text: 'Recheck airport travel, baggage, liquids, tax-refund and destination customs conditions.',
-    },
+    { id: 'entry', group: t('before'), text: t('entryItem') },
+    { id: 'hotel', group: t('before'), text: t('hotelItem') },
+    { id: 'arrival', group: t('arrival'), text: t('arrivalItem') },
+    { id: 'payment', group: t('arrival'), text: t('paymentItem') },
+    { id: 'booking', group: t('booking'), text: t('bookingItem') },
+    { id: 'weather', group: t('weather'), text: t('weatherItem') },
+    { id: 'return', group: t('departure'), text: t('returnItem') },
+    { id: season, group: t('season'), text: t(`${season}Item` as const) },
   ];
-  if (season === 'winter')
-    list.push({
-      id: 'winter',
-      group: 'Seasonal packing',
-      text: 'Pack layers, gloves, a scarf, grippy footwear and room for indoor/outdoor temperature changes.',
-    });
-  if (season === 'summer')
-    list.push({
-      id: 'summer',
-      group: 'Seasonal packing',
-      text: 'Prepare for humidity and rain: breathable layers, rain protection and an indoor alternative.',
-    });
-  if (season === 'shoulder')
-    list.push({
-      id: 'shoulder',
-      group: 'Seasonal packing',
-      text: 'Bring flexible layers for cool mornings/evenings and plan around actual daylight and weather.',
-    });
   if (month === 11 || month === 3)
-    list.push({
-      id: 'cold-shoulder',
-      group: 'Seasonal packing',
-      text: 'Allow for cold mornings and evenings; the calendar season does not guarantee mild temperatures.',
-    });
-  if (needs.children)
-    list.push({
-      id: 'children',
-      group: 'Your needs',
-      text: 'Confirm room occupancy, child ages, beds, stroller access and the final hotel walk.',
-    });
-  if (needs.dietary)
-    list.push({
-      id: 'dietary',
-      group: 'Your needs',
-      text: 'Prepare precise Korean dietary/allergy phrases and confirm ingredients and cross-contact directly.',
-    });
+    list.push({ id: 'cold-shoulder', group: t('season'), text: t('coldItem') });
+  if (needs.children) list.push({ id: 'children', group: t('needs'), text: t('childrenItem') });
+  if (needs.dietary) list.push({ id: 'dietary', group: t('needs'), text: t('dietaryItem') });
   if (needs.accessibility)
-    list.push({
-      id: 'accessibility',
-      group: 'Your needs',
-      text: 'Verify exact entrances, lifts, accessible toilets and assistance booking with operators.',
-    });
+    list.push({ id: 'accessibility', group: t('needs'), text: t('accessItem') });
   return { season, items: list };
 }
 export const KRW = new Intl.NumberFormat('en', {

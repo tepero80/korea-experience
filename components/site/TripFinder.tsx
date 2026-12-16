@@ -1,6 +1,10 @@
 'use client';
 
-import Link from 'next/link';
+import { EditionLink, useEdition, usePublicToolResult } from '@/components/localized/Edition';
+import { localizedShareUrl } from '@/components/localized-tools/copy';
+import { navCopy } from '@/data/localization/navigation';
+import { finderCopy } from '@/data/localization/finder';
+import { LANGUAGES } from '@/lib/i18n';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { EditorialMedia } from '@/lib/media';
 import {
@@ -18,6 +22,7 @@ type Guide = {
   region: string;
   destination: string;
   title: string;
+  native: boolean;
   answer: string;
   photo: Pick<EditorialMedia, 'id' | 'src' | 'srcSet' | 'width' | 'height' | 'alt' | 'focal'>;
 };
@@ -58,12 +63,16 @@ function Question({
 }
 
 export default function TripFinder({ guides }: { guides: Record<string, Guide> }) {
+  const { locale } = useEdition();
+  const t = finderCopy(locale);
   const complete = useToolCompletion();
   const [trip, setTrip] = useState<TripFinderInput | null>(null);
   const [view, setView] = useState<'loading' | 'questions' | 'result'>('loading');
   const [concert, setConcert] = useState(false);
   const [error, setError] = useState('');
   const panel = useRef<HTMLDivElement>(null);
+
+  usePublicToolResult(trip ? tripFinderShareUrl(trip) : undefined);
 
   useEffect(() => {
     try {
@@ -72,10 +81,10 @@ export default function TripFinder({ guides }: { guides: Record<string, Guide> }
       setConcert(shared?.interest === 'concert');
       setView(shared ? 'result' : 'questions');
     } catch {
-      setError('We could not read these shared choices. Pick your own below.');
+      setError(t('invalid'));
       setView('questions');
     }
-  }, []);
+  }, [locale]);
 
   function switchView(next: 'questions' | 'result') {
     setView(next);
@@ -100,21 +109,18 @@ export default function TripFinder({ guides }: { guides: Record<string, Guide> }
         <Recommendation input={trip} guides={guides} edit={() => switchView('questions')} />
       ) : (
         <form onSubmit={submit}>
-          <p>
-            Answer three questions to match your travel style to a Korean destination or plan a
-            concert night.
-          </p>
+          <p>{t('intro')}</p>
           {error ? <p role="alert">{error}</p> : null}
           <fieldset disabled={view === 'loading'}>
-            <legend className="sr-only">Your travel style</legend>
+            <legend className="sr-only">{t('style')}</legend>
             <Question
               name="interest"
-              label="1. What would you plan your day around?"
+              label={t('interest')}
               choices={{
-                food: 'Food markets',
-                history: 'History',
-                water: 'Waterfront walks',
-                concert: 'K-pop concert',
+                food: t('food'),
+                history: t('history'),
+                water: t('water'),
+                concert: t('concert'),
               }}
               previous={trip?.interest}
               onSelect={(value) => setConcert(value === 'concert')}
@@ -123,7 +129,7 @@ export default function TripFinder({ guides }: { guides: Record<string, Guide> }
               <div key="concert">
                 <Question
                   name="venue"
-                  label="2. Which venue is on your ticket?"
+                  label={t('venue')}
                   choices={{
                     kspo: 'KSPO Dome',
                     gocheok: 'Gocheok Sky Dome',
@@ -133,8 +139,8 @@ export default function TripFinder({ guides }: { guides: Record<string, Guide> }
                 />
                 <Question
                   name="return"
-                  label="3. How will you get back?"
-                  choices={{ transit: 'Public transport', ride: 'A prearranged ride' }}
+                  label={t('return')}
+                  choices={{ transit: t('transit'), ride: t('ride') }}
                   previous={show?.return}
                 />
               </div>
@@ -142,25 +148,25 @@ export default function TripFinder({ guides }: { guides: Record<string, Guide> }
               <div key="outing">
                 <Question
                   name="area"
-                  label="2. Where would you like to explore?"
+                  label={t('area')}
                   choices={{
-                    capital: 'Seoul and nearby cities',
-                    beyond: 'Beyond the capital area',
+                    capital: t('capital'),
+                    beyond: t('beyond'),
                   }}
                   previous={day?.area}
                 />
                 <Question
                   name="pace"
-                  label="3. What pace sounds good?"
-                  choices={{ single: 'One main stop', walk: 'A longer walk' }}
+                  label={t('pace')}
+                  choices={{ single: t('single'), walk: t('walk') }}
                   previous={day?.pace}
                 />
               </div>
             )}
             <button className="button" type="submit">
-              {concert ? 'Plan my concert night' : 'Find my day'}
+              {concert ? t('submitConcert') : t('submitDay')}
             </button>
-            {view === 'loading' ? <p role="status">Loading trip finder…</p> : null}
+            {view === 'loading' ? <p role="status">{t('loading')}</p> : null}
           </fieldset>
         </form>
       )}
@@ -177,42 +183,47 @@ function Recommendation({
   guides: Record<string, Guide>;
   edit: () => void;
 }) {
-  const trip = findTrip(input);
+  const { locale, link } = useEdition();
+  const t = finderCopy(locale);
+  const trip = findTrip(input, locale);
   const guide = guides[trip.guide];
   const { photo } = guide;
-  const title = `${trip.style} in ${guide.destination}`;
+  const title = t('title', { style: trip.style, destination: guide.destination });
   const guidePath = '/blog/' + trip.guide;
+  const destination = '/destinations/' + guide.region;
+  const english = ' (' + navCopy(locale)('english') + ')';
   return (
     <section aria-labelledby="trip-title">
       <div className={styles.result}>
         <div>
-          <p className="eyebrow">Your travel style</p>
+          <p className="eyebrow">{t('style')}</p>
           <h2 id="trip-title">{title}</h2>
           {trip.kind === 'concert' ? (
             <ol className={styles.steps}>
               <li>
-                <strong>Before leaving</strong>Check ticket access, the entry deadline and your
-                return plan against the organizer’s notice.
+                <strong>{t('before')}</strong>
+                {t('beforeText')}
               </li>
               <li>
-                <strong>On arrival</strong>
+                <strong>{t('arrival')}</strong>
                 {trip.arrival}
               </li>
               <li>
-                <strong>Before doors open</strong>Find your assigned gate and agree on a meeting
-                point outside the crowd.
+                <strong>{t('doors')}</strong>
+                {t('doorsText')}
               </li>
               <li>
-                <strong>After the show</strong>
+                <strong>{t('after')}</strong>
                 {trip.home}
               </li>
             </ol>
           ) : (
-            <p>{guide.answer}</p>
+            <p lang={guide.native ? LANGUAGES[locale].tag : 'en'}>{guide.answer}</p>
           )}
-          <Link className="inline-content-link" href={guidePath}>
-            {guide.title}
-          </Link>
+          <EditionLink className="inline-content-link" href={guidePath}>
+            <span lang={guide.native ? LANGUAGES[locale].tag : 'en'}>{guide.title}</span>
+            {!guide.native && english}
+          </EditionLink>
         </div>
         <figure>
           <img
@@ -221,41 +232,36 @@ function Recommendation({
             sizes="(max-width: 760px) 90vw, 380px"
             width={photo.width}
             height={photo.height}
+            lang="en"
             alt={photo.alt}
             style={{ objectPosition: photo.focal }}
           />
           <figcaption>
-            <Link className="inline-content-link" href={'/image-credits#' + photo.id}>
-              Photo credit
-            </Link>
+            <EditionLink className="inline-content-link" href={'/image-credits#' + photo.id}>
+              {t('photo')}
+            </EditionLink>
           </figcaption>
         </figure>
       </div>
       <div className="button-row no-print">
-        <Link className="button" href={guidePath + '#places-and-map'}>
-          Map and save stops
-        </Link>
-        <Link className="action-button" href={'/destinations/' + guide.region}>
-          Explore {guide.destination}
-        </Link>
+        <EditionLink className="button" href={guidePath + '#places-and-map'}>
+          {t('map')}
+        </EditionLink>
+        <EditionLink className="action-button" href={destination}>
+          {t('explore', { destination: guide.destination })}
+          {link(destination).englishFallback && english}
+        </EditionLink>
         <button className="action-button" type="button" onClick={edit}>
-          Change my answers
+          {t('edit')}
         </button>
       </div>
       <ToolResultShare
         slug="trip-finder"
         title={title}
-        summary={
-          trip.kind === 'concert'
-            ? 'Confirm your gate and return plan with the organizer before you go.'
-            : guide.title
-        }
-        facts={
-          trip.kind === 'concert'
-            ? [trip.arrival, trip.home]
-            : [guide.answer, 'Check opening hours and the journey back for your travel date.']
-        }
-        url={tripFinderShareUrl(input)}
+        summary={trip.kind === 'concert' ? t('gate') : guide.title}
+        facts={trip.kind === 'concert' ? [trip.arrival, trip.home] : [guide.answer, t('confirm')]}
+        locale={locale}
+        url={localizedShareUrl(locale, tripFinderShareUrl(input))}
       />
     </section>
   );

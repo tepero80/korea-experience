@@ -1,18 +1,20 @@
-import LocalizedHeader, { LocalizedFooter } from '@/components/localized/LocalizedHeader';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { EditionProvider } from '@/components/localized/Edition';
+import { getEditionRoutes } from '@/lib/localized-content';
 import type { LocalizedLocale } from '@/lib/i18n';
 
-export default function LocalizedFrame({ locale, path, children }: {
+export default function LocalizedFrame({ locale, children }: {
   locale: LocalizedLocale;
-  path: string;
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <LocalizedHeader locale={locale} path={path} />
+    <EditionProvider locale={locale} routes={getEditionRoutes()}>
+      <Header />
       <main id="main-content" className="site-main" tabIndex={-1}>
         {children}
       </main>
-      <LocalizedFooter locale={locale} />
-    </>
+      <Footer />
+    </EditionProvider>
   );
 }

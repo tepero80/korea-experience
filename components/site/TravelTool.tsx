@@ -1,7 +1,12 @@
 'use client';
 import { useEffect, useState, useId, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { localePath, type Locale } from '@/lib/i18n';
+import { LANGUAGES, localePath, type Locale } from '@/lib/i18n';
+import { EditionLink, useEdition, usePublicToolResult } from '@/components/localized/Edition';
+import { arrivalCopy } from '@/data/localization/airport';
+import { packingCopy } from '@/data/localization/checklist';
+import { weatherCopy } from '@/data/localization/rain';
+import { plannerCopy } from '@/data/localization/tools';
 import { toolCopy, toolCurrency, localizedShareUrl } from '@/components/localized-tools/copy';
 import {
   airportOptions,
@@ -148,6 +153,7 @@ function Pass({ locale }: { locale: Locale }) {
       setReady(true);
     }
   }, [locale]);
+  usePublicToolResult(result && passShareUrl(result.assumptions));
   function submit(e: FormEvent) {
     e.preventDefault();
     try {
@@ -360,6 +366,8 @@ function Budget({ locale }: { locale: Locale }) {
   });
   const [r, setR] = useState<ReturnType<typeof calculateBudget>>(),
     [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  usePublicToolResult(submitted && r ? budgetShareUrl(r.assumptions) : undefined);
   const [comparison, setComparison] = useState<ReturnType<typeof calculateBudget>>();
   const [saveNote, setSaveNote] = useState('');
   useEffect(() => {
@@ -447,6 +455,7 @@ function Budget({ locale }: { locale: Locale }) {
           try {
             const result = calculateBudget(v);
             setR(result);
+            setSubmitted(true);
             setError('');
             try {
               localStorage.setItem(
@@ -525,9 +534,9 @@ function Budget({ locale }: { locale: Locale }) {
               days: r.assumptions.days,
             })}
           </p>
-          {locale === 'en' && !stale ? (
+          {!stale ? (
             <a className="action-button no-print" href="#share-budget">
-              Share this budget
+              {plannerCopy(locale)('shareBudget')}
             </a>
           ) : null}
           <dl className="cost-list">
@@ -569,12 +578,7 @@ function Budget({ locale }: { locale: Locale }) {
           ) : null}
           {!stale ? (
             <div className="no-print scroll-mt-24" id="share-budget" tabIndex={-1}>
-              {locale === 'en' ? (
-                <p>
-                  Anyone with the link can see and edit a copy of these amounts and group sizes.
-                  Your comparison stays on this page.
-                </p>
-              ) : null}
+              <p>{plannerCopy(locale)('budgetHint')}</p>
               <ToolResultShare
                 slug="trip-budget"
                 locale={locale}
@@ -601,7 +605,8 @@ function Budget({ locale }: { locale: Locale }) {
     </>
   );
 }
-function Airport() {
+function Airport({ locale }: { locale: Locale }) {
+  const t = arrivalCopy(locale);
   const complete = useToolCompletion();
   const [ready, setReady] = useState(false);
   const [v, setV] = useState<AirportInput>({
@@ -619,45 +624,55 @@ function Airport() {
       const shared = readAirportShare(location.search);
       if (shared) {
         setV(shared);
-        setR(airportOptions(shared));
+        setR(airportOptions(shared, locale));
       }
     } catch {
-      setError('These shared arrival conditions are invalid. Enter your own conditions below.');
+      setError(t('invalid'));
     } finally {
       setReady(true);
     }
-  }, []);
+  }, [locale]);
+  usePublicToolResult(calculated && airportShareUrl(calculated.assumptions));
   const r =
     calculated && JSON.stringify(calculated.assumptions) === JSON.stringify(v)
       ? calculated
       : undefined;
+  const summary =
+    r &&
+    t('summary', {
+      terminal: r.assumptions.terminal,
+      time: r.assumptions.readyTime,
+      people: r.assumptions.people,
+      bags: r.assumptions.bags,
+    });
   return (
     <>
       <CalculatorForm
+        locale={locale}
         ready={ready}
         onSubmit={(e) => {
           e.preventDefault();
           try {
-            setR(airportOptions(v));
+            setR(airportOptions(v, locale));
             setError('');
             complete();
           } catch (e) {
-            setError((e as Error).message);
+            setError(t('invalid'));
           }
         }}
       >
         <Select
           name="terminal"
-          label="Arrival terminal"
+          label={t('terminal')}
           value={v.terminal}
           set={(terminal) => setV({ ...v, terminal: terminal as 'T1' | 'T2' })}
           options={[
-            ['T1', 'Incheon Terminal 1'],
-            ['T2', 'Incheon Terminal 2'],
+            ['T1', t('incheon', { n: 1 })],
+            ['T2', t('incheon', { n: 2 })],
           ]}
         />
         <label className="field" htmlFor="ready">
-          <span>Ready to leave terminal (Korea time)</span>
+          <span>{t('time')}</span>
           <input
             id="ready"
             required
@@ -671,19 +686,19 @@ function Airport() {
         </label>
         <Select
           name="area"
-          label="Hotel area"
+          label={t('area')}
           value={v.area}
           set={(area) => setV({ ...v, area: area as AirportInput['area'] })}
           options={[
-            ['central', 'Central Seoul / Seoul Station'],
-            ['hongdae', 'Hongdae'],
-            ['gangnam', 'Gangnam'],
-            ['other', 'Another area — verify address'],
+            ['central', t('central')],
+            ['hongdae', t('hongdae')],
+            ['gangnam', t('gangnam')],
+            ['other', t('other')],
           ]}
         />
         <NumberField
           name="party"
-          label="Travelers"
+          label={t('travelers')}
           value={v.people}
           set={(people) => setV({ ...v, people })}
           min={1}
@@ -691,7 +706,7 @@ function Airport() {
         />
         <NumberField
           name="bags"
-          label="Large bags"
+          label={t('bags')}
           value={v.bags}
           set={(bags) => setV({ ...v, bags })}
           max={30}
@@ -702,37 +717,27 @@ function Airport() {
             checked={v.stepFree}
             onChange={(e) => setV({ ...v, stepFree: e.target.checked })}
           />
-          Step-free access or minimal changes matter
+          {t('stepFree')}
         </label>
-        <p className="field-note">
-          Use a time after immigration and baggage collection, not landing. No live departures or
-          guaranteed accessibility.
-        </p>
+        <p className="field-note">{t('hint')}</p>
         <button className="button" type="submit">
-          Find what to check first
+          {t('submit')}
         </button>
         {error ? <p role="alert">{error}</p> : null}
       </CalculatorForm>
       {r ? (
         <section className="tool-result" aria-live="polite">
-          <p className="eyebrow">A decision shortlist</p>
-          <p>
-            {r.assumptions.terminal} · ready {r.assumptions.readyTime} Korea time ·{' '}
-            {r.assumptions.people} travelers · {r.assumptions.bags} large bags
-          </p>
-          <h2>
-            {r.overnight
-              ? 'Start with a confirmed late-arrival fallback.'
-              : 'Compare the whole trip to the hotel door.'}
-          </h2>
+          <p className="eyebrow">{t('shortlist')}</p>
+          <p>{summary}</p>
+          <h2>{r.overnight ? t('overnight') : t('door')}</h2>
           <div className="decision-options">
             {r.options.map((o, i) => (
               <div key={o.id}>
-                <span className="eyebrow">Check {i + 1}</span>
+                <span className="eyebrow">{t('check', { n: i + 1 })}</span>
                 <h3>{o.title}</h3>
                 <p>{o.fit}</p>
                 <p>
-                  <strong>Verify:</strong> {o.verify}
+                  <strong>{t('verify')}</strong> {o.verify}
                 </p>
               </div>
             ))}
@@ -744,19 +749,17 @@ function Airport() {
           </ul>
           <ToolResultShare
             slug="airport-transfer"
-            title="My Incheon arrival shortlist"
-            summary={`${r.assumptions.terminal} · ready ${r.assumptions.readyTime} Korea time · ${r.assumptions.people} travelers · ${r.assumptions.bags} large bags · ${r.assumptions.area} hotel area.`}
-            url={airportShareUrl(r.assumptions)}
-            facts={[
-              r.options[0].title,
-              'Verify the terminal timetable, final hotel connection, capacity and current fare. No live departure guarantee.',
-            ]}
+            locale={locale}
+            title={t('shareTitle')}
+            summary={summary + ' · ' + t(r.assumptions.area)}
+            url={localizedShareUrl(locale, airportShareUrl(r.assumptions))}
+            facts={[r.options[0].title, t('shareNote')]}
           />
         </section>
       ) : null}
       <aside className="source-box">
-        <h2>Confirm with the operator</h2>
-        <p>The last onward connection can be earlier than the airport train’s last departure.</p>
+        <h2>{t('confirm')}</h2>
+        <p>{t('last')}</p>
         <p>
           <a
             href={
@@ -767,7 +770,7 @@ function Airport() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            AREX all-stop timetable: {v.terminal} ↗
+            {t('arex', { terminal: v.terminal })} ↗
           </a>{' '}
           ·{' '}
           <a
@@ -779,7 +782,7 @@ function Airport() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Seoul night buses: {v.terminal} ↗
+            {t('busLink', { terminal: v.terminal })} ↗
           </a>
         </p>
         <p>
@@ -788,7 +791,7 @@ function Airport() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Incheon Airport transport ↗
+            {t('airportLink')} ↗
           </a>{' '}
           ·{' '}
           <a
@@ -796,27 +799,30 @@ function Airport() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Official airport taxis ↗
+            {t('taxiLink')} ↗
           </a>
         </p>
         <p>
-          Checked October 31, 2026. Confirm capacity, fares, tolls and nighttime conditions.{' '}
-          <Link href="/blog/airport-limousine-bus-vs-arex-express-train">
-            Compare the complete hotel journey
-          </Link>
-          .
+          {t('checked')}{' '}
+          <EditionLink href="/blog/airport-limousine-bus-vs-arex-express-train">
+            {t('compare')}
+          </EditionLink>
         </p>
       </aside>
     </>
   );
 }
-const monthFormat = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
-const months = Array.from({ length: 12 }, (_, i): [string, string] => [
-  String(i + 1),
-  monthFormat.format(new Date(Date.UTC(2026, i, 1))),
-]);
+function Packing({ locale }: { locale: Locale }) {
+  const t = packingCopy(locale);
+  const monthFormat = new Intl.DateTimeFormat(LANGUAGES[locale].tag, {
+    month: 'long',
+    timeZone: 'UTC',
+  });
+  const months = Array.from({ length: 12 }, (_, i): [string, string] => [
+    String(i + 1),
+    monthFormat.format(new Date(Date.UTC(2026, i, 1))),
+  ]);
 
-function Packing() {
   const complete = useToolCompletion();
   const shareId = useId();
   const [monthOnly, setMonthOnly] = useState(false);
@@ -831,9 +837,7 @@ function Packing() {
     try {
       shared = readChecklistShare(location.search);
     } catch {
-      setStorageNote(
-        'The shared checklist conditions are invalid. Your existing browser checklist is preserved.',
-      );
+      setStorageNote(t('invalid'));
       setStorageBlocked(true);
       setLoaded(true);
       return;
@@ -847,9 +851,7 @@ function Packing() {
       });
       // Opening a shared list must not replace the owner's saved progress.
       setStorageBlocked(true);
-      setStorageNote(
-        'Opened shared conditions. Progress here is temporary; your saved checklist has not been replaced.',
-      );
+      setStorageNote(t('shared'));
       setLoaded(true);
       return;
     }
@@ -874,37 +876,33 @@ function Packing() {
         setMonth(saved.month);
         setNeeds(saved.needs);
         setDone([...new Set<string>(saved.done)]);
-        setStorageNote('Reopened your checklist from this browser.');
+        setStorageNote(t('reopened'));
       }
     } catch {
       setStorageBlocked(true);
-      setStorageNote(
-        'Your previous checklist could not be read and has been preserved. Changes on this page will not replace it.',
-      );
+      setStorageNote(t('readError'));
     }
     setLoaded(true);
-  }, []);
+  }, [locale]);
   useEffect(() => {
     if (!loaded || storageBlocked) return;
     try {
       localStorage.setItem('ke-checklist-v1', JSON.stringify({ version: 1, month, needs, done }));
-      setStorageNote('Checklist progress saved in this browser.');
+      setStorageNote(t('saved'));
     } catch {
-      setStorageNote(
-        'This browser could not save the checklist. Keep a printed copy before leaving.',
-      );
+      setStorageNote(t('writeError'));
     }
-  }, [loaded, storageBlocked, month, needs, done]);
-  const r = preparationChecklist(month, needs);
+  }, [loaded, storageBlocked, month, needs, done, locale]);
+  const r = preparationChecklist(month, needs, locale);
   const publicNeeds = monthOnly ? { children: false, dietary: false, accessibility: false } : needs;
-  const shareUrl = checklistShareUrl({ month, ...publicNeeds });
+  const shareUrl = localizedShareUrl(locale, checklistShareUrl({ month, ...publicNeeds }));
   const monthName = months[month - 1][1];
   return (
     <>
       <div className="tool-form">
         <Select
           name="month"
-          label="Visit month"
+          label={t('month')}
           value={String(month)}
           set={(v) => {
             setMonth(Number(v));
@@ -919,23 +917,21 @@ function Packing() {
               checked={needs[key]}
               onChange={(e) => setNeeds({ ...needs, [key]: e.target.checked })}
             />
-            {key === 'children'
-              ? 'Traveling with children'
-              : key === 'dietary'
-                ? 'Dietary requirements'
-                : 'Accessibility planning'}
+            {t(key)}
           </label>
         ))}
       </div>
       <p role="status">{storageNote}</p>
       <section className="tool-result">
-        <p className="eyebrow">Adapted to your month</p>
+        <p className="eyebrow">{t('adapted')}</p>
         <h2>
-          {done.filter((id) => r.items.some((i) => i.id === id)).length} of {r.items.length}{' '}
-          complete
+          {t('complete', {
+            n: done.filter((id) => r.items.some((i) => i.id === id)).length,
+            total: r.items.length,
+          })}
         </h2>
         <a className="action-button no-print" href={'#' + shareId}>
-          Share a fresh checklist
+          {t('share')}
         </a>
         <ul className="checklist">
           {r.items.map((i) => (
@@ -957,25 +953,21 @@ function Packing() {
             </li>
           ))}
         </ul>
-        <p>
-          Progress is saved in this browser when storage is available. Changing the month resets the
-          checks. Print a copy for another device. Entry conditions depend on nationality, purpose
-          and date.
-        </p>
+        <p>{t('progress')}</p>
         <button className="action-button no-print" onClick={() => window.print()}>
-          Print checklist / PDF
+          {t('print')}
         </button>
         <p>
           <a href="https://www.visa.go.kr/" target="_blank" rel="noopener noreferrer">
-            Korea Visa Portal ↗
+            {t('visa')} ↗
           </a>{' '}
           ·{' '}
           <a href="https://www.weather.go.kr/eng/" target="_blank" rel="noopener noreferrer">
-            Korea Meteorological Administration ↗
+            {t('kma')} ↗
           </a>
         </p>
         <div id={shareId} tabIndex={-1} className="no-print scroll-mt-24">
-          <p>Friends get a fresh {monthName} checklist. Your checkmarks stay private.</p>
+          <p>{t('fresh', { month: monthName })}</p>
           {Object.values(needs).some(Boolean) ? (
             <label className="check-field">
               <input
@@ -983,26 +975,38 @@ function Packing() {
                 checked={monthOnly}
                 onChange={(event) => setMonthOnly(event.target.checked)}
               />
-              Share only the month and leave my selected travel needs out of the link and card
+              {t('monthOnly')}
             </label>
           ) : null}
           <ToolResultShare
             key={shareUrl}
             slug="packing-checklist"
-            title={`Korea packing checklist for ${monthName}`}
-            summary={`${publicNeeds.children ? 'With children · ' : ''}${publicNeeds.dietary ? 'Dietary preparation · ' : ''}${publicNeeds.accessibility ? 'Accessibility preparation · ' : ''}Start with an unchecked list.`}
+            locale={locale}
+            title={t('title', { month: monthName })}
+            summary={[
+              ...(['children', 'dietary', 'accessibility'] as const)
+                .filter((k) => publicNeeds[k])
+                .map((k) => t(k)),
+              t('start'),
+            ].join(' · ')}
             url={shareUrl}
-            facts={[
-              r.items.find((i) => i.group === 'Seasonal packing')!.text,
-              'Confirm passport-specific entry requirements and the actual trip-date forecast.',
-            ]}
+            facts={[r.items.find((i) => i.id === r.season)!.text, t('confirm')]}
           />
         </div>
       </section>
     </>
   );
 }
-function Rain({ places, embedded = false }: { places: Place[]; embedded?: boolean }) {
+function Rain({
+  places,
+  embedded = false,
+  locale,
+}: {
+  places: Place[];
+  embedded?: boolean;
+  locale: Locale;
+}) {
+  const t = weatherCopy(locale);
   const complete = useToolCompletion();
   const [region, setRegion] = useState<RainInput['region']>('central'),
     [interest, setInterest] = useState<RainInput['interest']>('museum'),
@@ -1015,11 +1019,14 @@ function Rain({ places, embedded = false }: { places: Place[]; embedded?: boolea
         setInterest(shared.interest);
       }
     } catch {
-      setShareError(
-        'These shared weather-plan conditions are invalid. Choose your own area and interest.',
-      );
+      setShareError(t('invalid'));
     }
-  }, []);
+  }, [locale]);
+  const shareUrl = localizedShareUrl(locale, rainShareUrl({ region, interest }));
+  usePublicToolResult(shareUrl);
+  const heading = t(
+    interest === 'market' ? 'marketTitle' : region === 'central' ? 'craftTitle' : 'nationalTitle',
+  );
   const ids =
     interest === 'museum'
       ? region === 'central'
@@ -1031,56 +1038,43 @@ function Rain({ places, embedded = false }: { places: Place[]; embedded?: boolea
       <div className="tool-form">
         <Select
           name="rain-region"
-          label="Seoul base / preferred area"
+          label={t('area')}
           value={region}
           set={(v) => {
             setRegion(v as RainInput['region']);
             complete();
           }}
           options={[
-            ['central', 'Jongno / palace area'],
-            ['other', 'Elsewhere — comfortable making a transfer'],
+            ['central', t('central')],
+            ['other', t('other')],
           ]}
         />
         <Select
           name="rain-interest"
-          label="Priority"
+          label={t('priority')}
           value={interest}
           set={(v) => {
             setInterest(v as RainInput['interest']);
             complete();
           }}
           options={[
-            ['museum', 'Museums & craft'],
-            ['market', 'Market food — partly sheltered'],
+            ['museum', t('museum')],
+            ['market', t('market')],
           ]}
         />
       </div>
       {shareError ? <p role="status">{shareError}</p> : null}
       <section className="tool-result">
-        <p className="eyebrow">One main anchor</p>
-        <h2>
-          {interest === 'museum'
-            ? region === 'central'
-              ? 'Craft museum + a nearby café'
-              : 'National museum + a flexible indoor break'
-            : 'Gwangjang Market + a short food stop'}
-        </h2>
-        <p>
-          {interest === 'museum'
-            ? 'Confirm opening days and exhibition reservations. Give the main museum a generous block, choose a nearby meal, and keep a second stop optional.'
-            : 'Markets are not fully weatherproof. Check covered approaches, slippery surfaces and stall openings. Choose a museum during severe weather.'}
-        </p>
+        <p className="eyebrow">{t('feature')}</p>
+        <h2>{heading}</h2>
+        <p>{t(interest === 'museum' ? 'museumNote' : 'marketNote')}</p>
         <ol>
-          <li>Check weather advisories, hours and closures before leaving.</li>
-          <li>Confirm the exact entrance and least exposed walk in a local map.</li>
-          <li>Choose a nearby meal; avoid crossing the city for a second reservation.</li>
-          <li>If conditions are unsafe, stay near your accommodation.</li>
+          <li>{t('check')}</li>
+          <li>{t('entrance')}</li>
+          <li>{t('meal')}</li>
+          <li>{t('stay')}</li>
         </ol>
-        <p className="map-notice">
-          A small checked Seoul collection, not live availability. Confirm accessibility and
-          exhibition fees.
-        </p>
+        <p className="map-notice">{t('notice')}</p>
       </section>
       <PlaceMap
         places={places.filter((p) => ids.includes(p.id))}
@@ -1088,19 +1082,11 @@ function Rain({ places, embedded = false }: { places: Place[]; embedded?: boolea
       />
       <ToolResultShare
         slug="rainy-day"
-        title="My Seoul rain-plan anchor"
-        url={rainShareUrl({ region, interest })}
-        summary={
-          interest === 'market'
-            ? 'Gwangjang Market, a partly sheltered food option.'
-            : region === 'central'
-              ? 'Craft Museum near Anguk, plus a nearby meal.'
-              : 'National Museum in Yongsan, plus a nearby meal.'
-        }
-        facts={[
-          'Check closures, reservations and the exact entrance before leaving.',
-          'Indoor destinations still have outdoor approaches. Postpone sightseeing in unsafe weather.',
-        ]}
+        locale={locale}
+        title={t('title')}
+        url={shareUrl}
+        summary={heading}
+        facts={[t('check'), t('outdoors')]}
       />
     </>
   );
@@ -1110,14 +1096,15 @@ export function ContextTravelTool({
 }: {
   slug: 'airport-transfer' | 'packing-checklist' | 'rainy-day';
 }) {
+  const { locale } = useEdition();
   return (
     <ToolMeasurement key={slug} tool={slug}>
       {slug === 'airport-transfer' ? (
-        <Airport />
+        <Airport locale={locale} />
       ) : slug === 'packing-checklist' ? (
-        <Packing />
+        <Packing locale={locale} />
       ) : (
-        <Rain places={contextPlaces as Place[]} embedded />
+        <Rain locale={locale} places={contextPlaces as Place[]} embedded />
       )}
     </ToolMeasurement>
   );
@@ -1127,9 +1114,7 @@ export default function TravelTool({ slug, title, description, places, locale = 
   return (
     <div className="wrap tool-page">
       <nav className="breadcrumbs" aria-label={t('breadcrumb')}>
-        <Link href={locale === 'en' ? '/tools' : localePath(locale, '/') + '#tools'}>
-          {t('travelTools')}
-        </Link>
+        <Link href={localePath(locale, '/tools')}>{t('travelTools')}</Link>
         <span>/</span>
         <span>{title}</span>
       </nav>
@@ -1140,7 +1125,7 @@ export default function TravelTool({ slug, title, description, places, locale = 
       </header>
       <ToolMeasurement key={slug} tool={slug} className="tool-workspace">
         {slug === 'airport-transfer' ? (
-          <Airport />
+          <Airport locale={locale} />
         ) : slug === 'transit-pass' ? (
           <Pass locale={locale} />
         ) : slug === 'trip-budget' ? (
@@ -1148,14 +1133,14 @@ export default function TravelTool({ slug, title, description, places, locale = 
         ) : slug === 'itinerary' ? (
           <ItineraryBoard locale={locale} />
         ) : slug === 'packing-checklist' ? (
-          <Packing />
+          <Packing locale={locale} />
         ) : (
-          <Rain places={places} />
+          <Rain locale={locale} places={places} />
         )}
       </ToolMeasurement>
       <aside className="tool-footnote">
         <p>{t('toolNote')}</p>
-        <Link href="/editorial-policy" hrefLang={locale === 'en' ? undefined : 'en'}>
+        <EditionLink href="/editorial-policy" hrefLang={locale === 'en' ? undefined : 'en'}>
           {t('editorial')}
           {locale !== 'en' ? (
             <>
@@ -1163,7 +1148,7 @@ export default function TravelTool({ slug, title, description, places, locale = 
               <span lang="en">(English)</span>
             </>
           ) : null}
-        </Link>
+        </EditionLink>
       </aside>
     </div>
   );

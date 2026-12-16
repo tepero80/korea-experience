@@ -1,48 +1,44 @@
-import Link from 'next/link';
-import { uiCopy } from '@/data/localization/ui';
-import { LANGUAGES, localePath, type Locale } from '@/lib/i18n';
-import { getLanguageAlternates, getLocalizationLocales } from '@/lib/localized-content';
-import ToolLanguageLink from './ToolLanguageLink';
+'use client';
+
+import { useState } from 'react';
+import { navCopy } from '@/data/localization/navigation';
+import { LANGUAGES, type Locale } from '@/lib/i18n';
+import { useEdition, useLanguageSwitch } from './Edition';
 import styles from './Localized.module.css';
 
-export default function LanguageMenu({ locale, path, align = locale === 'en' ? 'start' : 'end' }: {
-  locale: Locale;
-  path: string;
-  align?: 'start' | 'end';
-}) {
-  const supported = getLocalizationLocales();
-  if (!supported.length) return null;
+const shortName: Record<Locale, string> = {
+  en: 'EN', ko: 'KO', ja: 'JA', 'zh-hans': '简', 'zh-hant': '繁', vi: 'VI', id: 'ID', th: 'TH',
+};
 
-  const alternatives = getLanguageAlternates(path);
-  const label = locale === 'en' ? 'Language' : uiCopy[locale].language;
-  const homeLabel = locale === 'en' ? 'Language home' : uiCopy[locale].localeHome;
-  const languages = ['en', ...supported] as const;
+export default function LanguageMenu() {
+  const { locale, routes } = useEdition();
+  const switchTo = useLanguageSwitch();
+  // Re-read the URL on open, including a map pin changed with history.replaceState.
+  const [, setOpen] = useState(false);
+  if (!routes.locales.length) return null;
   const current = LANGUAGES[locale];
-  const hasSharedResult = path === '/tools/transit-pass' || path === '/tools/trip-budget';
+  const languages = ['en', ...routes.locales] as const;
 
   return (
-    <details className={align === 'start' ? `${styles.languageMenu} ${styles.languageMenuStart}` : styles.languageMenu}>
-      <summary>
-        <span className={styles.srOnly}>{label} </span>
-        <span lang={current.tag}>{current.label}</span>
+    <details
+      className={styles.languageMenu}
+      name="publication-navigation"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary aria-label={`${navCopy(locale)('language')} ${current.label}`}>
+        <span className={styles.languageName} data-code={shortName[locale]} lang={current.tag}>{current.label}</span>
       </summary>
       <ul>
         {languages.map((language) => {
-          const { label: name, tag } = LANGUAGES[language];
-          const alternate = alternatives[tag];
-          const href = alternate ?? (language === 'en' ? path : localePath(language, '/'));
-          const homeFallback = !alternate && language !== 'en' && language !== locale;
+          const { label, tag } = LANGUAGES[language];
+          const href = switchTo(language);
+          const translated = href.split(/[/#?]/, 2)[1] === language;
           return (
             <li key={language}>
               {language === locale ? (
-                <span aria-current="page" lang={tag}>{name}</span>
-              ) : hasSharedResult ? (
-                <ToolLanguageLink href={href} tag={tag}><span lang={tag}>{name}</span></ToolLanguageLink>
+                <span aria-current="page" lang={tag}>{label}</span>
               ) : (
-                <Link href={href} hrefLang={tag}>
-                  <span lang={tag}>{name}</span>
-                  {homeFallback && <small>{homeLabel}</small>}
-                </Link>
+                <a href={href} hrefLang={translated ? tag : 'en'} lang={tag}>{label}</a>
               )}
             </li>
           );

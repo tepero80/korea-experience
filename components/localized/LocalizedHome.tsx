@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Icon from '@/components/site/Icon';
+import { LOCALIZED_DESTINATION_IDS } from '@/data/localization/destinations';
 import { homeCategories, homeJourney, homeSections, homeToolDetails, homeWinterFeatures, homeWinterMonths } from '@/data/localization/home';
 import { homeGuides, homeTools, uiCopy } from '@/data/localization/ui';
 import { getDestinations } from '@/lib/destinations';
@@ -15,10 +16,10 @@ import { LocalizedAtlas } from './LocalizedPostcards';
 import LocalizedSearch from './LocalizedSearch';
 import styles from './Localized.module.css';
 
-function HomeLink({ locale, to, className, englishOnly, children }: {
-  locale: LocalizedLocale; to: string; className?: string; englishOnly?: boolean; children: ReactNode;
+function HomeLink({ locale, to, className, children }: {
+  locale: LocalizedLocale; to: string; className?: string; children: ReactNode;
 }) {
-  const { href, englishFallback } = englishOnly ? { href: to, englishFallback: true } : getLocalizedLink(locale, to);
+  const { href, englishFallback } = getLocalizedLink(locale, to);
   return (
     <a className={className} href={href} hrefLang={englishFallback ? 'en' : undefined}>
       {children}{englishFallback && <> <small className={styles.fallback}>({uiCopy[locale].english})</small></>}
@@ -73,6 +74,7 @@ function GuideCards({ locale }: { locale: LocalizedLocale }) {
 export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
   const t = uiCopy[locale];
   const destinations = getDestinations();
+  const homeCities = LOCALIZED_DESTINATION_IDS.flatMap((id) => destinations.filter((city) => city.id === id));
   const hasGangwon = destinations.some(({ area, indexable }) => area === 'Gangwon' && indexable);
   const featuredPhoto = mediaFor(HOME_FEATURE.photoId);
   const index = getLocalizedGuides(locale).map(({ slug, title, excerpt }) => ({
@@ -116,12 +118,11 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
       <section className="wrap home-destinations" id="home-destinations" tabIndex={-1} aria-labelledby="destinations-title">
         <header className="home-destination-heading">
           <h2 className="section-title" id="destinations-title">{t.destinations}</h2>
-          <HomeLink className="text-link" locale={locale} to="/destinations">{t.explore} <Icon name="next" /></HomeLink>
+          <HomeLink className="text-link" locale={locale} to="/destinations">
+            {homeSections.allDestinations[locale].replace('{count}', String(destinations.length))} <Icon name="next" />
+          </HomeLink>
         </header>
-        <DestinationCards locale={locale} />
-        <HomeLink className="text-link" locale={locale} to="/destinations" englishOnly>
-          {homeSections.allDestinations[locale].replace('{count}', String(destinations.length))} <Icon name="next" />
-        </HomeLink>
+        <DestinationCards locale={locale} regions={homeCities} />
       </section>
 
       <nav className="wrap home-quick-links" aria-label={homeSections.quickLinks[locale]}>

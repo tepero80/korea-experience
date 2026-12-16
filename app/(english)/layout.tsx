@@ -4,7 +4,8 @@ import 'leaflet/dist/leaflet.css';
 import '../editorial.css';
 import '../experience.css';
 import Header from '@/components/Header';
-import LanguageMenu from '@/components/localized/LanguageMenu';
+import { EditionProvider } from '@/components/localized/Edition';
+import { getEditionRoutes } from '@/lib/localized-content';
 import Footer from '@/components/Footer';
 import ConsentManager from '@/components/site/ConsentManager';
 import ProductionServices from '@/components/site/ProductionServices';
@@ -90,11 +91,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify(organization).replace(/</g, '\\u003c'),
           }}
         />
-        <Header homeLanguage={<LanguageMenu locale="en" path="/" align="end" />} />
-        <main id="main-content" className="site-main" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
+        <EditionProvider locale="en" routes={getEditionRoutes()}>
+          <Header />
+          <main id="main-content" className="site-main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer cookieSettings />
+        </EditionProvider>
         <ConsentManager />
         <ProductionServices />
       </body>

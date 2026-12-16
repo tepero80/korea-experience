@@ -5,6 +5,8 @@ import type { ComponentProps } from 'react';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import articleStyles from '@/app/(english)/blog/[slug]/article-editorial.module.css';
+import SaveButton from '@/components/site/SaveButton';
+import { navCopy } from '@/data/localization/navigation';
 import { photoCopy } from '@/data/localization/postcards';
 import { destinationCopy, isLocalizedDestinationId } from '@/data/localization/destinations';
 import { uiCopy } from '@/data/localization/ui';
@@ -84,6 +86,7 @@ function MapLinks({ place }: { place: Place }) {
 export default async function LocalizedGuide({ guide }: { guide: Guide }) {
   const { locale, post, slug } = guide;
   const t = uiCopy[locale];
+  const nav = navCopy(locale);
   const labels = guideLabels(locale);
   const overview = guideOverview(slug, locale);
   const editorial = post.editorial;
@@ -96,6 +99,14 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
   const hero = guideHeroPhotograph(editorial?.heroMediaId, post.image);
   const heroCopy = hero && photoCopy(hero.id, locale);
   const home = localePath(locale, '/');
+  const saveActions = (
+    <div className="article-actions no-print">
+      <SaveButton id={post.id} slug={post.slug} title={post.title} category={post.category} />
+      <Link href={localePath(locale, '/saved')} className="action-button">
+        {nav('saved')}
+      </Link>
+    </div>
+  );
   const dateLabel = new Intl.DateTimeFormat(LANGUAGES[locale].tag, {
     dateStyle: 'medium',
     timeZone: 'UTC',
@@ -159,10 +170,10 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
       <div className={articleStyles.mast}>
         <div className="wrap">
           <div className={articleStyles.utility}>
-            <nav className="breadcrumbs" aria-label={t.guides}>
+            <nav className="breadcrumbs" aria-label={nav('breadcrumb')}>
               <Link href={home}>{t.home}</Link>
               <span aria-hidden="true">/</span>
-              <Link href={`${home}#guides`}>{t.guides}</Link>
+              <Link href={localePath(locale, '/blog')}>{nav('guides')}</Link>
             </nav>
           </div>
           <div className={articleStyles.opening}>
@@ -181,11 +192,13 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
                     {t.readEnglish}
                   </Link>
                 </div>
+                {!overview && saveActions}
               </header>
               {overview && (
                 <section className="answer-box" aria-labelledby="quick-answer">
                   <h2 id="quick-answer">{overview.title ?? labels.quickAnswer}</h2>
                   <p className="opening-answer">{overview.answer}</p>
+                  {saveActions}
                   {(overview.choices.length > 0 || overview.conditions.length > 0) && (
                     <details className="answer-conditions">
                       <summary>{overview.choices.length ? labels.choices : labels.conditions}</summary>

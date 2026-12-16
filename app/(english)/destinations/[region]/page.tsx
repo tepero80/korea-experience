@@ -8,7 +8,6 @@ import { cityScenes } from '@/lib/city-scenes';
 import { featuredCities } from '@/lib/postcards';
 import CityGallery from '@/components/postcards/CityGallery';
 import Icon from '@/components/site/Icon';
-import LanguageMenu from '@/components/localized/LanguageMenu';
 import styles from '../destinations.module.css';
 
 const arrivalGuides: Readonly<Record<string, string>> = {
@@ -131,9 +130,7 @@ export default async function Destination({ params }: { params: Params }) {
         secondaryTitle={region.nameKo.split('·')[0]}
         backToMap={Boolean(featured)}
         slides={slides}
-      >
-        <LanguageMenu locale="en" path={`/destinations/${id}`} align="end" />
-      </CityGallery>
+      />
       <div className={`wrap ${styles.hub}`}>
         <header className={styles.hubIntro}>
           <h2 className={styles.sectionTitle} id="city-guides">

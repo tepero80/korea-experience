@@ -12,7 +12,7 @@ export function guideCollectionMetadata(title: string, description: string, path
   return {
     title,
     description,
-    alternates: { canonical, types: GUIDE_FEED_TYPES },
+    alternates: { canonical, types: GUIDE_FEED_TYPES, languages: languageMetadata(path) },
     openGraph: {
       type: 'website',
       title,

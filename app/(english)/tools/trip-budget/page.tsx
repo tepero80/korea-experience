@@ -1,9 +1,7 @@
 import TravelTool from '@/components/site/TravelTool';
-import LanguageMenu from '@/components/localized/LanguageMenu';
 export default function Budget() {
   return (
     <>
-      <LanguageMenu locale="en" path="/tools/trip-budget" />
       <TravelTool
         slug="trip-budget"
         title="Korea trip budget planner"

@@ -4,6 +4,7 @@ import PostcardAtlas from '@/components/postcards/PostcardAtlas';
 import { atlasLabels, galleryLabels, photoCopy, postcardCopy } from '@/data/localization/postcards';
 import { cityScenes, type CitySlide } from '@/lib/city-scenes';
 import { localePath, type LocalizedLocale } from '@/lib/i18n';
+import { getLocalizedLink } from '@/lib/localized-content';
 import { featuredCities, homePostcards } from '@/lib/postcards';
 
 type GuideIndex = ReadonlyMap<string, { title: string }>;
@@ -20,8 +21,7 @@ function localizedScene(
     captionLang: photo.caption && !copy.caption ? ('en' as const) : undefined,
     title: copy.place,
     note: guide?.title ?? copy.route ?? copy.place,
-    href: guide ? localePath(locale, href) : href,
-    englishFallback: !guide,
+    ...getLocalizedLink(locale, href),
   };
 }
 

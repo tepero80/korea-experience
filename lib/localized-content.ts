@@ -9,16 +9,24 @@ import { editionLink, type EditionRoutes } from './edition-routes';
 import { placesFor } from './editorial';
 import { HOME_GUIDE_SLUGS, LOCALIZATION_COHORT } from './localization-cohort';
 import { getPostBySlug, type Post } from './posts';
+import { TRAVEL_CATEGORIES } from './taxonomy';
 
 export const LOCALIZED_REGIONS = [
   'seoul', 'busan', 'jeju', 'gyeongju', 'jeonju', 'sokcho', 'suwon', 'tongyeong', 'andong',
   'suncheon', 'yeosu', 'gwangju',
 ] as const;
-export const LOCALIZED_TOOL_SLUGS = ['transit-pass', 'trip-budget', 'itinerary'] as const;
+export const LOCALIZED_TOOL_SLUGS = [
+  'airport-transfer', 'transit-pass', 'trip-budget', 'itinerary', 'packing-checklist', 'rainy-day', 'trip-finder',
+] as const;
 export type LocalizedToolSlug = (typeof LOCALIZED_TOOL_SLUGS)[number];
 
-const shellPaths = ['/', '/destinations', ...LOCALIZED_REGIONS.map((region) => `/destinations/${region}`),
-  ...LOCALIZED_TOOL_SLUGS.map((slug) => `/tools/${slug}`)];
+const shellPaths = [
+  '/', '/blog', '/tools', '/destinations',
+  ...TRAVEL_CATEGORIES.map(({ slug }) => '/blog/category/' + slug),
+  ...LOCALIZED_REGIONS.map((region) => '/destinations/' + region),
+  ...LOCALIZED_TOOL_SLUGS.map((slug) => '/tools/' + slug),
+];
+const utilityPaths = ['/saved'];
 const cohortSlugs = new Set(LOCALIZATION_COHORT.map((guide) => guide.slug));
 export const localizationEnglishPaths = [...shellPaths, ...LOCALIZATION_COHORT.map(({ slug }) => `/blog/${slug}`)];
 
@@ -155,8 +163,8 @@ function availableLocales(sitePath: string, publishOnly: boolean) {
   });
 }
 
-function languageAlternates(sitePath: string, publishOnly: boolean): Record<string, string> {
-  const locales = availableLocales(sitePath, publishOnly);
+export function getPublishedAlternates(sitePath: string): Record<string, string> {
+  const locales = availableLocales(sitePath, true);
   if (locales.length === 0) return {};
   return Object.fromEntries([
     ['en', sitePath], ['x-default', sitePath],
@@ -164,20 +172,12 @@ function languageAlternates(sitePath: string, publishOnly: boolean): Record<stri
   ]);
 }
 
-export function getLanguageAlternates(sitePath: string) {
-  return languageAlternates(sitePath, false);
-}
-
-export function getPublishedAlternates(sitePath: string) {
-  return languageAlternates(sitePath, true);
-}
-
 let cachedRoutes: EditionRoutes | undefined;
 
 export const getEditionRoutes = cache(function getEditionRoutes(): EditionRoutes {
   if (cachedRoutes && process.env.NODE_ENV === 'production') return cachedRoutes;
   const locales = getLocalizationLocales();
-  const common: string[] = [];
+  const common = locales.length ? [...utilityPaths] : [];
   const extra: Partial<Record<LocalizedLocale, string[]>> = {};
   for (const path of localizationEnglishPaths) {
     const approved = availableLocales(path, false);
@@ -190,6 +190,8 @@ export const getEditionRoutes = cache(function getEditionRoutes(): EditionRoutes
 });
 
 export function getLocalizedLink(locale: Locale, href: string) {
+  if (locale === 'en' || !href.startsWith('/') || href.startsWith('//'))
+    return { href, englishFallback: false };
   return editionLink(getEditionRoutes(), locale, href);
 }
 
@@ -201,6 +203,7 @@ export function getPublishedLocalizedPaths() {
 export function getLocalizationExportPaths() {
   return getLocalizationLocales().flatMap((locale) => [
     ...shellPaths.map((sitePath) => ({ locale, sitePath, indexable: !isLocalizationPreview() })),
+    ...utilityPaths.map((sitePath) => ({ locale, sitePath, indexable: false })),
     ...getLocalizedGuideSlugs(locale).map((slug) => ({
       locale, sitePath: `/blog/${slug}`, indexable: !isLocalizationPreview() && Boolean(getLocalizedGuide(locale, slug)),
     })),

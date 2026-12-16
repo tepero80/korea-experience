@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CATEGORY_HUBS, PRACTICAL_TOOLS } from '@/lib/constants';
+import { categoryPosts } from '@/lib/guide-directory';
 import { getAllPosts } from '@/lib/posts';
 import { breadcrumbSchema, guideCollectionMetadata, jsonLd } from '@/lib/seo';
 import BlogCard from '@/components/BlogCard';
@@ -20,16 +21,10 @@ export default async function Hub({ params }: { params: Params }) {
   const { slug } = await params;
   const hub = CATEGORY_HUBS.find((c) => c.slug === slug);
   if (!hub) notFound();
-  const posts = getAllPosts().filter((p) =>
-    hub.legacy
-      ? p.legacyCategory === hub.name
-      : p.categoryId === slug &&
-        (p.reviewed ||
-          (p.legacyCategory !== 'Medical Tourism' &&
-            !/digital nomad|alien registration|\bARC\b|long.term|work visa|job application|bank account|jeonse|military service/i.test(
-              p.title,
-            ))),
-  );
+  const all = getAllPosts();
+  const posts = hub.legacy
+    ? all.filter((post) => post.legacyCategory === hub.name)
+    : categoryPosts(all, slug);
   const reviewed = posts
     .filter((p) => p.reviewed)
     .sort((a, b) => a.editorial!.launchOrder - b.editorial!.launchOrder);
