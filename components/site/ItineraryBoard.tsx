@@ -596,7 +596,7 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
                           href={googleMapsSearch(s.address || s.place)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={t('boardGoogle', { place: s.place })}
+                          aria-label={'Google Maps' + ' · ' + s.place}
                         >
                           Google Maps <span aria-hidden="true">↗</span>
                         </a>
@@ -622,7 +622,7 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
                         <button
                           className="action-button"
                           disabled={index === 0}
-                          aria-label={t('boardMoveEarlier', { place: s.place })}
+                          aria-label={t('boardEarlier') + ' · ' + s.place}
                           onClick={() => move(s.id, -1)}
                         >
                           {t('boardEarlier')}
@@ -630,7 +630,7 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
                         <button
                           className="action-button"
                           disabled={index === array.length - 1}
-                          aria-label={t('boardMoveLater', { place: s.place })}
+                          aria-label={t('boardLater') + ' · ' + s.place}
                           onClick={() => move(s.id, 1)}
                         >
                           {t('boardLater')}

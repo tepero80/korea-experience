@@ -176,6 +176,9 @@ for (const locale of TRANSLATED_LOCALES) {
     await expect(page.getByRole('heading', { name: stop, exact: true })).toBeVisible({ timeout: 300 });
     await page.reload();
     await expect(page.getByRole('heading', { name: stop, exact: true })).toBeVisible();
+    const audit = await new AxeBuilder({ page }).include('.itinerary-list')
+      .withRules(['label-content-name-mismatch']).analyze();
+    expect(audit.violations).toEqual([]);
     expect(errors).toEqual([]);
   });
 }
