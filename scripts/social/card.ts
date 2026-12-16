@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { SITE_CONFIG } from '../../lib/constants';
 import { campaigns, creditLine, directory, SocialError, type Campaign } from './campaign';
 
 export async function previewCampaigns() {
@@ -91,12 +92,12 @@ export async function renderCard(campaign: Campaign) {
     tip || (photo.src === guide.image && guide.editorial?.cardImageLabel) || photo.alt;
   const copyWidth = portrait ? 368 : 914;
   const [brand, stamp, headline, caption, credit, source] = await Promise.all([
-    label('Korea Experience', 'script', ink, 528, 108, 90, 46),
+    label(SITE_CONFIG.name, 'script', ink, 528, 108, 90, 46),
     sharp('public/brand/postage.webp').resize(338).png().toBuffer(),
     label(heading, 'headline', ink, copyWidth, portrait ? 448 : 190, 90, 32),
     label(description, 'body', navy, copyWidth, portrait ? 310 : 116, 38, 22),
     label(creditLine(photo) + ' · Adapted for this card', 'body', navy, 932, 60, 26, 18),
-    label('koreaexperience.com/image-credits#' + photo.id, 'body', ink, 932, 26, 24, 18),
+    label(SITE_CONFIG.domain + '/image-credits#' + photo.id, 'body', ink, 932, 26, 24, 18),
   ]);
 
   const copyHeight = headline.height + 23 + caption.height;

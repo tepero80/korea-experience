@@ -38,7 +38,6 @@ export function sitePreviews(): PagePreview[] {
 }
 
 export const previewStamp = fs.readFileSync('public/brand/postage.webp');
-// Keep the generator and the bundled print faces in sync with the committed JPEGs.
 const template = createHash('sha256')
   .update(fs.readFileSync('scripts/generate-cards.ts', 'utf8').replace(/\r\n/g, '\n'))
   .update(fs.readFileSync('public/fonts/manrope-latin.ttf'))

@@ -124,7 +124,7 @@ export function LocalizedDestination({ locale, region }: { locale: LocalizedLoca
 
   return (
     <div className={`editorial-travel-surface ${styles.city}`}>
-      <LocalizedGallery locale={locale} region={source} name={name} />
+      <LocalizedGallery locale={locale} region={source} name={name} translations={translations} />
       <div className={`wrap ${hubStyles.hub}`}>
         <section className={hubStyles.plans} id="destination-guides" aria-labelledby="destination-guides-title">
           <header className={hubStyles.hubIntro}>
@@ -142,12 +142,10 @@ export function LocalizedDestination({ locale, region }: { locale: LocalizedLoca
               const cardPhoto = destinationGuidePhoto(post);
               return (
                 <Link className={`guide-card ${hubStyles.hubCard}`} href={guide.href} hrefLang={guide.language} prefetch={false} key={post.slug}>
-                  {cardPhoto && <img
+                  {cardPhoto && <LocalizedImage
                     className={hubStyles.cardPhoto}
-                    src={cardPhoto.src} srcSet={cardPhoto.srcSet}
-                    width={cardPhoto.width} height={cardPhoto.height} alt=""
+                    photo={cardPhoto}
                     sizes="(max-width: 760px) 100vw, (max-width: 1039px) 50vw, (max-width: 1360px) 33vw, 420px"
-                    style={{ objectPosition: cardPhoto.focal }} loading="lazy" decoding="async"
                   />}
                   <div className={hubStyles.cardCopy}>
                     <h3><span lang={guide.titleLanguage}>{guide.title}</span>

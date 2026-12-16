@@ -129,7 +129,7 @@ export default async function Destination({ params }: { params: Params }) {
         city={id}
         title={featured?.name ?? region.name}
         secondaryTitle={region.nameKo.split('·')[0]}
-        backHref={featured ? '/#map-' + id : '/destinations'}
+        backToMap={Boolean(featured)}
         slides={slides}
       >
         <LanguageMenu locale="en" path={`/destinations/${id}`} align="end" />

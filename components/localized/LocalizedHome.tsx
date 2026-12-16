@@ -84,7 +84,7 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
 
   return (
     <div className={`home-magazine editorial-travel-surface ${styles.home}`}>
-      <LocalizedAtlas locale={locale}>
+      <LocalizedAtlas locale={locale} translations={new Map(index.map((guide) => [guide.slug, guide]))}>
         <nav aria-label={t.travelTips}>
           <HomeLink locale={locale} to="/blog/first-trip-to-korea-planning-guide">{t.firstTrip}</HomeLink>
           <a href="#home-destinations">{t.explore}</a>

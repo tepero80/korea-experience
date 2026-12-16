@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from 'react';
 import type { CitySlide } from '@/lib/city-scenes';
+import { localePath, type Locale } from '@/lib/i18n';
 import Icon from '@/components/site/Icon';
 import styles from './city.module.css';
 
@@ -20,21 +21,24 @@ export default function CityGallery({
   city,
   title,
   secondaryTitle,
-  backHref,
+  backToMap,
   slides,
   labels = defaults,
   children,
-  localized = false,
+  locale = 'en',
 }: {
   city: string;
   title: string;
   secondaryTitle?: string;
-  backHref: string;
+  backToMap: boolean;
   slides: CitySlide[];
   labels?: typeof defaults;
   children?: ReactNode;
-  localized?: boolean;
+  locale?: Locale;
 }) {
+  const backHref = backToMap
+    ? localePath(locale, '/') + '#map-' + city
+    : localePath(locale, '/destinations');
   const [index, setIndex] = useState(0);
   const active = slides[index];
   const { photo } = active;
@@ -51,7 +55,7 @@ export default function CityGallery({
     <section
       data-city-gallery={city}
       data-sunset={photo.id === 'busan-dadaepo-beach-sunset'}
-      data-localized={localized}
+      data-localized={locale !== 'en'}
       className={styles.scene}
       aria-label={title + ' ' + labels.photos}
       onTouchStart={(event) => {
@@ -86,7 +90,7 @@ export default function CityGallery({
       <div className={styles.top}>
         <a href={backHref} className={styles.back}>
           <Icon name="next" />
-          {backHref.includes('#map-') ? labels.back : labels.destinations}
+          {backToMap ? labels.back : labels.destinations}
         </a>
         <div className={styles.options}>
           <a

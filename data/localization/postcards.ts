@@ -44,10 +44,9 @@ export function galleryLabels(locale: LocalizedLocale) {
   };
 }
 
-// The map labels the city. The directory also names the surrounding park.
-const sokcho = inSeven(['속초', '束草', '束草', '束草', 'Sokcho', 'Sokcho', 'ซกโช']);
-export function cityLabel(id: LocalizedDestinationId, locale: LocalizedLocale) {
-  return id === 'sokcho' ? sokcho[locale] : destinationCopy[id][locale].name;
+const sokchoCityLabel = inSeven(['속초', '束草', '束草', '束草', 'Sokcho', 'Sokcho', 'ซกโช']);
+function cityLabel(id: LocalizedDestinationId, locale: LocalizedLocale) {
+  return id === 'sokcho' ? sokchoCityLabel[locale] : destinationCopy[id][locale].name;
 }
 
 export function cityGuides(city: string, locale: LocalizedLocale) {
@@ -127,8 +126,7 @@ function scene(place: Seven, alt: Seven, route?: Seven) {
   return { place: inSeven(place), alt: inSeven(alt), route: route && inSeven(route) };
 }
 
-// Key the subject and description to the photograph, since the same guide can show different views.
-const photos: Record<string, ReturnType<typeof scene>> = {
+const copyByPhotoId: Record<string, ReturnType<typeof scene>> = {
   'busan-base-haeundae-panorama': scene(
     ['해운대해수욕장', '海雲台海水浴場', '海云台海水浴场', '海雲臺海水浴場', 'Bãi biển Haeundae', 'Pantai Haeundae', 'หาดแฮอุนแด'],
     ['해운대 모래사장을 따라 늘어선 고층 건물', '海雲台の砂浜に沿って並ぶ高層ビル', '海云台沙滩沿岸的高楼', '海雲臺沙灘沿岸的高樓', 'Các tòa nhà cao tầng dọc bãi cát Haeundae', 'Gedung tinggi di sepanjang pantai berpasir Haeundae', 'อาคารสูงเรียงรายริมหาดทรายแฮอุนแด'],
@@ -316,6 +314,6 @@ const photos: Record<string, ReturnType<typeof scene>> = {
 };
 
 export function photoCopy(id: string, locale: LocalizedLocale) {
-  const copy = photos[id];
+  const copy = copyByPhotoId[id];
   return copy && { place: copy.place[locale], alt: copy.alt[locale], route: copy.route?.[locale] };
 }

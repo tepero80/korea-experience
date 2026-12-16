@@ -158,8 +158,7 @@ export const featuredCities = [
 
 export type FeaturedCityId = (typeof featuredCities)[number]['id'];
 
-// Only presentation fields cross into the browser. Source and reuse details live at the credit link.
-export function displayPhoto(photo: EditorialMedia) {
+function displayPhoto(photo: EditorialMedia) {
   const { id, src, srcSet, width, height, alt, focal, credit } = photo;
   return {
     id,

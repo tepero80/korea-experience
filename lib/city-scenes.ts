@@ -5,11 +5,10 @@ type Scene = readonly [
   photoId: string,
   title: string,
   note: string,
-  guideSlug?: string,
+  guideSlugOverride?: string,
   focus?: string,
 ];
 
-// A scene can show a different view from its guide's cover. Otherwise follow the reviewed cover.
 const selections: Readonly<Record<string, readonly Scene[]>> = {
   busan: [
     [
@@ -464,9 +463,9 @@ export function cityScenes(city: ReturnType<typeof getDestinations>[number]): Ci
     return [{ photo, title: city.name, note: city.intro, href: '#plan-your-visit' }];
   }
 
-  return selected.map(([id, title, note, slug, focus]) => {
+  return selected.map(([id, title, note, guideSlugOverride, focus]) => {
     const guide = city.posts.find((p) =>
-      slug ? p.slug === slug : destinationGuidePhoto(p)?.id === id,
+      guideSlugOverride ? p.slug === guideSlugOverride : destinationGuidePhoto(p)?.id === id,
     );
     if (!guide) throw Error('Check regional guide for ' + id);
     const photo = postcardPhoto(id);

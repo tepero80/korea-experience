@@ -4,12 +4,17 @@ import PostcardAtlas from '@/components/postcards/PostcardAtlas';
 import { atlasLabels, galleryLabels, photoCopy, postcardCopy } from '@/data/localization/postcards';
 import { cityScenes, type CitySlide } from '@/lib/city-scenes';
 import { localePath, type LocalizedLocale } from '@/lib/i18n';
-import { getLocalizedGuide } from '@/lib/localized-content';
 import { featuredCities, homePostcards } from '@/lib/postcards';
 
-function localizedScene(locale: LocalizedLocale, { photo, href }: Pick<CitySlide, 'photo' | 'href'>) {
+type GuideIndex = ReadonlyMap<string, { title: string }>;
+
+function localizedScene(
+  locale: LocalizedLocale,
+  translations: GuideIndex,
+  { photo, href }: Pick<CitySlide, 'photo' | 'href'>,
+) {
   const copy = photoCopy(photo.id, locale);
-  const guide = getLocalizedGuide(locale, href.slice('/blog/'.length));
+  const guide = translations.get(href.slice('/blog/'.length));
   return {
     photo: { ...photo, alt: copy.alt },
     title: copy.place,
@@ -19,7 +24,15 @@ function localizedScene(locale: LocalizedLocale, { photo, href }: Pick<CitySlide
   };
 }
 
-export function LocalizedAtlas({ locale, children }: { locale: LocalizedLocale; children: ReactNode }) {
+export function LocalizedAtlas({
+  locale,
+  translations,
+  children,
+}: {
+  locale: LocalizedLocale;
+  translations: GuideIndex;
+  children: ReactNode;
+}) {
   const cities = homePostcards().map((city) => {
     const copy = photoCopy(city.photo.id, locale);
     return {
@@ -29,28 +42,38 @@ export function LocalizedAtlas({ locale, children }: { locale: LocalizedLocale; 
       place: copy.place,
       photo: { ...city.photo, alt: copy.alt },
       guides: city.guides.map((guide) => {
-        const { photo, note, href, englishFallback } = localizedScene(locale, guide);
+        const { photo, note, href, englishFallback } = localizedScene(locale, translations, guide);
         return { photo, title: note, href, englishFallback };
       }),
     };
   });
-  return <PostcardAtlas cities={cities} labels={atlasLabels(locale)}>{children}</PostcardAtlas>;
+  return (
+    <PostcardAtlas cities={cities} labels={atlasLabels(locale)}>
+      {children}
+    </PostcardAtlas>
+  );
 }
 
-export function LocalizedGallery({ locale, region, name }: {
+export function LocalizedGallery({
+  locale,
+  region,
+  name,
+  translations,
+}: {
+  translations: GuideIndex;
   locale: LocalizedLocale;
   region: Parameters<typeof cityScenes>[0];
   name: string;
 }) {
   const onMap = featuredCities.some(({ id }) => id === region.id);
-  const slides = cityScenes(region).map((slide) => localizedScene(locale, slide));
+  const slides = cityScenes(region).map((slide) => localizedScene(locale, translations, slide));
   return (
     <CityGallery
-      localized
+      locale={locale}
       city={region.id}
       title={name}
       secondaryTitle={locale === 'ko' ? undefined : region.nameKo.split('·')[0]}
-      backHref={onMap ? localePath(locale, '/') + '#map-' + region.id : localePath(locale, '/destinations')}
+      backToMap={onMap}
       slides={slides}
       labels={galleryLabels(locale)}
     />

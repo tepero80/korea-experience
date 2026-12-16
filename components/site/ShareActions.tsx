@@ -49,17 +49,21 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
   return rows;
 }
 
-function lines(
+type LineLayout = {
+  x: number;
+  y: number;
+  width: number;
+  lineHeight: number;
+  maxLines: number;
+  size: number;
+  face?: 'display' | 'bold' | 'body';
+  minimum?: number;
+};
+
+function drawLines(
   ctx: CanvasRenderingContext2D,
   text: string,
-  x: number,
-  y: number,
-  width: number,
-  lineHeight: number,
-  maxLines: number,
-  size: number,
-  face: 'display' | 'bold' | 'body' = 'body',
-  minimum = size,
+  { x, y, width, lineHeight, maxLines, size, face = 'body', minimum = size }: LineLayout,
 ) {
   let rows: string[];
   do {
@@ -177,24 +181,49 @@ export default function ShareActions(props: Props) {
       const footer = bottom - 320;
       stationery(c, stamp, top, bottom);
       c.fillStyle = ink;
-      lines(c, t('shareBanner'), 98, top + 72, 570, 31, 2, 27, 'bold', 22);
+      drawLines(c, t('shareBanner'), {
+        x: 98,
+        y: top + 72,
+        width: 570,
+        lineHeight: 31,
+        maxLines: 2,
+        size: 27,
+        face: 'bold',
+        minimum: 22,
+      });
       c.fillStyle = red;
-      lines(c, props.category, 98, top + 150, 570, 30, 1, 26, 'bold', 21);
+      drawLines(c, props.category, {
+        x: 98,
+        y: top + 150,
+        width: 570,
+        lineHeight: 30,
+        maxLines: 1,
+        size: 26,
+        face: 'bold',
+        minimum: 21,
+      });
       c.fillStyle = ink;
-      let y = lines(
-        c,
-        props.title,
-        98,
-        top + (story ? 270 : 230),
-        884,
-        story ? 78 : 65,
-        story ? 4 : 3,
-        story ? 65 : 54,
-        'display',
-        42,
-      );
+      let y = drawLines(c, props.title, {
+        x: 98,
+        y: top + (story ? 270 : 230),
+        width: 884,
+        lineHeight: story ? 78 : 65,
+        maxLines: story ? 4 : 3,
+        size: story ? 65 : 54,
+        face: 'display',
+        minimum: 42,
+      });
       c.fillStyle = night;
-      y = lines(c, props.summary, 98, y + 12, 884, story ? 44 : 38, 3, story ? 33 : 29, 'body', 24);
+      y = drawLines(c, props.summary, {
+        x: 98,
+        y: y + 12,
+        width: 884,
+        lineHeight: story ? 44 : 38,
+        maxLines: 3,
+        size: story ? 33 : 29,
+        face: 'body',
+        minimum: 24,
+      });
 
       const facts = props.facts.slice(0, story ? 3 : 2);
       const space = footer - y - 10;
@@ -205,9 +234,26 @@ export default function ShareActions(props: Props) {
         c.fillStyle = '#bdcbe0';
         c.fillRect(98, y, 884, 2);
         c.fillStyle = red;
-        lines(c, String(index + 1).padStart(2, '0'), 98, baseline, 56, 34, 1, 27, 'display');
+        drawLines(c, String(index + 1).padStart(2, '0'), {
+          x: 98,
+          y: baseline,
+          width: 56,
+          lineHeight: 34,
+          maxLines: 1,
+          size: 27,
+          face: 'display',
+        });
         c.fillStyle = night;
-        lines(c, fact, 164, baseline, 818, story ? 44 : 39, 3, story ? 33 : 30, 'body', 23);
+        drawLines(c, fact, {
+          x: 164,
+          y: baseline,
+          width: 818,
+          lineHeight: story ? 44 : 39,
+          maxLines: 3,
+          size: story ? 33 : 30,
+          face: 'body',
+          minimum: 23,
+        });
         y += slot;
       }
 
@@ -224,34 +270,33 @@ export default function ShareActions(props: Props) {
       c.drawImage(qr, 726, footer + 32, 256, 256);
       c.fillStyle = night;
       if (props.checkedAt)
-        lines(c, t('shareQrCheck', { date: props.checkedAt }), 98, footer + 62, 595, 30, 2, 23);
-      lines(
+        drawLines(c, t('shareQrCheck', { date: props.checkedAt }), {
+          x: 98,
+          y: footer + 62,
+          width: 595,
+          lineHeight: 30,
+          maxLines: 2,
+          size: 23,
+        });
+      drawLines(
         c,
         props.kind === 'result'
           ? t('shareQrScan')
           : 'Scan the QR for the full guide and official sources.',
-        98,
-        footer + 140,
-        595,
-        32,
-        2,
-        26,
-        'bold',
+        { x: 98, y: footer + 140, width: 595, lineHeight: 32, maxLines: 2, size: 26, face: 'bold' },
       );
       c.fillStyle = ink;
       const readableUrl = new URL(publicUrl);
-      lines(
-        c,
-        readableUrl.host + readableUrl.pathname,
-        98,
-        footer + 218,
-        595,
-        28,
-        3,
-        23,
-        'body',
-        19,
-      );
+      drawLines(c, readableUrl.host + readableUrl.pathname, {
+        x: 98,
+        y: footer + 218,
+        width: 595,
+        lineHeight: 28,
+        maxLines: 3,
+        size: 23,
+        face: 'body',
+        minimum: 19,
+      });
       const blob = await new Promise<Blob>((resolve, reject) =>
         canvas.toBlob(
           (b) => (b ? resolve(b) : reject(new Error('Image unavailable'))),

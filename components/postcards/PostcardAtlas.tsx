@@ -136,6 +136,8 @@ export default function PostcardAtlas({
               <img
                 className={styles.stamp}
                 src="/brand/postage.webp"
+                srcSet="/brand/postage-small.webp 270w, /brand/postage.webp 900w"
+                sizes="(max-width: 760px) 39vw, (max-width: 1600px) 22vw, 344px"
                 width="900"
                 height="620"
                 alt=""
