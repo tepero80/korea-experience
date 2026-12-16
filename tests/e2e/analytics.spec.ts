@@ -395,3 +395,39 @@ test('discovery records the chosen path after consent and keeps the ad below the
     }],
   ]);
 });
+
+test('an English article in a Korean interface offers the same analytics choice without sending the query', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.goto(origin + '/blog/dadaepo-beach-from-busan-metro?lang=ko&email=PRIVATE');
+  const banner = page.locator('.consent-banner');
+  await expect(banner).toHaveAttribute('lang', 'ko');
+  await expect(banner.getByRole('link')).toHaveAttribute('href', '/privacy?lang=ko');
+  await banner.getByRole('button', { name: '필수 항목만', exact: true }).click();
+  await expect(banner).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('ke-consent-v1'))).toBe('essential');
+  const views = await events(page, 'page_view');
+  expect(JSON.stringify(views)).not.toMatch(/PRIVATE|lang=ko/);
+});
+
+test('a save uses the public topic ID only after opt-in and never includes the guide title or query', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  const story = getPostBySlug('dadaepo-beach-from-busan-metro')!;
+  await page.goto(origin + '/blog/' + story.slug + '?lang=ko&note=PRIVATE');
+  const save = page.locator('.save-action button');
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  expect(await events(page, 'guide_save')).toHaveLength(0);
+  await page.getByRole('button', { name: '분석 허용', exact: true }).click();
+  for (const name of ['guide_unsave', 'guide_save']) {
+    await save.click();
+    const calls = await events(page, name);
+    expect(calls).toHaveLength(1);
+    expect(calls[0][2]).toMatchObject({ content_id: story.id, category: story.categoryId });
+    expect(JSON.stringify(calls)).not.toContain(story.title);
+    expect(JSON.stringify(calls)).not.toMatch(/PRIVATE|lang=ko/);
+  }
+  await page.getByRole('button', { name: '쿠키 설정' }).click();
+  await page.getByRole('button', { name: '필수 항목만' }).click();
+  await save.click();
+  expect(await events(page, 'guide_unsave')).toHaveLength(1);
+});

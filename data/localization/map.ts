@@ -1,0 +1,32 @@
+import type { Locale } from '@/lib/i18n';
+import { messageReader } from '@/lib/message-reader';
+
+// English, Korean, Japanese, simplified and traditional Chinese, Vietnamese, Indonesian, Thai.
+const messages = {
+  intro: ['Put it on the map', '지도에서 확인하기', '地図で確認', '在地图上查看', '在地圖上查看', 'Xem trên bản đồ', 'Lihat di peta', 'ดูในแผนที่'],
+  title: ['Places in this guide', '소개한 장소', '紹介したスポット', '相关地点', '相關地點', 'Các địa điểm trong bài', 'Tempat dalam panduan', 'สถานที่ในคู่มือ'],
+  load: ['Load interactive map', '지도 불러오기', '地図を読み込む', '加载互动地图', '載入互動地圖', 'Tải bản đồ tương tác', 'Muat peta interaktif', 'โหลดแผนที่'],
+  overview: ['Overview map of places in this guide', '소개한 장소의 위치 지도', 'スポットの位置関係', '相关地点概览图', '相關地點概覽圖', 'Bản đồ tổng quan các địa điểm', 'Peta ikhtisar lokasi', 'แผนที่ภาพรวมของสถานที่'],
+  notice: ['Markers show approximate locations. Check entrances, accessibility, closures and routes with the operator or a local map. Loading this map connects to OpenStreetMap’s tile service.', '지도에는 대략적인 위치를 표시합니다. 실제 출입구, 이동 편의시설, 휴무와 경로는 운영 기관이나 국내 지도에서 확인하세요. 지도를 열면 OpenStreetMap의 지도 서비스에 연결됩니다.', '地図はおおよその位置です。入口、バリアフリー対応、休業、経路は運営元や現地の地図で確認してください。読み込むとOpenStreetMapのタイルサービスに接続します。', '标记显示大致位置。请向运营方或用当地地图核实入口、无障碍设施、关闭通知与路线。加载地图会连接至 OpenStreetMap 地图服务。', '標記顯示大致位置。請向營運單位或用當地地圖確認入口、無障礙設施、休館通知與路線。載入地圖會連線至 OpenStreetMap 圖磚服務。', 'Vị trí chỉ mang tính tham khảo. Hãy kiểm tra lối vào, khả năng tiếp cận, ngày nghỉ và đường đi với đơn vị vận hành hoặc bản đồ địa phương. Mở bản đồ sẽ kết nối tới OpenStreetMap.', 'Penanda menunjukkan perkiraan lokasi. Cek pintu masuk, aksesibilitas, penutupan, dan rute di peta lokal atau dengan pengelola. Memuat peta akan menghubungkan ke OpenStreetMap.', 'หมุดแสดงตำแหน่งโดยประมาณ เช็กทางเข้า สิ่งอำนวยความสะดวก วันปิด และเส้นทางกับผู้ให้บริการหรือแผนที่ท้องถิ่น การเปิดแผนที่จะเชื่อมต่อกับ OpenStreetMap'],
+  tiles: ['Some map tiles could not load. Addresses and navigation links below still work.', '지도의 일부를 불러오지 못했습니다. 아래 주소와 길찾기 링크는 사용할 수 있습니다.', '地図の一部を読み込めません。下の住所と経路リンクは使えます。', '部分地图未能加载，仍可使用下方地址及导航链接。', '部分地圖無法載入，仍可使用下方地址與導航連結。', 'Một phần bản đồ không tải được. Bạn vẫn có thể dùng địa chỉ và liên kết chỉ đường dưới đây.', 'Sebagian peta gagal dimuat. Alamat dan tautan petunjuk di bawah tetap dapat digunakan.', 'โหลดแผนที่บางส่วนไม่ได้ ยังใช้ที่อยู่และลิงก์นำทางด้านล่างได้'],
+  failed: ['The map could not load. Use the addresses and navigation links below.', '지도를 불러오지 못했습니다. 아래 주소와 길찾기 링크를 이용하세요.', '地図を読み込めません。下の住所と経路リンクをご利用ください。', '地图加载失败，请使用下方地址和导航链接。', '地圖載入失敗，請使用下方地址和導航連結。', 'Không tải được bản đồ. Vui lòng dùng địa chỉ và liên kết bên dưới.', 'Peta gagal dimuat. Gunakan alamat dan tautan di bawah.', 'โหลดแผนที่ไม่ได้ โปรดใช้ที่อยู่และลิงก์นำทางด้านล่าง'],
+  copied: ['Place name and address copied.', '장소명과 주소를 복사했습니다.', '場所と住所をコピーしました。', '已复制地点名称和地址。', '已複製地點名稱和地址。', 'Đã sao chép tên và địa chỉ.', 'Nama dan alamat disalin.', 'คัดลอกชื่อและที่อยู่แล้ว'],
+  blocked: ['Copy is unavailable. Select the address text instead.', '복사할 수 없습니다. 주소를 직접 선택해 복사하세요.', 'コピーできません。住所を選択してコピーしてください。', '无法复制，请手动选取地址。', '無法複製，請手動選取地址。', 'Không thể sao chép. Hãy chọn địa chỉ để sao chép thủ công.', 'Tidak dapat menyalin. Pilih teks alamat secara manual.', 'คัดลอกไม่ได้ โปรดเลือกข้อความที่อยู่เอง'],
+  full: ['Your board has 150 stops. Remove a stop before adding another.', '일정표에 장소가 150개 있습니다. 새로 추가하려면 장소 하나를 삭제하세요.', '旅程表には150か所あります。追加する前に1か所削除してください。', '行程表已有 150 个地点。请先删除一个再添加。', '行程表已有 150 個地點。請先刪除一個再新增。', 'Bảng có 150 điểm dừng. Hãy xóa một điểm trước khi thêm.', 'Papan sudah berisi 150 tempat. Hapus satu sebelum menambah.', 'แผนมี 150 จุดแล้ว ลบหนึ่งจุดก่อนเพิ่มใหม่'],
+  duplicate: ['This place is already on your board. Open the board to change its day or add another visit.', '이미 일정표에 있는 장소입니다. 일정표에서 날짜를 바꾸거나 한 번 더 방문하도록 추가하세요.', '旅程表に登録済みです。旅程表で日を変更するか、再訪を追加できます。', '该地点已在行程表中，请打开行程表改期或添加另一次到访。', '此地點已在行程表中，請開啟行程表改期或新增另一次造訪。', 'Đã có điểm này trong lịch trình. Mở bảng để đổi ngày hoặc thêm lần ghé khác.', 'Tempat ini sudah ada di papan. Buka papan untuk mengubah hari atau menambah kunjungan lain.', 'มีสถานที่นี้ในแผนแล้ว เปิดแผนเพื่อเปลี่ยนวันหรือเพิ่มการแวะอีกครั้ง'],
+  added: ['{place} added to Day 1. Open your board to set the day, time and travel buffer.', '일정표 1일 차에 {place} 추가 완료. 일정표에서 날짜, 시각과 이동 여유 시간을 정하세요.', '1日目に{place}を追加しました。旅程表で日程、時刻、移動の余裕を設定できます。', '已将{place}加入第 1 天。打开行程表可设置日期、时间和交通预留时间。', '已將{place}加入第 1 天。開啟行程表可設定日期、時間與移動緩衝時間。', 'Đã thêm {place} vào ngày 1. Mở bảng để đặt ngày, giờ và thời gian di chuyển dự phòng.', '{place} ditambahkan ke Hari 1. Buka papan untuk mengatur hari, waktu, dan jeda perjalanan.', 'เพิ่ม {place} ในวันที่ 1 แล้ว เปิดแผนเพื่อกำหนดวัน เวลา และเวลาเผื่อเดินทาง'],
+  notSaved: ['Your existing plan has not been replaced.', '기존 일정은 바뀌지 않았습니다. 브라우저 저장 공간을 확인하세요.', '以前の旅程は保持されています。ブラウザの保存設定をご確認ください。', '原有行程未被覆盖。请检查浏览器存储设置。', '原有行程未被覆蓋。請檢查瀏覽器儲存設定。', 'Kế hoạch cũ vẫn được giữ. Hãy kiểm tra bộ nhớ trình duyệt.', 'Rencana sebelumnya tetap ada. Periksa penyimpanan peramban.', 'แผนเดิมไม่เปลี่ยนแปลง โปรดตรวจพื้นที่จัดเก็บของเบราว์เซอร์'],
+  access: ['Access check:', '이동 편의 정보', 'アクセスの確認', '通行提示', '通行提醒', 'Lưu ý tiếp cận', 'Catatan akses', 'ข้อมูลการเข้าถึง'],
+  reference: ['Place reference', '장소 공식 안내', '施設の公式案内', '地点官方信息', '地點官方資訊', 'Thông tin chính thức', 'Informasi resmi lokasi', 'ข้อมูลทางการของสถานที่'],
+  visitor: ['Visitor information', '관람 안내', '来館案内', '参观信息', '參觀資訊', 'Thông tin tham quan', 'Informasi kunjungan', 'ข้อมูลการเข้าชม'],
+  address: ['Address source', '주소 출처', '住所の出典', '地址来源', '地址來源', 'Nguồn địa chỉ', 'Sumber alamat', 'แหล่งข้อมูลที่อยู่'],
+  help: ['Access & assistance contact', '접근성 안내 및 지원 문의', 'バリアフリー案内・問い合わせ', '无障碍信息与协助联系', '無障礙資訊與協助聯絡', 'Tiếp cận và liên hệ hỗ trợ', 'Aksesibilitas dan kontak bantuan', 'ข้อมูลการเข้าถึงและช่องทางขอความช่วยเหลือ'],
+  copy: ['Copy address', '주소 복사', '住所をコピー', '复制地址', '複製地址', 'Sao chép địa chỉ', 'Salin alamat', 'คัดลอกที่อยู่'],
+  query: ['Copy map query', '지도 검색어 복사', '地図の検索語をコピー', '复制地图搜索词', '複製地圖搜尋詞', 'Sao chép từ khóa bản đồ', 'Salin kata pencarian peta', 'คัดลอกคำค้นในแผนที่'],
+  add: ['Add to trip board', '일정표에 추가', '旅程表に追加', '加入行程表', '加入行程表', 'Thêm vào lịch trình', 'Tambah ke papan perjalanan', 'เพิ่มในแผน'],
+  open: ['Open your trip board', '내 일정표 열기', '旅程表を開く', '打开行程表', '開啟行程表', 'Mở bảng hành trình', 'Buka papan perjalanan', 'เปิดแผนการเดินทาง'],
+} as const;
+
+export function mapCopy(locale: Locale) {
+  return messageReader(messages, locale);
+}

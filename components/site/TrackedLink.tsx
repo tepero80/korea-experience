@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 import { track } from '@/lib/analytics';
 export default function TrackedLink({
   href,
@@ -15,11 +15,11 @@ export default function TrackedLink({
   children: React.ReactNode;
 }) {
   return (
-    <Link
+    <EditionLink
       href={href}
       onClick={() => track('related_guide_click', { content_id: from, target_id: to, relation })}
     >
       {children}
-    </Link>
+    </EditionLink>
   );
 }

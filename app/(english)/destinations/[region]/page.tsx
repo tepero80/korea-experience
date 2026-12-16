@@ -1,3 +1,5 @@
+import { EditionLink } from '@/components/localized/Edition';
+import { ReadingNav, ControlText, CategoryName, NavText } from '@/components/localized/Reading';
 import { notFound } from 'next/navigation';
 import { destinationGuidePhoto, getDestinations } from '@/lib/destinations';
 import { mediaFor, type EditorialMedia } from '@/lib/media';
@@ -134,24 +136,24 @@ export default async function Destination({ params }: { params: Params }) {
       <div className={`wrap ${styles.hub}`}>
         <header className={styles.hubIntro}>
           <h2 className={styles.sectionTitle} id="city-guides">
-            {featured?.name ?? region.name} guides
+            <ControlText name="cityGuides" values={{ city: featured?.name ?? region.name }} />
           </h2>
-          <nav className={styles.hubActions} aria-label={`Plan a trip to ${region.name}`}>
+          <ReadingNav className={styles.hubActions} label="trip" city={region.name}>
             {arrival && (
-              <a href={`/blog/${arrival.slug}`}>
-                Getting here <Icon name="arrow" />
-              </a>
+              <EditionLink href={`/blog/${arrival.slug}`}>
+                <ControlText name="gettingHere" /> <Icon name="arrow" />
+              </EditionLink>
             )}
             <a href="#plan-your-visit">
-              Plan your visit <Icon name="next" />
+              <ControlText name="planVisit" /> <Icon name="next" />
             </a>
-          </nav>
+          </ReadingNav>
         </header>
         {highlights.length ? (
           <section className={styles.plans} aria-labelledby="city-guides">
             <div className={`guide-grid ${styles.plansGrid}`}>
               {highlights.map(({ post, photo }) => (
-                <a
+                <EditionLink
                   href={`/blog/${post.slug}`}
                   className={`guide-card ${styles.hubCard}`}
                   key={post.id}
@@ -162,7 +164,7 @@ export default async function Destination({ params }: { params: Params }) {
                     <span aria-hidden="true">↗</span>
                     <p>{post.excerpt}</p>
                   </div>
-                </a>
+                </EditionLink>
               ))}
             </div>
           </section>
@@ -170,15 +172,17 @@ export default async function Destination({ params }: { params: Params }) {
         {more.length ? (
           <details className={`guide-directory destination-directory ${styles.moreGuides}`}>
             <summary>
-              Explore {more.length} more reviewed guides for {region.name}
+              <ControlText name="more" values={{ count: more.length, city: region.name }} />
             </summary>
             <ul>
               {more.map((p) => (
                 <li key={p.id}>
-                  <a href={`/blog/${p.slug}`}>
-                    <span>{p.category}</span>
+                  <EditionLink href={`/blog/${p.slug}`}>
+                    <span>
+                      <CategoryName id={p.categoryId} />
+                    </span>
                     {p.title} ↗
-                  </a>
+                  </EditionLink>
                 </li>
               ))}
             </ul>
@@ -187,13 +191,15 @@ export default async function Destination({ params }: { params: Params }) {
         <aside className={styles.tripNote}>
           <div>
             <h2 className={styles.sectionTitle} id="plan-your-visit" tabIndex={-1}>
-              Planning a trip to {region.name}
+              <ControlText name="trip" values={{ city: region.name }} />
             </h2>
-            <nav className="breadcrumbs" aria-label="Breadcrumb">
-              <a href="/destinations">Destinations</a>
+            <ReadingNav className="breadcrumbs" label="breadcrumb">
+              <EditionLink href="/destinations">
+                <NavText name="destinations" />
+              </EditionLink>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{region.name}</span>
-            </nav>
+            </ReadingNav>
           </div>
           <div>
             <p>{region.intro}</p>
@@ -206,11 +212,11 @@ export default async function Destination({ params }: { params: Params }) {
             aria-labelledby="destination-onward"
           >
             <h2 className={styles.sectionTitle} id="destination-onward">
-              Plan your next stop
+              <ControlText name="next" />
             </h2>
             <div className={styles.onwardGrid}>
               {onward.map(({ destination, reason, photo }) => (
-                <a
+                <EditionLink
                   href={`/destinations/${destination.id}`}
                   className={styles.hubCard}
                   key={destination.id}
@@ -221,14 +227,14 @@ export default async function Destination({ params }: { params: Params }) {
                     <span aria-hidden="true">↗</span>
                     <p>{reason}</p>
                   </div>
-                </a>
+                </EditionLink>
               ))}
             </div>
           </section>
         ) : null}
-        <a className={styles.creditsLink} href="/image-credits">
-          Destination photo credits
-        </a>
+        <EditionLink className={styles.creditsLink} href="/image-credits">
+          <ControlText name="credits" />
+        </EditionLink>
       </div>
     </div>
   );

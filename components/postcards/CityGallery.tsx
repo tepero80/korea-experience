@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { CitySlide } from '@/lib/city-scenes';
 import { localePath, type Locale } from '@/lib/i18n';
+import { useEdition } from '@/components/localized/Edition';
+import { galleryLabels } from '@/data/localization/postcards';
+import { LANGUAGES } from '@/lib/i18n';
 import Icon from '@/components/site/Icon';
 import styles from './city.module.css';
 
@@ -36,9 +39,9 @@ export default function CityGallery({
   secondaryTitle,
   backToMap,
   slides,
-  labels = defaults,
+  labels: suppliedLabels,
   children,
-  locale = 'en',
+  locale: sourceLocale,
 }: {
   city: string;
   title: string;
@@ -49,6 +52,9 @@ export default function CityGallery({
   children?: ReactNode;
   locale?: Locale;
 }) {
+  const edition = useEdition();
+  const locale = sourceLocale ?? edition.locale;
+  const labels = suppliedLabels ?? (locale === 'en' ? defaults : galleryLabels(locale));
   const backHref = backToMap
     ? localePath(locale, '/') + '#map-' + city
     : localePath(locale, '/destinations');
@@ -58,6 +64,8 @@ export default function CityGallery({
   const [viewed, setViewed] = useState([0]);
   const active = slides[index];
   const { photo } = active;
+  const target = edition.link(active.href);
+  const english = active.englishFallback || target.englishFallback;
   const firstTouch = useRef<{ x: number; y: number } | null>(null);
   const thumbnails = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -115,14 +123,14 @@ export default function CityGallery({
           style={{ objectPosition: photo.focal }}
         />
       </div>
-      <div className={styles.top}>
+      <div className={styles.top} lang={LANGUAGES[locale].tag}>
         <a href={backHref} className={styles.back}>
           <Icon name="next" />
           {backToMap ? labels.back : labels.destinations}
         </a>
         <div className={styles.options}>
           <a
-            href={'/image-credits#' + photo.id}
+            href={edition.link('/image-credits#' + photo.id).href}
             hrefLang="en"
             className={styles.credit}
             aria-label={labels.credit + ' · ' + photo.byline}
@@ -142,8 +150,8 @@ export default function CityGallery({
       <div className={styles.base}>
         <div aria-live="polite" aria-atomic="true" className={styles.caption}>
           <a
-            href={active.href}
-            hrefLang={active.englishFallback ? 'en' : undefined}
+            href={target.href}
+            hrefLang={english ? 'en' : undefined}
             aria-describedby={'scene-note-' + city}
           >
             <h2>{active.title}</h2>
@@ -151,7 +159,7 @@ export default function CityGallery({
           </a>
           <p id={'scene-note-' + city}>
             {active.note}
-            {active.englishFallback && <small> ({labels.english})</small>}
+            {english && <small lang={LANGUAGES[locale].tag}> ({labels.english})</small>}
           </p>
           {(photo.capturedAt || photo.caption) && (
             <small className={styles.context}>
@@ -168,7 +176,7 @@ export default function CityGallery({
         </div>
         {slides.length > 1 && (
           <div
-            className={styles.controls}
+            className={styles.controls} lang={LANGUAGES[locale].tag}
             onKeyDown={(event) => {
               if (
                 !['ArrowLeft', 'ArrowRight'].includes(event.key) ||

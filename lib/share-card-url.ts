@@ -20,6 +20,8 @@ export function shareCardUrl(raw: string) {
     throw Error('Invalid public card destination.');
   const base = url.origin + url.pathname.replace(/\/$/, '');
   if (/^\/blog\/[a-z0-9-]+\/?$/.test(url.pathname)) return base;
+  const article = url.pathname.match(/^\/([a-z-]+)\/blog\/[a-z0-9-]+\/?$/);
+  if (article && isLocalizedLocale(article[1])) return base;
   const prefixed = url.pathname.match(/^\/([a-z-]+)(\/tools\/[a-z-]+)$/);
   const route = prefixed && isLocalizedLocale(prefixed[1]) ? prefixed[2] : url.pathname;
   function withInputs<T>(read: (search: string) => T | null, write: (value: T) => string) {

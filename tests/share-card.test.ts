@@ -44,3 +44,15 @@ test('result-card QR retains validated inputs while excluding private or trackin
   assert.throws(() => shareCardUrl('https://koreaexperience.com/community/shared/PRIVATE'));
   assert.throws(() => shareCardUrl('https://untrusted.example/'));
 });
+
+test('approved edition card destinations retain the article path and omit unrelated inputs', () => {
+  const origin = 'https://koreaexperience.com';
+  const path = '/ko/blog/gwangjang-market-complete-food-guide';
+  assert.equal(shareCardUrl(origin + path + '?email=private#heading'), origin + path);
+  for (const invalid of [
+    '/ko/community/account',
+    '/xx/blog/story',
+    '/ko/blog/../community/shared?token=private',
+  ])
+    assert.throws(() => shareCardUrl(origin + invalid));
+});

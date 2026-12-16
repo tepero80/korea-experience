@@ -1,4 +1,14 @@
-import Link from 'next/link';
+import { LOCALIZED_TOOL_SLUGS } from '@/lib/localized-content';
+import { EditionLink } from '@/components/localized/Edition';
+import {
+  CategoryName,
+  ReadingText,
+  NavText,
+  ReadingNav,
+  ControlText,
+  ToolSummary,
+} from '@/components/localized/Reading';
+import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import { notFound } from 'next/navigation';
 import { CATEGORY_HUBS, PRACTICAL_TOOLS } from '@/lib/constants';
 import { categoryPosts } from '@/lib/guide-directory';
@@ -45,29 +55,35 @@ export default async function Hub({ params }: { params: Params }) {
           ),
         }}
       />
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+      <ReadingNav className="breadcrumbs" label="breadcrumb">
+        <EditionLink href="/">
+          <NavText name="home" />
+        </EditionLink>
         <span>/</span>
-        <Link href="/blog">Guides</Link>
+        <EditionLink href="/blog">
+          <NavText name="guides" />
+        </EditionLink>
         <span>/</span>
         <span>{hub.name}</span>
-      </nav>
+      </ReadingNav>
       <div className="page-intro">
-        <p className="eyebrow">{hub.legacy ? 'Earlier collection' : 'Find your next answer'}</p>
+        <p className="eyebrow">
+          {hub.legacy ? <ControlText name="older" /> : 'Find your next answer'}
+        </p>
         <h1 className="section-title">{hub.name}</h1>
         <p>{hub.description}</p>
       </div>
-      <nav className="filter-links" aria-label="Other guide categories">
-        {CATEGORY_HUBS.filter((c) => !c.legacy).map((c) => (
-          <Link
+      <ReadingNav className="filter-links" label="topics">
+        {TRAVEL_CATEGORIES.map((c) => (
+          <EditionLink
             key={c.slug}
             href={`/blog/category/${c.slug}`}
             aria-current={slug === c.slug ? 'page' : undefined}
           >
-            {c.name}
-          </Link>
+            <CategoryName id={c.slug} />
+          </EditionLink>
         ))}
-      </nav>
+      </ReadingNav>
       {reviewed.length ? (
         <>
           <div className="section-heading">
@@ -91,30 +107,42 @@ export default async function Hub({ params }: { params: Params }) {
           <p className="eyebrow">Make the next decision easier</p>
           <h2>Useful tools</h2>
           <div>
-            {tools.map((t) => (
-              <Link key={t.href} href={t.href}>
-                <strong>{t.title} ↗</strong>
-                <span>{t.description}</span>
-              </Link>
-            ))}
+            {tools.map((tool) => {
+              const slug = LOCALIZED_TOOL_SLUGS.find(
+                (candidate) => tool.href === '/tools/' + candidate,
+              );
+              return (
+                slug && (
+                  <ToolSummary
+                    key={slug}
+                    slug={slug}
+                    title={tool.title}
+                    description={tool.description}
+                  />
+                )
+              );
+            })}
           </div>
         </section>
       ) : null}
       {archive.length ? (
         <section className="archive-list">
-          <h2>More from the archive</h2>
+          <h2>
+            <ControlText name="olderGuides" />
+          </h2>
           <p>
-            These earlier articles are awaiting the new editorial review. Confirm current details
-            with the official operator.
+            <ReadingText name="reviewWarning" />
           </p>
           <details className="guide-directory" open={!reviewed.length}>
-            <summary>Browse {archive.length} earlier guides</summary>
+            <summary>
+              <ControlText name="olderTitle" values={{ count: archive.length }} />
+            </summary>
             <ul>
               {archive.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/blog/${p.slug}`}>
+                  <EditionLink href={`/blog/${p.slug}`}>
                     {p.title} <span aria-hidden="true">↗</span>
-                  </Link>
+                  </EditionLink>
                 </li>
               ))}
             </ul>

@@ -1,10 +1,14 @@
 'use client';
-import Link from 'next/link';
+import { consentCopy } from '@/data/localization/consent';
+import { LANGUAGES } from '@/lib/i18n';
+import { EditionLink, useEdition } from '@/components/localized/Edition';
 import { useEffect, useState } from 'react';
 import { readAnalyticsPreference, saveAnalyticsPreference } from '@/lib/analytics';
 export default function ConsentManager() {
+  const { locale } = useEdition();
+  const t = consentCopy(locale);
   const [visible, setVisible] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(false);
   useEffect(() => {
     if (location.hostname === 'koreaexperience.com' && !readAnalyticsPreference()) setVisible(true);
     const open = () => setVisible(true);
@@ -13,36 +17,36 @@ export default function ConsentManager() {
   }, []);
   function choose(value: 'accepted' | 'essential') {
     if (saveAnalyticsPreference(value)) {
-      setError('');
+      setError(false);
       setVisible(false);
     } else {
-      setError(
-        'Your browser could not save this choice. Google Analytics is off for this page but may resume on reload or on a new page.',
-      );
+      setError(true);
     }
   }
   if (!visible) return null;
   return (
-    <aside className="consent-banner no-print" aria-label="Analytics preferences">
+    <aside
+      className="consent-banner no-print"
+      lang={LANGUAGES[locale].tag}
+      aria-label={t('preferences')}
+    >
       <div>
-        <strong>Analytics choices</strong>
+        <strong>{t('title')}</strong>
         <p>
-          Google Analytics receives page views without analytics cookies until you choose.
-          Allow cookies to measure how you use the site or choose Essential only to stop Google
-          Analytics. <Link href="/privacy">Privacy details</Link>
+          {t('notice')} <EditionLink href="/privacy">{t('privacy')}</EditionLink>
         </p>
-        {error && <p role="status">{error}</p>}
+        {error && <p role="status">{t('error')}</p>}
       </div>
       <div>
         <button className="button button-light" onClick={() => choose('essential')}>
-          Essential only
+          {t('essential')}
         </button>
         <button className="button button-dark" onClick={() => choose('accepted')}>
-          Allow analytics
+          {t('allow')}
         </button>
         {error && (
           <button className="button button-light" onClick={() => setVisible(false)}>
-            Dismiss
+            {t('dismiss')}
           </button>
         )}
       </div>

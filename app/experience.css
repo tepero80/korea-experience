@@ -239,6 +239,10 @@ button:disabled {
   min-height: 44px;
   white-space: nowrap;
 }
+.site-header .desktop-nav > a {
+  min-width: 44px;
+  justify-content: center;
+}
 .site-header .desktop-nav > a:is(:hover, [aria-current]),
 .mobile-nav > a:is(:hover, [aria-current]) {
   color: var(--post-red);
@@ -1881,3 +1885,17 @@ button:disabled {
   border-color: var(--editorial-line);
   color: var(--editorial-ink);
 }
+
+.reading-language {
+  padding: 10px 20px;
+  background: var(--post-paper);
+  color: var(--post-night);
+  border-bottom: 1px solid var(--post-rule);
+  text-align: center;
+  font: 600 15px/1.45 var(--font-body);
+}
+html[lang='en'] :lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#discussion { scroll-margin-top: 100px; }

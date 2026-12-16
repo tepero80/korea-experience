@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useEdition } from '@/components/localized/Edition';
 import { savedCopy } from '@/data/localization/saved';
+import type { CategoryId } from '@/lib/taxonomy';
 import { track } from '@/lib/analytics';
 import { LANGUAGES } from '@/lib/i18n';
 import {
@@ -16,7 +17,13 @@ import {
 import Icon from './Icon';
 import styles from './SaveButton.module.css';
 
-export default function SaveButton({ id, slug, title, category }: GuideSummary) {
+export default function SaveButton({
+  id,
+  slug,
+  title,
+  category,
+  categoryId,
+}: GuideSummary & { categoryId: CategoryId }) {
   const { locale } = useEdition();
   const t = savedCopy(locale);
   const [saved, setSaved] = useState(false);
@@ -47,7 +54,7 @@ export default function SaveButton({ id, slug, title, category }: GuideSummary) 
     } catch {
       return setStorageError(true);
     }
-    track(save ? 'guide_save' : 'guide_unsave', { content_id: id, category });
+    track(save ? 'guide_save' : 'guide_unsave', { content_id: id, category: categoryId });
     const change = { save, result: 'local' } as const;
     setFeedback(change);
     void syncAccountSave(id, save ? 'PUT' : 'DELETE').then((result) => {

@@ -1,4 +1,8 @@
 'use client';
+import { useEdition } from '@/components/localized/Edition';
+import { plannerCopy } from '@/data/localization/tools';
+import { readingCopy } from '@/data/localization/reading';
+import { LANGUAGES } from '@/lib/i18n';
 import { useState, type ComponentType } from 'react';
 type HelperSlug = 'airport-transfer' | 'packing-checklist' | 'rainy-day';
 const labels: Record<HelperSlug, { title: string; description: string }> = {
@@ -22,10 +26,20 @@ export default function TripHelper({ tool }: { tool: HelperSlug }) {
   const [Widget, setWidget] = useState<ComponentType<{ slug: HelperSlug }> | null>(null),
     [loading, setLoading] = useState(false),
     [error, setError] = useState('');
-  const label = labels[tool];
-  if (!label) return null;
+  const { locale } = useEdition();
+  const t = readingCopy(locale);
+  const p = plannerCopy(locale);
+  if (!labels[tool]) return null;
+  const id = tool === 'airport-transfer' ? 'airport' : tool === 'rainy-day' ? 'rain' : 'packing';
+  const label =
+    locale === 'en'
+      ? labels[tool]
+      : {
+          title: p(id),
+          description: p((id + 'Desc') as 'airportDesc' | 'rainDesc' | 'packingDesc'),
+        };
   return (
-    <aside className="context-helper" aria-label={label.title}>
+    <aside lang={LANGUAGES[locale].tag} className="context-helper" aria-label={label.title}>
       <h3>{label.title}</h3>
       <p>{label.description}</p>
       {Widget ? (
@@ -41,15 +55,13 @@ export default function TripHelper({ tool }: { tool: HelperSlug }) {
               const module = await import('./TravelTool');
               setWidget(() => module.ContextTravelTool);
             } catch {
-              setError(
-                'The helper could not load. The guide and official links remain available. Try again.',
-              );
+              setError(t('helperError'));
             } finally {
               setLoading(false);
             }
           }}
         >
-          {loading ? 'Loading helper…' : 'Open this planning helper'}
+          {t(loading ? 'loading' : 'helper')}
         </button>
       )}
       {error ? <p role="status">{error}</p> : null}

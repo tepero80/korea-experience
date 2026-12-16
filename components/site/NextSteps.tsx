@@ -1,5 +1,6 @@
 import { guideHeroPhotograph } from '@/lib/media';
 import type { PostMetadata } from '@/lib/posts';
+import { ReadingText } from '@/components/localized/Reading';
 import Icon from './Icon';
 import PhotoCredit from './PhotoCredit';
 import TrackedLink from './TrackedLink';
@@ -17,8 +18,12 @@ export default function NextSteps({
   const desktopPhotoSize = recommendations.length === 2 ? '640px' : '416px';
   return (
     <section className="next-steps" aria-labelledby="next-steps-title">
-      <p className="eyebrow">Keep your trip moving</p>
-      <h2 id="next-steps-title">What comes next?</h2>
+      <p className="eyebrow">
+        <ReadingText name="relatedIntro" />
+      </p>
+      <h2 id="next-steps-title">
+        <ReadingText name="related" />
+      </h2>
       <div className={styles.grid}>
         {recommendations.map((post, index) => {
           const relation = current.editorial?.relations.find((r) => r.slug === post.slug);
@@ -47,7 +52,7 @@ export default function NextSteps({
                 ) : null}
                 <div className={styles.copy}>
                   <span className="eyebrow">
-                    {relation?.label || (index === 0 ? 'Your next step' : 'A useful companion')}
+                    {relation?.label || <ReadingText name={index === 0 ? 'next' : 'companion'} />}
                   </span>
                   <h3>{post.title}</h3>
                   <p>

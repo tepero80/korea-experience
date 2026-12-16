@@ -1,7 +1,8 @@
+import { ReadingNav, ReadingText } from '@/components/localized/Reading';
 export default function Contents({ headings }: { headings: { text: string; id: string }[] }) {
   if (headings.length < 2) return null;
   const links = (
-    <ol>
+    <ol lang="en">
       {headings.map((h) => (
         <li key={h.id}>
           <a href={'#' + h.id}>{h.text}</a>
@@ -11,13 +12,17 @@ export default function Contents({ headings }: { headings: { text: string; id: s
   );
   return (
     <>
-      <nav className="contents-box contents-desktop" aria-label="On this page">
-        <p className="contents-title">In this guide</p>
+      <ReadingNav className="contents-box contents-desktop" label="onPage">
+        <p className="contents-title">
+          <ReadingText name="contents" />
+        </p>
         {links}
-      </nav>
+      </ReadingNav>
       <details className="contents-box contents-mobile">
-        <summary>Jump to a section</summary>
-        <nav aria-label="On this page">{links}</nav>
+        <summary>
+          <ReadingText name="jump" />
+        </summary>
+        <ReadingNav label="onPage">{links}</ReadingNav>
       </details>
     </>
   );

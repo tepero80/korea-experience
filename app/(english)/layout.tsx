@@ -4,7 +4,6 @@ import 'leaflet/dist/leaflet.css';
 import '../editorial.css';
 import '../experience.css';
 import PublicationFrame from '@/components/site/PublicationFrame';
-import ConsentManager from '@/components/site/ConsentManager';
 import ProductionServices from '@/components/site/ProductionServices';
 import { GUIDE_FEED_TYPES, OFFICIAL_PROFILES, SITE_CONFIG } from '@/lib/constants';
 import { HOME_FEATURE } from '@/lib/home-feature';
@@ -89,7 +88,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <PublicationFrame locale="en">{children}</PublicationFrame>
-        <ConsentManager />
         <ProductionServices />
       </body>
     </html>

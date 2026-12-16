@@ -1,4 +1,11 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import {
+  CategoryHeading,
+  CategoryName,
+  ControlText,
+  ReadingNav,
+  TopicDescription,
+} from '@/components/localized/Reading';
 import { guideCollectionMetadata } from '@/lib/seo';
 import { LEGACY_CATEGORY_HUBS, TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 export const metadata = guideCollectionMetadata(
@@ -10,32 +17,40 @@ export default function Categories() {
   return (
     <div className="wrap library-page">
       <div className="page-intro">
-        <p className="eyebrow">Choose your question</p>
+        <p className="eyebrow">
+          <ControlText name="question" />
+        </p>
         <h1 className="section-title">
-          Guides for every
-          <br />
-          <em>part of your trip.</em>
+          <CategoryHeading />
         </h1>
-        <p>Preparation, arrival, exploring and the details in between.</p>
+        <p>
+          <ControlText name="libraryIntro" />
+        </p>
       </div>
       <div className="category-grid">
         {TRAVEL_CATEGORIES.map((c) => (
-          <Link key={c.slug} href={`/blog/category/${c.slug}`}>
+          <EditionLink key={c.slug} href={`/blog/category/${c.slug}`}>
             <span className="category-number">{c.icon}</span>
-            <h2>{c.name}</h2>
-            <p>{c.description}</p>
-          </Link>
+            <h2>
+              <CategoryName id={c.slug} />
+            </h2>
+            <p>
+              <TopicDescription id={c.slug} original={c.description} />
+            </p>
+          </EditionLink>
         ))}
       </div>
       <details className="guide-directory">
-        <summary>Earlier collections</summary>
-        <nav aria-label="Earlier collections" className="filter-links">
+        <summary>
+          <ControlText name="older" />
+        </summary>
+        <ReadingNav label="older" className="filter-links">
           {LEGACY_CATEGORY_HUBS.map((category) => (
-            <Link key={category.slug} href={`/blog/category/${category.slug}`}>
+            <EditionLink lang="en" key={category.slug} href={`/blog/category/${category.slug}`}>
               {category.name}
-            </Link>
+            </EditionLink>
           ))}
-        </nav>
+        </ReadingNav>
       </details>
     </div>
   );

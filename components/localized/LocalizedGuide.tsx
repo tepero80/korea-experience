@@ -5,18 +5,22 @@ import type { ComponentProps } from 'react';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import articleStyles from '@/app/(english)/blog/[slug]/article-editorial.module.css';
+import ShareActions from '@/components/site/ShareActions';
+import { homeCategories } from '@/data/localization/home';
+import { readingCopy } from '@/data/localization/reading';
 import SaveButton from '@/components/site/SaveButton';
 import { navCopy } from '@/data/localization/navigation';
 import { photoCopy } from '@/data/localization/postcards';
 import { destinationCopy, isLocalizedDestinationId } from '@/data/localization/destinations';
 import { uiCopy } from '@/data/localization/ui';
-import { PRACTICAL_TOOLS } from '@/lib/constants';
+import { PRACTICAL_TOOLS, SITE_CONFIG } from '@/lib/constants';
 import type { Place } from '@/lib/content-types';
 import { placesFor } from '@/lib/editorial';
 import { googleMapsSearch } from '@/lib/google-maps';
 import { LANGUAGES, localePath, type LocalizedLocale } from '@/lib/i18n';
 import {
   getLocalizedGuide,
+  isLocalizationPreview,
   getLocalizedLink,
   type LocalizedGuide as Guide,
 } from '@/lib/localized-content';
@@ -99,12 +103,24 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
   const hero = guideHeroPhotograph(editorial?.heroMediaId, post.image);
   const heroCopy = hero && photoCopy(hero.id, locale);
   const home = localePath(locale, '/');
+  const canShare = !isLocalizationPreview() && guide.status === 'approved';
   const saveActions = (
     <div className="article-actions no-print">
-      <SaveButton id={post.id} slug={post.slug} title={post.title} category={post.category} />
+      <SaveButton
+        id={post.id}
+        slug={post.slug}
+        title={post.title}
+        category={post.category}
+        categoryId={post.categoryId}
+      />
       <Link href={localePath(locale, '/saved')} className="action-button">
         {nav('saved')}
       </Link>
+      {canShare && (
+        <a className="action-button" href="#share-guide">
+          {readingCopy(locale)('share')}
+        </a>
+      )}
     </div>
   );
   const dateLabel = new Intl.DateTimeFormat(LANGUAGES[locale].tag, {
@@ -165,8 +181,17 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
     },
   });
 
+  const shareDetails = overview
+    ? [
+        overview.answer,
+        ...overview.conditions,
+        ...overview.choices.map(({ label, detail }) => label + ' · ' + detail),
+      ]
+    : headings.map(({ text }) => text);
   return (
-    <article className={`article-shell editorial-travel-surface ${articleStyles.shell} ${styles.guide}`}>
+    <article
+      className={`article-shell editorial-travel-surface ${articleStyles.shell} ${styles.guide}`}
+    >
       <div className={articleStyles.mast}>
         <div className="wrap">
           <div className={articleStyles.utility}>
@@ -185,7 +210,9 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
                   {post.checkedAt && (
                     <span>
                       {t.informationChecked}{' '}
-                      <time dateTime={post.checkedAt}>{dateLabel.format(new Date(post.checkedAt))}</time>
+                      <time dateTime={post.checkedAt}>
+                        {dateLabel.format(new Date(post.checkedAt))}
+                      </time>
                     </span>
                   )}
                   <Link href={`/blog/${slug}`} hrefLang="en">
@@ -201,7 +228,9 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
                   {saveActions}
                   {(overview.choices.length > 0 || overview.conditions.length > 0) && (
                     <details className="answer-conditions">
-                      <summary>{overview.choices.length ? labels.choices : labels.conditions}</summary>
+                      <summary>
+                        {overview.choices.length ? labels.choices : labels.conditions}
+                      </summary>
                       {overview.choices.length > 0 && (
                         <ul className="quick-choices">
                           {overview.choices.map(({ label, detail }) => (
@@ -431,6 +460,20 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
             </>
           )}
         </nav>
+        {canShare && (
+          <div id="share-guide">
+            <ShareActions
+              id={post.id}
+              locale={locale}
+              category={homeCategories[post.categoryId].title[locale]}
+              title={guide.title}
+              summary={guide.excerpt}
+              url={SITE_CONFIG.url + localePath(locale, '/blog/' + slug)}
+              facts={shareDetails.slice(0, 3)}
+              checkedAt={post.checkedAt}
+            />
+          </div>
+        )}
       </div>
     </article>
   );

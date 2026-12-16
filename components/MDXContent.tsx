@@ -1,5 +1,6 @@
 import { toString } from 'hast-util-to-string';
 import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
@@ -50,8 +51,9 @@ const components = {
   // Links with styling
   a: ({ href, children, ...props }: any) => {
     const isExternal = href?.startsWith('http');
+    const GuideLink = href?.startsWith('/') ? EditionLink : Link;
     return (
-      <Link
+      <GuideLink
         href={href || '#'}
         className="text-amber-700 hover:text-amber-800 underline underline-offset-2 font-medium transition-colors"
         target={isExternal ? '_blank' : undefined}
@@ -59,7 +61,7 @@ const components = {
         {...props}
       >
         {children}
-      </Link>
+      </GuideLink>
     );
   },
 

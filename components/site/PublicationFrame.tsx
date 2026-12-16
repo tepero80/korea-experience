@@ -1,3 +1,5 @@
+import { ReadingLanguage } from '@/components/localized/Reading';
+import ConsentManager from './ConsentManager';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { EditionProvider } from '@/components/localized/Edition';
@@ -15,9 +17,11 @@ export default function PublicationFrame({
     <EditionProvider locale={locale} routes={getEditionRoutes()}>
       <Header />
       <main id="main-content" className="site-main" tabIndex={-1}>
+        {locale === 'en' && <ReadingLanguage />}
         {children}
       </main>
       <Footer cookieSettings={locale === 'en'} />
+      {locale === 'en' && <ConsentManager />}
     </EditionProvider>
   );
 }

@@ -1,12 +1,15 @@
-import Link from 'next/link';
+import { EditionLink } from '@/components/localized/Edition';
+import {
+  ReadingNav,
+  CategoryName,
+  ControlText,
+  PageControls,
+  Pagination,
+} from '@/components/localized/Reading';
 import BlogCard from '@/components/BlogCard';
 import { getAllPosts } from '@/lib/posts';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 export const GUIDES_PER_PAGE = 24;
-
-function guidePageHref(page: number) {
-  return page === 1 ? '/blog' : `/blog/page/${page}`;
-}
 
 export default function GuideLibrary({ page = 1 }: { page?: number }) {
   const all = getAllPosts();
@@ -15,82 +18,33 @@ export default function GuideLibrary({ page = 1 }: { page?: number }) {
   return (
     <div className="wrap library-page">
       <div className="page-intro">
-        <h1 className="section-title">Korea travel guides</h1>
+        <h1 className="section-title">
+          <ControlText name="library" />
+        </h1>
         <p>
-          Choose a topic or browse the latest guides. Reviewed guides include sources and a check date.
+          <ControlText name="libraryIntro" />
         </p>
       </div>
-      <nav className="filter-links" aria-label="Guide categories">
-        <Link href="/blog" aria-current={page === 1 ? 'page' : undefined}>
-          All guides
-        </Link>
+      <ReadingNav className="filter-links" label="topics">
+        <EditionLink href="/blog" aria-current={page === 1 ? 'page' : undefined}>
+          <ControlText name="allGuides" />
+        </EditionLink>
         {TRAVEL_CATEGORIES.map((c) => (
-          <Link key={c.slug} href={`/blog/category/${c.slug}`}>
-            {c.name}
-          </Link>
+          <EditionLink key={c.slug} href={'/blog/category/' + c.slug}>
+            <CategoryName id={c.slug} />
+          </EditionLink>
         ))}
-      </nav>
-      <div className="list-meta">
-        <span>
-          {all.length} published guides · Page {page} of {count}
-        </span>
-        <Link href="/blog/category">Browse all collections</Link>
-        <Link href="/editorial-policy">What “reviewed” means</Link>
-      </div>
-      {count > 1 ? (
-        <details className="guide-directory library-page-jump">
-          <summary>Jump to a page</summary>
-          <nav aria-label="Choose a guide page">
-            <ol role="list">
-              {Array.from({ length: count }, (_, index) => {
-                const number = index + 1;
-                return (
-                  <li key={number}>
-                    {number === page ? (
-                      <span aria-current="page">
-                        <span className="sr-only">Page </span>
-                        {number}
-                      </span>
-                    ) : (
-                      <a href={guidePageHref(number)} aria-label={`Page ${number}`}>
-                        {number}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-        </details>
-      ) : null}
-      <h2 className="sr-only">Guide results</h2>
+      </ReadingNav>
+      <PageControls page={page} total={count} count={all.length} />
+      <h2 className="sr-only">
+        <ControlText name="results" />
+      </h2>
       <div className="guide-grid">
         {slice.map((p, i) => (
           <BlogCard key={p.id} post={p} priority={i < 3} />
         ))}
       </div>
-      <nav className="pagination" aria-label="Guide pages">
-        {page > 1 ? (
-          <Link
-            href={guidePageHref(page - 1)}
-            className="button button-light"
-          >
-            ← Previous
-          </Link>
-        ) : (
-          <span />
-        )}
-        <span>
-          Page {page} of {count}
-        </span>
-        {page < count ? (
-          <Link href={guidePageHref(page + 1)} className="button button-light">
-            Next →
-          </Link>
-        ) : (
-          <span />
-        )}
-      </nav>
+      <Pagination page={page} total={count} />
     </div>
   );
 }

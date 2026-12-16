@@ -1,10 +1,11 @@
 import { plannerCopy } from '@/data/localization/tools';
 import type { Locale } from '@/lib/i18n';
 import type { LocalizedToolSlug } from '@/lib/localized-content';
-import { toolCopy } from './copy';
+import { calculatorCopy } from './calculator-copy';
+import { messageReader } from '@/lib/message-reader';
 
 export function localizedToolMetadata(locale: Locale, slug: LocalizedToolSlug) {
-  const t = toolCopy(locale);
+  const t = messageReader(calculatorCopy, locale);
   const p = plannerCopy(locale);
   switch (slug) {
     case 'transit-pass':

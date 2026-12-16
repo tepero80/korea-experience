@@ -12,7 +12,24 @@ declare global {
     };
   }
 }
-export default function GuideCommunity({ id, slug }: { id: string; slug: string }) {
+type GuideRef = { id: string; slug: string };
+
+export default function GuideCommunity(props: GuideRef) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const sync = () => setOpen(location.hash === '#discussion');
+    sync();
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
+  }, []);
+  return config.enabled && open ? <Discussion {...props} /> : null;
+}
+
+function Discussion({ id, slug }: GuideRef) {
   const [items, setItems] = useState<Comment[]>([]),
     [signed, setSigned] = useState<boolean | null>(null),
     [count, setCount] = useState(0),
@@ -21,26 +38,20 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     [status, setStatus] = useState(''),
     [token, setToken] = useState(''),
     [key, setKey] = useState('');
-  const [active, setActive] = useState(false),
-    [draftLoaded, setDraftLoaded] = useState(false),
+  const [draftLoaded, setDraftLoaded] = useState(false),
     [draftError, setDraftError] = useState(''),
     [submitting, setSubmitting] = useState(false),
     [retry, setRetry] = useState(0),
     [dataRetry, setDataRetry] = useState(0);
-  const [apiState, setApiState] = useState<'idle' | 'loading' | 'ready' | 'error' | 'unlisted'>('idle'),
+  const [apiState, setApiState] = useState<'idle' | 'loading' | 'ready' | 'error' | 'unlisted'>(
+      'idle',
+    ),
     [spamError, setSpamError] = useState(false),
     [spamStatus, setSpamStatus] = useState('');
   const box = useRef<HTMLDivElement>(null),
     widget = useRef<string | undefined>(undefined);
   useEffect(() => {
-    function openDiscussion() {
-      if (location.hash === '#discussion') setActive(true);
-    }
-    openDiscussion();
-    window.addEventListener('hashchange', openDiscussion);
-    return () => window.removeEventListener('hashchange', openDiscussion);
-  }, [id]);
-  useEffect(() => {
+    document.getElementById('discussion')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     try {
       setBody(readGuideDraft(localStorage, id));
     } catch {
@@ -50,7 +61,6 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     }
   }, [id]);
   useEffect(() => {
-    if (!config.enabled || !active) return;
     setApiState('loading');
     let live = true;
     const session = fetch('/api/me').then((r) =>
@@ -104,7 +114,7 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     return () => {
       live = false;
     };
-  }, [id, active, dataRetry]);
+  }, [id, dataRetry]);
   useEffect(() => {
     if (!signed || !key || !box.current) return;
     let tries = 0,
@@ -158,7 +168,6 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
       widget.current = undefined;
     };
   }, [signed, key, retry]);
-  if (!config.enabled) return null;
   async function helpful() {
     try {
       const r = await fetch('/api/reactions/' + encodeURIComponent(id), {
@@ -188,21 +197,15 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
           Retry community
         </button>
       ) : null}
-      {!active ? (
-        <button className="action-button" onClick={() => setActive(true)}>
-          Show questions and helpful votes
-        </button>
-      ) : (
-        <button
-          className="action-button"
-          onClick={helpful}
-          aria-pressed={liked}
-          disabled={apiState !== 'ready'}
-        >
-          {liked ? 'Marked helpful' : 'This helped me'}
-          {apiState === 'ready' ? ` · ${count}` : ''}
-        </button>
-      )}
+      <button
+        className="action-button"
+        onClick={helpful}
+        aria-pressed={liked}
+        disabled={apiState !== 'ready'}
+      >
+        {liked ? 'Marked helpful' : 'This helped me'}
+        {apiState === 'ready' ? ` · ${count}` : ''}
+      </button>
       {apiState === 'unlisted' && (
         <div>
           <p role="status">
@@ -285,7 +288,6 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
               }
             }}
             disabled={!draftLoaded}
-            onFocus={() => setActive(true)}
           />
         </div>
         {draftError ? <p role="alert">{draftError}</p> : null}

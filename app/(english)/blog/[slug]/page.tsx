@@ -1,4 +1,14 @@
-import Link from 'next/link';
+import { LOCALIZED_TOOL_SLUGS } from '@/lib/localized-content';
+import { EditionLink } from '@/components/localized/Edition';
+import {
+  CategoryName,
+  NavText,
+  ReadingDate,
+  ReadingNav,
+  ReadingText,
+  ReadingTime,
+  ToolSummary,
+} from '@/components/localized/Reading';
 import { notFound } from 'next/navigation';
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/posts';
 import { placesFor } from '@/lib/editorial';
@@ -32,14 +42,6 @@ export async function generateMetadata({ params }: { params: Params }) {
   const p = getPostBySlug((await params).slug);
   return p ? guideMetadata(p) : { title: 'Guide not found', robots: { index: false } };
 }
-function dateLabel(date: string) {
-  return new Intl.DateTimeFormat('en', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(date));
-}
 export default async function Guide({ params }: { params: Params }) {
   const post = getPostBySlug((await params).slug);
   if (!post) notFound();
@@ -48,7 +50,8 @@ export default async function Guide({ params }: { params: Params }) {
     (entry) => entry.slug === post.slug && entry.approved === true && entry.rightsApproved === true,
   );
   const placement = placementFor(post, adSchedule.sponsors, adSchedule.trial);
-  const compiled = await compileGuideContent(post.content,
+  const compiled = await compileGuideContent(
+    post.content,
     placement && placement.kind !== 'sponsor'
       ? { before: placement.heading, content: <AdSlot placement={placement} inline /> }
       : undefined,
@@ -68,8 +71,12 @@ export default async function Guide({ params }: { params: Params }) {
     <li key={region.id}>
       <DiscoveryLink event="guide_destination" href={`/destinations/${region.id}`}>
         <span>
-          <strong>Explore {region.name}</strong>
-          <span>Local transport, places & itineraries</span>
+          <strong>
+            <ReadingText name="explore" values={{ city: region.name }} />
+          </strong>
+          <span>
+            <ReadingText name="cityTopics" />
+          </span>
         </span>
         <Icon name="next" />
       </DiscoveryLink>
@@ -92,44 +99,57 @@ export default async function Guide({ params }: { params: Params }) {
         <div className={styles.mast}>
           <div className="wrap">
             <div className={styles.utility}>
-              <nav className="breadcrumbs" aria-label="Breadcrumb">
-                <Link href="/">Home</Link>
+              <ReadingNav className="breadcrumbs" label="breadcrumb">
+                <EditionLink href="/">
+                  <NavText name="home" />
+                </EditionLink>
                 <span>/</span>
-                <Link href="/blog">Guides</Link>
+                <EditionLink href="/blog">
+                  <NavText name="guides" />
+                </EditionLink>
                 <span>/</span>
-                <Link href={`/blog/category/${post.categoryId}`}>{post.category}</Link>
-              </nav>
+                <EditionLink href={`/blog/category/${post.categoryId}`}>
+                  <CategoryName id={post.categoryId} />
+                </EditionLink>
+              </ReadingNav>
             </div>
             <div className={e ? `article-opening ${styles.opening}` : styles.opening}>
               <div className={styles.copy}>
                 <header className="article-header" data-campaign-id={campaign?.contentId}>
                   <div className="eyebrow">
-                    <span className={styles.category}>{post.category}</span>
-                    <span>{e ? 'Reviewed travel guide' : 'From the archive'}</span>
+                    <span className={styles.category}>
+                      <CategoryName id={post.categoryId} />
+                    </span>
+                    <span>
+                      <ReadingText name={e ? 'reviewed' : 'archive'} />
+                    </span>
                   </div>
                   <h1>{post.title}</h1>
                   {!e ? <p className="article-deck">{post.excerpt}</p> : null}
                   <div className="article-byline">
-                    <Link href="/editorial-policy">Korea Experience Editorial</Link>
-                    <span>{post.readTime}</span>
-                    {post.checkedAt ? (
+                    <EditionLink href="/editorial-policy">
+                      <ReadingText name="editor" />
+                    </EditionLink>
+                    {post.readTime && (
                       <span>
-                        Information checked{' '}
-                        <time dateTime={post.checkedAt}>{dateLabel(post.checkedAt)}</time>
-                      </span>
-                    ) : (
-                      <span>
-                        Archive date <time dateTime={post.date}>{dateLabel(post.date)}</time>
+                        <ReadingTime text={post.readTime} />
                       </span>
                     )}
+                    <ReadingDate
+                      date={post.checkedAt ?? post.date}
+                      label={post.checkedAt ? 'verifiedDate' : 'archiveDate'}
+                    />
                   </div>
                   {!e ? (
                     <aside className="archive-notice">
-                      <strong>This guide is awaiting editorial review</strong>
+                      <strong>
+                        <ReadingText name="reviewPending" />
+                      </strong>
                       <p>
-                        Dates, prices, access and important conditions have not completed our current
-                        checks. Confirm them with the responsible operator before acting.{' '}
-                        <Link href="/editorial-policy">How we review information</Link>
+                        <ReadingText name="reviewWarning" />{' '}
+                        <EditionLink href="/editorial-policy">
+                          <ReadingText name="reviewPolicy" />
+                        </EditionLink>
                       </p>
                     </aside>
                   ) : null}
@@ -140,24 +160,25 @@ export default async function Guide({ params }: { params: Params }) {
                         slug={post.slug}
                         title={post.title}
                         category={post.category}
+                        categoryId={post.categoryId}
                       />
                       <a href="#share-guide" className="action-button">
-                        Share this guide
+                        <ReadingText name="shareGuide" />
                       </a>
                       {places.length ? (
                         <a href="#places-and-map" className="action-button">
-                          Places & map
+                          <ReadingText name="places" />
                         </a>
                       ) : null}
                       <a className="action-button" href="#guide-planning-links">
-                        Find your next stop
+                        <ReadingText name="nextStop" />
                       </a>
                     </div>
                   ) : null}
                 </header>
                 {e ? (
                   <section className="answer-box" aria-labelledby="quick-answer">
-                    <h2 id="quick-answer">{e.quickTitle || 'Your quick answer'}</h2>
+                    <h2 id="quick-answer">{e.quickTitle || <ReadingText name="quick" />}</h2>
                     <p className="opening-answer">{e.answer}</p>
                     <div className="article-actions no-print">
                       <SaveButton
@@ -165,29 +186,28 @@ export default async function Guide({ params }: { params: Params }) {
                         slug={post.slug}
                         title={post.title}
                         category={post.category}
+                        categoryId={post.categoryId}
                       />
                       {places.length ? (
                         <a href="#places-and-map" className="action-button">
-                          Places & map
+                          <ReadingText name="places" />
                         </a>
                       ) : null}
                       <a href="#share-guide" className="action-button">
-                        Share
+                        <ReadingText name="share" />
                       </a>
                     </div>
                     <div className="answer-navigation no-print">
                       <a className="text-link" href="#guide-details">
-                        See the steps & comparisons <span aria-hidden="true">↓</span>
+                        <ReadingText name="steps" /> <span aria-hidden="true">↓</span>
                       </a>
                       <a className="text-link" href="#guide-planning-links">
-                        Find your next stop <span aria-hidden="true">↓</span>
+                        <ReadingText name="nextStop" /> <span aria-hidden="true">↓</span>
                       </a>
                     </div>
                     <details className="answer-conditions">
                       <summary>
-                        {e.quickChoices?.length
-                          ? 'Compare the choices & key conditions'
-                          : 'Who this helps & key conditions'}
+                        <ReadingText name={e.quickChoices?.length ? 'compare' : 'when'} />
                       </summary>
                       {e.quickChoices?.length ? (
                         <ul className="quick-choices">
@@ -200,7 +220,10 @@ export default async function Guide({ params }: { params: Params }) {
                         </ul>
                       ) : null}
                       <p>
-                        <strong>For:</strong> {e.forWhom}
+                        <strong>
+                          <ReadingText name="forWhom" />
+                        </strong>{' '}
+                        {e.forWhom}
                       </p>
                       {e.conditions.length ? (
                         <ul>
@@ -220,7 +243,9 @@ export default async function Guide({ params }: { params: Params }) {
                       className="article-cover"
                       style={
                         hero && hero.height > hero.width
-                          ? { maxWidth: `calc(${hero.width / hero.height} * 35rem + 2 * var(--frame))` }
+                          ? {
+                              maxWidth: `calc(${hero.width / hero.height} * 35rem + 2 * var(--frame))`,
+                            }
                           : undefined
                       }
                     >
@@ -235,7 +260,9 @@ export default async function Guide({ params }: { params: Params }) {
                         alt={
                           generatedArchiveCover
                             ? `AI-generated illustration for ${post.title}`
-                            : hero?.alt || e?.imageCredit?.title || `${post.title} — illustrative archive cover`
+                            : hero?.alt ||
+                              e?.imageCredit?.title ||
+                              `${post.title} — illustrative archive cover`
                         }
                         width={hero?.width || 1280}
                         height={hero?.height || 720}
@@ -251,16 +278,18 @@ export default async function Guide({ params }: { params: Params }) {
                           </p>
                         ) : !e?.imageCredit && !hero?.credit ? (
                           <p className="photo-credit">
-                            Archive cover: its origin and accuracy as a real view of this place have not
-                            been verified.
+                            Archive cover: its origin and accuracy as a real view of this place have
+                            not been verified.
                           </p>
                         ) : null}
                       </figcaption>
                     </figure>
                   ) : null}
                   {openingPlaces.length ? (
-                    <section className={styles.route} aria-label="Addresses and directions">
-                      <h2>Addresses & directions</h2>
+                    <section className={styles.route} aria-labelledby="route-heading">
+                      <h2 id="route-heading">
+                        <ReadingText name="addresses" />
+                      </h2>
                       <ul>
                         {openingPlaces.map((place) => (
                           <li key={place.id}>
@@ -275,7 +304,7 @@ export default async function Guide({ params }: { params: Params }) {
                         ))}
                       </ul>
                       <a className={styles.mapLink} href="#places-and-map">
-                        Open map & all stops <span aria-hidden="true">↓</span>
+                        <ReadingText name="allStops" /> <span aria-hidden="true">↓</span>
                       </a>
                     </section>
                   ) : null}
@@ -291,50 +320,81 @@ export default async function Guide({ params }: { params: Params }) {
             </aside>
             <div className="article-reading">
               <article className="article-body">{compiled.content}</article>
-              <nav
+              <ReadingNav
                 className="article-destinations no-print"
-                aria-label="Destination guides"
+                label="destGuides"
                 id="guide-planning-links"
                 tabIndex={-1}
               >
-                <h2>Continue planning</h2>
+                <h2>
+                  <ReadingText name="continue" />
+                </h2>
                 <ul className="article-discovery-links">
                   {!firstTripGuide && regionalLinks}
                   {!firstTripGuide ? (
                     <li>
-                      <DiscoveryLink event="guide_first_trip" href="/blog/first-trip-to-korea-planning-guide">
-                        <span><strong>Plan your first trip</strong><span>Dates, budget & what to book</span></span>
+                      <DiscoveryLink
+                        event="guide_first_trip"
+                        href="/blog/first-trip-to-korea-planning-guide"
+                      >
+                        <span>
+                          <strong>
+                            <ReadingText name="firstTrip" />
+                          </strong>
+                          <span>
+                            <ReadingText name="firstHint" />
+                          </span>
+                        </span>
                         <Icon name="next" />
                       </DiscoveryLink>
                     </li>
                   ) : null}
                   <li>
                     <DiscoveryLink event="guide_destinations" href="/destinations">
-                      <span><strong>All destinations</strong><span>Compare Korea’s cities & regions</span></span>
+                      <span>
+                        <strong>
+                          <ReadingText name="allDestinations" />
+                        </strong>
+                        <span>
+                          <ReadingText name="compareCities" />
+                        </span>
+                      </span>
                       <Icon name="next" />
                     </DiscoveryLink>
                   </li>
                   {firstTripGuide ? (
                     <li>
-                      <DiscoveryLink event="guide_more_planning" href="/blog/category/plan-your-trip">
-                        <span><strong>More trip-planning guides</strong><span>Find checklists & booking advice</span></span>
+                      <DiscoveryLink
+                        event="guide_more_planning"
+                        href="/blog/category/plan-your-trip"
+                      >
+                        <span>
+                          <strong>
+                            <ReadingText name="morePlanning" />
+                          </strong>
+                          <span>
+                            <ReadingText name="checklists" />
+                          </span>
+                        </span>
                         <Icon name="next" />
                       </DiscoveryLink>
                     </li>
                   ) : null}
                   {firstTripGuide && regionalLinks}
                 </ul>
-              </nav>
+              </ReadingNav>
               <AdSlot key={post.id} placement={placement} />
               <PlaceMap places={places} guideId={post.id} />
               {e?.sources.length ? (
                 <section className="source-box" id="sources-and-checks">
-                  <p className="eyebrow">Trace the important details</p>
-                  <h2>Official sources & checks</h2>
+                  <p className="eyebrow">
+                    <ReadingText name="sourcesIntro" />
+                  </p>
+                  <h2>
+                    <ReadingText name="sources" />
+                  </h2>
                   <p>
-                    Reviewed against the sources below on {dateLabel(e.checkedAt)}. Opening
-                    conditions, fares and booking rules can change; the operator’s current notice
-                    takes precedence.
+                    <ReadingDate date={e.checkedAt} label="sourceNote" />
                   </p>
                   <ol>
                     {e.sources.map((s) => (
@@ -342,13 +402,15 @@ export default async function Guide({ params }: { params: Params }) {
                         <a href={s.url} target="_blank" rel="noopener noreferrer">
                           {s.title} ↗
                         </a>
-                        <p>Checked {dateLabel(s.checkedAt)}</p>
+                        <p>
+                          <ReadingDate label="verified" date={s.checkedAt} />
+                        </p>
                       </li>
                     ))}
                   </ol>
-                  <Link href="/contact" className="text-link">
-                    Spotted something that changed? Send a correction ↗
-                  </Link>
+                  <EditionLink href="/contact" className="text-link">
+                    <ReadingText name="spotted" /> ↗
+                  </EditionLink>
                 </section>
               ) : null}
               {post.legacyCategory === 'Medical Tourism' ? (
@@ -361,28 +423,41 @@ export default async function Guide({ params }: { params: Params }) {
                 </aside>
               ) : null}
               <div className="article-dates">
-                <span>
-                  {post.publicationStatus === 'verified-release'
-                    ? 'First published'
-                    : 'Date recorded in the original archive'}{' '}
-                  {dateLabel(post.date)}
-                </span>
-                {post.updated ? <span>Substantively updated {dateLabel(post.updated)}</span> : null}
-                <Link href="/editorial-policy">Research & corrections policy</Link>
+                <ReadingDate
+                  date={post.date}
+                  label={post.publicationStatus === 'verified-release' ? 'published' : 'recorded'}
+                />
+                {post.updated ? <ReadingDate label="updated" date={post.updated} /> : null}
+                <EditionLink href="/editorial-policy">
+                  <ReadingText name="policy" />
+                </EditionLink>
               </div>
             </div>
           </div>
           {tools.length ? (
             <section className="guide-tools">
-              <p className="eyebrow">Put the guide to work</p>
-              <h2>Tools for your next decision</h2>
+              <p className="eyebrow">
+                <ReadingText name="useGuide" />
+              </p>
+              <h2>
+                <ReadingText name="relatedTools" />
+              </h2>
               <div>
-                {tools.map((t) => (
-                  <Link key={t.href} href={t.href}>
-                    <strong>{t.title} ↗</strong>
-                    <span>{t.description}</span>
-                  </Link>
-                ))}
+                {tools.map((tool) => {
+                  const slug = LOCALIZED_TOOL_SLUGS.find(
+                    (candidate) => tool.href === '/tools/' + candidate,
+                  );
+                  return (
+                    slug && (
+                      <ToolSummary
+                        key={slug}
+                        slug={slug}
+                        title={tool.title}
+                        description={tool.description}
+                      />
+                    )
+                  );
+                })}
               </div>
             </section>
           ) : null}
@@ -400,21 +475,16 @@ export default async function Guide({ params }: { params: Params }) {
           </div>
           <GuideCommunity key={post.id} id={post.id} slug={post.slug} />
           <section className="correction-callout">
-            <h2>A useful question makes a better guide.</h2>
+            <h2>
+              <ReadingText name="correction" />
+            </h2>
             <p>
-              Tell us what you could not find, what changed on your visit, or which travel detail
-              needs a clearer answer.
+              <ReadingText name="correctionNote" />
             </p>
             <div className="button-row">
-              <a
-                href={`/community?guide=${encodeURIComponent(post.id)}`}
-                className="button button-light"
-              >
-                Travel questions & updates ↗
-              </a>
-              <Link href="/contact" className="text-link">
-                Send a correction ↗
-              </Link>
+              <EditionLink href="/contact" className="text-link">
+                <ReadingText name="send" /> ↗
+              </EditionLink>
             </div>
           </section>
         </div>

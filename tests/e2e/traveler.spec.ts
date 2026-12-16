@@ -215,10 +215,12 @@ test('reading a guide offline needs no community requests until the reader opens
     return route.abort();
   });
   await page.goto(prototypes[0]);
-  await page.locator('#discussion').scrollIntoViewIfNeeded();
+  await expect(page.locator('#discussion, a[href^="/community"]')).toHaveCount(0);
+  await expect(page.getByText('Your question or update')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Send a correction ↗', exact: true })).toBeVisible();
   await page.waitForLoadState('networkidle');
   expect(calls).toEqual([]);
-  await page.getByRole('button', { name: 'Show questions and helpful votes' }).click();
+  await page.goto(prototypes[0] + '#discussion');
   await expect(page.getByRole('button', { name: 'Retry community' })).toBeVisible();
   expect(calls).toContain('/api/community');
   expect(calls).not.toContain('/api/config');
@@ -238,7 +240,7 @@ test('a new guide awaiting community registration keeps drafts and offers genera
     if (path === '/api/me') return route.fulfill({ status: listed ? 401 : 200, json: {} });
     return route.fulfill({ json: { count: 0, mine: false } });
   });
-  await page.goto(prototypes[0]);
+  await page.goto(prototypes[0] + '#discussion');
   const section = page.locator('#discussion');
   const draft = section.getByLabel('Your question or update');
   await draft.fill('Which airport stop is closest to my hotel?');
@@ -282,7 +284,7 @@ test('community retry distinguishes unknown sign-in from signed out and retains 
       body: JSON.stringify(body),
     });
   });
-  await page.goto(prototypes[0]);
+  await page.goto(prototypes[0] + '#discussion');
   await page
     .getByLabel('Your question or update', { exact: true })
     .fill('Fixture question preserved during a connection failure.');
@@ -458,7 +460,7 @@ test('successful anti-spam retry clears its stale error while preserving receipt
       ),
     });
   });
-  await page.goto(prototypes[0]);
+  await page.goto(prototypes[0] + '#discussion');
   await page
     .getByLabel('Your question or update', { exact: true })
     .fill('Isolated fixture question.');
@@ -622,7 +624,7 @@ test('guide save, map address and reading anchors have working controls', async 
 test('a question draft survives a new page view without entering the sign-in URL', async ({
   page,
 }) => {
-  await page.goto(prototypes[0]);
+  await page.goto(prototypes[0] + '#discussion');
   const draft = page.getByLabel('Your question or update');
   await draft.fill('Fixture question: which train suits a late family arrival?');
   await page.reload();

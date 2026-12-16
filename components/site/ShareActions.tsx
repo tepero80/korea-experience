@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
-import type { Locale } from '@/lib/i18n';
+import { LANGUAGES, type Locale } from '@/lib/i18n';
+import { useEdition } from '@/components/localized/Edition';
+import { readingCopy } from '@/data/localization/reading';
 import { resultShareCopy } from '@/components/localized-tools/share-copy';
 import { track } from '@/lib/analytics';
 import Icon from './Icon';
@@ -114,7 +116,10 @@ function stationery(
 }
 
 export default function ShareActions(props: Props) {
-  const t = resultShareCopy(props.locale ?? 'en');
+  const edition = useEdition();
+  const locale = props.locale ?? edition.locale;
+  const t = resultShareCopy(locale);
+  const guide = readingCopy(locale);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const text = [
@@ -278,13 +283,15 @@ export default function ShareActions(props: Props) {
           maxLines: 2,
           size: 23,
         });
-      drawLines(
-        c,
-        props.kind === 'result'
-          ? t('shareQrScan')
-          : 'Scan the QR for the full guide and official sources.',
-        { x: 98, y: footer + 140, width: 595, lineHeight: 32, maxLines: 2, size: 26, face: 'bold' },
-      );
+      drawLines(c, props.kind === 'result' ? t('shareQrScan') : guide('guideQr'), {
+        x: 98,
+        y: footer + 140,
+        width: 595,
+        lineHeight: 32,
+        maxLines: 2,
+        size: 26,
+        face: 'bold',
+      });
       c.fillStyle = ink;
       const readableUrl = new URL(publicUrl);
       drawLines(c, readableUrl.host + readableUrl.pathname, {
@@ -320,16 +327,13 @@ export default function ShareActions(props: Props) {
   return (
     <section
       className="share-box no-print"
-      aria-label={props.kind === 'result' ? t('shareResult') : 'Share this guide'}
+      lang={LANGUAGES[locale].tag}
+      aria-label={props.kind === 'result' ? t('shareResult') : guide('shareGuide')}
     >
       <div>
-        <p className="eyebrow">{t('shareEyebrow')}</p>
-        <h2>{t('shareHeading')}</h2>
-        <p>
-          {props.kind === 'result'
-            ? t('shareSummary')
-            : 'Share a summary with the conditions and a link to the full guide.'}
-        </p>
+        <p className="eyebrow">{props.kind === 'result' ? t('shareEyebrow') : guide('shareEyebrow')}</p>
+        <h2>{props.kind === 'result' ? t('shareHeading') : guide('shareHeading')}</h2>
+        <p>{props.kind === 'result' ? t('shareSummary') : guide('guideSummary')}</p>
       </div>
       <div className="share-buttons">
         <button className="action-button" onClick={share}>
