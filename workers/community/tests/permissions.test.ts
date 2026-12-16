@@ -58,12 +58,18 @@ test('D1 ownership, duplicate reactions, moderation, public-share revocation and
       data?: unknown,
       cookie = owner.cookie,
       origin = env.SITE_URL,
+      accountSession?: string,
     ) {
       return app.request(
         env.SITE_URL + path,
         {
           method,
-          headers: { cookie, origin, 'Content-Type': 'application/json' },
+          headers: {
+            cookie,
+            origin,
+            'Content-Type': 'application/json',
+            ...(accountSession && { 'X-Account-Session': accountSession }),
+          },
           body: data === undefined ? undefined : JSON.stringify(data),
         },
         env,
@@ -71,6 +77,8 @@ test('D1 ownership, duplicate reactions, moderation, public-share revocation and
     }
     let r = await request('/api/me');
     assert.equal(r.status, 200);
+    const ownerSession = r.headers.get('X-Account-Session');
+    assert.ok(ownerSession);
     const p = (await r.json()) as any;
     const cached = await request('/api/auth/get-session');
     const cachedCookies = cached.headers.getSetCookie().map((s) => s.split(';')[0]);
@@ -263,31 +271,24 @@ test('D1 ownership, duplicate reactions, moderation, public-share revocation and
     r = await request('/api/plans/' + plan.id + '/share', 'POST', sharing());
     const oldShareUrl = new URL(((await r.json()) as any).url);
     const oldShare = oldShareUrl.pathname + oldShareUrl.search;
+    const deleteAccount = () =>
+      request(
+        '/api/account',
+        'DELETE',
+        { confirm: 'DELETE MY ACCOUNT', contributions: 'anonymize' },
+        owner.cookie,
+        env.SITE_URL,
+        ownerSession,
+      );
     await env.DB.prepare('UPDATE session SET createdAt=? WHERE userId=?')
       .bind(Date.now() - 86400000, owner.u.id)
       .run();
-    assert.equal(
-      (
-        await request('/api/account', 'DELETE', {
-          confirm: 'DELETE MY ACCOUNT',
-          contributions: 'anonymize',
-        })
-      ).status,
-      401,
-    );
+    assert.equal((await deleteAccount()).status, 401);
     await env.DB.prepare('UPDATE session SET createdAt=? WHERE userId=?')
       .bind(Date.now(), owner.u.id)
       .run();
     await env.DB.prepare('UPDATE profile SET blocked=1 WHERE id=?').bind(p.id).run();
-    assert.equal(
-      (
-        await request('/api/account', 'DELETE', {
-          confirm: 'DELETE MY ACCOUNT',
-          contributions: 'anonymize',
-        })
-      ).status,
-      200,
-    );
+    assert.equal((await deleteAccount()).status, 200);
     assert.equal((await request('/api/me')).status, 401);
     assert.equal(
       (await request('/api/plans', 'POST', { title: 'Stale session', data: {} })).status,

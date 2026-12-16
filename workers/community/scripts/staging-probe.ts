@@ -75,6 +75,7 @@ async function request(
   method = 'GET',
   data?: unknown,
   origin = base,
+  accountSession?: string,
 ) {
   const start = Date.now();
   const target = new URL(route, base);
@@ -86,6 +87,7 @@ async function request(
       origin,
       'Content-Type': 'application/json',
       'User-Agent': 'KoreaExperienceOwnerStagingProbe/1.0',
+      ...(accountSession && { 'X-Account-Session': accountSession }),
     },
     body: data === undefined ? undefined : JSON.stringify(data),
     signal: AbortSignal.timeout(20000),
@@ -175,9 +177,11 @@ try {
     ok: health.headers.get('X-Robots-Tag') === 'noindex, nofollow',
   });
   await request('Anonymous private access rejected', '/api/me', 401);
-  const me = (await (
-    await request('Signed owner session', '/api/me', 200, owner.cookie)
-  ).json()) as any;
+  const ownerResponse = await request('Signed owner session', '/api/me', 200, owner.cookie);
+  const ownerSession = ownerResponse.headers.get('X-Account-Session');
+  if (!ownerSession || !/^[a-f0-9]{64}$/.test(ownerSession))
+    throw Error('Owner account session header missing or invalid.');
+  const me = (await ownerResponse.json()) as { id: string };
   profileId = me.id;
   await request('Second user session', '/api/me', 200, other.cookie);
   await request('Nonadmin moderation rejected', '/api/moderation', 403, owner.cookie);
@@ -400,20 +404,25 @@ try {
     .map((s) => s.split(';')[0])
     .join('; ');
   const ownerCached = owner.cookie + '; ' + cachedCookie;
+  const deleteAccount = (name: string, expected: number) =>
+    request(
+      name,
+      '/api/account',
+      expected,
+      ownerCached,
+      'DELETE',
+      { confirm: 'DELETE MY ACCOUNT', contributions: 'anonymize' },
+      base,
+      ownerSession,
+    );
   remote(
     `UPDATE session SET createdAt=${Date.now() - 86_400_000} WHERE userId=${literal(owner.id)};`,
   );
-  await request('Old session cannot delete account', '/api/account', 401, ownerCached, 'DELETE', {
-    confirm: 'DELETE MY ACCOUNT',
-    contributions: 'anonymize',
-  });
+  await deleteAccount('Old session cannot delete account', 401);
   remote(
     `UPDATE session SET createdAt=${Date.now()} WHERE userId=${literal(owner.id)}; UPDATE profile SET blocked=1 WHERE id=${literal(profileId)};`,
   );
-  await request('Blocked user can delete own account', '/api/account', 200, ownerCached, 'DELETE', {
-    confirm: 'DELETE MY ACCOUNT',
-    contributions: 'anonymize',
-  });
+  await deleteAccount('Blocked user can delete own account', 200);
   await request('Deleted account session revoked', '/api/me', 401, ownerCached);
   const remaining = remote(
     `SELECT COUNT(*) AS n FROM plan WHERE id=${literal(planId)}; SELECT COUNT(*) AS n FROM session WHERE userId=${literal(owner.id)};`,

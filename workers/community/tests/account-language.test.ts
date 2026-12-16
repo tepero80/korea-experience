@@ -1,4 +1,5 @@
 import vm from 'node:vm';
+import { emailFixture } from './email-fixture';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { accountRows } from '../src/account-copy';
@@ -152,16 +153,19 @@ test('an issued account attempt keeps its callback while new requests use the se
   const field = { disabled: true };
   const form = {
     dataset: { action: 'email' },
-    querySelector: (sel: string) => (sel === '[role=status]' ? email : field),
+    querySelector: (sel: string) =>
+      sel === '[data-spam-retry]' ? null : sel === '[role=status]' ? email : field,
     addEventListener: (_n: string, h: Function) => {
       hands.submit = h;
     },
   };
+  const verification = emailFixture(form);
   const panel = { dataset: { returnTo: english, ordinary: 'true' } };
   const history: string[] = [];
   const context = {
     document: {
       documentElement: root,
+      createElement: verification.createElement,
       getElementById: (id: string) =>
         id === 'reader-header'
           ? active
@@ -177,16 +181,18 @@ test('an issued account attempt keeps its callback while new requests use the se
       },
       querySelector: () => field,
       querySelectorAll: (sel: string) =>
-        sel === '[data-account-label]'
-          ? [headline, email, googleStatus].filter((e) => 'accountLabel' in e.dataset)
-          : sel === 'form[data-action]'
-            ? [form]
-            : sel === 'template[data-account-language]'
-              ? [template]
-              : [],
+        sel === '.spam-check'
+          ? [verification.box]
+          : sel === '[data-account-label]'
+            ? [headline, email, googleStatus].filter((e) => 'accountLabel' in e.dataset)
+            : sel === 'form[data-action]'
+              ? [form]
+              : sel === 'template[data-account-language]'
+                ? [template]
+                : [],
     },
     history: { replaceState: (_o: unknown, _x: string, url: string) => history.push(url) },
-    window: {},
+    window: { turnstile: verification.turnstile },
     URL,
     URLSearchParams,
     location: { search: '', assign() {} },
@@ -198,7 +204,7 @@ test('an issued account attempt keeps its callback while new requests use the se
     setInterval: () => 0,
     clearInterval() {},
     fetch: async (path: string, options: RequestInit) => {
-      if (path === '/api/config') return Response.json({ email: true, google: true });
+      if (path === '/api/config') return Response.json(verification.config);
       if (path === '/api/me') return Response.json({}, { status: 401 });
       calls.push({ path, data: JSON.parse(options.body as string) });
       if (calls.length === 1) {

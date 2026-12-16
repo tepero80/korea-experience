@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import { emailFixture } from './email-fixture';
 import { clientScript } from '../src/ui-client';
 
 // Execute the shipped plain-JS handlers. Type checking the containing template does not
@@ -34,13 +35,16 @@ for (const [destination, switchLanguage] of [
     const calls: { path: string; body?: Record<string, unknown> }[] = [];
     const form = {
       dataset: { action: 'email' },
-      querySelector: (selector: string) => (selector === '[role=status]' ? status : button),
+      querySelector: (selector: string) =>
+        selector === '[data-spam-retry]' ? null : selector === '[role=status]' ? status : button,
       addEventListener: (_name: string, handler: typeof submit) => {
         submit = handler;
       },
     };
+    const verification = emailFixture(form);
     const context = {
       document: {
+        createElement: verification.createElement,
         getElementById: (id: string) =>
           id === 'login-panel'
             ? { dataset: { returnTo: destination } }
@@ -56,13 +60,15 @@ for (const [destination, switchLanguage] of [
         },
         querySelector: () => button,
         querySelectorAll: (selector: string) =>
-          selector === 'form[data-action]'
-            ? [form]
-            : selector === 'template[data-account-language]' && switchLanguage
-              ? [template]
-              : [],
+          selector === '.spam-check'
+            ? [verification.box]
+            : selector === 'form[data-action]'
+              ? [form]
+              : selector === 'template[data-account-language]' && switchLanguage
+                ? [template]
+                : [],
       },
-      window: {},
+      window: { turnstile: verification.turnstile },
       history: { replaceState: (_state: unknown, _title: string, url: string) => paths.push(url) },
       location: { search: '?error=expired&token=PRIVATE', assign() {} },
       URL,
@@ -80,7 +86,7 @@ for (const [destination, switchLanguage] of [
           ok: path !== '/api/me',
           json: async () =>
             path === '/api/config'
-              ? { email: true, google: true }
+              ? verification.config
               : path === '/api/me'
                 ? { error: 'signed out' }
                 : { url: 'https://provider.invalid/' },
@@ -138,10 +144,11 @@ test('account changes notify other tabs and return to the selected saved guides'
     document: {
       getElementById: (id: string) =>
         id === 'sign-out' ? button : id === 'reader-saved' ? { pathname: '/ko/saved' } : null,
+      addEventListener() {},
       querySelector: () => null,
       querySelectorAll: (selector: string) => (selector === 'form[data-action]' ? [form] : []),
     },
-    window: {},
+    window: { addEventListener() {} },
     localStorage: {
       setItem(key: string, value: string) {
         if (writes.length === 2) throw Error('storage unavailable');
@@ -162,7 +169,14 @@ test('account changes notify other tabs and return to the selected saved guides'
     URLSearchParams,
     setInterval: () => 0,
     clearInterval: () => {},
-    fetch: async () => ({ ok: !reject, json: async () => ({ name: 'Private fixture' }) }),
+    fetch: async (path: string, init: RequestInit) => {
+      if (path === '/api/account' || path === '/api/auth/sign-out')
+        assert.equal(new Headers(init.headers).get('X-Account-Session'), 'b'.repeat(64));
+      return Response.json(
+        { name: 'Private fixture' },
+        { status: reject ? 503 : 200, headers: { 'X-Account-Session': 'b'.repeat(64) } },
+      );
+    },
   });
   await new Promise<void>((resolve) => setImmediate(resolve));
   assert.equal(writes.length, 1);

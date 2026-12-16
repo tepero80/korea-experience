@@ -24,6 +24,8 @@ export interface SharePlanOptions {
   includeDates: boolean;
 }
 export const PRIVATE_PLAN_BYTES = 12000;
+export const PRIVATE_PLAN_SIZE_ERROR =
+  'This plan exceeds the 12,000-byte account limit. Download the complete backup, then split it or shorten notes. Nothing has been truncated.';
 export const ITINERARY_KEY = 'ke-itinerary-v2';
 export const emptyPlan = (): ItineraryPlan => ({
   version: 2,
@@ -124,9 +126,7 @@ export function normalizePlan(value: unknown): ItineraryPlan {
 export function accountPlanData(value: unknown) {
   const plan = normalizePlan(value);
   if (new TextEncoder().encode(JSON.stringify(plan)).byteLength > PRIVATE_PLAN_BYTES)
-    throw Error(
-      'This plan exceeds the 12,000-byte account limit. Download the complete backup, then split it or shorten notes. Nothing has been truncated.',
-    );
+    throw Error(PRIVATE_PLAN_SIZE_ERROR);
   return plan;
 }
 export function publicPlanData(value: unknown, options: SharePlanOptions): ItineraryPlan {

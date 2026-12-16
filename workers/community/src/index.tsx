@@ -21,6 +21,8 @@ const guides = new Set(contentIds);
 type Profile = { id: string; name: string; blocked: number };
 type App = { Bindings: Env };
 type C = Context<App>;
+const accountSessionHeader = 'X-Account-Session';
+class AccountSessionChanged extends Error {}
 const app = new Hono<App>();
 app.use(
   '*',
@@ -70,6 +72,8 @@ app.use('*', async (c, next) => {
     c.header('Cache-Control', 'no-store, no-transform');
 });
 app.onError((e, c) => {
+  if (e instanceof AccountSessionChanged)
+    return c.json({ error: 'Account session changed.', code: 'ACCOUNT_SESSION_CHANGED' }, 409);
   if (e instanceof Problem) return c.json({ error: e.message }, e.status as 400);
   console.error('community_request_failed', { path: c.req.path, error: e.name });
   return c.json({ error: 'This request could not be completed. Please try again.' }, 500);
@@ -83,12 +87,24 @@ async function body(c: C) {
     throw new Problem(400, 'Invalid JSON.');
   }
 }
-async function session(c: C) {
-  const result = await auth(c.env).api.getSession({
+function readSession(c: C) {
+  return auth(c.env).api.getSession({
     headers: c.req.raw.headers,
     query: { disableCookieCache: true },
   });
+}
+async function session(c: C, tagMode?: 'issue' | 'require') {
+  const result = await readSession(c);
   if (!result?.user || !result.user.emailVerified) throw new Problem(401, 'Sign in to continue.');
+  // Compare against the verified login before memberProfile can create a profile.
+  // Older clients may omit the tag except when deleting an account.
+  const expected = c.req.header(accountSessionHeader);
+  if (tagMode === 'require' && expected === undefined) throw new AccountSessionChanged();
+  if (tagMode === 'issue' || expected !== undefined) {
+    const tag = await hash('account-session:v1:' + result.session.id);
+    if (expected !== undefined && expected !== tag) throw new AccountSessionChanged();
+    if (tagMode === 'issue') c.header(accountSessionHeader, tag);
+  }
   return result;
 }
 async function member(c: C, allowBlocked = false) {
@@ -150,6 +166,12 @@ app.get('/api/config', (c) =>
   }),
 );
 app.on(['GET', 'POST'], '/api/auth/*', async (c) => {
+  if (
+    c.req.method === 'POST' &&
+    c.req.path === '/api/auth/sign-out' &&
+    c.req.header(accountSessionHeader) !== undefined
+  )
+    await session(c);
   const data = c.req.method === 'POST' ? await body(c) : undefined;
   if (c.req.method === 'POST' && c.req.path.endsWith('/sign-in/magic-link')) {
     await rate(c.env, c.req.raw, 'email', 3, 300);
@@ -158,7 +180,7 @@ app.on(['GET', 'POST'], '/api/auth/*', async (c) => {
   return authRequest(c.req.raw, c.env, data);
 });
 app.get('/api/me', async (c) => {
-  const p = await member(c, true);
+  const p = await memberProfile(c, await session(c, 'issue'), true);
   return c.json({
     id: p.id,
     name: p.name,
@@ -238,25 +260,30 @@ app.patch('/api/contributions/:id', async (c) => {
   const p = await member(c),
     d = await body(c);
   await turnstile(c.env, c.req.raw, d.turnstileToken);
+  const id = c.req.param('id');
   const item = await c.env.DB.prepare(
-    "SELECT * FROM contribution WHERE id=? AND profile_id=? AND status<>'deleted'",
+    "SELECT kind,revision FROM contribution WHERE id=? AND profile_id=? AND status<>'deleted'",
   )
-    .bind(c.req.param('id'), p.id)
-    .first<any>();
+    .bind(id, p.id)
+    .first<{ kind: string; revision: number }>();
   if (!item) throw new Problem(404, 'Contribution not found.');
   const title = item.kind === 'comment' ? '' : text(d.title, 8, 140, 'Title'),
     content = text(d.body, 10, 5000, 'Message');
-  await c.env.DB.batch([
-    c.env.DB.prepare('INSERT INTO revision(id,contribution_id,title,body) VALUES (?,?,?,?)').bind(
-      uid(),
-      item.id,
-      item.title,
-      item.body,
-    ),
+  // D1 runs the batch atomically. Both statements must still see the same live revision.
+  const live = "id=? AND profile_id=? AND revision=? AND status<>'deleted'";
+  const [, updated] = await c.env.DB.batch([
     c.env.DB.prepare(
-      "UPDATE contribution SET title=?,body=?,status='pending',indexable=0,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND profile_id=?",
-    ).bind(title, content, item.id, p.id),
+      `INSERT INTO revision(id,contribution_id,title,body) SELECT ?,id,title,body FROM contribution WHERE ${live}`,
+    ).bind(uid(), id, p.id, item.revision),
+    c.env.DB.prepare(
+      `UPDATE contribution SET title=?,body=?,status='pending',indexable=0,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE ${live}`,
+    ).bind(title, content, id, p.id, item.revision),
   ]);
+  if (!updated.meta.changes)
+    return c.json(
+      { error: 'Contribution changed. Reopen it and try again.', code: 'CONTRIBUTION_CHANGED' },
+      409,
+    );
   return c.json({ status: 'pending' });
 });
 app.delete('/api/contributions/:id', async (c) => {
@@ -301,10 +328,8 @@ app.get('/api/reactions/:id', async (c) => {
   const count = await c.env.DB.prepare('SELECT COUNT(*) AS total FROM reaction WHERE target_id=?')
     .bind(id)
     .first<{ total: number }>();
-  const current = await auth(c.env).api.getSession({
-    headers: c.req.raw.headers,
-    query: { disableCookieCache: true },
-  });
+  const current =
+    c.req.header(accountSessionHeader) === undefined ? await readSession(c) : await session(c);
   const mine = current
     ? !!(await c.env.DB.prepare(
         'SELECT 1 FROM reaction r JOIN profile p ON r.profile_id=p.id WHERE r.target_id=? AND p.auth_user_id=?',
@@ -541,7 +566,7 @@ app.post('/api/moderation/profiles/:id', async (c) => {
   return c.json({ ok: true });
 });
 app.delete('/api/account', async (c) => {
-  const p = await member(c, true),
+  const p = await memberProfile(c, await session(c, 'require'), true),
     d = await body(c);
   if (Date.now() - p.sessionCreatedAt > 300000) throw new Problem(401, accountErrors.freshLogin);
   if (d.confirm !== 'DELETE MY ACCOUNT' || !['delete', 'anonymize'].includes(d.contributions))
@@ -630,6 +655,14 @@ function Shell({
         <main id="main-content" tabIndex={-1}>
           <p id="auth-notice" role="alert" hidden />
           <p id="member-status" role="status" hidden />
+          {accountLocale && (
+            <>
+              <p id="account-session-message" role="status" hidden />
+              <button id="account-recheck" type="button" hidden>
+                {accountLabel(accountLocale)('recheck')}
+              </button>
+            </>
+          )}
           {children}
         </main>
         {accountLocale ? (

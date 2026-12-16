@@ -14,6 +14,8 @@ Saved guides share IDs across languages. The account section opens at `/saved#ac
 
 Account controls at `/community/account` use a single optional `lang` value. Check the initial page, sign-in retry, edited profile fields, private notes, confirmation controls and sign-out across all editions. Verify the original typed confirmation and stored values with disposable fixtures. Keep private text, plan references and authentication data out of language links. Before removing an English-only notice in Pages, verify the matching Worker on staging and production under the [account deployment procedure](SETUP.md).
 
+Use `npm --prefix workers/community run test:account` with local Chromium for simulated member, language and callback flows. It never contacts a provider. The account client keeps the `X-Account-Session` comparison tag from `/api/me` only in the current document. A different login invalidates the old forms. An open page from before the change must be reloaded before deleting the account. The existing login, age and confirmation rules still apply.
+
 ## Preview and review
 
 `npm run localization:status` reports draft and approval counts per language. Translation files live at `content/localized/<locale>/<slug>.md`. Start each as `status: draft`, with a translated `title`, `excerpt`, and complete Markdown body. Preserve source URLs, map targets, and photo IDs. Verify names, addresses, prices, dates, operating rules, and official references against the English guide before approving.

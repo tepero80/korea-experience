@@ -1,4 +1,5 @@
 import { LANGUAGES, EDITION_ORDER } from '../../../lib/i18n';
+import { PRIVATE_PLAN_SIZE_ERROR } from '../../../lib/itinerary';
 import { accountErrors, accountRows } from './account-copy';
 
 const languageLabels = Object.fromEntries(EDITION_ORDER.map((key) => [key, LANGUAGES[key].label]));
@@ -113,18 +114,72 @@ function leaveAccount(){
   location.assign(document.getElementById('reader-saved')?.pathname||'/saved');
 }
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
+// Keep the comparison tag in memory for this document only. It cannot authorize a request.
+const signout=document.getElementById('sign-out');
+const memberStatus=document.getElementById('member-status');
+const loginPanel=document.getElementById('login-panel');
+const sessionStatus=document.getElementById('account-session-message');
+const recheck=document.getElementById('account-recheck');
+const sessionHeader='X-Account-Session';
+const changedCode='ACCOUNT_SESSION_CHANGED';
+let currentSession, checking=false, closed=false, checkId=0, signedName;
+function showPrivate(show){
+  if(memberStatus)memberStatus.hidden=!show;
+  document.querySelectorAll('[data-member-only]').forEach(n=>n.hidden=!show);
+}
+function checkMessage(key,canRetry=false){
+  if(sessionStatus){
+    sessionStatus.hidden=!key;
+    if(key)label(sessionStatus,key);
+  }
+  if(recheck)recheck.hidden=!canRetry;
+}
+function closePrivate(){
+  if(closed)return;
+  closed=true;
+  checkId++;
+  currentSession=undefined;
+  signedName=undefined;
+  showPrivate(false);
+  if(memberStatus)memberStatus.replaceChildren();
+  if(loginPanel){
+    loginPanel.hidden=true;
+    loginPanel.querySelector('form')?.reset();
+  }
+  for(const panel of document.querySelectorAll('[data-member-only]')){
+    for(const form of panel.querySelectorAll('form')){
+      form.reset();
+      removeCheck(form);
+    }
+    panel.replaceChildren();
+  }
+  checkMessage('sessionChanged',true);
+}
+
 async function api(path,method='GET',data){
-  const r=await fetch(path,{method,credentials:'same-origin',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined});
+  const bound=signout&&path!=='/api/config'&&!path.startsWith('/api/auth/sign-in/');
+  const expected=bound?currentSession:null;
+  if(bound&&(!expected||checking||closed))throw Error('Recheck sign-in.');
+  const headers=data?{'Content-Type':'application/json'}:{};
+  if(expected)headers[sessionHeader]=expected;
+  const r=await fetch(path,{method,credentials:'same-origin',headers,body:data?JSON.stringify(data):undefined});
   let result;
-  try{result=await r.json()}catch{throw Error('The service is unavailable.')}
+  try{result=await r.json()}catch{result=null}
+  if(bound&&(closed||expected!==currentSession))throw Error('Request no longer current.');
   if(!r.ok){
-    const failure=Error(result.error?.message||result.error||result.message||'Request failed.');
+    const failure=Error(result?.error?.message||result?.error||result?.message||'Request failed.');
     failure.status=r.status;
+    failure.code=result?.code;
+    failure.path=path;
+    if(bound&&(result?.code===changedCode || (r.status===401&&failure.message!==${JSON.stringify(accountErrors.freshLogin)})))closePrivate();
     throw failure;
   }
+  if(!result)throw Error('The service is unavailable.');
   return result;
 }
 function failureKey(e){
+  if(e.code==='CONTRIBUTION_CHANGED')return 'editConflict';
+  if(e.path==='/api/plans'&&(e.status===413||e.message===${JSON.stringify(PRIVATE_PLAN_SIZE_ERROR)}))return 'planTooLarge';
   if(e.message===${JSON.stringify(accountErrors.full)})return 'full';
   if(e.message===${JSON.stringify(accountErrors.freshLogin)})return 'freshLogin';
   if(e.status===429)return 'slowDown';
@@ -143,45 +198,162 @@ function feedback(form) {
   if(!n){n=el('p','');n.setAttribute('role','status');form.append(n)}
   return n;
 }
-function token(form){const w=widgets.get(form);return w!==undefined&&window.turnstile?window.turnstile.getResponse(w):'';}
-function reset(form){const w=widgets.get(form);if(w!==undefined&&window.turnstile)window.turnstile.reset(w);}
+function token(form){
+  const state=widgets.get(form);
+  if(!state?.verified||state.id===undefined||!window.turnstile)return '';
+  try{return window.turnstile.getResponse(state.id)||''}catch{return ''}
+}
+function removeCheck(form){
+  const state=widgets.get(form);
+  if(!state)return;
+  clearInterval(state.timer);
+  widgets.delete(form);
+  if(state.id!==undefined)try{window.turnstile?.remove(state.id)}catch{}
+}
+function reset(form){
+  const state=widgets.get(form);
+  if(!state||state.id===undefined)return;
+  state.verified=false;
+  label(state.message,'checking');
+  try{window.turnstile.reset(state.id)}catch{
+    state.id=undefined;
+    state.fail();
+  }
+}
 function renderSpam(box,form){
+  if(widgets.has(form))return;
   const message=el('p','');
   message.setAttribute('aria-live','polite');
   box.after(message);
-  const fail=()=>{
-    label(message,'spamFail');
+  const state={message,verified:false};
+  widgets.set(form,state);
+  const fail=(key='spamFail')=>{
+    state.verified=false;
+    label(message,key);
     if(form.querySelector('[data-spam-retry]'))return;
     const retry=word('button','spamRetry');
-    retry.type='button';retry.dataset.spamRetry='true';
-    retry.onclick=()=>{reset(form);label(message,'checking')};
+    retry.type='button';
+    retry.dataset.spamRetry='true';
+    retry.onclick=()=>{state.id===undefined?start():reset(form)};
     message.after(retry);
   };
+  state.fail=fail;
+  function mount(){
+    if(!window.turnstile||state.id!==undefined||!widgets.has(form))return;
+    clearInterval(state.timer);
+    try{
+      state.id=window.turnstile.render(box,{
+        sitekey:config.turnstileSiteKey,theme:'light',size:'compact',
+        'error-callback':()=>fail(),
+        'expired-callback':()=>fail('verifyFirst'),
+        callback:value=>{
+          if(!value)return fail('verifyFirst');
+          state.verified=true;
+          form.querySelector('[data-spam-retry]')?.remove();
+          label(message,'checked');
+        }
+      });
+      if(state.id===undefined)fail();
+    }catch{fail()}
+  }
+  function start(){
+    clearInterval(state.timer);
+    if(!config.turnstileSiteKey)return fail('spamUnavailable');
+    label(message,'checking');
+    if(window.turnstile)return mount();
+    let attempts=0;
+    state.timer=setInterval(()=>{
+      if(window.turnstile)mount();
+      else if(++attempts>40){clearInterval(state.timer);fail('spamUnavailable')}
+    },250);
+  }
+  start();
+}
+function checkResponse(form){
+  const response=token(form);
+  if(response)return response;
+  const state=widgets.get(form);
+  if(state&&state.id!==undefined)label(state.message,'verifyFirst');
+  return '';
+}
+function pauseAccount(){
+  checkId++;
+  checking=true;
+  showPrivate(false);
+}
+async function verifyAccount(){
+  if(closed)return;
+  const id=++checkId;
+  const previous=currentSession;
+  if(signout){
+    if(document.hidden){pauseAccount();return}
+    checking=true;
+    showPrivate(false);
+    if(previous)checkMessage('checkingSession');
+  }
   try{
-    widgets.set(form,window.turnstile.render(box,{
-      sitekey:config.turnstileSiteKey,theme:'light',size:'compact','error-callback':fail,
-      callback:()=>{form.querySelector('[data-spam-retry]')?.remove();label(message,'checked')}
-    }));
-  }catch{fail()}
+    const response=await fetch('/api/me',{
+      credentials:'same-origin',cache:'no-store',
+      headers:previous?{[sessionHeader]:previous}:{},
+    });
+    const me=response.ok?await response.json():null;
+    if(id!==checkId)return;
+    if(response.status===409&&signout)return closePrivate();
+    if(!response.ok&&response.status!==401)throw Error();
+    const tag=me&&signout?response.headers.get(sessionHeader):null;
+    if(me&&signout&&!/^[a-f0-9]{64}$/.test(tag||''))throw Error();
+    if(previous!==undefined&&previous!==tag)return closePrivate();
+    currentSession=tag;
+    checking=false;
+    checkMessage(null);
+    if(loginPanel)loginPanel.hidden=!!me;
+    if(!me)return;
+    showPrivate(true);
+    if(previous===tag&&signout)return;
+    if(signout)notifyAccountChange();
+    if(memberStatus){
+      signedName=word('span','signedIn',{name:me.name});
+      memberStatus.append(signedName);
+      if(me.admin){
+        const link=word('a','moderate');
+        link.href='/community/moderation';
+        memberStatus.append(' ',link);
+      }
+    }
+    await account();
+    if(document.getElementById('moderation-queue'))await moderation();
+  }catch{
+    if(id!==checkId||!signout)return;
+    showPrivate(false);
+    checkMessage('recheckFailed',true);
+  }
+}
+function watchAccount(){
+  if(!signout)return;
+  if(recheck)recheck.onclick=()=>closed?location.replace(header.dataset.accountPath):verifyAccount();
+  window.addEventListener('storage',e=>{if(e.key==='ke-account-change'||e.key===null)void verifyAccount()});
+  window.addEventListener('focus',verifyAccount);
+  window.addEventListener('pagehide',pauseAccount);
+  window.addEventListener('pageshow',e=>{if(e.persisted)void verifyAccount()});
+  document.addEventListener('visibilitychange',()=>document.hidden?pauseAccount():verifyAccount());
+  try{
+    const channel=new BroadcastChannel('ke-account-change');
+    channel.onmessage=verifyAccount;
+  }catch{/* Storage events and foreground checks remain available. */}
 }
 function submittedEdition(){
   return document.getElementById('login-panel')?.dataset.ordinary==='true'?language():undefined;
 }
 async function initialize(){
   const notice=document.getElementById('auth-notice');
-  if(new URLSearchParams(location.search).has('error')&&notice){notice.hidden=false;label(notice,'expired')}
+  const signInError=new URLSearchParams(location.search).get('error');
+  if(signInError!==null&&notice){
+    notice.hidden=false;
+    label(notice,['expired','EXPIRED_TOKEN','TOKEN_EXPIRED'].includes(signInError)?'expired':'signInFailed');
+  }
   const loginStatus=document.getElementById('login-status');
   try{config=await api('/api/config')}catch{label(loginStatus,'unavailable');return}
-  let attempts=0;
-  const wait=setInterval(()=>{
-    attempts++;
-    if(window.turnstile){
-      clearInterval(wait);
-      for(const box of document.querySelectorAll('.spam-check')){
-        if(config.turnstileSiteKey)renderSpam(box,box.closest('form'));
-      }
-    }else if(attempts>40){clearInterval(wait);label(loginStatus,'spamUnavailable')}
-  },250);
+  for(const box of document.querySelectorAll('.spam-check'))renderSpam(box,box.closest('form'));
   const emailSubmit=document.querySelector('form[data-action=email] button[type=submit]');
   if(emailSubmit)emailSubmit.disabled=!config.email;
   const google=document.getElementById('google-login');
@@ -199,34 +371,20 @@ async function initialize(){
       }catch(e){errorText(loginStatus,e);google.disabled=!config.google}
     };
   }
-  try{
-    const me=await api('/api/me');
-    if(signout)notifyAccountChange();
-    const login=document.getElementById('login-panel');
-    if(login)login.hidden=true;
-    document.querySelectorAll('[data-member-only]').forEach(n=>n.hidden=false);
-    const member=document.getElementById('member-status');
-    if(member){
-      member.hidden=false;
-      member.append(word('span','signedIn',{name:me.name}));
-      if(me.admin){
-        const link=word('a','moderate');
-        link.href='/community/moderation';
-        member.append(' ',link);
-      }
-    }
-    await account();
-    if(document.getElementById('moderation-queue'))await moderation();
-  }catch{/* Public reading remains available. */}
+  watchAccount();
+  await verifyAccount();
 }
 
 for(const form of document.querySelectorAll('form[data-action]'))form.addEventListener('submit',async e=>{
   e.preventDefault();
   const submit=form.querySelector('button[type=submit],button:not([type])');
   if(submit?.disabled)return;
+  const action=form.dataset.action;
+  const needsCheck=['email','contribution','report'].includes(action);
+  const verified=needsCheck?checkResponse(form):'';
+  if(needsCheck&&!verified)return;
   if(submit)submit.disabled=true;
   const d=Object.fromEntries(new FormData(form));
-  const action=form.dataset.action;
   const result=feedback(form);
   try{
     if(action==='email'){
@@ -234,16 +392,17 @@ for(const form of document.querySelectorAll('form[data-action]'))form.addEventLi
       if(notice)notice.hidden=true;
       const submitted=submittedEdition();
       label(result,'sending',undefined,submitted);
-      await api('/api/auth/sign-in/magic-link','POST',{email:d.email,...signInCallbacks(),turnstileToken:token(form)});
+      await api('/api/auth/sign-in/magic-link','POST',{email:d.email,...signInCallbacks(),turnstileToken:verified});
       label(result,'sent',undefined,submitted);
     }else if(action==='contribution'){
-      await api('/api/contributions','POST',{...d,turnstileToken:token(form)});
+      await api('/api/contributions','POST',{...d,turnstileToken:verified});
       result.textContent='Received for review. It will appear after moderation.';form.reset();
     }else if(action==='report'){
-      await api('/api/reports','POST',{...d,turnstileToken:token(form)});
+      await api('/api/reports','POST',{...d,turnstileToken:verified});
       result.textContent='Report received for review.';
     }else if(action==='profile'){
       await api('/api/me','PATCH',d);
+      if(signedName)label(signedName,'signedIn',{name:d.name.trim()});
       label(result,'nameSaved');
     }else if(action==='plan'){
       await api('/api/plans','POST',{title:d.title,data:{notes:d.notes}});
@@ -257,7 +416,6 @@ for(const form of document.querySelectorAll('form[data-action]'))form.addEventLi
   }catch(e){errorText(result,e)}finally{reset(form);if(submit)submit.disabled=false}
 });
 document.querySelectorAll('[data-like]').forEach(button=>button.onclick=async()=>{try{await api('/api/reactions/'+encodeURIComponent(button.dataset.like),'PUT',{});button.textContent='Marked helpful';button.disabled=true;}catch(e){button.textContent=e.message;}});
-const signout=document.getElementById('sign-out');
 if(signout)signout.onclick=async()=>{
   if(signout.disabled)return;
   signout.disabled=true;
@@ -281,17 +439,22 @@ function action(key,fn){
   label(node,key);
   return node;
 }
+const listRequests=new WeakMap();
 async function loadList(id,path,empty,append){
   const list=document.getElementById(id);
-  if(!list)return;
+  if(!list||closed)return;
+  const revision=Symbol();
+  listRequests.set(list,revision);
+  const current=()=>!closed&&listRequests.get(list)===revision;
   try{
     const {items}=await api(path);
+    if(!current())return;
     if(!Array.isArray(items))throw Error();
     list.replaceChildren();
     for(const item of items)append(list,item);
     if(!items.length)list.append(word('p',empty));
   }catch{
-    list.replaceChildren(word('p','unavailableList'));
+    if(current())list.replaceChildren(word('p','unavailableList'));
   }
 }
 function loadPosts(){
@@ -307,12 +470,14 @@ function appendPost(list,i){
   const card=el('article','');card.className='panel';
   const state=['pending','published','hidden'].includes(i.status)?i.status:'statusUnknown';
   card.append(i.title?el('h3',i.title):word('h3','reply'),el('p',i.body),word('small',state));
-  card.append(action('deletePost',async()=>{
+  const remove=action('deletePost',async()=>{
     if(!confirm(t('confirmPost')))return;
     await api('/api/contributions/'+i.id,'DELETE',{});
+    removeCheck(form);
     card.remove();
     if(!list.childElementCount)list.append(word('p','emptyPosts'));
-  }));
+  });
+  card.append(remove);
   const details=el('details',''),form=el('form','');
   const title=el('input','');
   title.value=i.title||'';title.maxLength=140;title.minLength=i.kind==='comment'?0:8;title.required=i.kind!=='comment';
@@ -324,15 +489,21 @@ function appendPost(list,i){
   titleField.append(word('span','postTitle'),title);
   form.append(titleField,field,check,submit);
   details.append(word('summary','edit'),form);card.append(details);list.append(card);
-  if(window.turnstile&&config.turnstileSiteKey)renderSpam(check,form);
+  check.className='spam-check';
+  details.addEventListener('toggle',()=>{
+    if(details.open&&details.isConnected)renderSpam(check,form);
+  });
   form.onsubmit=async e=>{
     e.preventDefault();
-    if(submit.disabled)return;
+    if(submit.disabled||remove.disabled)return;
+    const verified=checkResponse(form);
+    if(!verified)return;
     submit.disabled=true;
+    remove.disabled=true;
     try{
-      await api('/api/contributions/'+i.id,'PATCH',{title:title.value,body:content.value,turnstileToken:token(form)});
+      await api('/api/contributions/'+i.id,'PATCH',{title:title.value,body:content.value,turnstileToken:verified});
       label(feedback(form),'submitted');label(card.querySelector('small'),'pending');reset(form);
-    }catch(e){errorText(feedback(form),e)}finally{submit.disabled=false}
+    }catch(e){errorText(feedback(form),e)}finally{submit.disabled=false;remove.disabled=false}
   };
 }
 function appendPlan(list,p){
@@ -372,7 +543,7 @@ function appendPlan(list,p){
     if(!confirm(t('confirmPlan')))return;
     await api('/api/plans/'+p.id,'DELETE',{});
     card.remove();
-    if(!list.childElementCount)list.append(word('p','emptyPlans'));
+    await loadPlans();
   }));
   list.append(card);
 }
