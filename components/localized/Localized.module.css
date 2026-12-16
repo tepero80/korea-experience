@@ -19,13 +19,15 @@
 
 .skip:focus { transform: none; }
 
-.brand { font-weight: 750; font-size: clamp(16px, 2vw, 22px); }
+.brand { color: var(--post-blue); font: 800 clamp(18px, 2vw, 24px)/1.25 var(--font-display); }
 
 .nav, .footer nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 clamp(10px, 2vw, 24px);
+  font: 700 15px/1.35 var(--font-display);
+  color: var(--post-blue);
 }
 
 .nav > a, .footer nav > a {
@@ -38,7 +40,8 @@
 
 .nav a:hover, .footer a:hover { text-decoration: underline; }
 
-.header > div { flex-wrap: wrap; min-height: 62px; }
+.header > div { flex-wrap: wrap; }
+.nav .languageMenu { color: var(--post-blue); }
 
 .languageMenu {
   position: relative;
@@ -96,19 +99,41 @@
   padding-block: 26px;
   margin-block-start: 44px;
   border-top: 1px solid var(--editorial-line, #dfd8cd);
+  background: var(--post-sky);
 }
 
 .footer > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
-.intro { padding-block: clamp(22px, 5vw, 58px); }
-.intro p { max-inline-size: 62ch; margin-block-start: .75rem; font-size: clamp(17px, 2vw, 22px); }
-.localizedTitle h1 { letter-spacing: -.025em; line-height: 1.13; font-size: clamp(34px, 5.5vw, 70px); }
-.homeTitle h1 { font-family: var(--editorial-display); font-size: clamp(35px, 5.25vw, 73px); letter-spacing: -.032em; line-height: 1.12; }
-.homeTitle:lang(ko) h1 { font-weight: 740; letter-spacing: -.045em; line-height: 1.18; }
-.homeTitle:lang(ja) h1 { font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif; }
-.homeTitle:lang(zh-Hans) h1 { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; }
-.homeTitle:lang(zh-Hant) h1 { font-family: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif; }
-.homeTitle:lang(th) h1 { font-family: 'Noto Serif Thai', 'Leelawadee UI', 'Tahoma', serif; line-height: 1.28; }
-.homeTitle nav { margin-block-start: 20px; }
+.home, .guide, .city { overflow-wrap: anywhere; }
+.home :global(#home-title) {
+  font-size: clamp(26px, 3.05vw, 49px);
+  line-height: 1.2;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.home :global(#postcard) h2 { line-height: 1.2; letter-spacing: -.03em; }
+.home :global(#postcard) p, .home :global(#regional-guides) h3 { line-height: 1.4; }
+.home :global(.magazine-feature) figcaption { flex-wrap: wrap; gap: 2px 12px; padding-block: 8px; }
+.guide .localizedTitle h1 {
+  font: 800 clamp(30px, 3.6vw, 56px)/1.18 var(--font-display);
+  letter-spacing: -.03em;
+}
+.guide :global(.answer-navigation) a { display: inline-flex; align-items: center; min-height: 44px; }
+.city :global(.article-body), .city :global(.source-box) {
+  max-inline-size: 820px;
+  margin-inline: auto;
+  color: var(--post-night);
+}
+.city .planning { background: var(--post-sky); padding: clamp(18px, 3vw, 40px); }
+.city :global(.article-body) h2, .city :global(.source-box) h2 {
+  color: var(--post-blue);
+  margin-top: 0;
+}
+.city [data-city-gallery='sokcho'] h1 { font-size: clamp(32px, 7vw, 110px); }
+.city [data-city-gallery] :is(h1, h2), .city :global(.guide-card) h3 { letter-spacing: -.028em; }
+.home:lang(th) :is(h1,h2,h3), .guide:lang(th) .localizedTitle h1, .city:lang(th) :is(h1,h2,h3) {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
 .journey:global(.journey-band-inner) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .journey:global(.journey-band-inner) > a {
   display: grid;
@@ -130,13 +155,22 @@
 .cards .fallback { margin-block-start: .5rem; }
 .cards > a, .cards li > a { flex-direction: column; }
 .cardImage { background-color: var(--editorial-wash, #f2e7da); }
-.destinationCaption { align-items: start; }
-.destinationCaption :global(span span) { display: block; overflow: visible; -webkit-line-clamp: initial; }
+.destinationCards :global(.home-destination-card) { border: 0; background: transparent; }
+.destinationCards img { border-radius: 0; }
+.destinationCards .destinationCaption {
+  align-items: start;
+  color: var(--post-blue);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.destinationCaption strong { font-weight: 800; line-height: 1.22; }
+.destinationCards a:is(:hover,:focus-visible) strong { text-decoration: underline; }
+.destinationCaption span span { display: block; overflow: visible; line-height: 1.45; }
 .guideWrap { max-inline-size: 920px; }
 .guideWrap :global(.article-body) { inline-size: min(100%, 76ch); margin-inline: auto; }
 .guideWrap :global(.article-body img) { max-inline-size: 100%; block-size: auto; }
 .guideFigure { margin: 20px 0 28px; }
-.guideFigure img { inline-size: 100%; block-size: auto; display: block; border-radius: 8px; }
+.guideFigure img { inline-size: 100%; block-size: auto; display: block; border-radius: 0; }
 .guideFigure figcaption { display: flex; flex-wrap: wrap; gap: 5px 12px; padding-top: 8px; color: var(--editorial-muted, #5a5146); }
 .photoCredit { align-items: center; text-decoration: underline; text-underline-offset: .18em; }
 .guideLinks, .index { list-style: none; padding: 0; margin: 0; }
@@ -166,8 +200,30 @@
 .directory[open] .indexButton span:first-child,
 .directory:not([open]) .indexButton span:last-child { display: none; }
 
-@media (max-width: 620px) {
-  .header > div { flex-direction: column; gap: 0; align-items: start; padding-top: 10px; }
-  .nav { inline-size: 100%; }
-  .nav .languageMenu { margin-inline-start: auto; }
+@media (max-width: 760px) {
+  .home :global(#home-title) { font-size: clamp(23px, 6.5vw, 35px); }
+  .guide .localizedTitle h1 { font-size: clamp(28px, 7.6vw, 40px); }
+  .city [data-city-gallery='sokcho'] h1 { font-size: clamp(27px, 8.2vw, 52px); }
+}
+@media (max-width: 700px) {
+  .header > div:global(.site-header-inner) {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 4px;
+  }
+  .header > div > a { align-self: start; min-height: 44px; }
+  .nav { justify-content: space-between; font-size: 14px; }
+  .nav .languageMenu {
+    position: absolute;
+    inset: 4px 0 auto auto;
+    max-inline-size: 39%;
+  }
+  .nav .languageMenu summary { text-align: end; padding: 4px 0; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .destinationCards:global(.home-destination-grid) { grid-template-columns: minmax(0,1fr); }
+  .destinationCaption span span { font-size: 16px; }
+  .home :global(.home-reads .guide-grid) { grid-template-columns: minmax(0,1fr); }
 }

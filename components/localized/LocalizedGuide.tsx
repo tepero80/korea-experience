@@ -4,6 +4,8 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import type { ComponentProps } from 'react';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
+import articleStyles from '@/app/(english)/blog/[slug]/article-editorial.module.css';
+import { photoCopy } from '@/data/localization/postcards';
 import { destinationCopy, isLocalizedDestinationId } from '@/data/localization/destinations';
 import { uiCopy } from '@/data/localization/ui';
 import { PRACTICAL_TOOLS } from '@/lib/constants';
@@ -92,6 +94,7 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
     editorial?.tools.includes(tool.href.slice('/tools/'.length)),
   );
   const hero = guideHeroPhotograph(editorial?.heroMediaId, post.image);
+  const heroCopy = hero && photoCopy(hero.id, locale);
   const home = localePath(locale, '/');
   const dateLabel = new Intl.DateTimeFormat(LANGUAGES[locale].tag, {
     dateStyle: 'medium',
@@ -131,10 +134,16 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
       ),
       GuidePhoto: ({ id, caption }: { id: string; caption: string }) => {
         const photo = mediaFor(id);
+        const copy = photoCopy(id, locale);
         if (!photo) throw Error(`Unknown localized guide photo ${id}`);
         return (
-          <figure className={styles.guideFigure}>
-            <LocalizedImage photo={photo} sizes="(max-width: 760px) 100vw, 680px" />
+          <figure className={`guide-photo ${styles.guideFigure}`}>
+            <LocalizedImage
+              photo={photo}
+              alt={copy?.alt ?? photo.alt}
+              lang={copy ? undefined : 'en'}
+              sizes="(max-width: 760px) 100vw, 680px"
+            />
             <figcaption>
               <span>{caption}</span>
               <LocalizedPhotoCredit photo={photo} locale={locale} />
@@ -146,251 +155,270 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
   });
 
   return (
-    <article className={`wrap article-shell editorial-travel-surface ${styles.guideWrap}`}>
-      <nav className="breadcrumbs" aria-label={t.guides}>
-        <Link href={home}>{t.home}</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={`${home}#guides`}>{t.guides}</Link>
-      </nav>
-      <header className={`article-header ${styles.localizedTitle}`}>
-        <h1>{guide.title}</h1>
-        <p className="article-deck">{guide.excerpt}</p>
-        <div className="article-byline">
-          {post.checkedAt && (
-            <span>
-              {t.informationChecked}{' '}
-              <time dateTime={post.checkedAt}>{dateLabel.format(new Date(post.checkedAt))}</time>
-            </span>
-          )}
-          <Link href={`/blog/${slug}`} hrefLang="en">
-            {t.readEnglish}
-          </Link>
-        </div>
-      </header>
-      {overview && (
-        <section className="answer-box" aria-labelledby="quick-answer">
-          <h2 id="quick-answer">{overview.title ?? labels.quickAnswer}</h2>
-          <p className="opening-answer">{overview.answer}</p>
-          {(overview.choices.length > 0 || overview.conditions.length > 0) && (
-            <details className="answer-conditions">
-              <summary>{overview.choices.length ? labels.choices : labels.conditions}</summary>
-              {overview.choices.length > 0 && (
-                <ul className="quick-choices">
-                  {overview.choices.map(({ label, detail }) => (
-                    <li key={label}>
-                      <strong>{label}</strong>
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {overview.conditions.length > 0 && (
-                <ul>
-                  {overview.conditions.map((condition) => (
-                    <li key={condition}>{condition}</li>
-                  ))}
-                </ul>
-              )}
-            </details>
-          )}
-        </section>
-      )}
-      {hero && (
-        <figure className={styles.guideFigure}>
-          <LocalizedImage photo={hero} prominent sizes="(max-width: 760px) 100vw, 900px" />
-          <figcaption>
-            <LocalizedPhotoCredit photo={hero} locale={locale} />
-          </figcaption>
-        </figure>
-      )}
-      <div className="article-body">
-        <nav className="answer-navigation" aria-label={labels.guideLinks}>
-          {headings.length > 0 && <a href="#guide-details">{labels.contents}</a>}
-          {places.length > 0 && <a href="#places-and-map">{t.places}</a>}
-          {!!editorial?.sources.length && <a href="#sources-and-checks">{labels.sources}</a>}
-          <a href="#guide-planning-links">{labels.continuePlanning}</a>
-        </nav>
-        {places.length > 0 && (
-          <section aria-labelledby="guide-directions-title">
-            <h2 id="guide-directions-title">{labels.directions}</h2>
-            <ul className={styles.guideLinks}>
-              {places.slice(0, 2).map((place) => (
-                <li key={place.id}>
-                  <a href={`#guide-place-${place.id}`} lang="ko">
-                    {place.nameKo}
-                  </a>
-                  {place.address && (
-                    <>
-                      {' '}
-                      · <span lang="ko">{place.address}</span>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {headings.length > 1 && (
-          <details className="contents-box" id="guide-details">
-            <summary>{labels.contents}</summary>
-            <nav aria-label={labels.contents}>
-              <ol>
-                {headings.map(({ id, text }) => (
-                  <li key={id}>
-                    <a href={`#${id}`}>{text}</a>
-                  </li>
-                ))}
-              </ol>
+    <article className={`article-shell editorial-travel-surface ${articleStyles.shell} ${styles.guide}`}>
+      <div className={articleStyles.mast}>
+        <div className="wrap">
+          <div className={articleStyles.utility}>
+            <nav className="breadcrumbs" aria-label={t.guides}>
+              <Link href={home}>{t.home}</Link>
+              <span aria-hidden="true">/</span>
+              <Link href={`${home}#guides`}>{t.guides}</Link>
             </nav>
-          </details>
-        )}
-      </div>
-      <div className="article-body" id={headings.length === 1 ? 'guide-details' : undefined}>
-        {content}
-      </div>
-      {places.length > 0 && (
-        <section
-          className={`article-body ${styles.section}`}
-          id="places-and-map"
-          aria-labelledby="guide-places-title"
-        >
-          <h2 id="guide-places-title">{t.places}</h2>
-          <p className="map-notice">{labels.checkEntrances}</p>
-          <div className="place-list">
-            {places.map((place) => (
-              <article className="place-card" key={place.id}>
-                <div>
-                  <h3 id={`guide-place-${place.id}`} lang="ko">
-                    {place.nameKo}
-                  </h3>
-                  {place.address && <p lang="ko">{place.address}</p>}
-                  <div className="place-actions">
-                    <MapLinks place={place} />
-                    {place.officialUrl && (
-                      <GuideLink locale={locale} href={place.officialUrl}>
-                        {labels.officialSite}
-                      </GuideLink>
-                    )}
-                    {place.visitorUrl && place.visitorUrl !== place.officialUrl && (
-                      <GuideLink locale={locale} href={place.visitorUrl}>
-                        {labels.visitorInfo}
-                      </GuideLink>
-                    )}
-                    {!place.visitorUrl &&
-                      place.addressSource &&
-                      place.addressSource !== place.officialUrl && (
-                        <GuideLink locale={locale} href={place.addressSource}>
-                          {labels.addressSource}
-                        </GuideLink>
+          </div>
+          <div className={articleStyles.opening}>
+            <div className={articleStyles.copy}>
+              <header className={`article-header ${styles.localizedTitle}`}>
+                <h1>{guide.title}</h1>
+                <p className="article-deck">{guide.excerpt}</p>
+                <div className="article-byline">
+                  {post.checkedAt && (
+                    <span>
+                      {t.informationChecked}{' '}
+                      <time dateTime={post.checkedAt}>{dateLabel.format(new Date(post.checkedAt))}</time>
+                    </span>
+                  )}
+                  <Link href={`/blog/${slug}`} hrefLang="en">
+                    {t.readEnglish}
+                  </Link>
+                </div>
+              </header>
+              {overview && (
+                <section className="answer-box" aria-labelledby="quick-answer">
+                  <h2 id="quick-answer">{overview.title ?? labels.quickAnswer}</h2>
+                  <p className="opening-answer">{overview.answer}</p>
+                  {(overview.choices.length > 0 || overview.conditions.length > 0) && (
+                    <details className="answer-conditions">
+                      <summary>{overview.choices.length ? labels.choices : labels.conditions}</summary>
+                      {overview.choices.length > 0 && (
+                        <ul className="quick-choices">
+                          {overview.choices.map(({ label, detail }) => (
+                            <li key={label}>
+                              <strong>{label}</strong>
+                              <span>{detail}</span>
+                            </li>
+                          ))}
+                        </ul>
                       )}
-                    {place.accessibilityUrl && (
-                      <GuideLink locale={locale} href={place.accessibilityUrl}>
-                        {labels.accessibility}
-                      </GuideLink>
-                    )}
-                  </div>
-                  {(place.description || place.accessibilityNote) && (
-                    <details>
-                      <summary>
-                        {labels.placeNotes} ({t.english})
-                      </summary>
-                      {place.description && <p lang="en">{place.description}</p>}
-                      {place.accessibilityNote && <p lang="en">{place.accessibilityNote}</p>}
+                      {overview.conditions.length > 0 && (
+                        <ul>
+                          {overview.conditions.map((condition) => (
+                            <li key={condition}>{condition}</li>
+                          ))}
+                        </ul>
+                      )}
                     </details>
                   )}
-                </div>
-              </article>
-            ))}
+                </section>
+              )}
+            </div>
+            {hero && (
+              <div className={articleStyles.leadVisual}>
+                <figure className="article-cover" lang={heroCopy ? undefined : 'en'}>
+                  <LocalizedImage
+                    photo={hero}
+                    alt={heroCopy?.alt ?? hero.alt}
+                    prominent
+                    sizes="(max-width: 760px) 100vw, (max-width: 1360px) 45vw, 600px"
+                  />
+                  <figcaption className="photo-credit" lang={LANGUAGES[locale].tag}>
+                    <LocalizedPhotoCredit photo={hero} locale={locale} />
+                  </figcaption>
+                </figure>
+              </div>
+            )}
           </div>
-        </section>
-      )}
-      {!!editorial?.sources.length && (
-        <section
-          className={`source-box ${styles.section}`}
-          id="sources-and-checks"
-          aria-labelledby="guide-sources-title"
-        >
-          <h2 id="guide-sources-title">{labels.sources}</h2>
-          <p>
-            {t.standards} {labels.sourceTitles}
-          </p>
-          <ol>
-            {editorial.sources.map((source) => (
-              <li key={source.id}>
-                <GuideLink locale={locale} href={source.url}>
-                  <span lang="en">{source.title}</span>
-                </GuideLink>
-                <p>
-                  {t.informationChecked}{' '}
-                  <time dateTime={source.checkedAt}>
-                    {dateLabel.format(new Date(source.checkedAt))}
-                  </time>
-                </p>
-              </li>
-            ))}
-          </ol>
-          <GuideLink locale={locale} href="/contact">
-            {labels.reportCorrection}
-          </GuideLink>
-        </section>
-      )}
-      <nav
-        className={`article-body ${styles.section}`}
-        id="guide-planning-links"
-        aria-labelledby="guide-next-title"
-      >
-        <h2 id="guide-next-title">{labels.continuePlanning}</h2>
-        <ul className={styles.guideLinks}>
-          {slug !== 'first-trip-to-korea-planning-guide' && (
-            <li>
-              <GuideLink locale={locale} href="/blog/first-trip-to-korea-planning-guide">
-                {t.firstTrip}
-              </GuideLink>
-            </li>
+        </div>
+      </div>
+      <div className={`wrap ${styles.guideWrap}`}>
+        <div className="article-body">
+          <nav className="answer-navigation" aria-label={labels.guideLinks}>
+            {headings.length > 0 && <a href="#guide-details">{labels.contents}</a>}
+            {places.length > 0 && <a href="#places-and-map">{t.places}</a>}
+            {!!editorial?.sources.length && <a href="#sources-and-checks">{labels.sources}</a>}
+            <a href="#guide-planning-links">{labels.continuePlanning}</a>
+          </nav>
+          {places.length > 0 && (
+            <section aria-labelledby="guide-directions-title">
+              <h2 id="guide-directions-title">{labels.directions}</h2>
+              <ul className={styles.guideLinks}>
+                {places.slice(0, 2).map((place) => (
+                  <li key={place.id}>
+                    <a href={`#guide-place-${place.id}`} lang="ko">
+                      {place.nameKo}
+                    </a>
+                    {place.address && (
+                      <>
+                        {' '}
+                        · <span lang="ko">{place.address}</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
-          {regions.map((region) => (
-            <li key={region}>
-              <Link href={localePath(locale, `/destinations/${region}`)}>
-                {destinationCopy[region][locale].name}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link href={localePath(locale, '/destinations')}>{labels.allDestinations}</Link>
-          </li>
-        </ul>
-        {tools.length > 0 && (
-          <>
-            <h3>{t.tools}</h3>
-            <ul className={styles.guideLinks}>
-              {tools.map((tool) => (
-                <li key={tool.href}>
-                  <GuideLink locale={locale} href={tool.href}>
-                    {guideToolTitles[tool.href]?.[locale] ?? <span lang="en">{tool.title}</span>}
+          {headings.length > 1 && (
+            <details className="contents-box" id="guide-details">
+              <summary>{labels.contents}</summary>
+              <nav aria-label={labels.contents}>
+                <ol>
+                  {headings.map(({ id, text }) => (
+                    <li key={id}>
+                      <a href={`#${id}`}>{text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )}
+        </div>
+        <div className="article-body" id={headings.length === 1 ? 'guide-details' : undefined}>
+          {content}
+        </div>
+        {places.length > 0 && (
+          <section
+            className={`article-body ${styles.section}`}
+            id="places-and-map"
+            aria-labelledby="guide-places-title"
+          >
+            <h2 id="guide-places-title">{t.places}</h2>
+            <p className="map-notice">{labels.checkEntrances}</p>
+            <div className="place-list">
+              {places.map((place) => (
+                <article className="place-card" key={place.id}>
+                  <div>
+                    <h3 id={`guide-place-${place.id}`} lang="ko">
+                      {place.nameKo}
+                    </h3>
+                    {place.address && <p lang="ko">{place.address}</p>}
+                    <div className="place-actions">
+                      <MapLinks place={place} />
+                      {place.officialUrl && (
+                        <GuideLink locale={locale} href={place.officialUrl}>
+                          {labels.officialSite}
+                        </GuideLink>
+                      )}
+                      {place.visitorUrl && place.visitorUrl !== place.officialUrl && (
+                        <GuideLink locale={locale} href={place.visitorUrl}>
+                          {labels.visitorInfo}
+                        </GuideLink>
+                      )}
+                      {!place.visitorUrl &&
+                        place.addressSource &&
+                        place.addressSource !== place.officialUrl && (
+                          <GuideLink locale={locale} href={place.addressSource}>
+                            {labels.addressSource}
+                          </GuideLink>
+                        )}
+                      {place.accessibilityUrl && (
+                        <GuideLink locale={locale} href={place.accessibilityUrl}>
+                          {labels.accessibility}
+                        </GuideLink>
+                      )}
+                    </div>
+                    {(place.description || place.accessibilityNote) && (
+                      <details>
+                        <summary>
+                          {labels.placeNotes} ({t.english})
+                        </summary>
+                        {place.description && <p lang="en">{place.description}</p>}
+                        {place.accessibilityNote && <p lang="en">{place.accessibilityNote}</p>}
+                      </details>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        {!!editorial?.sources.length && (
+          <section
+            className={`source-box ${styles.section}`}
+            id="sources-and-checks"
+            aria-labelledby="guide-sources-title"
+          >
+            <h2 id="guide-sources-title">{labels.sources}</h2>
+            <p>
+              {t.standards} {labels.sourceTitles}
+            </p>
+            <ol>
+              {editorial.sources.map((source) => (
+                <li key={source.id}>
+                  <GuideLink locale={locale} href={source.url}>
+                    <span lang="en">{source.title}</span>
                   </GuideLink>
+                  <p>
+                    {t.informationChecked}{' '}
+                    <time dateTime={source.checkedAt}>
+                      {dateLabel.format(new Date(source.checkedAt))}
+                    </time>
+                  </p>
                 </li>
               ))}
-            </ul>
-          </>
+            </ol>
+            <GuideLink locale={locale} href="/contact">
+              {labels.reportCorrection}
+            </GuideLink>
+          </section>
         )}
-        {recommendations.length > 0 && (
-          <>
-            <h3>{labels.related}</h3>
-            <ul className={styles.guideLinks}>
-              {recommendations.map((next) => {
-                const translation = getLocalizedGuide(locale, next.slug);
-                return (
-                  <li key={next.id}>
-                    <GuideLink locale={locale} href={`/blog/${next.slug}`}>
-                      {translation?.title ?? <span lang="en">{next.title}</span>}
+        <nav
+          className={`article-body ${styles.section}`}
+          id="guide-planning-links"
+          aria-labelledby="guide-next-title"
+        >
+          <h2 id="guide-next-title">{labels.continuePlanning}</h2>
+          <ul className={styles.guideLinks}>
+            {slug !== 'first-trip-to-korea-planning-guide' && (
+              <li>
+                <GuideLink locale={locale} href="/blog/first-trip-to-korea-planning-guide">
+                  {t.firstTrip}
+                </GuideLink>
+              </li>
+            )}
+            {regions.map((region) => (
+              <li key={region}>
+                <Link href={localePath(locale, `/destinations/${region}`)}>
+                  {destinationCopy[region][locale].name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={localePath(locale, '/destinations')}>{labels.allDestinations}</Link>
+            </li>
+          </ul>
+          {tools.length > 0 && (
+            <>
+              <h3>{t.tools}</h3>
+              <ul className={styles.guideLinks}>
+                {tools.map((tool) => (
+                  <li key={tool.href}>
+                    <GuideLink locale={locale} href={tool.href}>
+                      {guideToolTitles[tool.href]?.[locale] ?? <span lang="en">{tool.title}</span>}
                     </GuideLink>
                   </li>
-                );
-              })}
-            </ul>
-          </>
-        )}
-      </nav>
+                ))}
+              </ul>
+            </>
+          )}
+          {recommendations.length > 0 && (
+            <>
+              <h3>{labels.related}</h3>
+              <ul className={styles.guideLinks}>
+                {recommendations.map((next) => {
+                  const translation = getLocalizedGuide(locale, next.slug);
+                  return (
+                    <li key={next.id}>
+                      <GuideLink locale={locale} href={`/blog/${next.slug}`}>
+                        {translation?.title ?? <span lang="en">{next.title}</span>}
+                      </GuideLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+        </nav>
+      </div>
     </article>
   );
 }

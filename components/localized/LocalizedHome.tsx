@@ -11,6 +11,7 @@ import { getPostBySlug } from '@/lib/posts';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import { DestinationCards } from './LocalizedDestinations';
 import { LocalizedImage, LocalizedPhotoCredit } from './LocalizedPhoto';
+import { LocalizedAtlas } from './LocalizedPostcards';
 import LocalizedSearch from './LocalizedSearch';
 import styles from './Localized.module.css';
 
@@ -82,23 +83,25 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
   const packing = homeGuides.find(({ slug }) => slug === 'korea-winter-packing-checklist');
 
   return (
-    <div className="home-magazine editorial-travel-surface">
-      <section className="magazine-opening wrap" aria-labelledby="home-title">
-        <header className={`magazine-heading ${styles.homeTitle}`}>
-          <h1 id="home-title">{t.headline}</h1>
+    <div className={`home-magazine editorial-travel-surface ${styles.home}`}>
+      <LocalizedAtlas locale={locale}>
+        <nav aria-label={t.travelTips}>
+          <HomeLink locale={locale} to="/blog/first-trip-to-korea-planning-guide">{t.firstTrip}</HomeLink>
+          <a href="#home-destinations">{t.explore}</a>
+        </nav>
+      </LocalizedAtlas>
+      <section className="magazine-opening wrap" aria-labelledby="search-heading">
+        <header className="magazine-heading">
+          <h2 className="section-title" id="search-heading">{t.travelTips}</h2>
           <p>{t.intro}</p>
           <div className="home-hero-actions">
-            <nav className="home-entry-links" aria-label={t.travelTips}>
-              <HomeLink locale={locale} to="/blog/first-trip-to-korea-planning-guide">{t.firstTrip}</HomeLink>
-              <a href="#home-destinations">{t.explore}</a>
-            </nav>
             <a className="text-link" href="#guides"><Icon name="search" /> {t.searchLabel}</a>
           </div>
         </header>
         <div className="magazine-feature">
           {featuredPhoto && (
             <figure>
-              <LocalizedImage photo={featuredPhoto} alt={t.featurePlace} prominent sizes="(max-width: 760px) 100vw, 55vw" />
+              <LocalizedImage photo={featuredPhoto} alt={t.featurePlace} sizes="(max-width: 760px) 100vw, 55vw" />
               <figcaption>
                 <span>{t.featurePlace}</span><LocalizedPhotoCredit photo={featuredPhoto} locale={locale} />
               </figcaption>

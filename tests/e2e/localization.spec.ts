@@ -9,6 +9,14 @@ import { passShareUrl } from '../../lib/tool-share';
 const firstGuide = '/blog/first-trip-to-korea-planning-guide';
 test.skip(!release.published && process.env.KE_LOCALIZATION_PREVIEW !== '1', 'Requires a localized export');
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== 'http://127.0.0.1:3000' || url.pathname.startsWith('/api/')) return route.abort();
+    return route.continue();
+  });
+});
+
 for (const locale of TRANSLATED_LOCALES) {
   const prefix = localePath(locale, '/');
   const copy = uiCopy[locale];
@@ -47,6 +55,30 @@ for (const locale of TRANSLATED_LOCALES) {
       expect(font.loaded).toBe(true);
     }
 
+    const busan = destinationCopy.busan[locale].name;
+    const seoul = destinationCopy.seoul[locale].name;
+    const postcard = page.locator('#postcard');
+    await expect(page.getByRole('button', { name: busan, pressed: true, exact: true })).toBeVisible();
+    await expect(postcard.locator('a').last()).toHaveAttribute('href', `${prefix}/destinations/busan`);
+    const fallback = page.locator('#regional-guides a[href="/blog/dadaepo-beach-from-busan-metro"]');
+    await expect(fallback).toHaveAttribute('hreflang', 'en');
+    await expect(fallback).toContainText(copy.english);
+    await page.getByRole('button', { name: seoul, exact: true }).click();
+    await expect(postcard.locator('a').last()).toHaveAttribute('href', `${prefix}/destinations/seoul`);
+    await expect(page.locator('#regional-guides h2')).toContainText(seoul);
+    await postcard.locator('a').last().click();
+    const gallery = page.locator('[data-city-gallery="seoul"]');
+    await expect(gallery.getByRole('heading', { level: 1 })).toHaveText(seoul);
+    await expect(gallery.locator('button[aria-pressed]')).toHaveCount(3);
+    await gallery.locator('button[aria-pressed]').last().click();
+    const market = '/blog/gwangjang-market-complete-food-guide';
+    await gallery.locator(`a[href="${prefix}${market}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', LANGUAGES[locale].tag);
+    await expect(page.locator('#guide-planning-links')).toBeVisible();
+    await page.goBack();
+    await gallery.locator(`a[href="${prefix}#map-seoul"]`).click();
+    await expect(page.getByRole('button', { name: seoul, pressed: true, exact: true })).toBeVisible();
+
     const search = page.getByRole('searchbox', { name: copy.searchLabel });
     const allGuides = page.locator('#guides details');
     await expect(allGuides).toHaveCount(1);
@@ -69,6 +101,9 @@ for (const locale of TRANSLATED_LOCALES) {
     await guideResult.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('#quick-answer')).toBeVisible();
+    const stationPhoto = page.locator('.guide-photo img').first();
+    await expect(stationPhoto).toHaveAccessibleName(/Exit 6 at Hongik University Station/);
+    await expect(stationPhoto).toHaveAttribute('lang', 'en');
     await page.locator('.answer-conditions > summary').click();
     await expect(page.locator('.quick-choices > li').first()).toBeVisible();
     await page.locator('#guide-details > summary').click();
@@ -149,6 +184,14 @@ test('language switching retains only validated public calculation inputs', asyn
 
 test('Busan recommendations and routes open full articles in Korean', async ({ page }) => {
   await page.goto('/ko/destinations/busan');
+  const gallery = page.getByRole('region', { name: '부산 사진', exact: true });
+  const sunset = gallery.locator('a[href="/blog/dadaepo-beach-from-busan-metro"]');
+  await expect(sunset).toHaveAttribute('hreflang', 'en');
+  await expect(sunset).toContainText('다대포해수욕장');
+  await expect(gallery).toContainText('(영어)');
+  await expect(gallery.getByRole('img')).toHaveAttribute('alt', /다대포/);
+  await gallery.getByRole('button', { name: '다음 사진' }).click();
+  await expect(gallery.locator('a[href="/ko/blog/osiria-to-haedong-yonggungsa-temple"]')).toContainText('해동용궁사');
   const cards = page.locator('#destination-guides .guide-card');
   const planningLinks = page.locator('#travel-plans a[href*="/blog/"]');
   await expect(cards).toHaveCount(6);
