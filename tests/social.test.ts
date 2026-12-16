@@ -48,6 +48,7 @@ function fixture(t: TestContext) {
         env: {
           NODE_ENV: 'test',
           PATH: process.env.PATH,
+          XDG_CACHE_HOME: cwd,
           TSX_TSCONFIG_PATH: path.join(root, 'tsconfig.json'),
         },
         encoding: 'utf8',
@@ -112,6 +113,27 @@ test('an empty queue selects nothing and an omitted title uses the guide title',
   assert.equal(
     JSON.parse(result.stdout).posts[0].title,
     'Your First Korea Trip: A Practical Plan Before You Book',
+  );
+});
+
+test('a long travel headline fits above the credit without truncating the title', async (t) => {
+  const { write, run, card } = fixture(t);
+  const title =
+    'Your First Korea Trip: A Practical Plan Before You Book Airport Transfers, Money and Transport';
+  write('data/social-queue.json', [{ ...entry, title }]);
+  const result = run('preview');
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).posts[0].title, title);
+  const image = await sharp(card).metadata();
+  assert.deepEqual([image.width, image.height], [1080, 1350]);
+  const gap = await sharp(card)
+    .extract({ left: 60, top: 1166, width: 960, height: 14 })
+    .greyscale()
+    .raw()
+    .toBuffer();
+  assert.ok(
+    gap.every((pixel) => pixel > 218),
+    'The headline overlaps the credit margin',
   );
 });
 

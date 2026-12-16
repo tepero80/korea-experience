@@ -8,7 +8,14 @@ export async function previewCampaigns() {
   return queue;
 }
 
-async function label(value: string, size: number, color: string, maxHeight: number, bold = false) {
+async function label(
+  value: string,
+  size: number,
+  color: string,
+  maxHeight: number,
+  bold = false,
+  minimum = size,
+): Promise<{ data: Buffer; height: number }> {
   const escaped = value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const { data, info } = await sharp({
     text: {
@@ -29,9 +36,10 @@ async function label(value: string, size: number, color: string, maxHeight: numb
   })
     .png()
     .toBuffer({ resolveWithObject: true });
-  if (info.height > maxHeight)
-    throw new SocialError('Shorten the card title or check the credit layout.');
-  return { data, height: info.height };
+  if (info.height <= maxHeight) return { data, height: info.height };
+  if (size > minimum)
+    return label(value, Math.max(minimum, size - 6), color, maxHeight, bold, minimum);
+  throw new SocialError('Shorten the card title or check the credit layout.');
 }
 
 export async function renderCard({ guide, photo, card, title, tip }: Campaign) {
@@ -47,7 +55,7 @@ export async function renderCard({ guide, photo, card, title, tip }: Campaign) {
   const heading = title.replace(/\b(in|at|to|for|near) (\S+)$/i, '$1\u00a0$2');
   const description =
     tip || (photo.src === guide.image && guide.editorial?.cardImageLabel) || photo.alt;
-  const headingImage = await label(heading, 76, '#28241f', 270, true);
+  const headingImage = await label(heading, 76, '#28241f', 270, true, 46);
   const caption =
     headingImage.height <= 180 && description.length <= 95
       ? [{ input: (await label(description, 33, '#67594c', 88)).data, left: 60, top: 1074 }]
