@@ -1,9 +1,7 @@
 'use client';
 
-import { EditionLink } from '@/components/localized/Edition';
-import { ControlText } from '@/components/localized/Reading';
 import { useState, useRef } from 'react';
-import ToolLayout from '@/components/ToolLayout';
+import ToolLayout, { ExploreToolsWithArrow } from '@/components/ToolLayout';
 import { quizQuestions, calculateTrope, type TropeResult } from '@/lib/kdrama-romance-trope';
 
 export default function KDramaRomanceTropePage() {
@@ -357,12 +355,7 @@ export default function KDramaRomanceTropePage() {
             <p className="text-gray-600 mb-4">
               Discover more about Korean culture and entertainment
             </p>
-            <EditionLink
-              href="/tools"
-              className="inline-block px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-lg hover:from-amber-700 hover:to-orange-700 transition-colors font-medium"
-            >
-              <ControlText name="allTools" /> →
-            </EditionLink>
+            <ExploreToolsWithArrow />
           </div>
         </div>
       )}

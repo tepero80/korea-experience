@@ -47,3 +47,39 @@ export default function ToolLayout({ children, title, description, emoji }: Tool
     </div>
   );
 }
+
+export function ExploreToolsWithArrow() {
+  return (
+    <EditionLink
+      href="/tools"
+      className="inline-block px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-lg hover:from-amber-700 hover:to-orange-700 transition-colors font-medium"
+    >
+      <ControlText name="allTools" /> →
+    </EditionLink>
+  );
+}
+
+export function ExploreTools() {
+  return (
+    <EditionLink
+      href="/tools"
+      className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity"
+    >
+      <ControlText name="allTools" />
+    </EditionLink>
+  );
+}
+
+export function BackToTools() {
+  return (
+    <EditionLink
+      href="/tools"
+      className="inline-flex items-center gap-2 text-white/90 hover:text-white mb-6 transition-colors"
+    >
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+      </svg>
+      <ControlText name="backTools" />
+    </EditionLink>
+  );
+}

@@ -1,8 +1,7 @@
 'use client';
 
+import { BackToTools, ExploreTools } from '@/components/ToolLayout';
 import { useState } from 'react';
-import { EditionLink } from '@/components/localized/Edition';
-import { ControlText } from '@/components/localized/Reading';
 import { calculateKoreanAge, formatBirthDate, generateShareText, getAgeDifferenceExplanation, getFamousPeople, KoreanAgeResult } from '@/lib/korean-age';
 
 export default function KoreanAgePage() {
@@ -137,15 +136,7 @@ export default function KoreanAgePage() {
       {/* Header */}
       <div className="archive-heading">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <EditionLink
-            href="/tools"
-            className="inline-flex items-center gap-2 text-white/90 hover:text-white mb-6 transition-colors"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            <ControlText name="backTools" />
-          </EditionLink>
+          <BackToTools />
           
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             🎂 Korean Age Calculator
@@ -425,12 +416,7 @@ export default function KoreanAgePage() {
               <p className="text-gray-700 mb-6">
                 Discover more about your Korean identity
               </p>
-              <EditionLink
-                href="/tools"
-                className="inline-block bg-gradient-to-r from-amber-600 to-orange-600 text-white font-semibold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity"
-              >
-                <ControlText name="allTools" />
-              </EditionLink>
+              <ExploreTools />
             </div>
           </div>
         )}
