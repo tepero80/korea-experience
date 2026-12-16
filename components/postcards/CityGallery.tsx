@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { CitySlide } from '@/lib/city-scenes';
 import { localePath, type Locale } from '@/lib/i18n';
 import Icon from '@/components/site/Icon';
@@ -52,6 +52,8 @@ export default function CityGallery({
   const backHref = backToMap
     ? localePath(locale, '/') + '#map-' + city
     : localePath(locale, '/destinations');
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [index, setIndex] = useState(0);
   const [viewed, setViewed] = useState([0]);
   const active = slides[index];
@@ -185,6 +187,7 @@ export default function CityGallery({
                 <button
                   key={image.id}
                   type="button"
+                  disabled={!ready}
                   aria-pressed={i === index}
                   aria-label={labels.show + ' ' + name}
                   ref={(button) => {
@@ -208,10 +211,20 @@ export default function CityGallery({
               ))}
             </div>
             <div className={styles.arrows}>
-              <button type="button" aria-label={labels.previous} onClick={() => move(-1)}>
+              <button
+                type="button"
+                disabled={!ready}
+                aria-label={labels.previous}
+                onClick={() => move(-1)}
+              >
                 <Icon name="next" width="23" height="23" />
               </button>
-              <button type="button" aria-label={labels.next} onClick={() => move(1)}>
+              <button
+                type="button"
+                disabled={!ready}
+                aria-label={labels.next}
+                onClick={() => move(1)}
+              >
                 <Icon name="next" width="23" height="23" />
               </button>
             </div>

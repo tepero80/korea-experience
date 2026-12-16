@@ -25,6 +25,7 @@ export default function PostcardAtlas({
   labels?: typeof english;
   children: ReactNode;
 }) {
+  const [ready, setReady] = useState(false);
   const [index, setIndex] = useState(0);
   const pins = useRef<(HTMLAnchorElement | null)[]>([]);
   const city = cities[index];
@@ -36,6 +37,7 @@ export default function PostcardAtlas({
       else if (!location.hash) setIndex(0);
     };
     restore();
+    setReady(true);
     window.addEventListener('hashchange', restore);
     window.addEventListener('pageshow', restore);
     return () => {
@@ -144,7 +146,12 @@ export default function PostcardAtlas({
               />
             </div>
             <div className={styles.pager}>
-              <button type="button" aria-label={labels.previous} onClick={() => select(index - 1)}>
+              <button
+                type="button"
+                disabled={!ready}
+                aria-label={labels.previous}
+                onClick={() => select(index - 1)}
+              >
                 <Icon name="next" />
               </button>
               <a
@@ -155,7 +162,12 @@ export default function PostcardAtlas({
                 <Icon name="pin" width="15" height="15" />
                 <span>{city.place}</span>
               </a>
-              <button type="button" aria-label={labels.next} onClick={() => select(index + 1)}>
+              <button
+                type="button"
+                disabled={!ready}
+                aria-label={labels.next}
+                onClick={() => select(index + 1)}
+              >
                 <Icon name="next" />
               </button>
             </div>

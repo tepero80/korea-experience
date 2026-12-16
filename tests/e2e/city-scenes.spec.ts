@@ -11,6 +11,22 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test.describe('before the interactive controls load', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('postcard routes remain usable while photo buttons are inactive', async ({ page }) => {
+    await page.goto('/');
+    const postcard = page.locator('#postcard');
+    await expect(page.getByRole('button', { name: 'Next destination' })).toBeDisabled();
+    await postcard.getByRole('link', { name: /Explore Busan/ }).click();
+    const album = page.locator('[data-city-gallery="busan"]');
+    await expect(album.getByRole('button', { name: 'Next photo' })).toBeDisabled();
+    await expect(album.getByRole('button', { name: 'Show Haedong Yonggungsa' })).toBeDisabled();
+    await album.getByRole('link', { name: 'Dadaepo Beach' }).click();
+    await expect(page).toHaveURL(/\/blog\/dadaepo-beach-from-busan-metro$/);
+  });
+});
+
 test('city photos open the matching guide and the return link restores the map pin', async ({
   page,
 }, info) => {
