@@ -17,6 +17,7 @@ import Icon from './site/Icon';
 
 type GuideIndex = ReturnType<typeof indexGuides>;
 const indexes = new Map<Locale, Promise<GuideIndex>>();
+let sourceGuides: Promise<SearchGuide[]> | undefined;
 
 async function fetchGuides<T>(path: string): Promise<T[]> {
   const response = await fetch(path);
@@ -27,8 +28,12 @@ async function fetchGuides<T>(path: string): Promise<T[]> {
 function loadGuideIndex(locale: Locale) {
   const cached = indexes.get(locale);
   if (cached) return cached;
+  sourceGuides ??= fetchGuides<SearchGuide>('/search-index.json').catch((error: unknown) => {
+    sourceGuides = undefined;
+    throw error;
+  });
   const request = Promise.all([
-    fetchGuides<SearchGuide>('/search-index.json'),
+    sourceGuides,
     locale === 'en' ? [] : fetchGuides<SearchTranslation>(`/search-index-${locale}.json`),
   ]).then(([guides, translations]) => indexGuides(guides, translations))
     .catch((error: unknown) => {

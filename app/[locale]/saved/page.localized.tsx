@@ -4,7 +4,7 @@ import { navCopy } from '@/data/localization/navigation';
 import { isLocalizedLocale } from '@/lib/i18n';
 import { getLocalizedGuides } from '@/lib/localized-content';
 import { localizedMetadata } from '@/lib/localized-seo';
-import LocalizedFrame from '../frame';
+import PublicationFrame from '@/components/site/PublicationFrame';
 
 type Params = Promise<{ locale: string }>;
 const sitePath = '/saved';
@@ -22,8 +22,8 @@ export default async function Saved({ params }: { params: Params }) {
     getLocalizedGuides(locale).map(({ slug, title }) => [slug, title]),
   );
   return (
-    <LocalizedFrame locale={locale}>
+    <PublicationFrame locale={locale}>
       <SavedGuides titles={titles} />
-    </LocalizedFrame>
+    </PublicationFrame>
   );
 }

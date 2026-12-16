@@ -3,7 +3,7 @@ import { LocalizedDestinations } from '@/components/localized/LocalizedDestinati
 import { uiCopy } from '@/data/localization/ui';
 import { isLocalizedLocale } from '@/lib/i18n';
 import { localizedMetadata } from '@/lib/localized-seo';
-import LocalizedFrame from '../frame';
+import PublicationFrame from '@/components/site/PublicationFrame';
 
 type Params = Promise<{ locale: string }>;
 const sitePath = '/destinations';
@@ -18,5 +18,5 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function Destinations({ params }: { params: Params }) {
   const { locale } = await params;
   if (!isLocalizedLocale(locale)) notFound();
-  return <LocalizedFrame locale={locale}><LocalizedDestinations locale={locale} /></LocalizedFrame>;
+  return <PublicationFrame locale={locale}><LocalizedDestinations locale={locale} /></PublicationFrame>;
 }

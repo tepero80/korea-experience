@@ -3,7 +3,7 @@ import ToolDirectory from '@/components/localized-tools/ToolDirectory';
 import { plannerCopy } from '@/data/localization/tools';
 import { isLocalizedLocale } from '@/lib/i18n';
 import { localizedMetadata } from '@/lib/localized-seo';
-import LocalizedFrame from '../frame';
+import PublicationFrame from '@/components/site/PublicationFrame';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,8 +23,8 @@ export default async function Tools({ params }: Props) {
   const { locale } = await params;
   if (!isLocalizedLocale(locale)) notFound();
   return (
-    <LocalizedFrame locale={locale}>
+    <PublicationFrame locale={locale}>
       <ToolDirectory locale={locale} />
-    </LocalizedFrame>
+    </PublicationFrame>
   );
 }

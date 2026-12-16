@@ -163,6 +163,10 @@ export function airportOptions(input: AirportInput, locale: Locale = 'en') {
     options.sort((a, b) => Number(b.id === 'bus') - Number(a.id === 'bus'));
   return { assumptions: { ...input }, late, overnight, capacity, options, notes };
 }
+export function isRainyDayPlace(place: { id: string }) {
+  return ['seoul-craft-museum', 'national-museum-korea', 'gwangjang-market'].includes(place.id);
+}
+
 export function seasonFor(month: number) {
   numberInRange(month, 1, 12, 'Month');
   if ([12, 1, 2].includes(month)) return 'winter';

@@ -4,7 +4,7 @@ import { localizedToolMetadata } from '@/components/localized-tools/labels';
 import { isLocalizedLocale } from '@/lib/i18n';
 import { LOCALIZED_TOOL_SLUGS } from '@/lib/localized-content';
 import { localizedMetadata } from '@/lib/localized-seo';
-import LocalizedFrame from '../../frame';
+import PublicationFrame from '@/components/site/PublicationFrame';
 
 type Params = Promise<{ locale: string; slug: string }>;
 export const dynamicParams = false;
@@ -28,5 +28,5 @@ export async function generateMetadata({ params }: { params: Params }) {
 
 export default async function Tool({ params }: { params: Params }) {
   const { locale, slug } = await toolParams(params);
-  return <LocalizedFrame locale={locale}><LocalizedTool locale={locale} slug={slug} /></LocalizedFrame>;
+  return <PublicationFrame locale={locale}><LocalizedTool locale={locale} slug={slug} /></PublicationFrame>;
 }

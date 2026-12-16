@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState, useId, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, useId, useMemo, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { LANGUAGES, localePath, type Locale } from '@/lib/i18n';
 import { EditionLink, useEdition, usePublicToolResult } from '@/components/localized/Edition';
@@ -812,16 +812,20 @@ function Airport({ locale }: { locale: Locale }) {
     </>
   );
 }
+const checklistNeeds = ['children', 'dietary', 'accessibility'] as const;
+
 function Packing({ locale }: { locale: Locale }) {
   const t = packingCopy(locale);
-  const monthFormat = new Intl.DateTimeFormat(LANGUAGES[locale].tag, {
-    month: 'long',
-    timeZone: 'UTC',
-  });
-  const months = Array.from({ length: 12 }, (_, i): [string, string] => [
-    String(i + 1),
-    monthFormat.format(new Date(Date.UTC(2026, i, 1))),
-  ]);
+  const months = useMemo(() => {
+    const monthFormat = new Intl.DateTimeFormat(LANGUAGES[locale].tag, {
+      month: 'long',
+      timeZone: 'UTC',
+    });
+    return Array.from({ length: 12 }, (_, i): [string, string] => [
+      String(i + 1),
+      monthFormat.format(new Date(Date.UTC(2026, i, 1))),
+    ]);
+  }, [locale]);
 
   const complete = useToolCompletion();
   const shareId = useId();
@@ -865,9 +869,7 @@ function Packing({ locale }: { locale: Locale }) {
           saved.month < 1 ||
           saved.month > 12 ||
           !saved.needs ||
-          !['children', 'dietary', 'accessibility'].every(
-            (k) => typeof saved.needs[k] === 'boolean',
-          ) ||
+          !checklistNeeds.every((k) => typeof saved.needs[k] === 'boolean') ||
           !Array.isArray(saved.done) ||
           saved.done.length > 30 ||
           !saved.done.every((id: unknown) => typeof id === 'string' && /^[a-z-]+$/.test(id))
@@ -910,7 +912,7 @@ function Packing({ locale }: { locale: Locale }) {
           }}
           options={months}
         />
-        {(['children', 'dietary', 'accessibility'] as const).map((key) => (
+        {checklistNeeds.map((key) => (
           <label className="check-field" key={key}>
             <input
               type="checkbox"
@@ -984,9 +986,7 @@ function Packing({ locale }: { locale: Locale }) {
             locale={locale}
             title={t('title', { month: monthName })}
             summary={[
-              ...(['children', 'dietary', 'accessibility'] as const)
-                .filter((k) => publicNeeds[k])
-                .map((k) => t(k)),
+              ...checklistNeeds.filter((k) => publicNeeds[k]).map((k) => t(k)),
               t('start'),
             ].join(' · ')}
             url={shareUrl}

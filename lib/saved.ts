@@ -14,12 +14,12 @@ export const SAVED_KEY = 'ke-saved-guides-v1';
 export function mergeAccountSaves(
   local: SavedGuide[],
   accountIds: unknown[],
-  catalog: GuideSummary[],
+  catalog: GuideSummary[] | ReadonlyMap<string, GuideSummary>,
   savedAt: string,
 ): SavedGuide[] {
   const result = [...local];
   const seen = new Set(local.map((item) => item.id));
-  const guides = new Map(catalog.map((item) => [item.id, item]));
+  const guides = Array.isArray(catalog) ? new Map(catalog.map((item) => [item.id, item])) : catalog;
   for (const id of accountIds) {
     if (typeof id !== 'string' || !id || id.length > 180 || seen.has(id)) continue;
     seen.add(id);

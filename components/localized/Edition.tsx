@@ -110,7 +110,8 @@ export function useLanguageSwitch() {
   const query = useSyncExternalStore(subscribe, search, empty);
   const anchor = useSyncExternalStore(subscribe, hash, empty);
   const latest = result?.sitePath === sitePath ? result.search : query;
-  return (locale: Locale) => editionSwitch(routes, locale, sitePath, latest, anchor);
+  const source = editionSwitch(routes, 'en', sitePath, latest, anchor);
+  return (locale: Locale) => editionLink(routes, locale, source).href;
 }
 
 export function EditionLink({

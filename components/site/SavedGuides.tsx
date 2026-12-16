@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { EditionLink, useEdition } from '@/components/localized/Edition';
 import community from '@/data/community-config.json';
 import { navCopy } from '@/data/localization/navigation';
@@ -105,10 +105,10 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
   }
   const localIds = new Set(local?.map((item) => item.id));
   const loadingDetails = catalog === undefined && accountIds.size > 0;
+  const guides = useMemo(() => new Map(catalog?.map((guide) => [guide.id, guide])), [catalog]);
   const items = loadingDetails
     ? (local ?? [])
-    : mergeAccountSaves(local ?? [], [...accountIds], catalog ?? [], '');
-  const guides = new Map(catalog?.map((guide) => [guide.id, guide]));
+    : mergeAccountSaves(local ?? [], [...accountIds], guides, '');
 
   function titleFor(item: SavedGuide) {
     const current = guides.get(item.id);
@@ -140,9 +140,10 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
         : syncAccountSave(item.id, restore ? 'PUT' : 'DELETE');
     void operation.then((result) => {
       if (result === 'guest') setAccount({ status: 'guest', ids: [] });
-      setChanges((previous) =>
-        previous.map((change) => (change === pending ? { ...change, result } : change)),
-      );
+      setChanges((previous) => {
+        if (!previous.includes(pending)) return previous;
+        return previous.map((change) => (change === pending ? { ...change, result } : change));
+      });
     });
   }
 

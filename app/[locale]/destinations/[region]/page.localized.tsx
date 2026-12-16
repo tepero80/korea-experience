@@ -6,7 +6,7 @@ import { isLocalizedLocale } from '@/lib/i18n';
 import { LOCALIZED_REGIONS } from '@/lib/localized-content';
 import { localizedMetadata } from '@/lib/localized-seo';
 import { mediaFor } from '@/lib/media';
-import LocalizedFrame from '../../frame';
+import PublicationFrame from '@/components/site/PublicationFrame';
 
 type Params = Promise<{ locale: string; region: string }>;
 export const dynamicParams = false;
@@ -32,5 +32,5 @@ export async function generateMetadata({ params }: { params: Params }) {
 
 export default async function Destination({ params }: { params: Params }) {
   const { locale, region } = await destinationParams(params);
-  return <LocalizedFrame locale={locale}><LocalizedDestination locale={locale} region={region} /></LocalizedFrame>;
+  return <PublicationFrame locale={locale}><LocalizedDestination locale={locale} region={region} /></PublicationFrame>;
 }

@@ -5,7 +5,7 @@ import { libraryCopy } from '@/data/localization/library';
 import { isLocalizedLocale } from '@/lib/i18n';
 import { localizedMetadata } from '@/lib/localized-seo';
 import { categoryById, TRAVEL_CATEGORIES } from '@/lib/taxonomy';
-import LocalizedFrame from '../../../frame';
+import PublicationFrame from '@/components/site/PublicationFrame';
 
 type Params = Promise<{ locale: string; slug: string }>;
 export const dynamicParams = false;
@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function Topic({ params }: { params: Params }) {
   const { locale, category } = await topicParams(params);
   return (
-    <LocalizedFrame locale={locale}>
+    <PublicationFrame locale={locale}>
       <LocalizedLibrary locale={locale} category={category} />
-    </LocalizedFrame>
+    </PublicationFrame>
   );
 }

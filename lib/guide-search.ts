@@ -258,7 +258,6 @@ export function findGuideMatches(
   const phrase = words(query).join(' ');
   const translatedTerms = terms.map(normalized);
   const fullQuery = normalized(query.trim());
-  // A pasted title identifies a guide more precisely than general airport or route keywords.
   const exact = index.filter(({ sourceTitle, translation }) =>
     sourceTitle === fullQuery || translation?.title === fullQuery,
   );

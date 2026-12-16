@@ -2,10 +2,13 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { EditionProvider } from '@/components/localized/Edition';
 import { getEditionRoutes } from '@/lib/localized-content';
-import type { LocalizedLocale } from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n';
 
-export default function LocalizedFrame({ locale, children }: {
-  locale: LocalizedLocale;
+export default function PublicationFrame({
+  locale,
+  children,
+}: {
+  locale: Locale;
   children: React.ReactNode;
 }) {
   return (
@@ -14,7 +17,7 @@ export default function LocalizedFrame({ locale, children }: {
       <main id="main-content" className="site-main" tabIndex={-1}>
         {children}
       </main>
-      <Footer />
+      <Footer cookieSettings={locale === 'en'} />
     </EditionProvider>
   );
 }

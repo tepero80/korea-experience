@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from './constants';
 import { isLocalizedLocale, localePath, type Locale, type LocalizedLocale } from './i18n';
 import { shareCardUrl } from './share-card-url';
 
@@ -67,7 +68,7 @@ export function editionSwitch(
   let query = '';
   if (path.startsWith('/tools/') && search) {
     try {
-      const url = new URL(path, 'https://koreaexperience.com');
+      const url = new URL(path, SITE_CONFIG.url);
       url.search = search;
       query = new URL(shareCardUrl(url.href)).search;
     } catch {

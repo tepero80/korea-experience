@@ -3,10 +3,7 @@ import '../globals.css';
 import 'leaflet/dist/leaflet.css';
 import '../editorial.css';
 import '../experience.css';
-import Header from '@/components/Header';
-import { EditionProvider } from '@/components/localized/Edition';
-import { getEditionRoutes } from '@/lib/localized-content';
-import Footer from '@/components/Footer';
+import PublicationFrame from '@/components/site/PublicationFrame';
 import ConsentManager from '@/components/site/ConsentManager';
 import ProductionServices from '@/components/site/ProductionServices';
 import { GUIDE_FEED_TYPES, OFFICIAL_PROFILES, SITE_CONFIG } from '@/lib/constants';
@@ -91,13 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: JSON.stringify(organization).replace(/</g, '\\u003c'),
           }}
         />
-        <EditionProvider locale="en" routes={getEditionRoutes()}>
-          <Header />
-          <main id="main-content" className="site-main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer cookieSettings />
-        </EditionProvider>
+        <PublicationFrame locale="en">{children}</PublicationFrame>
         <ConsentManager />
         <ProductionServices />
       </body>

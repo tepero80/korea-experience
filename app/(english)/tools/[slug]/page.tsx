@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { PRACTICAL_TOOLS } from '@/lib/constants';
 import { PLACES } from '@/lib/editorial';
+import { isRainyDayPlace } from '@/lib/travel-tools';
 import TravelTool from '@/components/site/TravelTool';
 import { toolMetadata } from '@/lib/seo';
 import { toolPreviewFor } from '@/lib/tool-preview';
@@ -22,15 +23,11 @@ export default async function Tool({ params }: { params: Params }) {
   const t = PRACTICAL_TOOLS.find((t) => t.href === '/tools/' + slug);
   if (!t) notFound();
   return (
-    <>
-      <TravelTool
-        slug={slug}
-        title={t.title}
-        description={t.description}
-        places={PLACES.filter((p) =>
-          ['seoul-craft-museum', 'national-museum-korea', 'gwangjang-market'].includes(p.id),
-        )}
-      />
-    </>
+    <TravelTool
+      slug={slug}
+      title={t.title}
+      description={t.description}
+      places={PLACES.filter(isRainyDayPlace)}
+    />
   );
 }

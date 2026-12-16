@@ -3,7 +3,7 @@ import LocalizedLibrary from '@/components/localized/LocalizedLibrary';
 import { libraryCopy } from '@/data/localization/library';
 import { isLocalizedLocale } from '@/lib/i18n';
 import { localizedMetadata } from '@/lib/localized-seo';
-import LocalizedFrame from '../frame';
+import PublicationFrame from '@/components/site/PublicationFrame';
 
 type Params = Promise<{ locale: string }>;
 const sitePath = '/blog';
@@ -19,8 +19,8 @@ export default async function Guides({ params }: { params: Params }) {
   const { locale } = await params;
   if (!isLocalizedLocale(locale)) notFound();
   return (
-    <LocalizedFrame locale={locale}>
+    <PublicationFrame locale={locale}>
       <LocalizedLibrary locale={locale} />
-    </LocalizedFrame>
+    </PublicationFrame>
   );
 }

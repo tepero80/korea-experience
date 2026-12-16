@@ -4,13 +4,17 @@ import { TOOL_REVIEWS } from '@/lib/tool-review';
 import { navCopy } from '@/data/localization/navigation';
 import { plannerCopy } from '@/data/localization/tools';
 import { localePath, type Locale } from '@/lib/i18n';
-import { LOCALIZED_TOOL_SLUGS, getLocalizedLink } from '@/lib/localized-content';
+import {
+  LOCALIZED_TOOL_SLUGS,
+  getLocalizedLink,
+  type LocalizedToolSlug,
+} from '@/lib/localized-content';
 import { localizedToolMetadata } from './labels';
 
-const sharing: Record<string, string> = {
-  '/tools/trip-budget': 'Compare costs and send friends an estimate they can edit.',
-  '/tools/itinerary': 'Arrange stops and preview exactly what goes into a public link.',
-  '/tools/packing-checklist': 'Share a checklist for your month. Keep your checkmarks private.',
+const sharing: Partial<Record<LocalizedToolSlug, string>> = {
+  'trip-budget': 'Compare costs and send friends an estimate they can edit.',
+  itinerary: 'Arrange stops and preview exactly what goes into a public link.',
+  'packing-checklist': 'Share a checklist for your month. Keep your checkmarks private.',
 };
 
 export default function ToolDirectory({ locale }: { locale: Locale }) {
@@ -23,7 +27,7 @@ export default function ToolDirectory({ locale }: { locale: Locale }) {
     return {
       href: localePath(locale, path),
       title,
-      description: locale === 'en' ? (sharing[path] ?? description) : description,
+      description: locale === 'en' ? (sharing[slug] ?? description) : description,
     };
   });
   return (
