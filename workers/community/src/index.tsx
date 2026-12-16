@@ -627,7 +627,7 @@ function Shell({
             <a href="https://koreaexperience.com/destinations">Destinations</a>
             <a href="https://koreaexperience.com/blog">Guides</a>
             <a href="https://koreaexperience.com/tools">Travel tools</a>
-            <a href="/community">Community</a>
+            <a href="https://koreaexperience.com/saved">Saved guides</a>
             <a href="/community/account">My account</a>
           </nav>
           <details className="community-menu">
@@ -637,7 +637,7 @@ function Shell({
               <a href="https://koreaexperience.com/destinations">Destinations</a>
               <a href="https://koreaexperience.com/blog">Guides</a>
               <a href="https://koreaexperience.com/tools">Travel tools</a>
-              <a href="/community">Community</a>
+              <a href="https://koreaexperience.com/saved">Saved guides</a>
               <a href="/community/account">My account</a>
             </nav>
           </details>
@@ -665,7 +665,7 @@ function Shell({
 function Login({ returnTo = '/community/account' }: { returnTo?: string } = {}) {
   return (
     <section className="panel" id="login-panel" data-return-to={returnTo}>
-      <h2>Sign in to contribute</h2>
+      <h2>Sign in to your account</h2>
       <p>Google or a single-use email link. Reading does not require an account.</p>
       <button id="google-login" type="button" disabled>
         Continue with Google

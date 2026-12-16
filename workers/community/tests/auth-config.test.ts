@@ -129,6 +129,14 @@ test('community account keeps its CSP and opts out of edge HTML transforms', asy
     /script-src 'self' https:\/\/challenges\.cloudflare\.com;/,
   );
   assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  const html = await response.text();
+  const menus = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g) ?? [];
+  assert.equal(menus.length, 2);
+  for (const menu of menus) {
+    assert.doesNotMatch(menu, /href="\/community"/);
+    assert.match(menu, /href="https:\/\/koreaexperience\.com\/saved"/);
+    assert.match(menu, /href="\/community\/account"/);
+  }
   const script = await app.request(env.SITE_URL + '/api/community-client.js', {}, env);
   assert.equal(script.status, 200);
   assert.equal(script.headers.get('cache-control'), 'no-store');
