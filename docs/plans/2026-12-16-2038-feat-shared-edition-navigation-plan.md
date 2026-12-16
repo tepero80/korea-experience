@@ -17,7 +17,7 @@ execution: code
 
 **Authority** — The owner’s latest decision keeps My Account available and hides Community. Follow the repository’s release, privacy and translation gates. Hold an unsafe or unverified write. Preserve data, consent, URLs and provider permissions.
 
-**Execution** — One release on the current feature branch. The lead verifies the export and pushes the approved change to GitHub main, checks Cloudflare Pages and the public domain, then records evidence privately. The separate Worker has an independent deployment path.
+**Execution** — The shared navigation release establishes the saved-list and callback contracts. A separate account interface update uses those contracts across both deployments. The lead verifies the export and pushes the approved change to GitHub main, checks Cloudflare Pages and the public domain, then records evidence privately. The separate Worker has an independent deployment path.
 
 ---
 
@@ -32,13 +32,13 @@ English readers currently get a four-topic navigation plus Community. Other edit
 - R1. Keep the same menu order and reachable actions on desktop and mobile across English, Korean, Japanese, Simplified Chinese, Traditional Chinese, Vietnamese, Indonesian and Thai. Provide trip planning, destinations, guides, tools, search, saved guides, My Account and one language selector in the header.
 - R2. A language change keeps the same story, city, directory or tool. Use approved translations where available. Otherwise keep the current English content, identify its language and retain the chosen interface for onward navigation. Switching back to English restores its conventional URL.
 - R3. Translate common navigation, headings, collection descriptions, filters, status messages and controls at menu destinations. Readers must still find the full published guide library, destination inventory and tools. Keep the existing search, planning results, checked advice and English archives.
-- R4. Allow a guide to be saved and removed in every edition. Use the same stable guide ID across languages. Preserve local saves, past unavailable items, undo, account sync and consent. Explain guest storage and the English account handoff clearly.
+- R4. Allow a guide to be saved and removed in every edition. Use the same stable guide ID across languages. Preserve local saves, past unavailable items, undo, account sync and consent. Explain guest storage and keep the selected interface through sign-in and account management.
 - R5. Hide the Community menu and unsolicited discussion prompts. Keep old deep links, account features and moderation available. Never erase community, profile, itinerary or saved-guide data.
 - R6. Retain B+C and the original stamped artwork, accessibility, canonical URLs, published alternates, quality gates and daily release limits. No unapproved article translations, new external writes, paid services or additional analytics collection.
 
 ### Boundaries
 
-The change covers the publication and its common reader controls. The separate English sign-in and account-management service and historical direct community addresses stay available. Authentication settings, user data, moderation, social reservations and the editorial review status of older content stay unchanged.
+The change covers the publication and its common reader controls. Translate the controls owned by the account service. Keep user content, provider pages, email delivery, moderation and the historical forum and public snapshot screens as they are. Authentication settings, user data, moderation, social reservations and the editorial review status of older content stay unchanged.
 
 ---
 
@@ -49,16 +49,20 @@ The change covers the publication and its common reader controls. The separate E
 - KTD1. Use one navigation model and a consistent location for the language menu (session-settled: user-directed — selected over separate English and translated menus). Use the existing header with responsive actions, a menu for narrow displays and a keyboard-operable language disclosure. Share the footer, with local copy and clearly identified English resources.
 - KTD2. Prefer approved native pages. Display English articles in the chosen interface if no translation exists (session-settled: user-directed — selected over suppressing old content or automatically translating it). Resolve eligibility from the existing server approval checks and give clients only the public route inventory. On English resources with no counterpart use a validated `lang` parameter. Keep the content language English and use explicit language tags on interface copy. Preserve the source canonical. A query parameter must never authorize draft access or become an SEO alternate.
 - KTD3. Reuse static route generation for shared sections. Provide language-specific guide and topic directories, trip planning, tools and saved access. Keep English pagination intact, with access to the same inventory across languages. A translated list can group native results and label additional English articles. Avoid thousands of duplicate English exports. Source-backed translated pages have reciprocal alternates. Utility or private pages stay outside the sitemap. The existing export budget and release checks decide the feasible shape.
-- KTD4. Hide the public discussion entry and keep account access (session-settled: user-directed — the owner reconsidered hiding My Account to retain saving). Treat discussion visibility independently from the connection used by saved guides. Leave a direct `#discussion` route to restore existing conversations. Use the existing account service and the current saved list, with a localized account entry and a link to the English management page. No login wall for local use.
+- KTD4. Hide the public discussion entry and keep account access (session-settled: user-directed — the owner reconsidered hiding My Account to retain saving). Treat discussion visibility independently from the connection used by saved guides. Leave a direct `#discussion` route to restore existing conversations. Use the existing account service and the current saved list, with a localized entry and management page. No login wall for local use.
 - KTD5. Scope outbound links to genuine public routes. Keep only share parameters that pass existing tool-specific validation. Retain known public location fragments when meaningful. Never carry arbitrary user text, tokens, untrusted redirects or tracking fields across a language switch. Existing page and campaign measurement rules remain in force.
+
+- KTD6. Translate the account page on the server and change its interface in place on a language switch. Use the existing ordered language tables and escaped text. Keep forms, current edits, live challenges, pending requests and user text in their original nodes. The current account path follows the active language. A validated handoff to an article or itinerary remains fixed through sign-in and retry.
 
 ### Assumptions and evidence
 
 The language of a previous article and the language of its controls can differ. A mixed-language list identifies English items before the click. The main action for My Account can share a destination with the saved list as long as it opens the account section directly. Keep approved translated articles and the English originals intact. The current guide registry and [translation process](../operations/LOCALIZATION.md) govern availability. The approved [postcard design](../intent/TRAVEL_EDITORIAL_DESIGN.md) governs the visual treatment.
 
+The account page at `/community/account?lang=ko` originally had a Korean header over English controls. The itinerary sign-in link also carried a localized destination without an interface language. Both are first-party controls covered by R3. The Worker can now be deployed independently, so an English-only handoff is unnecessary. The existing locale and return validators in `workers/community/src/navigation.tsx` and `lib/return-to.ts` remain authoritative.
+
 ### Risks and recovery
 
-Empty language selections, stale translations, long labels, direct visits, navigation before script loading, the browser Back button, offline saves and unreachable account services need explicit checks. Keep a working initial server-rendered menu and English page. Retain previous URLs. Revert the static release if it breaks entry or saving. Re-enabling forum discovery must not require recreating any record.
+Empty language selections, stale translations, long labels, direct visits, navigation before script loading, the browser Back button, offline saves and unreachable account services need explicit checks. Keep a working server-rendered page before scripts load and default to English on invalid input. Retain previous URLs. Revert the static release if it breaks entry or saving. Re-enabling forum discovery must not require recreating any record.
 
 ---
 
@@ -134,6 +138,36 @@ Empty language selections, stale translations, long labels, direct visits, navig
 
 **Tests** — Recheck counts, full browser matrix, archive, production checks and delivery records. Distinguish first-load, visible, connected and authenticated states. Check the separate Worker menus at both widths and verify that deployment independently. Report any remaining Worker navigation if authorization is unavailable.
 
+### U8. Localized account controls
+
+**Goal** — Apply R1, R3–R5 and KTD4 to reader account pages. Depends on U2 and U5.
+
+**Files** — `workers/community/src/index.tsx`, `workers/community/src/navigation.tsx`, `workers/community/src/account-copy.ts`, `workers/community/src/styles.ts`, `workers/community/tests/auth-config.test.ts`.
+
+**Approach** — Render the chosen language for the document, sign-in, profile, contributions, private plans, deletion and footer. Reuse the menu's labels and locale order. Preserve the exact confirmation phrase `DELETE MY ACCOUNT`, field names, option values and the effects described by each choice. Keep user text outside the dictionaries.
+
+**Tests** — Compare all eight first renders with and without valid returns. Check fallback for unknown and duplicate language values, one visible header, translated form labels, footer targets, inert member controls before sign-in, no indexing and unchanged stored data.
+
+### U9. Switching during account actions
+
+**Goal** — Keep R2–R5 through pending actions and account changes. Depends on U8.
+
+**Files** — `workers/community/src/ui-client.ts`, `workers/community/src/account-copy.ts`, `workers/community/tests/ui-client.test.ts`, `workers/community/tests/account-language.test.ts`.
+
+**Approach** — Follow KTD5 and KTD6. Update labels, notices, accessible names, current language, active account URL and links to saved guides or the itinerary editor together. Distinguish the ordinary callback from a server-validated return. Preserve the session change signal. Translate locally owned statuses and distinguish failed requests from full plan storage. Freeze each callback when the reader submits a request. When the current language changes, identify the destination language for a pending ordinary sign-in or an issued email. Only a new attempt uses the new selection.
+
+**Tests** — Change languages twice while editing and while awaiting a response. Confirm focus recovery, intact form fields, one request per action and no form values in URLs. Delay each provider response while switching languages. Compare the original callback and the retry with the current selection. Exercise contribution and plan editing, cancellation, rejected exits, sign-out and deletion with isolated fixtures. Confirm the literal deletion phrase and unchanged payloads. Keep the existing cross-tab session checks.
+
+### U10. Account entry and separate releases
+
+**Goal** — Verify R1–R6 across the saved list, itinerary, guide discussion and Worker. Depends on U7 and U9.
+
+**Files** — `components/site/SavedGuides.tsx`, `components/site/ItineraryBoard.tsx`, `components/site/GuideCommunity.tsx`, `components/localized-tools/account-copy.ts`, `tests/e2e/saved-editions.spec.ts`, `tests/e2e/localization.spec.ts`, `docs/operations/LOCALIZATION.md`.
+
+**Approach** — Use the selected edition in the account path and its language metadata. Keep approved board and guide discussion returns separate from the language parameter. Remove English-only notices for localized account actions. Preserve them for resources still available only in English. Verify the existing Pages revision and the new staging Worker under `docs/operations/SETUP.md`. Activate the backward-compatible production Worker and check its translations before publishing Pages without the English notices.
+
+**Tests** — Follow both the account link and a board save that requires sign-in in every edition. Open a signed-out English article with `?lang=ko#discussion`. Confirm that sign-in opens in Korean with its approved guide and discussion anchor intact. Check long labels at four widths and the first render with scripts disabled. Compare public account pages on staging and production. Use fixtures for provider responses and member changes. Restore the matching Pages notices if the account service reverts to English. If handoff or data integrity fails, restore the affected code to the last verified version.
+
 ---
 
 ## Verification Contract
@@ -144,4 +178,4 @@ Run the project build, design sync, community checks, actual anchor and translat
 
 ## Definition of Done
 
-All eight editions expose the same navigation and accessible language switching. Approved translations and English-only content can both be reached. A reader can save, find, open and remove a guide across languages. Public menus have no Community entry. Existing member data, account-management access, guide URLs, reservation evidence and indexing eligibility are preserved. Report any separate Worker or credential constraint without treating local tests as a live service deployment.
+All eight editions expose the same navigation and accessible language switching. Approved translations and English-only content can both be reached. A reader can save, find, open and remove a guide across languages. Account controls and feedback follow the same language without losing current edits. Public menus have no Community entry. Existing member data, account-management access, guide URLs, reservation evidence and indexing eligibility are preserved. Report any separate Worker or credential constraint without treating local tests as a live service deployment.
