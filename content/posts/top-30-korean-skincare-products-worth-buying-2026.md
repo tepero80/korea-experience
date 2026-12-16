@@ -1,340 +1,127 @@
 ---
-title: "Top 30 Korean Skincare Products Worth Buying in 2026"
-date: 2026-02-01
-excerpt: "Discover the best K-beauty products for 2026. From viral sunscreens ($15) to barrier creams, here is the ultimate shopping guide with prices and skin type"
-category: Shopping & K-Beauty
-author: Korea Experience Team
+title: '30 Korean Skincare Products to Compare Before You Buy'
+date: '2026-02-01'
+updated: '2026-12-16'
+excerpt: >-
+  Match 30 Korean skincare products to their Korean labels and pack sizes.
+  Compare prices for cleansing oils, sunscreens and masks before buying sets.
+category: shopping-kbeauty
+author: Korea Experience Editorial
 tags:
-  - "Korean Food"
-  - "Seoul"
-  - "K-Beauty"
-  - "Shopping"
-  - "Medical Tourism"
-readTime: "15 min read"
+  - Korean skincare
+  - K-beauty
+  - shopping
+  - cosmetics labels
 featured: false
-image: "/images/top-30-korean-skincare-products-worth-buying-2026.webp"
+image: /images/editorial/olive-young-skincare-aisle-2021-1080.webp
 ---
 
-Finding the right Korean skincare products can be overwhelming given the sheer volume of choices available in 2026. Whether you are browsing the shelves of Olive Young in Myeongdong or scrolling through online shops, knowing exactly which formulations are currently dominating the market is essential for getting the best value and results.
+## Which products are worth buying in Korea?
 
-**The short answer: In 2026, the best Korean skincare products focus on barrier repair and calming ingredients, with the Anua Heartleaf Toner, Beauty of Joseon Sunscreen, and VT Reedle Shot being the top three absolute must-buys for international travelers.**
+If you have a bottle at home, photograph both sides and note what you paid. In the shop, compare the **same version and quantity** in one currency. A lower price per bottle means little if the bottle is smaller or if a second one will expire before you use it.
 
-<KeyTakeaways 
-  points={[
-    "Barrier repair (ceramides/panthenol) and calming ingredients (heartleaf/mugwort) define the 2026 trend.",
-    "Prices for premium K-beauty in Korea are generally 30-40% lower than global retail prices.",
-    "The 'Slow Aging' movement has replaced harsh anti-aging, focusing on gentle retinol and peptides."
-  ]}
-  readTime={15}
-  lastUpdated="2026-02-01"
-/>
+We chose these 30 examples because similar names, different sizes and mixed sets make them easy to confuse. The numbers help you find products by category. Each name links to a brand or retailer listing. Use the [ten-step routine guide](/blog/complete-guide-to-korean-skincare-routine-10-step-method-2026) to decide which categories you actually want.
 
-## The K-Beauty Landscape in 2026
+**Only carrying hand luggage?** Check No. 9 or 11 if you are replacing a small essence or serum. The oils at Nos. 1 and 2 each hold 200 mL. For international flights from Incheon, [the airport’s liquids rules](https://airport.kr/ap_en/1434/subview.do) limit ordinary liquids and gels to **100 mL per container** in **one clear, resealable 1 L bag per person**. The capacity printed on the container counts even if you have used some.
 
-The Korean beauty industry has evolved significantly over the last few years. While the famous "10-step routine" put K-beauty on the global map, 2026 is the year of "Skin Flooding" and efficiency. Travelers visiting Seoul today will notice that functionality and clean ingredients have taken precedence over cute packaging.
+<span id="best-cleansers-oil--foam" />
 
-The market has seen a massive shift toward **dermocosmetics**—products that bridge the gap between cosmetics and dermatology. According to 2026 industry reports, exports of Korean dermocosmetics have risen by 18.5% year-over-year. When shopping in Seoul, you'll see a heavy emphasis on ingredients like PDRN (salmon DNA), Spicules (micro-needles), and fermented formulations.
+## Cleansing oils, balms and face washes
 
-Below, we have curated the top 30 products categorized by step, selected based on sales data from Olive Young, Hwahae rankings (Korea’s top beauty app), and local expert reviews.
+| Product and listing | Pack to look for |
+| --- | --- |
+| <span id="1-manyo-pure-cleansing-oil">1.</span> [ma:nyo Pure Soybean Cleansing Oil](https://m.manyo.co.kr/goods/goods_view.php?goodsNo=1000000397) | 200 mL. Look for **퓨어 소이빈** on the box. Compare the oil price per 10 mL with Anua below. |
+| <span id="2-anua-heartleaf-pore-control-cleansing-oil">2.</span> [Anua Heartleaf Pore Control Cleansing Oil](https://anua.kr/product/detail.html?cate_no=87&display_group=1&product_no=214) | 200 mL. Match **클렌징오일**. Anua also sells a Heartleaf toner in a large bottle. |
+| <span id="3-round-lab-1025-dokdo-cleanser">3.</span> [Round Lab 1025 Dokdo Cleanser](https://roundlab.co.kr/product/1025-%EB%8F%85%EB%8F%84-%ED%81%B4%EB%A0%8C%EC%A0%80-150ml/36/category/50/display/1/) | 150 mL. The word **클렌저** distinguishes this tube from the Dokdo toner at No. 8. |
+| <span id="4-banila-co-clean-it-zero-original-pink">4.</span> [Banila Co Clean It Zero Original](https://www.banila.com/product/detail.html?cate_no=488&display_group=1&product_no=669) | 100 mL balm. A bonus mini may be a different variant. Read its own label before counting it in the value. |
+| 5. [COSRX Low pH Good Morning Gel Cleanser](https://www.cosrx.co.kr/product/%EC%95%BD%EC%82%B0%EC%84%B1-%EA%B5%BF%EB%AA%A8%EB%8B%9D-%EC%A0%A4-%ED%81%B4%EB%A0%8C%EC%A0%80-150ml/201/) | 150 mL. Look for **굿모닝 젤 클렌저**. Choose between this gel and the Dokdo wash if you only need one cleanser. |
 
-<StatCard
-  title="K-Beauty Market 2026"
-  variant="gradient"
-  stats={[
-    { value: "₩22T", label: "Market Size", icon: "📈" },
-    { value: "65%", label: "Export Growth", icon: "🌏" }
-  ]}
-  source="Ministry of Food and Drug Safety 2026"
-/>
+<span id="top-toners--essences" />
 
-## Best Cleansers (Oil & Foam)
+## Toners and essences
 
-The foundation of any K-beauty routine is the double cleanse. In 2026, cleansers are gentler than ever, focusing on protecting the microbiome while removing pollution and stubborn makeup.
+| Product and listing | Pack to look for |
+| --- | --- |
+| <span id="6-anua-heartleaf-77-soothing-toner">6.</span> [Anua Heartleaf 77 Hyaluronic Acid Toner](https://m.anua.kr/product/detail.html?cate_no=88&product_no=496) | 250 mL. The Korean listing marks this version as renewed. Compare the ingredient panel with your previous bottle. |
+| <span id="7-tirtir-milk-skin-toner">7.</span> [TIRTIR Milk Skin Toner](https://tirtir.co.kr/product/detail.html?product_no=1991) | 150 mL. Match **밀크 스킨 토너**. If your list specifies Light, look for **라이트** as well. |
+| <span id="8-round-lab-1025-dokdo-toner">8.</span> [Round Lab 1025 Dokdo Toner](https://roundlab.co.kr/product/1025-%EB%8F%85%EB%8F%84-%ED%86%A0%EB%84%88-200ml/22/) | 200 mL. Check for **토너**. Leave space in checked luggage or look for a smaller bottle. |
+| <span id="9-mixsoon-bean-essence">9.</span> [mixsoon Bean Essence](https://www.mixsoon.co.kr/product/detail.html?cate_no=83&display_group=1&product_no=215) | 50 mL. The label reads **콩 에센스**. Check that you picked the essence if a similar cream is beside it. |
+| <span id="10-laneige-cream-skin-refiner-2nd-gen">10.</span> [Laneige Cream Skin Cerapeptide Refiner](https://www.laneige.com/product/%ED%81%AC%EB%A6%BC-%EC%8A%A4%ED%82%A8-%EC%84%B8%EB%9D%BC%ED%8E%A9%ED%83%80%EC%9D%B4%EB%93%9C-%EB%A6%AC%ED%8C%8C%EC%9D%B4%EB%84%88/65/) | 170 mL. Check whether the price is for the bottle or a refill before comparing offers. |
 
-### 1. Ma:nyo Pure Cleansing Oil
-**Price:** ₩29,000 (200ml)  
-**Best For:** All skin types, especially blackhead concerns.
+## Serums & ampoules
 
-Reigning supreme for nearly five years, Ma:nyo remains the gold standard. It emulsifies instantly upon contact with water, turning from a rich golden oil into a milky white liquid. It removes heavy waterproof makeup and SPF within 30 seconds of massaging. In 2026, they released a slightly updated formula with increased Vitamin E for antioxidant protection.
+| Product and listing | Pack to look for |
+| --- | --- |
+| <span id="11-torriden-dive-in-low-molecule-hyaluronic-acid-serum">11.</span> [Torriden DIVE-IN Hyaluronic Acid Serum](https://www.torriden.com/goods/goods_view.php?goodsNo=58) | 50 mL. Look for **다이브인** and **세럼** together when matching a photo from home. |
+| <span id="12-vt-cosmetics-reedle-shot-100300700">12.</span> [VT Reedle Shot 100](https://vt-cosmetics.com/product/detail.html?cate_no=119&display_group=1&product_no=769) | 50 mL. The 100 is part of the name. Check the number, directions and warnings on this exact version. |
+| <span id="13-cosrx-advanced-snail-96-mucin-power-essence">13.</span> [COSRX Advanced Snail 96 Mucin Power Essence](https://www.cosrx.co.kr/product/%EC%96%B4%EB%93%9C%EB%B2%A4%EC%8A%A4%EB%93%9C-%EC%8A%A4%EB%84%A4%EC%9D%BC-96-%EB%AE%A4%EC%8B%A0-%ED%8C%8C%EC%9B%8C-%EC%97%90%EC%84%BC%EC%8A%A4-100ml/169/) | 100 mL. Match **96** and **에센스**. No. 19 is a cream sold by weight. |
+| 14. [Beauty of Joseon Glow Serum](https://beautyofjoseon.co.kr/product/%EA%B4%91%EC%B1%84%ED%94%84%EB%A1%9C%ED%8F%B4%EB%A6%AC%EC%8A%A4%EC%84%B8%EB%9F%BC-%ED%94%84%EB%A1%9C%ED%8F%B4%EB%A6%AC%EC%8A%A4-%EB%82%98%EC%9D%B4%EC%95%84%EC%8B%A0%EC%95%84%EB%A7%88%EC%9D%B4%EB%93%9C/11/) | Look for **광채프로폴리스세럼** and compare the propolis and niacinamide listing with your saved label. |
+| <span id="15-skin1004-madagascar-centella-ampoule">15.</span> [SKIN1004 Madagascar Centella Ampoule](https://www.skin1004korea.com/product/%EB%A7%88%EB%8B%A4%EA%B0%80%EC%8A%A4%EC%B9%B4%EB%A5%B4-%EC%84%BC%ED%85%94%EB%9D%BC-%EC%95%B0%ED%94%8C-55ml/276/) | 55 mL. Search for **센텔라 앰플**. If you meant the sun serum, check No. 24 instead. |
 
-### 2. Anua Heartleaf Pore Control Cleansing Oil
-**Price:** ₩20,000 (200ml)  
-**Best For:** Acne-prone and oily skin.
+## Moisturizers & barrier creams
 
-This viral sensation specifically targets "sebaceous filaments" (the little grey dots on your nose). Formulated with non-comedogenic oils and Heartleaf extract, it calms active acne while dissolving sebum. Users typically report a 20-30% reduction in blackhead visibility after two weeks of consistent nightly use.
+| Product and listing | Pack to look for |
+| --- | --- |
+| <span id="16-aestura-atobarrier-365-cream">16.</span> [AESTURA Atobarrier365 Cream](https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=60892) | 80 mL. Look for **아토베리어365 크림** and check the main tube size before adding any promotional minis. |
+| <span id="17-drg-red-blemish-clear-soothing-cream">17.</span> [Dr.G Red Blemish Clear Soothing Cream](https://m.gsshop.com/prd/prd.gs?prdid=1103743300) | 70 mL tube. If the photograph you brought shows a jar, compare the full name and ingredients before swapping. |
+| <span id="18-illiyoon-ceramide-ato-concentrate-cream">18.</span> [Illiyoon Ceramide Ato Concentrate Cream](https://www.amoremall.com/kr/ko/product/detail?onlineProdSn=65577) | 230 mL. A large container can make sense for a repeat purchase if you have checked baggage. |
+| 19. [COSRX Snail 92 All In One Cream](https://www.cosrx.co.kr/product/%EC%8A%A4%EB%84%A4%EC%9D%BC-92-%EC%98%AC%EC%9D%B8%EC%9B%90-%ED%81%AC%EB%A6%BC-100g%EB%8B%A8%EC%A7%80%ED%8A%9C%EB%B8%8C%ED%98%95/175/category/85/display/1/) | 100 g, jar or tube. Keep the weight in grams when calculating the unit price. |
+| <span id="20-real-barrier-extreme-cream">20.</span> [Real Barrier Extreme Cream](https://myrealbarrier.co.kr/product/detail.html?cate_no=42&display_group=1&product_no=73) | 50 mL. Look for **익스트림 크림**. Compare the price for one container before committing to a set. |
 
-### 3. Round Lab 1025 Dokdo Cleanser
-**Price:** ₩13,000 (150ml)  
-**Best For:** Sensitive and dry skin.
+<span id="sunscreens-the-holy-grail-of-k-beauty" />
 
-Winner of multiple Hwahae awards, this foam cleanser is pH-balanced (pH 5.5-6.0) to match the skin's natural acidity. It uses mineral-rich deep sea water from Ulleungdo Island. Unlike traditional foams that strip the skin, the Dokdo cleanser leaves a moisturizing film, making it perfect for the harsh Korean winters.
+## Sunscreens and sun sticks
 
-### 4. Banila Co Clean It Zero (Original Pink)
-**Price:** ₩18,000 (100ml)  
-**Best For:** Travelers and heavy makeup wearers.
+| Product and listing | Pack to look for |
+| --- | --- |
+| <span id="21-beauty-of-joseon-relief-sun-rice--probiotics">21.</span> [Beauty of Joseon Rice Sun Cream](https://beautyofjoseon.co.kr/product/%EB%A7%91%EC%9D%80%EC%8C%80%EC%84%A0%ED%81%AC%EB%A6%BC-%EA%B3%A0%EC%95%84%EB%AF%B8%ED%94%84%EB%A1%9C%EB%B0%94%EC%9D%B4%EC%98%A4%ED%8B%B1%EC%8A%A4-spf-50-pa/14/category/64/display/1/) | Look for **맑은쌀선크림**. Check the exact Korean version on the package against what you use at home. |
+| <span id="22-round-lab-birch-juice-moisturizing-sun-cream">22.</span> [Round Lab Birch Juice Moisturizing Sun Cream](https://roundlab.co.kr/product/%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4-%EC%88%98%EB%B6%84-%EC%84%A0%ED%81%AC%EB%A6%BC-50ml/138/category/105/display/1/) | 50 mL. Match **자작나무 수분 선크림**. The price example below uses one tube. |
+| <span id="23-dalba-waterfull-essence-sun-cream">23.</span> [d’Alba Waterfull Essence Sun Cream](https://www.dalba.co.kr/goods/goods_view.php?goodsNo=1000000044) | 50 mL. **워터풀 에센스 선크림** identifies the Essence version. Include the whole name in your search. |
+| <span id="24-skin1004-hyalu-cica-water-fit-sun-serum">24.</span> [SKIN1004 Hyalu-Cica Water-Fit Sun Serum](https://skin1004korea.com/product/%EB%A7%88%EB%8B%A4%EA%B0%80%EC%8A%A4%EC%B9%B4%EB%A5%B4-%EC%84%BC%ED%85%94%EB%9D%BC-%ED%9E%88%EC%95%8C%EB%A3%A8-%EC%8B%9C%EC%B9%B4-%EC%9B%8C%ED%84%B0%ED%95%8F-%EC%84%A0-%EC%84%B8%EB%9F%BC-%ED%8A%B8%EC%9C%88-%ED%8C%A9/372/category/126/display/1/) | Twin pack. Read the capacity on each container. Divide the total by two only if you will use both. |
+| <span id="25-abib-quick-sunstick-protection-bar">25.</span> [Abib Quick Sunstick Protection Bar](https://www.abib.co.kr/product/detail.html?product_no=66) | 22 g. Compare it with other sticks sold by weight. A 50 mL cream uses a different unit. |
 
-A classic sherbet balm that melts into an oil. It is particularly popular among travelers because it’s a solid balm that won't leak in your luggage. The 2026 version features "Zero Balance Technology" which cleanses deeply without disturbing the skin's moisture balance. It removes 99% of fine dust particles, a common concern in Seoul.
+<span id="special-care-masks--pads" />
 
-### 5. Einif Gingko Bubble Cleanser
-**Price:** ₩22,000 (150ml)  
-**Best For:** Combination skin.
+## Masks, patches and pads
 
-A rising star in 2026, this cleanser uses Gingko Biloba extract. It self-foams upon application, creating a dense micro-bubble cloud that penetrates pores without friction. It’s excellent for those who want to avoid the physical rubbing motion that can irritate sensitive skin barriers.
+| Product and listing | Pack to look for |
+| --- | --- |
+| <span id="26-biodance-bio-collagen-real-deep-mask">26.</span> [Biodance Bio Collagen Real Deep Mask](https://www.biodance.co.kr/product/4%EB%A7%A4%EC%9E%85-%EB%B0%94%EC%9D%B4%EC%98%A4-%EC%BD%9C%EB%9D%BC%EA%B2%90-%EB%A6%AC%EC%96%BC-%EB%94%A5-%EB%A7%88%EC%8A%A4%ED%81%AC/34/) | Four masks. Check the wear time on the sachet and divide the box price by four. |
+| 27. [Abib Heartleaf Calming Spot Patch](https://www.abib.co.kr/product/detail.html?product_no=513) | 78 patches in two diameters. Count the 48 smaller and 30 larger ones separately if you only use one size. |
+| <span id="28-mediheal-tea-tree-essential-mask">28.</span> [Mediheal Teatree Essential Mask](https://medihealshop.com/product/detail.html?product_no=1396) | Ten masks. Decide how many sachets you want before comparing the pack with a single sheet. |
+| 29. [Abib Heartleaf Essence Pad, Clear Touch](https://abib.co.kr/product/detail.html?cate_no=259&display_group=1&product_no=558) | 70 pads in a 250 mL pack. Look for **패드**. The spot patches at No. 27 say **패치**. |
+| <span id="30-lindsay-modeling-mask-cup">30.</span> [Lindsay Modeling Mask Cup Pack](https://global.oliveyoung.com/product/detail?prdtNo=GA210000123) | 28 g. The cup takes a different shape in your luggage from a sheet mask. Check the preparation directions before buying. |
 
-<InfoBox type="tip" title="Shopping Tip">
-  Most cleansers in Olive Young are sold in "1+1" (Buy One Get One Free) or "Special Set" boxes. Always look for the boxes that feel heavier—they usually contain a full-sized refill for the same price as the single item!
-</InfoBox>
+## How much do the packs cost?
 
-## Top Toners & Essences
+These are **online selling prices in won checked on December 16, 2026**, before shipping or extra coupons. The examples compare the cost of a quantity. Formulas and intended uses differ. Check today’s shelf price at your branch.
 
-Toners in Korea are not astringents; they are the first layer of hydration. If you want to dive deeper into this category, check out our guide on [best Korean toners for every skin type](/blog/best-korean-toners-for-every-skin-type-2026).
+| Two packs to compare | Price per 10 mL or per sheet |
+| --- | --- |
+| [ma:nyo oil](https://m.manyo.co.kr/goods/goods_view.php?goodsNo=1000000397) at ₩15,500 and [Anua oil](https://anua.kr/product/detail.html?cate_no=87&display_group=1&product_no=214) at ₩17,000, both 200 mL | ₩775 and ₩850 per 10 mL. The gap is ₩1,500 for a bottle. |
+| [Round Lab sun cream](https://roundlab.co.kr/product/%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4-%EC%88%98%EB%B6%84-%EC%84%A0%ED%81%AC%EB%A6%BC-50ml/138/category/105/display/1/) at ₩22,500 and [d’Alba sun cream](https://www.dalba.co.kr/goods/goods_view.php?goodsNo=1000000044) at ₩34,000, both 50 mL | ₩4,500 and ₩6,800 per 10 mL. The gap is ₩11,500 for a tube. |
+| [Biodance](https://www.biodance.co.kr/product/4%EB%A7%A4%EC%9E%85-%EB%B0%94%EC%9D%B4%EC%98%A4-%EC%BD%9C%EB%9D%BC%EA%B2%90-%EB%A6%AC%EC%96%BC-%EB%94%A5-%EB%A7%88%EC%8A%A4%ED%81%AC/34/) at ₩19,000 for four masks and [Mediheal](https://medihealshop.com/product/detail.html?product_no=1396) at ₩10,500 for ten | ₩4,750 and ₩1,050 per sheet. If you only need two, check the price of two singles before buying either box. |
 
-### 6. Anua Heartleaf 77% Soothing Toner
-**Price:** ₩25,000 (250ml)  
-**Best For:** Redness, heat rash, and acne.
+**Try the calculation on a set.** Suppose a single 50 mL bottle costs ₩18,000 and two cost ₩30,000. If you finish both, that works out to ₩15,000 per bottle. If you only use one, buying the single would save ₩12,000. The same logic applies to a refill that needs a dispenser you do not own.
 
-The number one toner in Korea for three years running. Containing 77% Houttuynia Cordata (Heartleaf) extract, this watery toner is clinically proven to lower skin temperature by 4-5 degrees Celsius upon application. It is non-sticky and absorbs instantly, making it ideal for the "7-skin method" (layering toner multiple times).
+<span id="where-to-buy-strategy-for-2026" />
 
-### 7. TirTir Milk Skin Toner
-**Price:** ₩28,000 (150ml)  
-**Best For:** "Glass Skin" look, dry skin.
+<span id="shopping-tips" />
 
-This is a viscous, milky toner that functions almost like a serum. It contains Polyglutamic Acid, which holds 5,000 times its weight in water (more than Hyaluronic Acid). It creates an immediate glow and is often used by makeup artists in Cheongdam-dong to prep models' skin before foundation.
+## What to check at the store
 
-### 8. Round Lab 1025 Dokdo Toner
-**Price:** ₩23,000 (200ml)  
-**Best For:** Gentle exfoliation.
+The [Korean cosmetics labeling guide](https://www.mfds.go.kr/wpge/m_645/de050601l0024.do) covers ingredients, quantity, dates and precautions. Look for **전성분** (ingredients), **사용기한** (use-by date) and **개봉 후 사용기간** (period after opening). When a product has changed, check its current directions and warnings before deciding.
 
-While hydrating, this toner also offers very mild exfoliation using HATCHING EX-07, a protease enzyme that dissolves dead skin cells without the irritation of AHAs or BHAs. It effectively smooths texture over 4 weeks of use.
+Show staff your photo and ask **이 제품과 같은 용량의 단품도 있나요?** (“Do you have a single item in this same size?”). If the price tag shows **기획**, read what comes in the special set. **본품** is the main product and **리필** is a refill.
 
-### 9. Mixsoon Bean Essence
-**Price:** ₩35,000 (50ml)  
-**Best For:** Texture improvement and vegan enthusiasts.
+For [shopping at Olive Young](/blog/olive-young-shopping-guide-must-buy-k-beauty-products), compare the promotion at the branch and ask about [tourist refund paperwork](/blog/tax-refund-for-tourists-how-to-claim) at checkout. Put what you expect to spend under other costs per person in your [trip budget](/tools/trip-budget).
 
-Often compared to snail mucin but 100% vegan. It uses fermented soybean extract to provide that stringy, hydrating texture. It aids in sebum control and pomegranate fermentation helps with gentle exfoliation. It has become a staple for those allergic to snail secretion filtrate.
+## Frequently asked questions
 
-### 10. Laneige Cream Skin Refiner (2nd Gen)
-**Price:** ₩32,000 (170ml)  
-**Best For:** Dry skin, lazy routines.
+### Is skincare always cheaper in Korea?
 
-Laneige utilizes "Micro-Blending Technology" to melt a whole jar of cream into a toner bottle. The 2nd generation formula includes ceramides and peptides. It’s perfect for minimalist travelers who want to skip the moisturizer step during humid Korean summers.
+Compare the local checkout total with your home price converted to won, including any shipping or fees you would pay at home. If you need to pay for another checked bag just for this purchase, include that cost on the Korean side.
 
-<ExpertTip 
-  author="Min-ji Kim"
-  role="Olive Young Gangnam Manager"
-  type="local"
-  verified={true}
->
-  "Many tourists buy the Anua toner, but they use it wrong. Don't just wipe it on. Buy the thin cotton pads, soak them in the toner, and leave them on your cheeks for 5 minutes like a mini mask. This is how Koreans treat redness effectively."
-</ExpertTip>
+### Is a 100 g cream the same as a 100 mL liquid?
 
-## Serums & Ampoules
-
-This step is where the active ingredients live. Prices here vary wildly, but the efficacy is undeniable.
-
-### 11. Torriden Dive-In Low Molecule Hyaluronic Acid Serum
-**Price:** ₩22,000 (50ml)  
-**Best For:** Deep hydration.
-
-A cult favorite that has sold over 5 million bottles by 2026. It contains 5D-Complex Hyaluronic Acid to target different layers of the skin. The texture is incredibly light and pastel blue (naturally derived from malachite extract), leaving zero sticky residue.
-
-### 12. VT Cosmetics Reedle Shot 100/300/700
-**Price:** ₩32,000 - ₩58,000 (50ml)  
-**Best For:** Anti-aging, pore size reduction.
-
-This is arguably the most innovative product of the mid-2020s. It contains Cica Reedles (micro-needles derived from silica) that physically penetrate the skin to open absorption pathways. It tingles when applied. 
-*   **100:** Daily use.
-*   **300:** Every 3 days.
-*   **700:** Once a week.
-It effectively mimics professional microneedling at home.
-
-### 13. COSRX Advanced Snail 96 Mucin Power Essence
-**Price:** ₩18,000 (100ml)  
-**Best For:** Repairing damaged skin barrier.
-
-A legacy product that remains in the top 30 due to its reliability. With 96% snail secretion filtrate, it heals acne scars and hydrates parched skin. In 2026, it remains the entry-point product for most foreigners getting into K-Beauty.
-
-### 14. ISOI Blemish Care Up Serum
-**Price:** ₩38,000 (35ml)  
-**Best For:** Dark spots and hyperpigmentation.
-
-Known as the "Bulgarian Rose Serum," this has been the #1 selling serum at Olive Young for over a decade. It uses high-grade rose oil and arbutin to fade acne scars. It is expensive for the size, but a 20ml bottle lasts about 6 weeks.
-
-### 15. Skin1004 Madagascar Centella Ampoule
-**Price:** ₩19,000 (100ml)  
-**Best For:** Sensitive skin recovery.
-
-Containing 100% Centella Asiatica extract and nothing else. It is the ultimate calming ampoule. The generous 100ml size for under ₩20,000 makes it one of the best value-for-money products on this list.
-
-<ComparisonTable
-  title="Hydration Serum Comparison"
-  headers={["Feature", "Torriden Dive-In", "Mixsoon Bean", "COSRX Snail"]}
-  rows={[
-    { feature: "Main Ingredient", option1: "Hyaluronic Acid", option2: "Fermented Soy", option3: "Snail Mucin" },
-    { feature: "Texture", option1: "Watery/Light", option2: "Stringy/Sticky", option3: "Very Slimy" },
-    { feature: "Vegan", option1: "Yes", option2: "Yes", option3: "No" },
-    { feature: "Absorption", option1: "Fast (<10s)", option2: "Medium (30s)", option3: "Slow (1min)" }
-  ]}
-/>
-
-## Moisturizers & Barrier Creams
-
-For those dealing with harsh winters or air conditioning, these creams are lifesavers. If you are struggling with breakouts, refer to our [COSRX skincare guide](/blog/cosrx-skincare-guide-best-products-for-acne-prone-skin-2026) for specific acne recommendations.
-
-### 16. Aestura Atobarrier 365 Cream
-**Price:** ₩31,000 (80ml)  
-**Best For:** Damaged barrier, eczema.
-
-Owned by AmorePacific, Aestura uses visible "derma-beads" containing ceramides, cholesterol, and fatty acids. These beads melt into the skin, mimicking the actual structure of the human skin barrier. It provides 100-hour moisture retention.
-
-### 17. Dr.G Red Blemish Clear Soothing Cream
-**Price:** ₩36,000 (70ml)  
-**Best For:** Oily, acne-prone skin.
-
-The texture of this is a gel-cream hybrid. It is extremely popular among Korean men and soldiers (it’s sold in the military PX) because it soothes redness without leaving a greasy shine. It uses 10-Cica Complex to calm inflammation.
-
-### 18. Illiyoon Ceramide Ato Concentrate Cream
-**Price:** ₩15,000 (200ml)  
-**Best For:** Body and face, extreme value.
-
-While technically a body cream, many use it on their face due to its gentle formula. It is incredibly thick and affordable. A 200ml tube costs less than a lunch in Gangnam, making it the best budget buy on this list.
-
-### 19. Kiehl's Ultra Facial Cream (Korea Edition)
-**Price:** ₩45,000 (50ml)  
-**Best For:** Premium daily use.
-
-Though an American brand, the formulation sold in Korea is often tweaked for the local market and is consistently a top seller in department stores like Shinsegae and Lotte.
-
-### 20. Real Barrier Extreme Cream
-**Price:** ₩28,000 (50ml)  
-**Best For:** Tight, dry skin.
-
-Uses MLE (Multi-Lamellar Emulsion) technology to cross-link ceramides, creating a "second skin" effect. It is thicker than Aestura and has a slight herbal scent.
-
-## Sunscreens: The Holy Grail of K-Beauty
-
-Korean sunscreens are globally famous for their cosmetic elegance—no white cast, no eye sting, and textures that feel like lotion. For a deep dive, check out our [comprehensive sunscreen guide](/blog/best-korean-sunscreen-guide-spf-protection-2026).
-
-### 21. Beauty of Joseon Relief Sun: Rice + Probiotics
-**Price:** ₩18,000 (50ml)  
-**Best For:** Dry/Normal skin, global bestseller.
-
-The product that broke the internet. It feels exactly like a light moisturizer. Containing 30% rice extract, it brightens the skin while providing SPF 50+ PA++++. It leaves a dewy finish that looks great under makeup.
-
-### 22. Round Lab Birch Juice Moisturizing Sun Cream
-**Price:** ₩25,000 (50ml)  
-**Best For:** Oily/Combination skin.
-
-Often fighting Beauty of Joseon for the #1 spot, Round Lab is slightly lighter and absorbs faster. It uses birch sap to hydrate. It has zero white cast and is completely invisible on dark skin tones.
-
-### 23. d'Alba Waterfull Essence Sun Cream
-**Price:** ₩32,000 (50ml)  
-**Best For:** Anti-aging, luxury feel.
-
-Enriched with White Truffle from Italy, this sunscreen is marketed as a luxury serum-sunscreen hybrid. It has a slight citrus scent and provides a very sophisticated "water glow" finish.
-
-### 24. Skin1004 Hyalu-Cica Water-Fit Sun Serum
-**Price:** ₩21,000 (50ml)  
-**Best For:** Acne-prone skin.
-
-Extremely lightweight, almost like water. It uses chemical filters and Centella to ensure it doesn't clog pores. It pumps out of the tube easily and disappears into the skin in seconds.
-
-### 25. Abib Quick Sunstick Protection Bar
-**Price:** ₩22,000 (22g)  
-**Best For:** Reapplication over makeup.
-
-The curved shape fits the face contours perfectly. It glides on clear and doesn't move foundation much. Essential for the humid Korean summer when you need to reapply SPF every 2-3 hours.
-
-<PriceTable
-  title="Sunscreen Price Comparison"
-  variant="dualism"
-  items={[
-    { name: "d'Alba Waterfull (Luxury)", price: "₩32,000", tag: "luxury", description: "White Truffle, Serum-like finish" },
-    { name: "Beauty of Joseon (Value)", price: "₩18,000", tag: "budget", description: "Rice extract, Dewy finish" }
-  ]}
-/>
-
-## Special Care (Masks & Pads)
-
-### 26. Biodance Bio-Collagen Real Deep Mask
-**Price:** ₩20,000 (4 sheets)  
-**Best For:** Overnight hydration.
-
-This hydrogel mask starts white and turns transparent as it absorbs into your skin over 3-4 hours (or overnight). By morning, your pores look visibly smaller and skin feels plump. It went viral on TikTok in 2025 and remains sold out frequently in 2026.
-
-### 27. Olive Young Care Plus Scar Cover Spot Patch
-**Price:** ₩6,000 (102 patches)  
-**Best For:** Active pimples.
-
-The absolute best souvenir to buy in bulk. These hydrocolloid patches suck the gunk out of whiteheads. The "Honey" version contains Manuka honey for extra healing. At roughly ₩60 per patch, they are incredibly cheap.
-
-### 28. Mediheal Tea Tree Essential Mask
-**Price:** ₩20,000 (10 sheets - box)  
-**Best For:** Quick soothing.
-
-The classic sheet mask. Mediheal updated the sheet material in 2026 to be even thinner (bamboo-derived) for better adhesion. It’s the reliable choice for calming skin after a long flight.
-
-### 29. Abib Heartleaf Spot Pad Calming Touch
-**Price:** ₩24,000 (75 pads)  
-**Best For:** Physical exfoliation + masking.
-
-Toner pads are huge in Korea. One side is embossed for scrubbing, the other is smooth for masking. These pads are soaked in essence and are large enough to cover the entire cheek.
-
-### 30. Lindsay Modeling Mask Cup
-**Price:** ₩3,000 (Single cup)  
-**Best For:** Spa experience at home.
-
-These are the rubber masks used in aesthetic clinics. You mix the powder with water, apply the thick goo, and peel it off rubbery after 20 minutes. The "Cool Tea Tree" version is excellent for cooling down heated skin in summer.
-
-Look out for some of these products from [under-the-radar K-beauty brands](/blog/best-under-the-radar-k-beauty-brands-gaining-popularity-in-2026) if you want to find unique items not everyone else is buying.
-
-## Where to Buy: Strategy for 2026
-
-Prices fluctuate wildly depending on where you shop.
-
-<LocationCard
-  name="Olive Young Flagship Store (Myeongdong)"
-  nameKo="올리브영 명동 플래그십"
-  type="Beauty Store"
-  address="53 Myeongdong-gil, Jung-gu, Seoul"
-  hours="10:00-22:30"
-  phone="+82-2-736-5290"
-  priceRange="$$"
-  rating={4.8}
-  transit="Myeongdong Station Exit 8, 3 min walk"
-  highlights={["Largest Selection", "English Speaking Staff", "Immediate Tax Refund"]}
-  tip="Go before 11 AM or after 9 PM to avoid the massive crowds."
-/>
-
-### Shopping Tips:
-1.  **Immediate Tax Refund:** Olive Young offers immediate tax refunds on purchases between ₩15,000 and ₩500,000. You must have your **original passport** with you.
-2.  **Olive Young vs. Duty-Free:**
-    *   *Buy at Olive Young:* Sheet masks, trendy items (Biodance, Torriden), and 1+1 specials.
-    *   *Buy at Duty-Free (Airport/Department Store):* High-end luxury sets (Sulwhasoo, History of Whoo) and bulk sets of 4-6 items.
-3.  **The "Olive Young Sale":** Major sales happen in early March, June, September, and December (the "Big Bang" sales). Prices drop by up to 60%.
-
-<StepGuide
-  title="How to Shop Tax-Free in Korea"
-  totalTime="5 minutes"
-  difficulty="easy"
-  steps={[
-    { title: "Bring Passport", description: "You must have your physical passport (not a photo).", tip: "Entry stamp/digital entry proof required." },
-    { title: "Check Spend Limit", description: "Minimum purchase is ₩15,000. Maximum for instant refund is ₩500,000 per transaction.", tip: "Split transactions if buying over ₩500,000." },
-    { title: "Show at Register", description: "Hand passport to cashier before payment.", tip: "The tax is deducted immediately from the total." }
-  ]}
-/>
-
-## Frequently Asked Questions
-
-<FAQAccordion
-  title="K-Beauty Shopping FAQ"
-  items={[
-    { question: "Are these products cheaper in Korea than in the US/Europe?", answer: "Yes, significantly. Most items are 30-50% cheaper in Korea. For example, the Beauty of Joseon sunscreen costs about $18 in the US but can be found for ₩14,000-18,000 ($10-13) in Korea, often in multi-packs." },
-    { question: "What is the expiration date format?", answer: "Korean products usually list the manufacturing date (제조) or expiration date (까지). Format is usually YYYY.MM.DD. If you see '2026.05.20 까지', it expires on May 20, 2026." },
-    { question: "Can I bring these liquids in my carry-on?", answer: "No. Most full-sized toners and cleansers are over 100ml. You must check them in. However, the d'Alba mist and smaller serums (50ml) are carry-on friendly." },
-    { question: "What if I have sensitive skin?", answer: "Look for the words 'Cica' (Centella), 'Panthenol', or 'Heartleaf'. Avoid products with high concentrations of Vitamin C or Retinol until you patch test. The brands Round Lab, Aestura, and Skin1004 are generally safest for sensitive skin." },
-    { question: "Is Olive Young the only place to shop?", answer: "No. 'Chicor' is great for higher-end brands (like Korean Sephora). 'Lohb's' is mostly gone. Daiso also has a surprisingly good viral beauty section for items under ₩5,000." }
-  ]}
-/>
-
-Whether you are looking to repair your skin barrier with Aestura or achieve that glass skin glow with TirTir, the Korean market in 2026 offers incredible innovation at accessible prices. Happy shopping!
+Grams measure weight and milliliters measure volume. Keep the units separate when comparing prices. If a cream lists only weight, check with your departure airport before relying on a carry-on allowance. [Review the rest of your shopping and liquids](/blog/packing-korean-shopping-liquids-and-souvenirs-for-your-flight) before packing.

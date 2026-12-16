@@ -10350,7 +10350,7 @@
       }
     ],
     "shareFacts": [
-      "Seoul's 2026 Winter Festival is listed for Dec 4, 2026–Jan 31, 2027 across multiple venues.",
+      "Seoul's Winter Festival runs from Dec 11, 2026 to Jan 31, 2027. Check each venue's dates.",
       "Visit Seoul lists the Seoul Lantern Festival for Dec 11, 2026–Jan 31, 2027, daily 18:00–23:00, along Cheonggyecheon.",
       "Seoul Plaza rink: Dec 18–Feb 9; ₩1,000 per hour including equipment."
     ],
@@ -10374,27 +10374,27 @@
     "experienceVersion": 2,
     "categoryId": "shopping-kbeauty",
     "format": "decision",
-    "checkedAt": "2026-11-23",
-    "answer": "A studio can help you choose colors and styles in English. To have someone accompany you to stores, ask for an explicit itinerary and price. Hyundai’s listed personal guide program is reserved for global VIP customers.",
+    "checkedAt": "2026-12-16",
+    "answer": "For help trying on clothes, book a session that includes store visits and confirm who picks the district. For a color palette, choose a studio. Hyundai’s English shopping guide is available to eligible global VIP customers by reservation.",
     "quickTitle": "Choose your type of help",
     "quickChoices": [
       {
-        "label": "Style or color advice",
-        "detail": "Book an English or interpreted studio consultation with clearly listed inclusions."
+        "label": "A stylist in the fitting room",
+        "detail": "Send your sizes and clothing budget. Ask how much of the session you can spend trying things on."
       },
       {
-        "label": "Help inside stores",
-        "detail": "Ask for named shops, a confirmed meeting point, eligibility, and a total fee before paying."
+        "label": "Personal color or makeup advice",
+        "detail": "Check who speaks English, who interprets and which add-ons need a core session."
       },
       {
-        "label": "A short list and a limited budget",
-        "detail": "Choose one district, check sizes and store policies, and ask about tax refunds before paying."
+        "label": "A particular designer",
+        "detail": "Ask the branch about eligibility, stock and a meeting point before paying for a guide."
       }
     ],
     "forWhom": "Visitors choosing English shopping or styling help in Seoul",
     "conditions": [
-      "Studio consultations take place at the operator’s address. Confirm any accompanied shopping separately.",
-      "Prices, dates, group rules and branch eligibility vary."
+      "The quoted programs have different currencies, group sizes and deposit rules. Recheck the selected date and option at checkout.",
+      "Clothing, travel and extra time can cost more than the appointment itself."
     ],
     "regions": [
       "seoul"
@@ -10421,41 +10421,65 @@
         "reason": "Check seller participation and keep the documents before the purchase leaves the shop."
       }
     ],
-    "tools": [],
+    "tools": [
+      "trip-budget"
+    ],
     "placeIds": [],
     "sources": [
       {
-        "id": "hyundai-international-shopping",
-        "title": "Shopping guide for international visitors — Hyundai Department Store",
+        "id": "personal-waug",
+        "title": "WAUG · Private K-fashion shopping session",
+        "url": "https://www.waug.com/en/activities/161362",
+        "checkedAt": "2026-12-16",
+        "note": "This seller’s listing includes an English option, survey-based meeting district, one-hour styling session and optional extra time. Travel and clothes cost extra."
+      },
+      {
+        "id": "personal-hyundai",
+        "title": "Hyundai Department Store · Personal shopping guides",
         "url": "https://ehyundai.com/NS/lang/en/NS000004.do",
-        "checkedAt": "2026-11-23",
-        "note": "Department store operator lists an arranged guide for global VIP customers at Apgujeong and Trade Center."
+        "checkedAt": "2026-12-16",
+        "note": "Global VIP eligibility, English interpretation, branch-specific reservations, information to provide and meeting points."
       },
       {
-        "id": "hybrid-rainbow",
-        "title": "English personal color and image consultations — Hybrid Rainbow Studio",
+        "id": "personal-hybrid",
+        "title": "Hybrid Rainbow Studio · Direct English consultations",
         "url": "https://www.hybridrainbowstudio.com/",
-        "checkedAt": "2026-11-23",
-        "note": "Direct operator and booking link; English studio consultation and styling options."
+        "checkedAt": "2026-12-16",
+        "note": "The operator lists Jamsil and consultations conducted in English."
       },
       {
-        "id": "colorlover-advanced",
-        "title": "Advanced personal color consultation — ColorLover",
+        "id": "personal-programs",
+        "title": "Hybrid Rainbow Studio · Program comparison",
+        "url": "https://www.hybridrainbowstudio.com/programs",
+        "checkedAt": "2026-12-16",
+        "note": "Program 1 and Program 5 differ in group size. Listed prices include tax and the deposit. Program 3 has a shorter scope."
+      },
+      {
+        "id": "personal-policy",
+        "title": "Hybrid Rainbow Studio · Booking and deposit terms",
+        "url": "https://www.hybridrainbowstudio.com/policy",
+        "checkedAt": "2026-12-16",
+        "note": "The payment deadline depends on the method. The cancellation policy has different windows for some programs."
+      },
+      {
+        "id": "personal-colorlover",
+        "title": "ColorLover · Advanced personal color consultation",
         "url": "https://www.colorloverlab.com/consultations/advanced-personal-color/",
-        "checkedAt": "2026-11-23",
-        "note": "Direct operator lists English interpretation and a wardrobe or makeup add-on."
+        "checkedAt": "2026-12-16",
+        "note": "An interpreted add-on to Personal Color Day in Seongsu. Both take about 40 minutes per participant. Confirm a date before paying."
       },
       {
-        "id": "kto-shinsegae-main",
-        "title": "Shinsegae Main Store — Korea Tourism Organization",
+        "id": "personal-shinsegae",
+        "title": "VisitKorea · Shinsegae Main Store",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=106990",
-        "checkedAt": "2026-11-23",
-        "note": "Identifies the photographed downtown department store; does not verify any styling service."
+        "checkedAt": "2026-12-16",
+        "note": "Identifies the central Seoul department store in the photograph, separate from the Hyundai program."
       }
     ],
     "shareFacts": [
-      "Ask whether the service includes visits to shops before paying.",
-      "Check the language, inclusions, total fees and deposit separately."
+      "Confirm store visits and the meeting district.",
+      "Separate the styling fee from your clothing budget.",
+      "Check whether a deposit counts toward the total."
     ],
     "launchOrder": 1123,
     "changeType": "rewrite",
@@ -10469,7 +10493,7 @@
       "note": "Photo from 2014. Resized and converted to WebP; cropped in the preview card. The adaptations retain the photo credit and CC BY-SA 4.0 license."
     },
     "heroMediaId": "shopping-shinsegae-downtown-2014",
-    "heroCaption": "Shinsegae Main Store in central Seoul, photographed in 2014."
+    "heroCaption": "Shinsegae Main Store in central Seoul in 2014. Hyundai’s shopping guide program operates at different stores."
   },
   "olive-young-shopping-guide-must-buy-k-beauty-products": {
     "id": "guide:olive-young-shopping-guide-must-buy-k-beauty-products",
@@ -24526,16 +24550,18 @@
     "id": "guide:halal-korean-food-muslim-friendly-restaurants",
     "categoryId": "food-dining",
     "format": "decision",
-    "checkedAt": "2026-11-24",
-    "answer": "Use the Korea Tourism Organization directory to shortlist a named branch. If you require certification, confirm the current certificate and coverage with that branch before relying on the listing.",
-    "forWhom": "Visitors choosing a suitable meal based on their own dietary requirements",
+    "checkedAt": "2026-12-16",
+    "answer": "If you need an independent certificate, start with the Korea Tourism Organization’s Halal Certified category and ask to see the current certificate at that branch. In Itaewon, check Eid for bibimbap or Manis Kitchen for tteokbokki.",
+    "forWhom": "Visitors choosing Korean meals according to their own dietary requirements",
     "conditions": [
-      "Directory labels, menus and preparation can change. Confirm the specific location, dish and kitchen arrangements with the restaurant."
+      "A restaurant listing can help you find a branch. Confirm the current certificate, menu, preparation and hours with that branch.",
+      "KTO allows different menu and alcohol arrangements under different labels. Decide which meet your own requirements."
     ],
     "regions": [
       "seoul"
     ],
     "stages": [
+      "before-you-go",
       "exploring"
     ],
     "interests": [
@@ -24545,47 +24571,84 @@
     ],
     "relations": [
       {
+        "slug": "how-to-order-food-in-korean-restaurants-phrases-guide-2026",
+        "type": "prepare",
+        "label": "Order in Korean",
+        "reason": "Use the menu and ordering phrases once you have checked the ingredients."
+      },
+      {
         "slug": "busan-station-to-nampo-muslim-friendly-dining",
         "type": "next",
         "label": "Plan a Busan meal stop",
-        "reason": "Check Busan dining using the same branch-level approach."
+        "reason": "Compare a station meal with a detour to Nampo on a rail day."
       },
       {
         "slug": "jeju-muslim-friendly-dining-in-jeju-city",
         "type": "next",
         "label": "Plan dining in Jeju City",
-        "reason": "Use a separate Jeju address and check the return from dinner."
+        "reason": "Choose a second meal near your route and check the return after dinner."
       }
     ],
     "tools": [
       "itinerary"
     ],
-    "placeIds": [],
+    "placeIds": [
+      "seoul-itaewon-eid-halal-korean-food",
+      "seoul-itaewon-manis-kitchen"
+    ],
     "shareFacts": [
-      "Check the directory category",
-      "Verify the restaurant branch",
-      "Ask about your dish"
+      "Check the certificate for the exact branch.",
+      "Eid is at 15 Usadan-ro 10-gil. Manis Kitchen is at 36.",
+      "Ask about broth, sauces and shared equipment."
     ],
     "sources": [
       {
-        "id": "guide:halal-korean-food-muslim-friendly-restaurants-source-1",
-        "title": "VisitKorea Muslim-friendly travel resources",
-        "url": "https://english.visitkorea.or.kr/svc/sp/MuslimFriendly",
-        "note": "Restaurant and prayer-room discovery for travelers.",
-        "checkedAt": "2026-11-24"
+        "id": "halal-kto-labels",
+        "title": "Korea Tourism Organization · Restaurant categories",
+        "url": "https://english.visitkorea.or.kr/svc/thingsToDo/subMuslimFriendly.do?menuSn=231",
+        "checkedAt": "2026-12-16",
+        "note": "Defines the four labels, reservation and alcohol symbols, and the special caution about hotel restaurants and buffets."
       },
       {
-        "id": "guide:halal-korean-food-muslim-friendly-restaurants-source-2",
-        "title": "KTO Jakarta Office restaurant directory",
-        "url": "https://english.visitkorea.or.kr/svc/br/JKToffice",
-        "note": "Lists the category, address and phone for the named Eid branch. Confirm its current status.",
-        "checkedAt": "2026-11-24"
+        "id": "halal-kto-map",
+        "title": "VisitKorea · Restaurant and prayer room maps",
+        "url": "https://english.visitkorea.or.kr/svc/sp/MuslimFriendly",
+        "checkedAt": "2026-12-16",
+        "note": "Separate maps for finding candidate restaurants and places to pray."
+      },
+      {
+        "id": "halal-kto-eid",
+        "title": "VisitKorea · Eid Halal Korean Food",
+        "url": "https://english.visitkorea.or.kr/svc/sp/MuslimFriendly/contentsView.do?dataSetId=235&menuSn=983&vcontsId=229591",
+        "checkedAt": "2026-12-16",
+        "note": "Lists the first floor at number 15, the map pin, bibimbap, beef bulgogi and a 070 contact number."
+      },
+      {
+        "id": "halal-seoul-eid",
+        "title": "Visit Seoul · Eid (Korean)",
+        "url": "https://korean.visitseoul.net/restaurants/%EC%9D%B4%EB%93%9C/KOP018263",
+        "checkedAt": "2026-12-16",
+        "note": "The city lists number 15, Line 6 Exit 3, daily hours, a 0507 contact and KMF recognition. Ask about current certification."
+      },
+      {
+        "id": "halal-manis",
+        "title": "Manis Kitchen · Menu and location",
+        "url": "https://maniskitchenitaewon.wordpress.com/",
+        "checkedAt": "2026-12-16",
+        "note": "The operator describes its street food, lists number 36 and gives an earlier closing time on Sundays."
+      },
+      {
+        "id": "halal-seoul-manis",
+        "title": "Visit Seoul · Manis Kitchen (Korean)",
+        "url": "https://korean.visitseoul.net/restaurants/ManisKitchen/KOPh6a7ig",
+        "checkedAt": "2026-12-16",
+        "note": "Street address, map pin, Exit 3, gimbap and holiday closures."
       }
     ],
     "launchOrder": 1265,
     "changeType": "rewrite",
     "heroMediaId": "archive-seoul-itaewon-muslim-dining-street-2023",
-    "heroCaption": "Shops and restaurants near Seoul Central Mosque in 2023. The photograph does not verify certification or show the Eid restaurant listed below.",
+    "heroCaption": "A row of restaurants and shops near Seoul Central Mosque in November 2023. Check the street number for your chosen restaurant.",
     "imageCredit": {
       "kind": "photograph",
       "author": "Toobigtokale",
@@ -24597,7 +24660,22 @@
     },
     "gallery": [],
     "experienceVersion": 2,
-    "cardImageLabel": "Itaewon dining area · 2023"
+    "cardImageLabel": "Itaewon dining area · 2023",
+    "quickTitle": "Which meal fits your plans?",
+    "quickChoices": [
+      {
+        "label": "Independent certification",
+        "detail": "Match the issuer, validity dates and branch on the certificate to where you plan to eat."
+      },
+      {
+        "label": "Korean food in Itaewon",
+        "detail": "Use 15 Usadan-ro 10-gil for Eid and 36 for Manis Kitchen. Check each kitchen separately."
+      },
+      {
+        "label": "A meal outside Seoul",
+        "detail": "Pick two branches near your stop and confirm any advance order with each one."
+      }
+    ]
   },
   "renting-a-car-in-korea-international-license-guide": {
     "id": "guide:renting-a-car-in-korea-international-license-guide",
@@ -31419,21 +31497,24 @@
     "launchOrder": 1342
   },
   "complete-guide-to-korean-skincare-routine-10-step-method-2026": {
+    "experienceVersion": 2,
     "id": "guide:complete-guide-to-korean-skincare-routine-10-step-method-2026",
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-16",
     "categoryId": "shopping-kbeauty",
     "format": "how-to",
     "forWhom": "Visitors shopping for Korean skincare and deciding what fits their routine and luggage",
-    "answer": "Use the ten-step list to recognize product categories. Choose the steps you actually use, check the ingredient label, and plan where each container will go before you buy.",
+    "answer": "The ten steps are a way to recognize products on the shelf. You can travel with a familiar cleanser, moisturizer and sunscreen. If you shop in Korea, replace what you need and check each container before flying home.",
     "conditions": [
-      "This is a shopping and packing checklist for ordinary cosmetics.",
-      "Read the exact product’s warnings and check security rules for all transfer airports."
+      "This guide covers ordinary cosmetics and shopping decisions. Follow individual treatment instructions from your clinician.",
+      "Carry-on examples apply to international departures from Incheon. Check each connection separately."
     ],
     "regions": [
       "nationwide"
     ],
     "stages": [
-      "before-you-go"
+      "before-you-go",
+      "exploring",
+      "departure"
     ],
     "interests": [
       "cosmetics labels",
@@ -31441,44 +31522,120 @@
     ],
     "relations": [
       {
+        "slug": "top-30-korean-skincare-products-worth-buying-2026",
+        "type": "next",
+        "label": "Match names and pack sizes",
+        "reason": "Use 30 labeled examples to distinguish similar Korean skincare products."
+      },
+      {
         "slug": "olive-young-shopping-guide-must-buy-k-beauty-products",
         "type": "next",
         "label": "Compare an actual store basket",
-        "reason": "Choose retail products and sizes efficiently once you know what is missing."
+        "reason": "Check the price and promotion at the branch before paying."
+      },
+      {
+        "slug": "packing-korean-shopping-liquids-and-souvenirs-for-your-flight",
+        "type": "prepare",
+        "label": "Pack the rest of your purchases",
+        "reason": "Check other toiletries and souvenirs before sealing your liquids bag."
       }
     ],
-    "tools": [],
+    "tools": [
+      "packing-checklist"
+    ],
     "placeIds": [],
     "sources": [
       {
-        "id": "fda-cosmetics-labels",
-        "title": "US FDA general safe use of cosmetics",
+        "id": "complete-soko-glam",
+        "title": "Soko Glam · Ten-step Korean skincare routine",
+        "url": "https://sokoglam.com/pages/10-step-korean-skincare-routine",
+        "checkedAt": "2026-12-16",
+        "note": "A retailer’s ten product categories in order. The guide uses them to identify items on the shelf."
+      },
+      {
+        "id": "complete-aad-budget",
+        "title": "American Academy of Dermatology · Skin care on a budget",
+        "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget",
+        "checkedAt": "2026-12-16",
+        "note": "A simpler approach built around cleansing, moisturizing and sun protection."
+      },
+      {
+        "id": "complete-aad-order",
+        "title": "American Academy of Dermatology · Product order",
+        "url": "https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order",
+        "checkedAt": "2026-12-16",
+        "note": "General sequence for cleansing, treatment, moisturizer or sunscreen and makeup."
+      },
+      {
+        "id": "complete-aad-travel",
+        "title": "American Academy of Dermatology · Travel skincare",
+        "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/travel-skin-care-tips",
+        "checkedAt": "2026-12-16",
+        "note": "Travel sizes of products from your usual routine."
+      },
+      {
+        "id": "complete-mfds",
+        "title": "Korean Ministry of Food and Drug Safety · Cosmetic labels (Korean)",
+        "url": "https://www.mfds.go.kr/wpge/m_645/de050601l0024.do",
+        "checkedAt": "2026-12-16",
+        "note": "Lists ingredients, quantity, precautions and use-by or after-opening information."
+      },
+      {
+        "id": "complete-fda",
+        "title": "US Food and Drug Administration · Using cosmetics safely",
         "url": "https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely",
-        "note": "General advice to follow labels, ingredients, warnings and directions. It does not describe Korean labeling law.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-12-16",
+        "note": "Follow the exact label instructions and warnings."
       },
       {
-        "id": "incheon-liquids-rules",
-        "title": "Incheon Airport international carry-on liquids and restricted items",
+        "id": "complete-icn-rules",
+        "title": "Incheon Airport · Liquids on international flights",
         "url": "https://www.airport.kr/ap_en/1432/subview.do",
-        "note": "Published container, bag and sealed duty-free conditions.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-12-16",
+        "note": "Individual container limit and one transparent zip bag per traveler."
       },
       {
-        "id": "incheon-liquids-faq",
-        "title": "Incheon Airport carry-on examples for cosmetics",
+        "id": "complete-icn-examples",
+        "title": "Incheon Airport · Cosmetic examples and container capacity",
         "url": "https://airport.kr/ap_en/1434/subview.do",
-        "note": "Examples include toner, lotion, sunscreen and lip gloss. The rule uses total container capacity.",
-        "checkedAt": "2026-11-24"
+        "checkedAt": "2026-12-16",
+        "note": "Toner, sunscreen and other toiletries count. The container’s capacity determines whether it fits the rule."
       }
     ],
     "shareFacts": [
-      "Check ingredients and warnings on the exact package.",
-      "Carry-on rules use the container’s full capacity."
+      "Choose the steps you already use.",
+      "Check the use-by date or period after opening.",
+      "At Incheon, allow one 1 L bag and up to 100 mL per liquid container."
     ],
-    "heroOmissionReason": "The original archive presentation does not verify these current requirements. This update uses primary source links and a checklist.",
     "changeType": "rewrite",
-    "launchOrder": 1343
+    "launchOrder": 1343,
+    "quickTitle": "What belongs in your bag?",
+    "quickChoices": [
+      {
+        "label": "Your daily basics",
+        "detail": "Take travel sizes of the products you already use and photograph the full labels."
+      },
+      {
+        "label": "One new item",
+        "detail": "Match its name, purpose and directions to the step you actually want to add or replace."
+      },
+      {
+        "label": "A set or gift",
+        "detail": "Read the capacity on each inner bottle and check how much room is left in your liquids bag."
+      }
+    ],
+    "heroMediaId": "korean-cosmetics-bottles-2025",
+    "heroCaption": "Jars, bottles and squeeze tubes photographed in 2025. To compare two products, turn them over and check the instructions and quantity.",
+    "cardImageLabel": "Cosmetic containers · 2025",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Korean cosmetic products.jpg",
+      "author": "Jmh65890",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cosmetic_products.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed in October 2025. Resized and converted to WebP, with a crop for the guide preview. The photographer dedicated the image to the public domain."
+    }
   },
   "tax-refund-15000-minimum-2026": {
     "id": "guide:tax-refund-15000-minimum-2026",
@@ -50796,5 +50953,354 @@
     },
     "cardImageLabel": "Dongdaemun Design Plaza · December 2019",
     "cardImageCrop": "east"
+  },
+  "coex-mall-complete-shopping-and-dining-guide": {
+    "experienceVersion": 2,
+    "id": "guide:coex-mall-complete-shopping-and-dining-guide",
+    "categoryId": "shopping-kbeauty",
+    "format": "place",
+    "answer": "For a short visit to COEX Mall, go to Starfield Library on B1, choose one shop and eat on the same floor. Take Line 9 to Bongeunsa Exit 7 or follow COEX signs from Line 2 at Samseong. Allow a separate block for the aquarium.",
+    "quickTitle": "Pick a route before entering",
+    "quickChoices": [
+      {
+        "label": "90 minutes",
+        "detail": "See the library and pick one shop. Leave time to find your way back to the station."
+      },
+      {
+        "label": "Three hours",
+        "detail": "Add a seated meal and a second store. Pick a backup restaurant before you queue."
+      },
+      {
+        "label": "Aquarium first",
+        "detail": "Use Bongeunsa Exit 7 and check last admission. Allow 90 to 120 minutes inside."
+      }
+    ],
+    "forWhom": "Visitors combining shopping, a meal and Starfield Library in Seoul’s Gangnam district",
+    "conditions": [
+      "The short routes are planning estimates. Allow more time for queues, detours and station access.",
+      "The airport bus stop at COEX does not establish airline check-in or bag drop there."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "exploring",
+      "departure"
+    ],
+    "interests": [
+      "shopping",
+      "Gangnam",
+      "indoor activities"
+    ],
+    "relations": [
+      {
+        "slug": "olive-young-shopping-guide-must-buy-k-beauty-products",
+        "type": "prepare",
+        "label": "Compare skincare sets",
+        "reason": "Check the exact pack and store promotion before buying cosmetics on B1."
+      },
+      {
+        "slug": "halal-korean-food-muslim-friendly-restaurants",
+        "type": "interest",
+        "label": "Check the restaurant’s claim",
+        "reason": "Use the Korean questions to ask a branch about certification and ingredients."
+      },
+      {
+        "slug": "tax-refund-for-tourists-how-to-claim",
+        "type": "next",
+        "label": "Prepare your airport refund",
+        "reason": "Check your receipt and identify goods you need to present before baggage drop."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "seoul-starfield-coex-mall"
+    ],
+    "shareFacts": [
+      "Line 9 to Bongeunsa Exit 7 or Line 2 to Samseong.",
+      "Starfield Library on B1 is free, 10:30–22:00.",
+      "Check aquarium admission and airport bus times separately."
+    ],
+    "launchOrder": 1708,
+    "heroMediaId": "archive-coex-library-mezzanine",
+    "heroCaption": "Starfield Library from the mezzanine in September 2026. Meet by a specific shop or sign on B1 so your group waits on the same level.",
+    "cardImageLabel": "Starfield Library, Seoul · 2026",
+    "sources": [
+      {
+        "id": "coex-directions",
+        "title": "Starfield COEX Mall · Subway approaches (Korean)",
+        "url": "https://starfield.co.kr/coexmall/about/directions.do?type=metro",
+        "checkedAt": "2026-12-16",
+        "note": "Standard signs for Samseong toward Millennium Plaza and Bongeunsa toward ASEM Plaza. Both lead into the mall at 513 Yeongdong-daero."
+      },
+      {
+        "id": "coex-detour",
+        "title": "COEX · Samseong construction notice (Korean)",
+        "url": "https://www.coex.co.kr/eventpopup/%EC%82%BC%EC%84%B1%EC%97%AD-%ED%99%95%EC%9E%A5%EA%B3%B5%EC%82%AC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EC%BD%94%EC%97%91%EC%8A%A4-%EC%97%B0%EA%B2%B0-%EC%B6%9C%EC%9E%85%EA%B5%AC-%ED%8F%90%EC%87%84-%EB%B0%8F/",
+        "checkedAt": "2026-12-16",
+        "note": "The venue has announced temporary passages during station works. Follow posted directions on the day."
+      },
+      {
+        "id": "coex-library",
+        "title": "Starfield · Library access and hours (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/starfieldLibrary/library.do",
+        "checkedAt": "2026-12-16",
+        "note": "The library is open to everyone free of charge from 10:30 to 22:00."
+      },
+      {
+        "id": "coex-b1",
+        "title": "VisitKorea · Starfield Library",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=60729",
+        "checkedAt": "2026-12-16",
+        "note": "The Seoul library is on B1 at the mall’s Yeongdong-daero address."
+      },
+      {
+        "id": "coex-map",
+        "title": "Starfield COEX Mall · Floor directory (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/floorInfo.do",
+        "checkedAt": "2026-12-16",
+        "note": "Choose B1 and use the Korean shop name. The operator’s coordinates mark the complex."
+      },
+      {
+        "id": "coex-shops",
+        "title": "Starfield COEX Mall · 8 Seconds (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560478.do",
+        "checkedAt": "2026-12-16",
+        "note": "The operator places the fashion store on B1."
+      },
+      {
+        "id": "coex-beauty",
+        "title": "Starfield COEX Mall · Olive Young (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105570624.do",
+        "checkedAt": "2026-12-16",
+        "note": "Branch floor, contact information and product categories. Check individual stock directly."
+      },
+      {
+        "id": "coex-butter",
+        "title": "Starfield COEX Mall · Butter (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105570627.do",
+        "checkedAt": "2026-12-16",
+        "note": "B1 home accessories and gifts."
+      },
+      {
+        "id": "coex-soup",
+        "title": "Starfield COEX Mall · Hadongkwan (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560352.do",
+        "checkedAt": "2026-12-16",
+        "note": "B1 gomtang restaurant. The directory gives hours and contact details."
+      },
+      {
+        "id": "coex-tofu",
+        "title": "Starfield COEX Mall · Bukchangdong Sundubu (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN202409241517175607.do",
+        "checkedAt": "2026-12-16",
+        "note": "B1 soft tofu restaurant. Confirm the broth and sides of your order."
+      },
+      {
+        "id": "coex-kervan",
+        "title": "Starfield COEX Mall · Kervan (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560344.do",
+        "checkedAt": "2026-12-16",
+        "note": "This listing covers the Turkish restaurant at COEX. Ask the branch about any certification or dietary requirements."
+      },
+      {
+        "id": "coex-aquarium",
+        "title": "SEA LIFE COEX · Hours and admission cutoff",
+        "url": "https://www.visitsealife.com/coex-seoul/en/plan-your-visit/before-you-visit/opening-hours/",
+        "checkedAt": "2026-12-16",
+        "note": "The last admission precedes closing by an hour. Check the calendar for your visit date."
+      },
+      {
+        "id": "coex-visit",
+        "title": "SEA LIFE COEX · Getting there",
+        "url": "https://www.visitsealife.com/coex-seoul/en/plan-your-visit/before-you-visit/directions-parking/",
+        "checkedAt": "2026-12-16",
+        "note": "B1 entrance and the approach from Bongeunsa Station."
+      },
+      {
+        "id": "coex-duration",
+        "title": "SEA LIFE COEX · Visit planning",
+        "url": "https://www.visitsealife.com/coex-seoul/en/plan-your-visit/information/help-center/",
+        "checkedAt": "2026-12-16",
+        "note": "The operator suggests allowing 90 to 120 minutes and rules out re-entry."
+      },
+      {
+        "id": "coex-lockers",
+        "title": "Starfield COEX Mall · Services FAQ (Korean)",
+        "url": "https://starfield.co.kr/coexmall/service/faq.do",
+        "checkedAt": "2026-12-16",
+        "note": "B1 locker locations, customer service at Live Plaza and wheelchair loans near Megabox."
+      },
+      {
+        "id": "coex-bus",
+        "title": "CALT · Airport bus 6103",
+        "url": "https://www.calt.co.kr/m/EN/limousine/04.php",
+        "checkedAt": "2026-12-16",
+        "note": "Bus stops and timetable between COEX City Airport Terminal and Incheon Airport."
+      },
+      {
+        "id": "coex-checkin",
+        "title": "Incheon Airport · City airport terminals",
+        "url": "https://www.airport.kr/ap_en/1420/subview.do",
+        "checkedAt": "2026-12-16",
+        "note": "The airport lists Seoul Station and Gwangmyeong Station for city check-in, with airline and service conditions."
+      }
+    ],
+    "checkedAt": "2026-12-16",
+    "changeType": "rewrite",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Seoul, Gangnam District, COEX Mall, Starfield Library.jpg",
+      "author": "Dr. Thomas Liptak",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Resized and converted to WebP. Adaptations retain CC BY-SA 4.0. Photographed 2026-09-30."
+    }
+  },
+  "top-30-korean-skincare-products-worth-buying-2026": {
+    "experienceVersion": 2,
+    "id": "guide:top-30-korean-skincare-products-worth-buying-2026",
+    "categoryId": "shopping-kbeauty",
+    "format": "decision",
+    "answer": "Start with the product you already use. A 200 mL bottle can be good value if you have checked luggage. With only a carry-on, compare smaller packs first. Use the 30 listings below to match the exact name, size and price per usable item.",
+    "quickTitle": "Which packs are worth taking home?",
+    "quickChoices": [
+      {
+        "label": "A repeat purchase",
+        "detail": "Compare the same version and quantity at home and in Korea. Count only the items you expect to use."
+      },
+      {
+        "label": "Gifts for several people",
+        "detail": "Count individual sachets and check the use-by information on each pack."
+      },
+      {
+        "label": "Carry-on only",
+        "detail": "Check every liquid container and leave room in your one clear bag for toiletries."
+      }
+    ],
+    "forWhom": "Visitors shopping for skincare in Korea and comparing local packs with products sold at home",
+    "conditions": [
+      "These are product and package comparisons. No sales ranking, skin-type matching or treatment results are implied.",
+      "Prices are examples from specific Korean online listings on December 16, 2026. Branch prices, stock, promotions and formulas can differ."
+    ],
+    "regions": [
+      "nationwide"
+    ],
+    "stages": [
+      "before-you-go",
+      "exploring",
+      "departure"
+    ],
+    "interests": [
+      "shopping",
+      "K-beauty",
+      "cosmetics labels",
+      "skin care packing"
+    ],
+    "relations": [
+      {
+        "slug": "complete-guide-to-korean-skincare-routine-10-step-method-2026",
+        "type": "prepare",
+        "label": "Match products to your routine",
+        "reason": "Check which categories overlap before buying another product."
+      },
+      {
+        "slug": "olive-young-shopping-guide-must-buy-k-beauty-products",
+        "type": "next",
+        "label": "Check the store offer",
+        "reason": "Compare the in-store version, pack count and checkout total with your saved list."
+      },
+      {
+        "slug": "packing-korean-shopping-liquids-and-souvenirs-for-your-flight",
+        "type": "next",
+        "label": "Plan your departure bag",
+        "reason": "Check the container limits alongside your other toiletries and souvenirs."
+      }
+    ],
+    "tools": [
+      "trip-budget"
+    ],
+    "placeIds": [],
+    "shareFacts": [
+      "Match the formula and size before comparing prices.",
+      "Compare won per 10 mL or per sheet.",
+      "Allow for airport limits before buying a set."
+    ],
+    "launchOrder": 1709,
+    "heroMediaId": "olive-young-skincare-aisle-2021",
+    "heroCaption": "The skincare aisle at an Olive Young store in May 2021. Use the current shelf labels to check sizes, prices and promotions.",
+    "cardImageLabel": "Olive Young skincare aisle · 2021",
+    "sources": [
+      {
+        "id": "top-manyo",
+        "title": "ma:nyo Pure Soybean Cleansing Oil (Korean)",
+        "url": "https://m.manyo.co.kr/goods/goods_view.php?goodsNo=1000000397",
+        "checkedAt": "2026-12-16",
+        "note": "Korean single-bottle listing, 200 mL. The price example uses the displayed selling price."
+      },
+      {
+        "id": "top-anua",
+        "title": "Anua Heartleaf Pore Control Cleansing Oil (Korean)",
+        "url": "https://anua.kr/product/detail.html?cate_no=87&display_group=1&product_no=214",
+        "checkedAt": "2026-12-16",
+        "note": "Korean cleansing oil, 200 mL. Check the seller’s current price before comparing."
+      },
+      {
+        "id": "top-birch",
+        "title": "Round Lab Birch Juice Moisturizing Sun Cream (Korean)",
+        "url": "https://roundlab.co.kr/product/%EC%9E%90%EC%9E%91%EB%82%98%EB%AC%B4-%EC%88%98%EB%B6%84-%EC%84%A0%ED%81%AC%EB%A6%BC-50ml/138/category/105/display/1/",
+        "checkedAt": "2026-12-16",
+        "note": "Korean sun cream, one 50 mL tube."
+      },
+      {
+        "id": "top-dalba",
+        "title": "d’Alba Waterfull Essence Sun Cream (Korean)",
+        "url": "https://www.dalba.co.kr/goods/goods_view.php?goodsNo=1000000044",
+        "checkedAt": "2026-12-16",
+        "note": "Korean Essence version, one 50 mL tube."
+      },
+      {
+        "id": "top-biodance",
+        "title": "Biodance Bio Collagen Real Deep Mask (Korean)",
+        "url": "https://www.biodance.co.kr/product/4%EB%A7%A4%EC%9E%85-%EB%B0%94%EC%9D%B4%EC%98%A4-%EC%BD%9C%EB%9D%BC%EA%B2%90-%EB%A6%AC%EC%96%BC-%EB%94%A5-%EB%A7%88%EC%8A%A4%ED%81%AC/34/",
+        "checkedAt": "2026-12-16",
+        "note": "Korean pack with four masks."
+      },
+      {
+        "id": "top-mediheal",
+        "title": "Mediheal Teatree Essential Mask (Korean)",
+        "url": "https://medihealshop.com/product/detail.html?product_no=1396",
+        "checkedAt": "2026-12-16",
+        "note": "Korean Teatree Essential pack with ten masks."
+      },
+      {
+        "id": "top-mfds",
+        "title": "Korean Ministry of Food and Drug Safety · Cosmetic labels (Korean)",
+        "url": "https://www.mfds.go.kr/wpge/m_645/de050601l0024.do",
+        "checkedAt": "2026-12-16",
+        "note": "Product identity, ingredients, volume or weight, precautions and use-by information."
+      },
+      {
+        "id": "top-icn",
+        "title": "Incheon Airport · International carry-on liquids",
+        "url": "https://airport.kr/ap_en/1434/subview.do",
+        "checkedAt": "2026-12-16",
+        "note": "Airport examples include sunscreen, toner and lotion. Check the full container capacity."
+      }
+    ],
+    "checkedAt": "2026-12-16",
+    "changeType": "rewrite",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "OliveYoung Skin-care zone.jpg",
+      "author": "Pkccccj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:OliveYoung_Skin-care_zone.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed in May 2021. Resized and converted to WebP, with a crop for the guide preview. Adaptations retain CC BY-SA 4.0."
+    }
   }
 }

@@ -2803,5 +2803,52 @@
     "sourceNote": "Domestic terminal building footprint and address in https://api.openstreetmap.org/api/0.6/way/226573238/full.json. The airport’s directions show access to the same terminal.",
     "naverMapQuery": "김포공항 국내선청사",
     "nearestStation": "Gimpo Airport Station (김포공항역)"
+  },
+  {
+    "id": "seoul-starfield-coex-mall",
+    "name": "Starfield COEX Mall",
+    "nameKo": "스타필드 코엑스몰",
+    "latitude": 37.51159,
+    "longitude": 127.059489,
+    "address": "서울특별시 강남구 영동대로 513",
+    "region": "seoul",
+    "description": "This pin marks the complex. Follow the mall signs for 별마당도서관 on B1, then use the directory to locate individual stores.",
+    "officialUrl": "https://starfield.co.kr/coexmall/about/directions.do?type=metro",
+    "addressSource": "https://www.starfield.co.kr/coexmall/tenant/floorInfo.do",
+    "sourceNote": "Starfield supplies the complex coordinates in the floor directory and the road address in its subway directions.",
+    "checkedAt": "2026-12-16",
+    "nearestStation": "Samseong (삼성역, Line 2) or Bongeunsa (봉은사역, Line 9)"
+  },
+  {
+    "id": "seoul-itaewon-eid-halal-korean-food",
+    "name": "Eid Halal Korean Food",
+    "nameKo": "이드",
+    "naverMapQuery": "이태원 이드 할랄 한식당",
+    "latitude": 37.53326421804641,
+    "longitude": 126.99641793222452,
+    "address": "서울특별시 용산구 우사단로10길 15 1층",
+    "region": "seoul",
+    "description": "Look for 이드 on the first floor at number 15. Confirm the menu and current certificate before ordering.",
+    "officialUrl": "https://english.visitkorea.or.kr/svc/sp/MuslimFriendly/contentsView.do?dataSetId=235&menuSn=983&vcontsId=229591",
+    "addressSource": "https://korean.visitseoul.net/restaurants/%EC%9D%B4%EB%93%9C/KOP018263",
+    "sourceNote": "The VisitKorea restaurant record provides the pin and floor. Visit Seoul agrees on number 15 but shows a different pin. Use the street number to confirm the door.",
+    "checkedAt": "2026-12-16",
+    "nearestStation": "Itaewon (이태원역, Line 6), Exit 3"
+  },
+  {
+    "id": "seoul-itaewon-manis-kitchen",
+    "name": "Manis Kitchen",
+    "nameKo": "마니스키친",
+    "naverMapQuery": "이태원 마니스키친",
+    "latitude": 37.5330021737997,
+    "longitude": 126.997567728446,
+    "address": "서울특별시 용산구 우사단로10길 36",
+    "region": "seoul",
+    "description": "Check the street number before stopping for tteokbokki. Ask about the sauce, stock and preparation you need.",
+    "officialUrl": "https://maniskitchenitaewon.wordpress.com/",
+    "addressSource": "https://korean.visitseoul.net/restaurants/ManisKitchen/KOPh6a7ig",
+    "sourceNote": "Visit Seoul lists the map coordinates, Line 6 approach and Korean address. The restaurant also gives number 36.",
+    "checkedAt": "2026-12-16",
+    "nearestStation": "Itaewon (이태원역, Line 6), Exit 3"
   }
 ]

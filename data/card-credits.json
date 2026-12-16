@@ -1696,7 +1696,7 @@
   },
   "seoul-in-winter-complete-guide-ice-skating-and-more-2026": {
     "src": "/images/cards/seoul-in-winter-complete-guide-ice-skating-and-more-2026.jpg",
-    "fingerprint": "3ae285df193667c6243b2ef794888b7aa5fbba376c1fff6d12d689d3d0b84bf7",
+    "fingerprint": "1e876143d4bbefe7e38e49e4738b5112103bf9b01377458e241b409863b2c42f",
     "sourceImage": "/images/editorial/seoul-plaza-winter-ice-rink-2007-1280.webp",
     "credit": {
       "kind": "photograph",
@@ -1711,7 +1711,7 @@
   },
   "personal-shopping-services-english-speaking-help": {
     "src": "/images/cards/personal-shopping-services-english-speaking-help.jpg",
-    "fingerprint": "ed29da1e39e3d0851c7064817703ac48847613f615bf169d42e1a3c6ea94a5cc",
+    "fingerprint": "dcc6510a61095837039afe82aa79f077e0c402939c5eb7e770bdcae57d278f38",
     "sourceImage": "/images/editorial/shinsegae-downtown-seoul-2014-1280.webp",
     "credit": {
       "kind": "photograph",
@@ -3841,7 +3841,7 @@
   },
   "halal-korean-food-muslim-friendly-restaurants": {
     "src": "/images/cards/halal-korean-food-muslim-friendly-restaurants.jpg",
-    "fingerprint": "e1ef1c7378be8606735b760a638a201f2578b7bc08ca79300006d3762b808cca",
+    "fingerprint": "7f4a8602ac8a590aba7a5a8c19f3a18632054974d9d50b26b27b3f2eee3f3c06",
     "sourceImage": "/images/editorial/archive-seoul-itaewon-muslim-dining-street-2023-1280.webp",
     "credit": {
       "kind": "photograph",
@@ -4802,8 +4802,18 @@
   },
   "complete-guide-to-korean-skincare-routine-10-step-method-2026": {
     "src": "/images/cards/complete-guide-to-korean-skincare-routine-10-step-method-2026.jpg",
-    "fingerprint": "8cbb3de6dc5b36d8172149399961dd83ea1c1f5273a670130ac017a55ffd12a9",
-    "adaptation": "Typographic social preview."
+    "fingerprint": "1b4011ca425692c25622c111c7ec8b44536ae082529521fe6ab7c2852e1c64d0",
+    "sourceImage": "/images/editorial/korean-cosmetics-bottles-2025-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Korean cosmetic products.jpg",
+      "author": "Jmh65890",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cosmetic_products.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed in October 2025. Resized and converted to WebP, with a crop for the guide preview. The photographer dedicated the image to the public domain."
+    },
+    "adaptation": "Cropped photograph in a social preview composition. Share-alike photo licenses also apply to the adapted card."
   },
   "tax-refund-15000-minimum-2026": {
     "src": "/images/cards/tax-refund-15000-minimum-2026.jpg",
@@ -7017,6 +7027,36 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2026-08-18. Resized and converted to WebP. Display and share versions may be cropped. The image adaptations retain CC BY-SA 4.0. Confirm current airport access and signs separately."
+    },
+    "adaptation": "Cropped photograph in a social preview composition. Share-alike photo licenses also apply to the adapted card."
+  },
+  "coex-mall-complete-shopping-and-dining-guide": {
+    "src": "/images/cards/coex-mall-complete-shopping-and-dining-guide.jpg",
+    "fingerprint": "a675d4ccc9649847c86a7c9be9fb09cd4734b0046c10a968f5554248698f8cbf",
+    "sourceImage": "/images/editorial/archive-coex-library-mezzanine-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul, Gangnam District, COEX Mall, Starfield Library.jpg",
+      "author": "Dr. Thomas Liptak",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Resized and converted to WebP. Adaptations retain CC BY-SA 4.0. Photographed 2026-09-30."
+    },
+    "adaptation": "Cropped photograph in a social preview composition. Share-alike photo licenses also apply to the adapted card."
+  },
+  "top-30-korean-skincare-products-worth-buying-2026": {
+    "src": "/images/cards/top-30-korean-skincare-products-worth-buying-2026.jpg",
+    "fingerprint": "65543f4ffd9712d145416c5f9ef51673f6791a4aecfbdec0c7de7a70d5b29812",
+    "sourceImage": "/images/editorial/olive-young-skincare-aisle-2021-1080.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "OliveYoung Skin-care zone.jpg",
+      "author": "Pkccccj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:OliveYoung_Skin-care_zone.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed in May 2021. Resized and converted to WebP, with a crop for the guide preview. Adaptations retain CC BY-SA 4.0."
     },
     "adaptation": "Cropped photograph in a social preview composition. Share-alike photo licenses also apply to the adapted card."
   }

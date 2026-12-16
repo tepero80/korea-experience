@@ -1,40 +1,57 @@
 ---
-title: 'Halal and Muslim-Friendly Food in Korea: What to Check'
+title: 'Halal Korean Food and Muslim-Friendly Restaurants in Seoul'
 date: '2026-01-09'
-updated: '2026-11-24'
+updated: '2026-12-16'
 excerpt: >-
-  Read the tourism directory’s labels, confirm the branch and kitchen details,
-  and pin one Itaewon lunch before leaving.
+  Compare Korea’s four restaurant labels, find two Itaewon kitchens on the same
+  street and ask about certification, broth and shared utensils in Korean.
 category: food-dining
 image: /images/editorial/archive-seoul-itaewon-muslim-dining-street-2023-1280.webp
 author: Korea Experience Editorial
 tags:
-  - seoul
+  - Seoul
   - Muslim-friendly dining
   - Itaewon
-  - food planning
+  - halal Korean food
 draft: false
 ---
 
 ## Read the category before choosing a dish
 
-| Label | What to confirm |
-| --- | --- |
-| Halal certified | Ask about the current certificate and which location and menu it covers. |
-| Self-certified | Ask how the restaurant applies its own standard and decide whether it suits your needs. |
-| Muslim-friendly | Ask which dishes qualify, and which ingredients or preparation are shared. |
-| Pork-free | Ask about the remaining ingredients and preparations you need to check. |
+A search for “halal food near me” can turn up a pork-free restaurant that offers no halal menu. Open the [Korea Tourism Organization (KTO) restaurant map](https://english.visitkorea.or.kr/svc/sp/MuslimFriendly), find the **exact branch** and match its label to the [KTO definitions](https://english.visitkorea.or.kr/svc/thingsToDo/subMuslimFriendly.do?menuSn=231). The KTO map page has a separate search for prayer rooms.
 
-Use the [KTO directory](https://english.visitkorea.or.kr/svc/br/JKToffice) for labels and the [VisitKorea visitor resources](https://english.visitkorea.or.kr/svc/sp/MuslimFriendly) to find another branch or a prayer-room lead. A seafood or vegetable dish can still have other ingredients in its sauce or broth.
+| Directory label | What it tells you |
+| --- | --- |
+| **Halal Certified** | An accredited body such as the Korea Muslim Federation (KMF) has certified the restaurant. Check the issuer, branch, scope and expiry date. |
+| **Self-certified** | Muslim owners declare all the food halal themselves. Decide whether you need independent documentation. |
+| **Muslim Friendly** | Some dishes are halal. The restaurant may sell alcohol. Hotel restaurants and buffets in this group may also serve pork. |
+| **Pork free** | KTO says these places use no pork and offer no halal menu. They may sell alcohol. |
+
+Check the symbols for **advance reservations** and **alcohol-free service** separately. If only part of the menu suits you, ask which dishes you can order for your visit and whether the kitchen needs notice.
 
 ## An Itaewon lead to verify
 
-The KTO directory lists **Eid (이드)** under its halal-certified category at **67 Usadan-ro 10-gil**. Call [070-8889-8210](tel:+827088898210) or check the branch’s current notice before planning around it.
+For a sit-down Korean lunch, look for **Eid (이드), 1F, 15 Usadan-ro 10-gil**. Both [VisitKorea’s Eid entry](https://english.visitkorea.or.kr/svc/sp/MuslimFriendly/contentsView.do?dataSetId=235&menuSn=983&vcontsId=229591) and [Visit Seoul’s Korean listing](https://korean.visitseoul.net/restaurants/%EC%9D%B4%EB%93%9C/KOP018263) give **서울 용산구 우사단로10길 15**. If an older list sends you to number 67, update the address before you set off. Both directories list daily hours of 12:00–21:00. Ask about last orders.
 
-**이드 · 서울특별시 용산구 우사단로10길 67**
+VisitKorea lists bibimbap and beef bulgogi. Visit Seoul reports KMF recognition. Ask to see the current certificate if that affects your decision. The directories give different phone numbers. Try Visit Seoul’s [0507-1404-8219](tel:+8250714048219) from Korea or the [070-8889-8210](tel:+827088898210) listed by VisitKorea. Confirm the restaurant name and street number when someone answers.
 
-[Naver Map](https://map.naver.com/p/search/%EC%9D%B4%EB%93%9C%20%ED%95%A0%EB%9E%84%20%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9A%B0%EC%82%AC%EB%8B%A8%EB%A1%9C10%EA%B8%B8%2067) · [Kakao Map](https://map.kakao.com/link/search/%EC%9D%B4%EB%93%9C%20%ED%95%A0%EB%9E%84%20%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9A%B0%EC%82%AC%EB%8B%A8%EB%A1%9C10%EA%B8%B8%2067) · [Google Maps](https://www.google.com/maps/search/?api=1&query=%EC%9D%B4%EB%93%9C%20%ED%95%A0%EB%9E%84%20%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EC%9A%B0%EC%82%AC%EB%8B%A8%EB%A1%9C10%EA%B8%B8%2067)
+### For tteokbokki on the same street
 
-For a certification question, show **현재 유효한 할랄 인증서를 볼 수 있을까요?** (“May I see the current halal certificate?”). Ask separately about alcohol or shared preparation if those are relevant to you. Keep a second meal option in the same neighborhood in case hours or availability change.
+**Manis Kitchen (마니스키친)** is at **서울 용산구 우사단로10길 36**. The [restaurant’s own menu](https://maniskitchenitaewon.wordpress.com/) describes halal street food including spicy rice cakes. [Visit Seoul](https://korean.visitseoul.net/restaurants/ManisKitchen/KOPh6a7ig) also lists gimbap and gives Line 6 **Itaewon Station, Exit 3** as the approach. Use that exit for either restaurant and check the [two map pins](#places-and-map) before walking.
 
-For a trip beyond Seoul, use a separately checked [Busan meal plan](/blog/busan-station-to-nampo-muslim-friendly-dining) or [Jeju City dining guide](/blog/jeju-muslim-friendly-dining-in-jeju-city).
+Manis Kitchen lists 11:00–21:00 Monday through Saturday and 11:00–20:30 on Sunday. Visit Seoul lists closures on Seollal and Chuseok day. On a Sunday evening, check the earlier closing time before treating it as a backup. If independent certification is essential, check this kitchen separately before walking over.
+
+## Show one question at a time
+
+For bibimbap, ask about the meat, sauce and accompanying soup. For tteokbokki, ask about the sauce and stock. For gimbap, check the filling and preparation surface. Point to the exact dish while asking.
+
+| What you want to know | Korean to show staff |
+| --- | --- |
+| May I see this branch’s current halal certificate? | 이 지점의 유효한 할랄 인증서를 볼 수 있을까요? |
+| Which dishes can I order halal today? | 오늘 할랄로 주문할 수 있는 메뉴가 뭐예요? |
+| Is the meat halal-certified? | 할랄 인증을 받은 고기인가요? |
+| Is there pork or lard in the broth or sauce? | 육수나 소스에 돼지고기나 돼지기름이 들어가나요? |
+| Do you use alcohol or cooking wine? | 조리할 때 술이나 맛술을 넣으시나요? |
+| Do you use separate utensils and frying oil? | 조리 도구와 튀김기름을 따로 쓰시나요? |
+
+If the kitchen cannot confirm a detail you need, pause before ordering. Save both addresses and what each restaurant confirmed on your [trip board](/tools/itinerary). For another city, start with the [Busan Station and Nampo meal plan](/blog/busan-station-to-nampo-muslim-friendly-dining) or the [Jeju City dining guide](/blog/jeju-muslim-friendly-dining-in-jeju-city).

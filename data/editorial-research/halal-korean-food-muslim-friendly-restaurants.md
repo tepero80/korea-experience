@@ -1,0 +1,15 @@
+# Halal Korean food and Itaewon branch checks
+
+Checked December 16, 2026 for [the existing English guide](/blog/halal-korean-food-muslim-friendly-restaurants). Travelers ask about [finding Korean dishes that meet their requirements](https://www.reddit.com/r/koreatravel/comments/13zbjna/halal_korean_food_options_and_activities_for_a/) and [finding options outside one district](https://www.reddit.com/r/koreatravel/comments/1fpg7ll). These discussions informed the questions only. The Busan and Jeju City guides handle local routes separately.
+
+## Evidence and limitations
+
+- The [KTO category key](https://english.visitkorea.or.kr/svc/thingsToDo/subMuslimFriendly.do?menuSn=231) distinguishes independent certification, owner certification, selected dishes and pork-free kitchens. It also gives the hotel and buffet caution. The [map](https://english.visitkorea.or.kr/svc/sp/MuslimFriendly) separates restaurant and prayer room searches. The Korean questions are editorial translations.
+- Replaced the earlier number 67 from the general overseas-office directory. [VisitKorea’s dedicated Eid entry](https://english.visitkorea.or.kr/svc/sp/MuslimFriendly/contentsView.do?dataSetId=235&menuSn=983&vcontsId=229591) and [Visit Seoul’s Korean record](https://korean.visitseoul.net/restaurants/%EC%9D%B4%EB%93%9C/KOP018263) both give 15 Usadan-ro 10-gil and daily hours of 12:00–21:00. They publish different telephone numbers, so each is attributed. No phone test or independent certificate inspection was made.
+- The Visit Seoul pin is roughly 260 m from the restaurant-specific KTO pin despite matching address text. KTO’s coordinates agree to six decimals with [Tabling’s restaurant entry](https://www.tabling.co.kr/place/677cc79666de5f069874fcfe) and are close to the [HalalMap listing](https://halalmap.org/ko/places/halal-restaurants/south-korea/seoul/eid-halal-korean-food). Use the KTO marker and number 15 for the door check.
+- [Manis Kitchen](https://maniskitchenitaewon.wordpress.com/) supplies the menu, Sunday closing time and address. [Visit Seoul](https://korean.visitseoul.net/restaurants/ManisKitchen/KOPh6a7ig) corroborates number 36 and supplies coordinates, holiday closures and Exit 3. The operator’s description of the food does not establish a current third-party certificate.
+- The comparison table, Korean questions and two street numbers help the traveler choose before ordering. On mobile and desktop, verify the Korean text, both telephone links, address copy, map failure fallback and each provider’s destination. Check the two stops on the trip board.
+
+## Photograph
+
+[Toobigtokale’s November 15, 2023 Itaewon street photograph](https://commons.wikimedia.org/wiki/File:Middle_Eastern_businesses_around_the_Seoul_Central_Mosque_01.jpg) retains [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The original SHA-256 matches the registered image. It shows the neighborhood only. Preserve attribution, license, source and resize or crop disclosure in a shared image. Keep adaptations under the same license.

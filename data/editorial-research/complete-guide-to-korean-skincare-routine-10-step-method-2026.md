@@ -1,0 +1,13 @@
+# Understanding the Korean ten-step routine while shopping
+
+Checked December 16, 2026 for [the existing guide](/blog/complete-guide-to-korean-skincare-routine-10-step-method-2026). The [question about which of ten steps are necessary](https://www.reddit.com/r/koreanskincare/comments/1dorgye) informed the opening. The product shortlist compares individual products. This page explains the sequence, abbreviates a travel routine and decodes packaging.
+
+- [Soko Glam](https://sokoglam.com/pages/10-step-korean-skincare-routine) supplies a commercial ten-step sequence and groups serums and ampoules together. The [American Academy of Dermatology’s budget guide](https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget), [order guidance](https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order) and [travel checklist](https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/travel-skin-care-tips) support the simpler routine and packing familiar products. No brand recommendation is made on medical grounds.
+- [MFDS](https://www.mfds.go.kr/wpge/m_645/de050601l0024.do) identifies label content. The Korean shelf terms and request are editorial translations. [FDA](https://www.fda.gov/cosmetics/resources-consumers-cosmetics/using-cosmetics-safely) supplies general label advice only. [Incheon’s restrictions](https://www.airport.kr/ap_en/1432/subview.do) and [FAQ](https://airport.kr/ap_en/1434/subview.do) support the size example. The 50, 30, 50 and 150 mL quantities are hypothetical.
+- Check the narrow table, Korean line breaks, the portrait cover, amount labels and the links to the product guide and packing tool on each viewport.
+
+## Photography and reuse
+
+The prior generated archive asset was already omitted. [Jmh65890’s 2025 photograph](https://commons.wikimedia.org/wiki/File:Korean_cosmetic_products.jpg) has a [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/). Its [original](https://upload.wikimedia.org/wikipedia/commons/0/03/Korean_cosmetic_products.jpg) matches the registered SHA-256. It demonstrates packaging formats and makes no claim about where those products were bought. Keep the source and credit on the guide preview.
+
+[Teemeah’s 2016 boxed set](https://commons.wikimedia.org/wiki/File:Box_of_Korean_cosmetics.jpg) is a separate [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) work. The [original](https://upload.wikimedia.org/wikipedia/commons/0/00/Box_of_Korean_cosmetics.jpg) shows two visibly different bottle sizes. Use it only as a historical packaging example. Preserve attribution, source, license and disclosure of resize and WebP conversion. Use the same license for adapted photographs.

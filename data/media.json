@@ -11547,5 +11547,93 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "note": "Taken on May 15, 2025. Rotated to the original upright orientation, resized and converted to WebP. The photographer dedicated the image to the public domain."
     }
+  },
+  {
+    "id": "korean-cosmetics-bottles-2025",
+    "alt": "Two jars, three squeeze tubes and two bottles of cosmetics laid out side by side.",
+    "focal": "48% 49%",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Korean_cosmetic_products.jpg",
+    "originalHash": "a737b17b2326992f483dcd467259bac123b0d285efefa54b3c8745bc586233a1",
+    "capturedAt": "2025-10-30",
+    "checkedAt": "2026-12-16",
+    "credit": {
+      "kind": "photograph",
+      "title": "Korean cosmetic products.jpg",
+      "author": "Jmh65890",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_cosmetic_products.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed in October 2025. Resized and converted to WebP, with a crop for the guide preview. The photographer dedicated the image to the public domain."
+    },
+    "src": "/images/editorial/korean-cosmetics-bottles-2025-1280.webp",
+    "width": 1280,
+    "height": 1707,
+    "srcSet": "/images/editorial/korean-cosmetics-bottles-2025-640.webp 640w, /images/editorial/korean-cosmetics-bottles-2025-1280.webp 1280w"
+  },
+  {
+    "id": "innisfree-box-small-and-large-2016",
+    "alt": "An open green Innisfree set with two large bottles flanking a small jar and two smaller bottles.",
+    "focal": "50% 50%",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Box_of_Korean_cosmetics.jpg",
+    "originalHash": "e9283a156a734cbfa79390b029a284bf6100de2aca0daec50b60e65368cf40eb",
+    "capturedAt": "2016-11-28",
+    "checkedAt": "2026-12-16",
+    "credit": {
+      "kind": "photograph",
+      "title": "Box of Korean cosmetics.jpg",
+      "author": "Teemeah",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Box_of_Korean_cosmetics.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "Photographed in November 2016. Resized and converted to WebP. Adaptations retain CC BY-SA 3.0."
+    },
+    "src": "/images/editorial/innisfree-box-small-and-large-2016-1280.webp",
+    "width": 1280,
+    "height": 947,
+    "srcSet": "/images/editorial/innisfree-box-small-and-large-2016-640.webp 640w, /images/editorial/innisfree-box-small-and-large-2016-1280.webp 1280w"
+  },
+  {
+    "id": "olive-young-skincare-aisle-2021",
+    "alt": "Rows of boxed skincare products, bottles and shelf labels in an Olive Young aisle.",
+    "focal": "43% 45%",
+    "originalId": "https://commons.wikimedia.org/wiki/File:OliveYoung_Skin-care_zone.jpg",
+    "originalHash": "6910cead38d135a9f84bf51c16f65130f7e64b9317999c530b7dcc732ac8158f",
+    "capturedAt": "2021-05-22",
+    "checkedAt": "2026-12-16",
+    "credit": {
+      "kind": "photograph",
+      "title": "OliveYoung Skin-care zone.jpg",
+      "author": "Pkccccj",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:OliveYoung_Skin-care_zone.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed in May 2021. Resized and converted to WebP, with a crop for the guide preview. Adaptations retain CC BY-SA 4.0."
+    },
+    "src": "/images/editorial/olive-young-skincare-aisle-2021-1080.webp",
+    "width": 1080,
+    "height": 1440,
+    "srcSet": "/images/editorial/olive-young-skincare-aisle-2021-640.webp 640w, /images/editorial/olive-young-skincare-aisle-2021-1080.webp 1080w"
+  },
+  {
+    "id": "coex-bongeunsa-line-9-sign-2026",
+    "alt": "Line 9 station sign showing number 929, 봉은사 and Bongeunsa, between Sports Complex and Samseong Jungang.",
+    "focal": "45% 50%",
+    "originalId": "https://commons.wikimedia.org/wiki/File:20260830_봉은사역_역명판.jpg",
+    "originalHash": "9d2899e41132a16392e221f1fdae79f6538fb7fc1b28e85b01e5ed5fa759098c",
+    "capturedAt": "2026-08-30",
+    "checkedAt": "2026-12-16",
+    "credit": {
+      "kind": "photograph",
+      "title": "20260830 봉은사역 역명판.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260830_봉은사역_역명판.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed in August 2026. Resized and converted to WebP. The photographer dedicated the image to the public domain."
+    },
+    "src": "/images/editorial/coex-bongeunsa-line-9-sign-2026-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "srcSet": "/images/editorial/coex-bongeunsa-line-9-sign-2026-640.webp 640w, /images/editorial/coex-bongeunsa-line-9-sign-2026-1280.webp 1280w"
   }
 ]
