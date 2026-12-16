@@ -6,6 +6,10 @@ Accepted 2026-10-30 (Asia/Seoul). This is the implementation record, not a claim
 
 The [December 2026 to March 2027 plan](GROWTH_90_DAYS.md) governs the owner-approved daily guide, weekly improvements, distribution checks, advertising tests and separate direct contracts. The campaign includes a private dated report, release ledger and delivery checks. Verify today's Google access, scheduler, brand channels and production deployment on the current machine. The October account and automation checks below describe their original environment.
 
+## Postcard design
+
+The [December 16 design](../intent/TRAVEL_EDITORIAL_DESIGN.md) uses an illustrated map with six cities, photo galleries on the 24 English destination pages and their available translations, and a matching guide and sharing layout. The postmark crosses the stamp in a single image. Verify the static export, the separate community Worker, social profiles and edits to existing reservations independently. The release ledger and delivery receipts stay private.
+
 ## Traveler upgrade checkpoint
 
 The traveler-focused upgrade is published at 40e7926. See [its acceptance record](../operations/TRAVELER_ACCEPTANCE.md) and the private exact-release/coverage records for actual scope and evidence. Inline stop-removal undo follows the same regression, visual and actual-deployment checks. Earlier launch counts below are historical baselines, not current media/viewport coverage.
