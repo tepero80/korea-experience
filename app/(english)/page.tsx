@@ -104,6 +104,7 @@ const winterGuides = [
 
 export const metadata = {
   title: { absolute: SITE_CONFIG.title },
+  other: { 'p:domain_verify': '5636b581d698afcfbe7e987cf246877b' },
   alternates: { canonical: SITE_CONFIG.url + '/', types: GUIDE_FEED_TYPES, languages: languageMetadata('/') },
 };
 export default function Home() {
