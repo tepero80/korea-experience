@@ -2,6 +2,17 @@
 
 Static Pages remains on the owner's existing GitHub main integration. Community is a separate Worker. On 2026-10-31 the owner authorized publishing the current free configuration as an observed trial after being told that CPU spikes exceed 10ms; this is not CPU-compliance certification. Google/email production round trips, sender DNS, Turnstile, permissions and isolated backup restoration were verified. Never silently switch authentication providers or buy more CPU.
 
+## Publishing an existing account service
+
+GitHub main publishes the static site to Cloudflare Pages. The Worker service deploys separately. Retain the owner's approved Wrangler connection for routine operations. Use an OS-keychain-backed, directory-bound profile and keep credentials, deployment receipts and account details out of Git. Routine code releases use account and user read access and Worker script deployment permission. The broader initial setup instructions below cover provisioning.
+
+1. If guide IDs change, compare the public catalog and the Worker’s bundled `data/content-ids.json`. A reordered list with the same IDs does not on its own require a Worker release. A new ID must reach the Worker before the account can save it.
+2. Run `npm run check:community` and verify the public navigation locally. From `workers/community`, inspect the current deployment and bindings for each environment. For a code-only release use `wrangler versions upload --env staging --keep-vars --strict`, check the uploaded version against the existing bindings and then use `wrangler versions deploy <version>@100% --env staging`. Keep the previous deployment reference privately.
+3. Check signed-out access, account navigation and published guide IDs on staging. Verify the public Pages revision and repeat the version checks for production using `--env production`. Keep Worker routes, triggers, secrets and database bindings intact. Confirm that `/api/health` succeeds, `/api/saved` requires a member and `/api/community?guide=<public-id>` recognizes the newly published ID. Never exercise real member writes as a synthetic test.
+4. If those checks fail, identify the affected service and roll back its code to the previously verified version if needed. Do not replace production data. Follow the [maintenance checks](MAINTENANCE.md) for CPU, delivery and authentication failures.
+
+## Initial setup
+
 1. Authorize official Wrangler with the bounded account/user/zone read and Worker/routes/D1/Pages deployment scopes. No paid service purchase. Create a dedicated D1 database, replace the dummy database IDs in wrangler.jsonc, and apply all three checked migrations (0001 authentication, 0002 community, 0003 contribution origin) to that database only.
 2. Configure Worker secrets outside Git: BETTER_AUTH_SECRET (random >=32 bytes), GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, RESEND_API_KEY, MAIL_FROM, TURNSTILE_SECRET and ADMIN_EMAILS. Set the public TURNSTILE_SITE_KEY separately. Register https://koreaexperience.com/api/auth/callback/google as the OAuth callback; verify the exact client configuration before use. Never paste secrets into this chat or public code.
 3. Verify a free Resend account and sender domain, with a daily internal cap90/month2700; quotas fail closed, no paid upgrade. DNS/email settings and any new account/legal terms require the owner's applicable authorization. Turnstile must verify the actual production hostname.

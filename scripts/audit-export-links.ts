@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse, type DefaultTreeAdapterTypes as Tree } from 'parse5';
+import { NAV_LINKS } from '../lib/constants';
+import { isLocalizedLocale, localePath, type Locale } from '../lib/i18n';
+import { getEditionRoutes } from '../lib/localized-content';
+import { editionSwitch, sitePathFor } from '../lib/edition-routes';
+
 const root = path.resolve('out');
 const base = 'https://koreaexperience.com';
 const baseline = process.argv.includes('--baseline');
@@ -23,6 +28,8 @@ type Page = {
   duplicateIds: string[];
   unrenderedComponents: string[];
   titleHeadings: number;
+  header: string[];
+  languageChoices: string[];
 };
 const pages = new Map<string, Page>();
 for (const file of files) {
@@ -44,13 +51,21 @@ for (const file of files) {
     duplicateIds: [],
     unrenderedComponents: [],
     titleHeadings: 0,
+    header: [],
+    languageChoices: [],
   };
-  const walk = (node: Tree.Node, skipText = false) => {
+  const walk = (node: Tree.Node, skipText = false, header = false) => {
     if ('tagName' in node) {
       if (node.tagName === 'h1') page.titleHeadings++;
       if (['experttip', 'statcard', 'locationcard', 'pricetable'].includes(node.tagName))
         page.unrenderedComponents.push(node.tagName);
       const attrs = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
+      header ||=
+        node.tagName === 'header' && attrs.class?.split(/\s+/).includes('site-header') === true;
+      if (header && node.tagName === 'a' && attrs.href) {
+        page.header.push(attrs.href);
+        if (attrs.lang) page.languageChoices.push(attrs.href);
+      }
       if (attrs.id) {
         if (page.ids.has(attrs.id)) page.duplicateIds.push(attrs.id);
         page.ids.add(attrs.id);
@@ -67,7 +82,7 @@ for (const file of files) {
       page.rawMarkdown.push(
         ...(node.value.match(/\[[^\]\n]{1,180}\]\((?:https?:\/\/|\/blog\/)[^)]+\)/g) || []),
       );
-    if ('childNodes' in node) for (const c of node.childNodes) walk(c, skipText);
+    if ('childNodes' in node) for (const c of node.childNodes) walk(c, skipText, header);
   };
   walk(parse(fs.readFileSync(file, 'utf8')));
   pages.set(url, page);
@@ -91,7 +106,32 @@ const resolve = (pathname: string) => {
   for (let i = 0; i < 5 && redirects.has(target); i++) target = redirects.get(target)!;
   return target;
 };
+const editions = getEditionRoutes();
+const options: Locale[] = ['en', ...editions.locales];
 for (const p of pages.values()) {
+  const prefix = p.url.split('/')[1];
+  const locale = isLocalizedLocale(prefix) ? prefix : 'en';
+  const section = sitePathFor(p.url);
+  const links = [...NAV_LINKS.map(({ href }) => href), '/saved', '/saved#account'];
+  for (const href of links) {
+    const expected = localePath(locale, href);
+    if (p.header.filter((link) => link === expected).length !== 2)
+      errors.push({ page: p.url, type: 'desktop-or-mobile-navigation', target: expected });
+  }
+  if (!p.ids.has('search') || p.header.some((href) => href.startsWith('/community')))
+    errors.push({ page: p.url, type: 'unexpected-navigation', target: 'search or forum' });
+  if (
+    /^\/blog\/[a-z0-9-]+$/.test(section) &&
+    (p.ids.has('discussion') || p.links.some((href) => /^\/community(?:[?#]|$)/.test(href)))
+  )
+    errors.push({ page: p.url, type: 'public-article-discussion', target: 'community' });
+  if (!['/404', '/_not-found'].includes(p.url)) {
+    const switches = options
+      .filter((value) => value !== locale)
+      .map((value) => editionSwitch(editions, value, section));
+    if (switches.join('\n') !== p.languageChoices.join('\n'))
+      errors.push({ page: p.url, type: 'language-switch-destination', target: section });
+  }
   const linkedPages = new Set<string>();
   if (/^\/blog\/[^/]+$/.test(p.url) && p.titleHeadings !== 1)
     errors.push({
@@ -163,7 +203,7 @@ const report = {
   at: new Date().toISOString(),
   baseline,
   pages: pages.size,
-  incomingPages: Object.fromEntries([...pages.keys()].map(url => [url, incoming.get(url) ?? 0])),
+  incomingPages: Object.fromEntries([...pages.keys()].map((url) => [url, incoming.get(url) ?? 0])),
   renderedLinks: [...pages.values()].reduce((n, p) => n + p.links.length, 0),
   externalLinks: [...external],
   dynamicRoutesNeedingWorkerChecks: [...dynamic],

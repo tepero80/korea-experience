@@ -10,6 +10,10 @@ The [December 2026 to March 2027 plan](GROWTH_90_DAYS.md) governs the owner-appr
 
 The [December 16 design](../intent/TRAVEL_EDITORIAL_DESIGN.md) uses an illustrated map with six cities, photo galleries on the 24 English destination pages and their available translations, and a matching guide and sharing layout. The postmark crosses the stamp in a single image. Verify the static export, the separate community Worker, social profiles and edits to existing reservations independently. The release ledger and delivery receipts stay private.
 
+## Shared navigation and saved guides
+
+The [eight-language navigation](../operations/LOCALIZATION.md) uses the same destinations and actions in each edition. Untranslated guides retain their English source. The owner chose to keep My Account for saved guides and hide Community from everyday browsing. Preserve previously shared URLs and moderation. Check the separate Worker and static deployment independently, including whether each new guide ID is recognized.
+
 ## Traveler upgrade checkpoint
 
 The traveler-focused upgrade is published at 40e7926. See [its acceptance record](../operations/TRAVELER_ACCEPTANCE.md) and the private exact-release/coverage records for actual scope and evidence. Inline stop-removal undo follows the same regression, visual and actual-deployment checks. Earlier launch counts below are historical baselines, not current media/viewport coverage.

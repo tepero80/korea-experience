@@ -10,6 +10,7 @@ import {
   getLocalizedLink,
   getPublishedAlternates,
   isGuideTranslationApproved,
+  isLocalizationPreview,
   LOCALIZED_REGIONS,
 } from '../lib/localized-content';
 
@@ -185,7 +186,8 @@ test('the native directories have reciprocal alternates but the saved list stays
     ]) {
       const url = localePath(locale, path);
       assert.equal(editionSwitch(routes, locale, path), url);
-      assert.equal(getPublishedAlternates(path)[LANGUAGES[locale].tag], url);
+      if (isLocalizationPreview()) assert.deepEqual(getPublishedAlternates(path), {});
+      else assert.equal(getPublishedAlternates(path)[LANGUAGES[locale].tag], url);
     }
     assert.equal(
       editionSwitch(routes, locale, '/saved', '?token=ignored', '#account'),
@@ -193,4 +195,14 @@ test('the native directories have reciprocal alternates but the saved list stays
     );
   }
   assert.deepEqual(getPublishedAlternates('/saved'), {});
+});
+
+test('language links on the static recovery screen are ordinary edition entry points', () => {
+  const routes = getEditionRoutes();
+  for (const locale of routes.locales) {
+    assert.equal(
+      editionSwitch(routes, locale, '/community', '?token=private'),
+      localePath(locale, '/'),
+    );
+  }
 });

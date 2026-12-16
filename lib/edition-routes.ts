@@ -64,7 +64,8 @@ export function editionSwitch(
   search = '',
   hash = '',
 ): string {
-  if (!/^\/(?!\/)[a-z0-9/-]*$/.test(path)) return localePath(locale, '/');
+  if (!/^\/(?!\/)[a-z0-9/-]*$/.test(path) || /^\/(?:community|api)(?:\/|$)/.test(path))
+    return localePath(locale, '/');
   let query = '';
   if (path.startsWith('/tools/') && search) {
     try {
