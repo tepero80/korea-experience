@@ -7,6 +7,8 @@ import { Problem, hash, isSameOrigin, rate, text, turnstile, uid } from './secur
 import contentIds from '../../../data/content-ids.json';
 import { safeReturnTo } from '../../../lib/return-to';
 import { communityStyles } from './styles';
+import { accountLanguage, ReaderHeader } from './navigation';
+import type { Locale } from '../../../lib/i18n';
 import {
   accountPlanData,
   normalizePlan,
@@ -559,12 +561,14 @@ app.delete('/api/account', async (c) => {
 });
 function Shell({
   title,
+  accountLocale,
   children,
   index = false,
   preview,
 }: {
   title: string;
   children: any;
+  accountLocale?: Locale;
   index?: boolean;
   preview?: { url: string; title?: string; description: string; image?: string };
 }) {
@@ -610,38 +614,7 @@ function Shell({
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <header>
-          <a
-            href="https://koreaexperience.com/"
-            className="wordmark"
-            aria-label="Korea Experience home"
-          >
-            <img
-              src="https://koreaexperience.com/brand/stamp-small.webp"
-              className="brand-stamp" width="42" height="56" alt=""
-            />
-            <span>Korea Experience</span>
-          </a>
-          <nav className="community-desktop-nav" aria-label="Main navigation">
-            <a href="https://koreaexperience.com/blog/category/plan-your-trip">Plan your trip</a>
-            <a href="https://koreaexperience.com/destinations">Destinations</a>
-            <a href="https://koreaexperience.com/blog">Guides</a>
-            <a href="https://koreaexperience.com/tools">Travel tools</a>
-            <a href="https://koreaexperience.com/saved">Saved guides</a>
-            <a href="/community/account">My account</a>
-          </nav>
-          <details className="community-menu">
-            <summary>Menu</summary>
-            <nav aria-label="Mobile navigation">
-              <a href="https://koreaexperience.com/blog/category/plan-your-trip">Plan your trip</a>
-              <a href="https://koreaexperience.com/destinations">Destinations</a>
-              <a href="https://koreaexperience.com/blog">Guides</a>
-              <a href="https://koreaexperience.com/tools">Travel tools</a>
-              <a href="https://koreaexperience.com/saved">Saved guides</a>
-              <a href="/community/account">My account</a>
-            </nav>
-          </details>
-        </header>
+        <ReaderHeader accountLocale={accountLocale} />
         <main id="main-content" tabIndex={-1}>
           <p id="auth-notice" role="alert" hidden />
           <p id="member-status" role="status" hidden />
@@ -926,7 +899,7 @@ app.get('/community/shared', async (c) => {
 });
 app.get('/community/account', (c) =>
   c.html(
-    <Shell title="Your travel account">
+    <Shell title="Your travel account" accountLocale={accountLanguage(c.req.queries('lang'))}>
       <h1>Your travel account</h1>
       {safeReturnTo(c.req.query('returnTo'), c.env.SITE_URL) !== '/community/account' ? (
         <p>

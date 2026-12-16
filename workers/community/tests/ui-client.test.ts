@@ -67,3 +67,25 @@ for (const destination of [
     assert.equal(button.disabled, false);
   });
 }
+
+test('signing out returns to the selected edition’s saved guides without revealing the forum', async () => {
+  const button = { onclick: async () => {} };
+  const visits: string[] = [];
+  vm.runInNewContext(clientScript, {
+    document: {
+      getElementById: (id: string) =>
+        id === 'sign-out' ? button : id === 'reader-saved' ? { pathname: '/ko/saved' } : null,
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    },
+    window: {},
+    location: { search: '?lang=ko&token=PRIVATE', assign: (target: string) => visits.push(target) },
+    URLSearchParams,
+    setInterval: () => 0,
+    clearInterval: () => {},
+    fetch: async (path: string) => ({ ok: path !== '/api/me', json: async () => ({}) }),
+  });
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  await button.onclick();
+  assert.deepEqual(visits, ['/ko/saved']);
+});

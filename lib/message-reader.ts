@@ -1,4 +1,4 @@
-import { TRANSLATED_LOCALES, type Locale } from '@/lib/i18n';
+import { TRANSLATED_LOCALES, type Locale } from './i18n';
 
 type MessageRow = readonly [string, string, string, string, string, string, string, string];
 

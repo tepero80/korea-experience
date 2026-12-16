@@ -2,13 +2,9 @@
 
 import { useState } from 'react';
 import { navCopy } from '@/data/localization/navigation';
-import { LANGUAGES, type Locale } from '@/lib/i18n';
+import { LANGUAGES, LANGUAGE_CODES } from '@/lib/i18n';
 import { useEdition, useLanguageSwitch } from './Edition';
 import styles from './Localized.module.css';
-
-const shortName: Record<Locale, string> = {
-  en: 'EN', ko: 'KO', ja: 'JA', 'zh-hans': '简', 'zh-hant': '繁', vi: 'VI', id: 'ID', th: 'TH',
-};
 
 export default function LanguageMenu() {
   const { locale, routes } = useEdition();
@@ -26,7 +22,7 @@ export default function LanguageMenu() {
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary aria-label={`${navCopy(locale)('language')} ${current.label}`}>
-        <span className={styles.languageName} data-code={shortName[locale]} lang={current.tag}>{current.label}</span>
+        <span className={styles.languageName} data-code={LANGUAGE_CODES[locale]} lang={current.tag}>{current.label}</span>
       </summary>
       <ul>
         {languages.map((language) => {

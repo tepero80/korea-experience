@@ -1,5 +1,5 @@
-import type { Locale } from '@/lib/i18n';
-import { messageReader } from '@/lib/message-reader';
+import type { Locale } from '../../lib/i18n';
+import { messageReader } from '../../lib/message-reader';
 
 const messages = {
   home: ['Home', '홈', 'ホーム', '首页', '首頁', 'Trang chủ', 'Beranda', 'หน้าหลัก'],
@@ -12,6 +12,8 @@ const messages = {
   account: ['My account', '내 계정', 'マイアカウント', '我的账户', '我的帳戶', 'Tài khoản của tôi', 'Akun saya', 'บัญชีของฉัน'],
   english: ['English', '영어', '英語', '英语', '英語', 'tiếng Anh', 'bahasa Inggris', 'ภาษาอังกฤษ'],
   language: ['Language', '언어', '言語', '语言', '語言', 'Ngôn ngữ', 'Bahasa', 'ภาษา'],
+  menu: ['Menu', '메뉴', 'メニュー', '菜单', '選單', 'Menu', 'Menu', 'เมนู'],
+  mainMenu: ['Main navigation', '주 메뉴', 'メインメニュー', '主菜单', '主選單', 'Điều hướng chính', 'Navigasi utama', 'เมนูหลัก'],
   breadcrumb: ['Breadcrumb', '현재 위치', '現在地', '当前位置', '目前位置', 'Vị trí hiện tại', 'Posisi saat ini', 'ตำแหน่งปัจจุบัน'],
 } as const;
 

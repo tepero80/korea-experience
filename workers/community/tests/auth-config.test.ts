@@ -141,3 +141,50 @@ test('community account keeps its CSP and opts out of edge HTML transforms', asy
   assert.equal(script.status, 200);
   assert.equal(script.headers.get('cache-control'), 'no-store');
 });
+
+test('the account header keeps all eight editions and sends no sign-in query to a reader link', async () => {
+  const env = {
+    SITE_URL: 'https://koreaexperience.com',
+    COMMUNITY_ENABLED: 'true',
+    BETTER_AUTH_SECRET: 'account-shell-isolated-layout-fixture',
+  } as Env;
+  for (const locale of [
+    'en',
+    'ko',
+    'ja',
+    'zh-hans',
+    'zh-hant',
+    'vi',
+    'id',
+    'th',
+    'invalid',
+    'ko&lang=ja',
+  ]) {
+    const response = await app.request(
+      env.SITE_URL + '/community/account?lang=' + locale + '&returnTo=PRIVATE&token=PRIVATE',
+      {},
+      env,
+    );
+    const html = await response.text();
+    const header = html.match(/<header\b[^>]*>[\s\S]+?<\/header>/)?.[0] ?? '';
+    const prefix = ['en', 'invalid', 'ko&lang=ja'].includes(locale) ? '' : '/' + locale;
+    const hrefs = [...header.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+    for (const path of [
+      '/blog/category/plan-your-trip',
+      '/destinations',
+      '/blog',
+      '/tools',
+      '/blog#search',
+      '/saved',
+    ]) {
+      assert.equal(hrefs.filter((href) => href === env.SITE_URL + prefix + path).length, 2);
+    }
+    assert.doesNotMatch(header, /PRIVATE|returnTo=|token=|href="\/community"/);
+    assert.equal((header.match(/hreflang="en"/g) ?? []).length, 7);
+    if (locale === 'ko')
+      assert.match(
+        header,
+        /여행 계획.+여행지.+가이드.+여행 도구.+가이드 검색.+저장한 가이드.+내 계정/,
+      );
+  }
+});

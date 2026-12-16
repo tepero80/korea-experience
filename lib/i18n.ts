@@ -22,3 +22,11 @@ export function localePath(locale: Locale, path: string): string {
   if (locale === 'en') return path;
   return `/${locale}${path === '/' ? '' : path}`;
 }
+
+export const LANGUAGE_CODES: Record<Locale, string> = {
+  en: 'EN', ko: 'KO', ja: 'JA', 'zh-hans': '简', 'zh-hant': '繁', vi: 'VI', id: 'ID', th: 'TH',
+};
+
+export function accountPath(locale: Locale) {
+  return locale === 'en' ? '/community/account' : '/community/account?lang=' + locale;
+}
