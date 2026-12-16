@@ -29,6 +29,7 @@
   object-fit: cover;
 }
 .visual img {
+  color: transparent;
   animation: develop 0.38s ease-out;
 }
 @keyframes develop {
@@ -43,6 +44,7 @@
 }
 .scene[data-sunset='true'] {
   --scene-ink: #381b0c;
+  background: linear-gradient(180deg, #ffe2b6 36%, #562717 56%, #28160f);
 }
 .scene[data-sunset='true'] .visual::after {
   background:
@@ -173,6 +175,15 @@
 }
 .caption small {
   font-size: 0.86em;
+}
+.caption .context {
+  display: block;
+  margin-top: 6px;
+  font: 500 clamp(14px, 1.1vw, 17px)/1.35 var(--font-body);
+  text-wrap: pretty;
+}
+.context time {
+  white-space: nowrap;
 }
 .back:hover,
 .credit:hover,

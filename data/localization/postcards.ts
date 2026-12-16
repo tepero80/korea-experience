@@ -13,6 +13,7 @@ const labels = {
   nextPhoto: inSeven(['다음 사진', '次の写真', '下一张照片', '下一張照片', 'Ảnh tiếp theo', 'Foto berikutnya', 'ภาพถัดไป']),
   show: inSeven(['사진 보기', '写真を表示', '查看照片', '查看照片', 'Xem ảnh', 'Lihat foto', 'ดูภาพ']),
   photos: inSeven(['사진', 'の写真', '照片', '照片', '· Bộ ảnh', '· Galeri foto', '· รูปภาพ']),
+  taken: inSeven(['촬영', '撮影', '拍摄于', '拍攝於', 'Ảnh chụp', 'Foto', 'ถ่ายเมื่อ']),
   visit: inSeven(['{city} 둘러보기', '{city}を巡る', '探索{city}', '探索{city}', 'Khám phá {city}', 'Jelajahi {city}', 'เที่ยว{city}']),
   guides: inSeven(['{city} 여행 가이드', '{city}の旅ガイド', '{city}旅游指南', '{city}旅遊指南', 'Cẩm nang {city}', 'Panduan {city}', 'คู่มือเที่ยว{city}']),
 };
@@ -39,6 +40,7 @@ export function galleryLabels(locale: LocalizedLocale) {
     next: labels.nextPhoto[locale],
     show: labels.show[locale],
     photos: labels.photos[locale],
+    taken: labels.taken[locale],
     credit: t.photoCredit,
     english: t.english,
   };
@@ -313,7 +315,99 @@ const copyByPhotoId: Record<string, ReturnType<typeof scene>> = {
   ),
 };
 
+const sceneCaptions: Record<string, ReturnType<typeof inSeven>> = {
+  'busan-dadaepo-beach-sunset': inSeven([
+    '갯벌에 나가기 전 물때와 바람, 출입 가능 여부를 확인하세요.',
+    '干潟に出る前に潮位や風、立ち入り制限を確認しましょう。',
+    '去滩涂前请查看潮汐、风况和通行限制。',
+    '前往潮間帶前，請查看潮汐、風況和通行限制。',
+    'Kiểm tra thủy triều, gió và lối đi trước khi ra bãi triều.',
+    'Cek pasang surut, angin, dan akses sebelum berjalan di pantai.',
+    'ตรวจสอบน้ำขึ้นน้ำลง ลม และข้อจำกัดก่อนเดินลงหาด',
+  ]),
+  'busan-haedong-yonggungsa-coast': inSeven([
+    '절로 가는 길에 계단이 있습니다.', '参道には階段があります。', '进寺途中有台阶。', '往寺院的路上有階梯。',
+    'Đường vào chùa có bậc thang.', 'Jalan menuju kuil melewati tangga.', 'ทางเข้าวัดมีบันได',
+  ]),
+  'bukchon-evening': inSeven([
+    '주거 지역 방문 가능 시간을 확인하세요.', '住宅街の訪問可能時間を確認しましょう。',
+    '请确认住宅区的参观时段。', '請確認住宅區的參觀時段。', 'Kiểm tra giờ tham quan khu dân cư.',
+    'Cek jam kunjungan kawasan permukiman.', 'ตรวจสอบเวลาเข้าชมย่านที่พักอาศัย',
+  ]),
+  'gyeongju-bulguksa-temple': inSeven([
+    '방문 전에 사찰 출입 가능 여부를 확인하세요.', '参拝できるか事前に確認しましょう。',
+    '请提前确认寺院是否开放。', '請事先確認寺院是否開放。', 'Kiểm tra xem chùa có mở cửa không.',
+    'Cek apakah kuil terbuka untuk pengunjung.', 'ตรวจสอบว่าวัดเปิดให้เข้าชมหรือไม่',
+  ]),
+  'gyeongju-museum-silla-history-gallery-exterior': inSeven([
+    '현장 안내판을 따라 전시관 입구를 찾으세요.', '現地の案内板に従って展示館の入口へ。',
+    '请按现场指示牌前往展馆入口。', '請依現場指標前往展館入口。',
+    'Theo biển chỉ dẫn đến lối vào khu trưng bày.', 'Ikuti petunjuk menuju pintu masuk galeri.',
+    'ตามป้ายไปยังทางเข้าห้องจัดแสดง',
+  ]),
+  'jeju-seongsan-town-from-ilchulbong-blue-hour-2024': inSeven([
+    '일출 전 입장이 가능한지 확인하세요.', '夜明け前に入場できるか確認しましょう。',
+    '请确认黎明前能否入场。', '請確認黎明前能否入場。', 'Kiểm tra xem có được vào trước bình minh không.',
+    'Cek apakah pengunjung boleh masuk sebelum fajar.', 'ตรวจสอบว่าเข้าชมก่อนรุ่งสางได้หรือไม่',
+  ]),
+  'archive-jeju-black-pork-charcoal-2015': inSeven([
+    '사진 속 식당은 확인되지 않았습니다.', '写真の店名は不明です。', '照片中的餐厅名称不详。', '照片中的餐廳名稱不詳。',
+    'Chưa rõ tên quán trong ảnh.', 'Nama restoran dalam foto tidak diketahui.', 'ไม่ทราบชื่อร้านในภาพ',
+  ]),
+  'archive-seoraksan-rocky-valley-autumn-2015': inSeven([
+    '단풍은 해마다 다릅니다. 케이블카 운행을 확인하세요.', '紅葉は年により異なります。運行状況を確認しましょう。',
+    '红叶每年不同，请确认缆车运行情况。', '紅葉每年不同，請確認纜車營運狀況。',
+    'Sắc lá thu thay đổi mỗi năm. Hãy kiểm tra lịch cáp treo.',
+    'Warna daun berbeda tiap tahun. Cek layanan kereta gantung.',
+    'สีใบไม้เปลี่ยนไปแต่ละปี ตรวจสอบการให้บริการกระเช้า',
+  ]),
+  'sokcho-gaetbae-boat-and-harbor-2022': inSeven([
+    '시장을 떠나기 전 갯배 운항을 확인하세요.', '市場を出る前に渡し船の運航を確認しましょう。',
+    '离开市场前请确认渡船是否运行。', '離開市場前請確認渡船是否行駛。',
+    'Kiểm tra phà có chạy không trước khi rời chợ.', 'Cek layanan feri sebelum keluar dari pasar.',
+    'ตรวจสอบว่าเรือยังให้บริการก่อนออกจากตลาด',
+  ]),
+  'archive-sokcho-daepo-stuffed-squid-2008': inSeven([
+    '오늘 파는 메뉴는 가게에 물어보세요.', '今日の品ぞろえは店頭で聞いてみましょう。',
+    '请向摊主询问当天的菜品。', '請向攤主詢問當天的菜色。', 'Hỏi xem hôm nay quầy bán món gì.',
+    'Tanyakan menu yang dijual hari ini.', 'สอบถามเมนูวันนี้ที่ร้าน',
+  ]),
+  'gwanggyo-lake-waterfront-landing': inSeven([
+    '지도에서 어반레비 입구를 찾으세요.', 'アーバンレビの入口は地図で確認しましょう。',
+    '请在地图上查找 Urban Levee 入口。', '請在地圖上查找 Urban Levee 入口。',
+    'Tìm lối vào Urban Levee trên bản đồ.', 'Cari pintu masuk Urban Levee di peta.',
+    'ค้นหาทางเข้า Urban Levee ในแผนที่',
+  ]),
+  'andong-wolyeonggyo-river-daylight': inSeven([
+    '점등 시간과 돌아올 교통편을 확인하세요.', '点灯時間と帰りの交通手段を確認しましょう。',
+    '请确认亮灯时间和返程交通。', '請確認點燈時間和回程交通。', 'Kiểm tra giờ lên đèn và xe về.',
+    'Cek jadwal lampu menyala dan transportasi pulang.', 'ตรวจสอบเวลาเปิดไฟและการเดินทางกลับ',
+  ]),
+  'culture-gwangju-national-museum-photo': inSeven([
+    '현재 전시와 입장 가능 여부를 확인하세요.', '開催中の展示と入館情報を確認しましょう。',
+    '请查看当前展览和入馆信息。', '請查看目前的展覽和入館資訊。',
+    'Kiểm tra triển lãm hiện tại và thông tin vào cửa.', 'Cek pameran yang berlangsung dan akses masuk.',
+    'ตรวจสอบนิทรรศการปัจจุบันและข้อมูลการเข้าชม',
+  ]),
+  'suncheon-wetland-boardwalk': inSeven([
+    '계절마다 개방 구간과 갈대 색이 달라집니다.', '季節によって歩ける区間や葦の色が変わります。',
+    '开放步道和芦苇颜色随季节变化。', '開放步道和蘆葦顏色隨季節變化。', 'Lối đi mở cửa và màu lau sậy thay đổi theo mùa.',
+    'Jalur yang dibuka dan warna ilalang berubah sesuai musim.', 'เส้นทางที่เปิดและสีของต้นอ้อเปลี่ยนไปตามฤดูกาล',
+  ]),
+  'tongyeong-passenger-terminal-2018': inSeven([
+    '예매 확인서에 적힌 터미널로 가세요.', '予約確認書に記載のターミナルへ向かいましょう。',
+    '请前往订票确认单上注明的客运站。', '請前往訂票確認單上標示的客運站。',
+    'Đến đúng bến ghi trên xác nhận đặt vé.', 'Gunakan terminal yang tertera di konfirmasi tiket.',
+    'ไปยังท่าเรือที่ระบุในใบยืนยันการจอง',
+  ]),
+};
+
 export function photoCopy(id: string, locale: LocalizedLocale) {
   const copy = copyByPhotoId[id];
-  return copy && { place: copy.place[locale], alt: copy.alt[locale], route: copy.route?.[locale] };
+  return copy && {
+    place: copy.place[locale],
+    alt: copy.alt[locale],
+    route: copy.route?.[locale],
+    caption: sceneCaptions[id]?.[locale],
+  };
 }

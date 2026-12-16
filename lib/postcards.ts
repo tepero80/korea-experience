@@ -159,7 +159,7 @@ export const featuredCities = [
 export type FeaturedCityId = (typeof featuredCities)[number]['id'];
 
 function displayPhoto(photo: EditorialMedia) {
-  const { id, src, srcSet, width, height, alt, focal, credit } = photo;
+  const { id, src, srcSet, width, height, alt, focal, credit, capturedAt, caption } = photo;
   return {
     id,
     src,
@@ -168,6 +168,8 @@ function displayPhoto(photo: EditorialMedia) {
     height,
     alt,
     focal,
+    capturedAt,
+    caption,
     byline: credit.author + ' · ' + credit.license,
   };
 }

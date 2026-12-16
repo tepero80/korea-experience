@@ -61,6 +61,13 @@ for (const locale of TRANSLATED_LOCALES) {
     const busan = destinationCopy.busan[locale].name;
     const seoul = destinationCopy.seoul[locale].name;
     const postcard = page.locator('#postcard');
+    const pins = page.locator('main [aria-controls="postcard regional-guides"]');
+    await expect(pins).toHaveCount(6);
+    for (const link of await pins.all()) {
+      const [width, height] = await link.evaluate((pin: HTMLElement) => [pin.offsetWidth, pin.offsetHeight]);
+      expect(width).toBeGreaterThanOrEqual(44);
+      expect(height).toBeGreaterThanOrEqual(44);
+    }
     await expect(page.getByRole('button', { name: busan, pressed: true, exact: true })).toBeVisible();
     await expect(postcard.locator('a').last()).toHaveAttribute('href', `${prefix}/destinations/busan`);
     const fallback = page.locator('#regional-guides a[href="/blog/dadaepo-beach-from-busan-metro"]');

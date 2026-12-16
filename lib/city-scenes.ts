@@ -448,12 +448,81 @@ const selections: Readonly<Record<string, readonly Scene[]>> = {
   ],
 };
 
+// These older records give capture dates only in the credit, title or guide caption.
+// Keep their original precision. Upload and publication dates are separate.
+const creditedDates: Readonly<Record<string, string>> = {
+  'bukchon-evening': '2024-06-03',
+  'market-food': '2022-11-29',
+  'transport-gangneung-station-anmok-photo': '2022-04-30',
+  'food-seomun-daytime-photo': '2014-07-15',
+  'places-daejeon-science-museum-photo': '2019-06-09',
+  'culture-gwangju-national-museum-photo': '2013-08-25',
+  'transport-chuncheon-station-photo': '2023-12-26',
+  'culture-daegu-modern-history-museum-photo': '2015-12-29',
+  'yeosu-hyangiram-hall': '2010',
+  'ulsan-taehwagang-bamboo-entrance': '2026-11',
+  'ulsan-daewangam-rock-footbridge': '2016',
+  'ulsan-jangsaengpo-museum-entrance': '2018',
+  'busan-haeundae-sky-capsule': '2026',
+  'tongyeong-mireukdo-cable-car-2010': '2010',
+  'tongyeong-gangguan-waterfront-boats-2009': '2009',
+  'tongyeong-passenger-terminal-2018': '2018',
+  'geoje-gohyeon-terminal-facade-2010': '2010',
+  'geoje-pow-park-entrance-2010': '2010',
+  'geoje-oedo-garden-paths-2006': '2006',
+  'namhae-german-village-rooftops-2019': '2019',
+  'namhae-daraengi-village-agricultural-terraces-2019': '2019-09',
+  'namhae-sangju-silver-sand-beach-2019': '2019-09',
+};
+
+// Keep the relevant qualification beside the view, separate from the guide link.
+const sceneCaptions: Readonly<Record<string, string>> = {
+  'busan-dadaepo-beach-sunset': 'Check tides, wind and access before walking on the flats.',
+  'busan-haedong-yonggungsa-coast': 'The approach includes stairs.',
+  'bukchon-evening': 'Check visiting hours for the residential lanes.',
+  'gyeongju-bulguksa-temple': 'Check current temple access.',
+  'gyeongju-museum-silla-history-gallery-exterior':
+    'Follow current signs for the gallery entrance.',
+  'jeju-seongsan-town-from-ilchulbong-blue-hour-2024':
+    'Check opening hours for access before dawn.',
+  'archive-jeju-black-pork-charcoal-2015': 'The restaurant is unidentified.',
+  'archive-seoraksan-rocky-valley-autumn-2015': 'Autumn color varies each year.',
+  'sokcho-gaetbae-boat-and-harbor-2022': 'Check today’s ferry service before leaving the market.',
+  'archive-sokcho-daepo-stuffed-squid-2008': 'Ask what today’s stalls are serving.',
+  'gwanggyo-lake-waterfront-landing': 'Use the map to find the Urban Levee entrance.',
+  'songdo-central-park-visit': 'Check today’s boat service.',
+  'incheon-maglev-guideway-2016': 'Check the current timetable and terminal signs.',
+  'food-seomun-daytime-photo': 'Menus change from stall to stall.',
+  'culture-daegu-modern-history-museum-photo': 'Check current entry arrangements.',
+  'dongdaegu-station-central-transfer': 'Follow signs to the separate Line 1 entrance.',
+  'chuncheon-samaksan-cable-car-ride': 'Check service and last boarding.',
+  'chuncheon-soyanggang-skywalk-deck': 'Check weather and access before visiting.',
+  'gangneung-gyeongpo-beach-shore': 'Check local swimming conditions.',
+  'gangneung-ojukheon-house': 'Check last admission and exhibit hours.',
+  'transport-gangneung-station-anmok-photo': 'Check weather and beach access.',
+  'andong-wolyeonggyo-river-daylight': 'Confirm lighting times and your ride back.',
+  'daejeon-yuseong-footbath-outdoor': 'Shown before remodeling. Check which baths are open.',
+  'places-daejeon-science-museum-photo': 'Check current exhibits and access.',
+  'culture-gwangju-national-museum-photo': 'Check current exhibits and access.',
+  'mokpo-marine-cable-car-cabins': 'Check today’s cable car service.',
+  'suncheon-wetland-boardwalk': 'Open trails and reed colors vary by season.',
+  'ulsan-daewangam-rock-footbridge': 'The suspension bridge is elsewhere on the coast.',
+  'tongyeong-passenger-terminal-2018': 'Use the terminal on your departure confirmation.',
+  'geoje-oedo-garden-paths-2006': 'Check the route for steps and slopes.',
+  'geoje-gohyeon-terminal-facade-2010': 'Follow current signs for your bus bay.',
+  'namhae-german-village-rooftops-2019': 'Keep private entrances clear.',
+  'namhae-sangju-silver-sand-beach-2019': 'Follow posted access and swimming rules.',
+  'pocheon-sanjeong-lake-winter': 'Stay off the ice outside authorized activities.',
+  'wonju-station-platform-2021': 'Check the departure board for your platform.',
+};
+
 export interface CitySlide {
   photo: DisplayPhoto;
   title: string;
   note: string;
   href: string;
   englishFallback?: boolean;
+  captionLang?: 'en';
 }
 
 export function cityScenes(city: ReturnType<typeof getDestinations>[number]): CitySlide[] {
@@ -469,6 +538,8 @@ export function cityScenes(city: ReturnType<typeof getDestinations>[number]): Ci
     );
     if (!guide) throw Error('Check regional guide for ' + id);
     const photo = postcardPhoto(id);
+    photo.capturedAt ??= creditedDates[id];
+    photo.caption = sceneCaptions[id] ?? photo.caption;
     if (focus) photo.focal = focus;
     return { photo, title, note, href: '/blog/' + guide.slug };
   });

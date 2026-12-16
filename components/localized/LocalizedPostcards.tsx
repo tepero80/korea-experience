@@ -16,7 +16,8 @@ function localizedScene(
   const copy = photoCopy(photo.id, locale);
   const guide = translations.get(href.slice('/blog/'.length));
   return {
-    photo: { ...photo, alt: copy.alt },
+    photo: { ...photo, alt: copy.alt, caption: copy.caption ?? photo.caption },
+    captionLang: photo.caption && !copy.caption ? ('en' as const) : undefined,
     title: copy.place,
     note: guide?.title ?? copy.route ?? copy.place,
     href: guide ? localePath(locale, href) : href,

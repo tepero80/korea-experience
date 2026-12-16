@@ -6,6 +6,18 @@ import { localePath, type Locale } from '@/lib/i18n';
 import Icon from '@/components/site/Icon';
 import styles from './city.module.css';
 
+const heroSizes = '(max-width: 760px) max(100vw, 118svh), 100vw';
+
+function photoDate(date: string, locale: Locale) {
+  if (date.length === 4) return date;
+  return new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long',
+    calendar: 'gregory',
+    timeZone: 'Asia/Seoul',
+  }).format(new Date(date.slice(0, 7) + '-01T00:00:00+09:00'));
+}
+
 const defaults = {
   back: 'Back to map',
   destinations: 'All destinations',
@@ -13,6 +25,7 @@ const defaults = {
   next: 'Next photo',
   show: 'Show',
   photos: 'photographs',
+  taken: 'Photo',
   credit: 'Photo credit',
   english: 'English',
 };
@@ -40,14 +53,21 @@ export default function CityGallery({
     ? localePath(locale, '/') + '#map-' + city
     : localePath(locale, '/destinations');
   const [index, setIndex] = useState(0);
+  const [viewed, setViewed] = useState([0]);
   const active = slides[index];
   const { photo } = active;
   const firstTouch = useRef<{ x: number; y: number } | null>(null);
   const thumbnails = useRef<(HTMLButtonElement | null)[]>([]);
 
+  function select(next: number) {
+    setIndex(next);
+    // Keep the hero candidate after moving on, so the strip never fetches a smaller copy.
+    if (!viewed.includes(next)) setViewed([...viewed, next]);
+  }
+
   function move(offset: number, fromThumbnail?: number) {
     const next = ((fromThumbnail ?? index) + offset + slides.length) % slides.length;
-    setIndex(next);
+    select(next);
     if (fromThumbnail !== undefined) thumbnails.current[next]?.focus({ preventScroll: true });
   }
 
@@ -81,9 +101,15 @@ export default function CityGallery({
           srcSet={photo.srcSet}
           width={photo.width}
           height={photo.height}
-          sizes="(max-width: 760px) max(100vw, 118svh), 100vw"
+          sizes={heroSizes}
           fetchPriority="high"
           alt={photo.alt}
+          onError={(event) => {
+            event.currentTarget.style.opacity = '0';
+          }}
+          onLoad={(event) => {
+            event.currentTarget.style.opacity = '';
+          }}
           style={{ objectPosition: photo.focal }}
         />
       </div>
@@ -125,6 +151,18 @@ export default function CityGallery({
             {active.note}
             {active.englishFallback && <small> ({labels.english})</small>}
           </p>
+          {(photo.capturedAt || photo.caption) && (
+            <small className={styles.context}>
+              {photo.capturedAt && (
+                <>
+                  {labels.taken}{' '}
+                  <time dateTime={photo.capturedAt}>{photoDate(photo.capturedAt, locale)}</time>
+                </>
+              )}
+              {photo.capturedAt && photo.caption && ' · '}
+              {photo.caption && <span lang={active.captionLang}>{photo.caption}</span>}
+            </small>
+          )}
         </div>
         {slides.length > 1 && (
           <div
@@ -152,12 +190,15 @@ export default function CityGallery({
                   ref={(button) => {
                     thumbnails.current[i] = button;
                   }}
-                  onClick={() => setIndex(i)}
+                  onClick={() => select(i)}
                 >
                   <img
                     src={image.src}
                     srcSet={image.srcSet}
-                    sizes="110px"
+                    sizes={viewed.includes(i) ? heroSizes : '110px'}
+                    loading="lazy"
+                    fetchPriority="low"
+                    decoding="async"
                     width={image.width}
                     height={image.height}
                     alt=""
