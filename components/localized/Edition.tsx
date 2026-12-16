@@ -122,6 +122,7 @@ export function EditionLink({
   const target = link(href);
   return (
     <Link
+      prefetch={false}
       hrefLang={target.englishFallback ? 'en' : LANGUAGES[locale].tag}
       {...props}
       href={target.href}

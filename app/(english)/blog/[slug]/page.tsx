@@ -1,4 +1,4 @@
-import { LOCALIZED_TOOL_SLUGS } from '@/lib/localized-content';
+import { GuideTools } from '@/components/localized-tools/GuideTools';
 import { EditionLink } from '@/components/localized/Edition';
 import {
   CategoryName,
@@ -7,7 +7,6 @@ import {
   ReadingNav,
   ReadingText,
   ReadingTime,
-  ToolSummary,
 } from '@/components/localized/Reading';
 import { notFound } from 'next/navigation';
 import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/posts';
@@ -442,23 +441,7 @@ export default async function Guide({ params }: { params: Params }) {
               <h2>
                 <ReadingText name="relatedTools" />
               </h2>
-              <div>
-                {tools.map((tool) => {
-                  const slug = LOCALIZED_TOOL_SLUGS.find(
-                    (candidate) => tool.href === '/tools/' + candidate,
-                  );
-                  return (
-                    slug && (
-                      <ToolSummary
-                        key={slug}
-                        slug={slug}
-                        title={tool.title}
-                        description={tool.description}
-                      />
-                    )
-                  );
-                })}
-              </div>
+              <GuideTools tools={tools} />
             </section>
           ) : null}
           <NextSteps current={post} posts={related} />

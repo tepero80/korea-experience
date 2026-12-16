@@ -5,7 +5,6 @@ export const metadata = {
   robots: { index: false, follow: true },
 };
 
-// The live account service owns this URL. This static recovery page never initiates a request.
 export default function CommunityFallback() {
   return (
     <div className="wrap document-page">

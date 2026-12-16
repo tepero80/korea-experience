@@ -40,7 +40,6 @@ function readMetadata(file: string) {
   return result;
 }
 
-// Public search assets may contain only the currently approved titles and summaries.
 for (const locale of TRANSLATED_LOCALES) {
   const entries = JSON.parse(fs.readFileSync('out/search-index-' + locale + '.json', 'utf8'));
   const expected = isLocalizationPreview()

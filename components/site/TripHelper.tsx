@@ -1,6 +1,6 @@
 'use client';
 import { useEdition } from '@/components/localized/Edition';
-import { plannerCopy } from '@/data/localization/tools';
+import { localizedToolMetadata } from '@/components/localized-tools/labels';
 import { readingCopy } from '@/data/localization/reading';
 import { LANGUAGES } from '@/lib/i18n';
 import { useState, type ComponentType } from 'react';
@@ -28,16 +28,8 @@ export default function TripHelper({ tool }: { tool: HelperSlug }) {
     [error, setError] = useState('');
   const { locale } = useEdition();
   const t = readingCopy(locale);
-  const p = plannerCopy(locale);
   if (!labels[tool]) return null;
-  const id = tool === 'airport-transfer' ? 'airport' : tool === 'rainy-day' ? 'rain' : 'packing';
-  const label =
-    locale === 'en'
-      ? labels[tool]
-      : {
-          title: p(id),
-          description: p((id + 'Desc') as 'airportDesc' | 'rainDesc' | 'packingDesc'),
-        };
+  const label = locale === 'en' ? labels[tool] : localizedToolMetadata(locale, tool);
   return (
     <aside lang={LANGUAGES[locale].tag} className="context-helper" aria-label={label.title}>
       <h3>{label.title}</h3>

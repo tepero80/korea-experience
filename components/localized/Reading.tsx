@@ -4,17 +4,14 @@ import type { ComponentProps } from 'react';
 import { homeCategories } from '@/data/localization/home';
 import { navCopy } from '@/data/localization/navigation';
 import { readingCopy } from '@/data/localization/reading';
-import { LANGUAGES } from '@/lib/i18n';
-import { TRAVEL_CATEGORIES, type CategoryId } from '@/lib/taxonomy';
+import { LANGUAGES, type Locale } from '@/lib/i18n';
+import { categoryById, type CategoryId } from '@/lib/taxonomy';
 import { EditionLink, useEdition } from './Edition';
-import { localizedToolMetadata } from '@/components/localized-tools/labels';
-import type { LocalizedToolSlug } from '@/lib/localized-content';
 import { controlsCopy } from '@/data/localization/reader-controls';
 
 type Phrase = Parameters<ReturnType<typeof readingCopy>>[0];
 type Values = Record<string, string | number>;
 
-/** The document and source text stay in English. Label only the reader controls in the chosen language. */
 export function ReadingText({ name, values }: { name: Phrase; values?: Values }) {
   const { locale } = useEdition();
   const text = readingCopy(locale)(name, values);
@@ -29,7 +26,7 @@ export function NavText({ name }: { name: Parameters<ReturnType<typeof navCopy>>
 
 export function CategoryName({ id }: { id: CategoryId }) {
   const { locale } = useEdition();
-  if (locale === 'en') return TRAVEL_CATEGORIES.find(({ slug }) => slug === id)?.name;
+  if (locale === 'en') return categoryById(id)?.name;
   return <span lang={LANGUAGES[locale].tag}>{homeCategories[id].title[locale]}</span>;
 }
 
@@ -42,14 +39,24 @@ export function ReadingNav({
   city?: string;
 }) {
   const { locale } = useEdition();
-  const name =
-    label === 'breadcrumb'
-      ? navCopy(locale)(label)
-      : label === 'topics' || label === 'older' || label === 'trip'
-        ? label === 'trip' && locale === 'en'
+  let name: string;
+  switch (label) {
+    case 'breadcrumb':
+      name = navCopy(locale)(label);
+      break;
+    case 'trip':
+      name =
+        locale === 'en'
           ? 'Plan a trip to ' + city
-          : controlsCopy(locale)(label, { city: city ?? '' })
-        : readingCopy(locale)(label);
+          : controlsCopy(locale)(label, { city: city ?? '' });
+      break;
+    case 'topics':
+    case 'older':
+      name = controlsCopy(locale)(label);
+      break;
+    default:
+      name = readingCopy(locale)(label);
+  }
   return <nav {...props} aria-label={name} lang={LANGUAGES[locale].tag} />;
 }
 
@@ -62,6 +69,8 @@ export function ReadingLanguage() {
     </div>
   );
 }
+
+const dateFormats: Partial<Record<Locale, Intl.DateTimeFormat>> = {};
 
 export function ReadingDate({
   date,
@@ -80,13 +89,14 @@ export function ReadingDate({
   const { locale } = useEdition();
   const t = readingCopy(locale);
   const tag = LANGUAGES[locale].tag;
-  const formatted = new Intl.DateTimeFormat(tag, {
+  const format = (dateFormats[locale] ??= new Intl.DateTimeFormat(tag, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
     timeZone: 'UTC',
     calendar: 'gregory',
-  }).format(new Date(date));
+  }));
+  const formatted = format.format(new Date(date));
   if (label === 'sourceNote') return <span lang={tag}>{t('sourceNote', { date: formatted })}</span>;
   return (
     <span lang={tag}>
@@ -108,6 +118,10 @@ export function ControlText({ name, values }: { name: Control; values?: Values }
   return locale === 'en' ? text : <span lang={LANGUAGES[locale].tag}>{text}</span>;
 }
 
+function guidePageHref(page: number) {
+  return page === 1 ? '/blog' : '/blog/page/' + page;
+}
+
 export function PageControls({
   page,
   total,
@@ -119,9 +133,6 @@ export function PageControls({
 }) {
   const { locale, link } = useEdition();
   const t = controlsCopy(locale);
-  function href(n: number) {
-    return link(n === 1 ? '/blog' : '/blog/page/' + n).href;
-  }
   return (
     <>
       <div className="list-meta" lang={LANGUAGES[locale].tag}>
@@ -144,7 +155,7 @@ export function PageControls({
                       <span aria-hidden="true">{n}</span>
                     </span>
                   ) : (
-                    <a href={href(n)} aria-label={t('pageNo', { n })}>
+                    <a href={link(guidePageHref(n)).href} aria-label={t('pageNo', { n })}>
                       {n}
                     </a>
                   )}
@@ -164,10 +175,7 @@ export function Pagination({ page, total }: { page: number; total: number }) {
   return (
     <nav className="pagination" lang={LANGUAGES[locale].tag} aria-label={t('pages')}>
       {page > 1 ? (
-        <EditionLink
-          href={page === 2 ? '/blog' : '/blog/page/' + (page - 1)}
-          className="button button-light"
-        >
+        <EditionLink href={guidePageHref(page - 1)} className="button button-light">
           ← {t('previous')}
         </EditionLink>
       ) : (
@@ -175,32 +183,13 @@ export function Pagination({ page, total }: { page: number; total: number }) {
       )}
       <span>{t('page', { n: page, total })}</span>
       {page < total ? (
-        <EditionLink href={'/blog/page/' + (page + 1)} className="button button-light">
+        <EditionLink href={guidePageHref(page + 1)} className="button button-light">
           {t('nextPage')} →
         </EditionLink>
       ) : (
         <span />
       )}
     </nav>
-  );
-}
-
-export function ToolSummary({
-  slug,
-  title,
-  description,
-}: {
-  slug: LocalizedToolSlug;
-  title: string;
-  description: string;
-}) {
-  const { locale } = useEdition();
-  const copy = locale === 'en' ? { title, description } : localizedToolMetadata(locale, slug);
-  return (
-    <EditionLink lang={LANGUAGES[locale].tag} href={'/tools/' + slug}>
-      <strong>{copy.title} ↗</strong>
-      <span>{copy.description}</span>
-    </EditionLink>
   );
 }
 

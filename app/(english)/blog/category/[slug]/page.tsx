@@ -1,4 +1,4 @@
-import { LOCALIZED_TOOL_SLUGS } from '@/lib/localized-content';
+import { GuideTools } from '@/components/localized-tools/GuideTools';
 import { EditionLink } from '@/components/localized/Edition';
 import {
   CategoryName,
@@ -6,7 +6,6 @@ import {
   NavText,
   ReadingNav,
   ControlText,
-  ToolSummary,
 } from '@/components/localized/Reading';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import { notFound } from 'next/navigation';
@@ -106,23 +105,7 @@ export default async function Hub({ params }: { params: Params }) {
         <section className="guide-tools">
           <p className="eyebrow">Make the next decision easier</p>
           <h2>Useful tools</h2>
-          <div>
-            {tools.map((tool) => {
-              const slug = LOCALIZED_TOOL_SLUGS.find(
-                (candidate) => tool.href === '/tools/' + candidate,
-              );
-              return (
-                slug && (
-                  <ToolSummary
-                    key={slug}
-                    slug={slug}
-                    title={tool.title}
-                    description={tool.description}
-                  />
-                )
-              );
-            })}
-          </div>
+          <GuideTools tools={tools} />
         </section>
       ) : null}
       {archive.length ? (
