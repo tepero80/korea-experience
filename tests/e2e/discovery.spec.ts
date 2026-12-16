@@ -41,6 +41,26 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test('the stamp and navigation fit the header without hiding language or search', async ({ page }) => {
+  await open(page, '/');
+  const banner = page.getByRole('banner');
+  const mark = banner.getByRole('link', { name: 'Korea Experience home', exact: true });
+  const stamp = mark.locator('img');
+  await expect(stamp).toHaveAttribute('src', '/brand/stamp-small.webp');
+  await stamp.evaluate((img: HTMLImageElement) => img.decode());
+  await expect(banner.getByRole('button', { name: 'Search guides', exact: true })).toBeVisible();
+  await expect(banner.locator('details summary').filter({ hasText: 'English' })).toBeVisible();
+  expect((await banner.boundingBox())!.height).toBeLessThanOrEqual(89);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const menu = banner.getByRole('button', { name: 'Open menu' });
+  if ((page.viewportSize()?.width ?? 0) < 900) {
+    await menu.click();
+    await expect(banner.getByRole('link', { name: /Saved guides/ }).last()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
+  }
+});
+
 test('the footer and publisher identify the same three official profiles', async ({ page }, info) => {
   await open(page, '/');
   const profiles = [

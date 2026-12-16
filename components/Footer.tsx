@@ -1,14 +1,15 @@
 import Link from 'next/link';
-import { FOOTER_LINKS, OFFICIAL_PROFILES, SITE_CONFIG } from '@/lib/constants';
+import { FOOTER_LINKS, OFFICIAL_PROFILES } from '@/lib/constants';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import CookieSettings from './site/CookieSettings';
+import Wordmark from './site/Wordmark';
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-about">
-          <Link href="/" className="footer-brand">
-            {SITE_CONFIG.name}<span>{SITE_CONFIG.domain}</span>
+          <Link href="/" className="wordmark">
+            <Wordmark />
           </Link>
           <p>Useful answers, considered routes, and practical tools for your time in Korea.</p>
           <Link href="/editorial-policy" className="text-link">

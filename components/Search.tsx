@@ -85,7 +85,7 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
       <button
         ref={trigger}
         onClick={open}
-        className={variant === 'hero' ? 'home-search-trigger' : 'icon-button'}
+        className={variant === 'hero' ? 'home-search-trigger' : 'icon-button header-search'}
         aria-label={variant === 'hero' ? 'Where do you want to go? Search guides' : 'Search guides'}
       >
         <Icon name="search" />
@@ -94,7 +94,7 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
             <span>Where do you want to go?</span>
             <span className="home-search-label">Search guides</span>
           </>
-        ) : null}
+        ) : <span>Search</span>}
       </button>
       <dialog
         ref={dialog}

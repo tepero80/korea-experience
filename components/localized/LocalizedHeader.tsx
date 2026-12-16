@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { uiCopy } from '@/data/localization/ui';
 import { localePath, type LocalizedLocale } from '@/lib/i18n';
 import LanguageMenu from './LanguageMenu';
+import Wordmark from '@/components/site/Wordmark';
 import styles from './Localized.module.css';
 
 export default function LocalizedHeader({ locale, path = '/' }: { locale: LocalizedLocale; path?: string }) {
@@ -12,8 +13,7 @@ export default function LocalizedHeader({ locale, path = '/' }: { locale: Locali
       <a className={styles.skip} href="#main-content">{t.skip}</a>
       <div className="wrap site-header-inner">
         <Link href={home} className="wordmark">
-          <span className="brand-mark" aria-hidden="true">K<span>°</span></span>
-          <span lang="en">Korea <span className="brand-second">Experience</span></span>
+          <Wordmark />
         </Link>
         <nav className={styles.nav} aria-label={t.navigation}>
           <Link href={`${home}#guides`}>{t.guides}</Link>

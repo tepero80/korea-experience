@@ -21,9 +21,19 @@ export default function Credits() {
       <p>
         Social preview cards use the corresponding guide image and identify its author and
         license. Cards adapted from share-alike photographs follow that license. Follow the original
-        source and license links below when reusing them. Text-only downloadable trip cards are
-        created in your browser.
+        source and license links below when reusing them. Downloadable trip cards are created
+        in your browser.
       </p>
+      <section className="credit-entry" id="postage-stamp">
+        <h2>The Korea Experience stamp and map</h2>
+        <img src="/brand/stamp.webp" alt="An illustrated magpie on a pine branch beneath a red and blue Taegeuk" width="129" height="172" />
+        <p>
+          Our souvenir stamp is an illustration created with OpenAI ImageGen. The illustrated
+          destination map uses public-domain boundaries from{' '}
+          <a href="https://www.naturalearthdata.com/about/terms-of-use/" rel="noreferrer">Natural Earth</a>.
+          City markers show approximate locations. Use each guide’s directions to find an entrance.
+        </p>
+      </section>
       {(media as { id: string; src: string; alt: string; credit: MediaCredit }[]).map((m) => (
         <section key={m.id} id={m.id} className="credit-entry">
           <h2>{m.alt}</h2>

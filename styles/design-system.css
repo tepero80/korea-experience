@@ -16,22 +16,43 @@
   font-weight: 200 900;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Yellowtail';
+  src: url('/fonts/yellowtail.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
-  --ke-paper: #fff;
-  --ke-ink: #163632;
-  --ke-muted: #546c68;
-  --ke-sand: #f2f6f4;
-  --ke-line: #dce6e2;
-  --ke-amber: #086b66;
-  --color-primary: #086b66;
-  --color-primary-dark: #07534f;
-  --accent: #ffbe5c;
+  --post-blue: #133f9f;
+  --post-sky: #d8ebf8;
+  --post-paper: #fffcef;
+  --post-red: #b6300b;
+  --post-night: #132c50;
+  --post-rule: #bdcbe0;
+  --post-deep: #0b2c76;
+  --ke-paper: var(--post-paper);
+  --ke-ink: var(--post-night);
+  --ke-muted: #435878;
+  --ke-sand: #e9f3fa;
+  --ke-line: var(--post-rule);
+  --ke-amber: var(--post-blue);
+  --color-primary: var(--post-blue);
+  --color-primary-dark: var(--post-deep);
+  --accent: var(--post-red);
   --font-display: 'KE Manrope', Arial, sans-serif;
   --font-body: 'KE Sans', Arial, sans-serif;
+  --font-scene: 'Instrument Serif', Georgia, serif;
+  --font-script: 'Yellowtail', cursive;
 }
 html,
 body {
-  background: #fff;
+  background: var(--post-paper);
   color: var(--ke-ink);
 }
 body,
@@ -61,43 +82,36 @@ button {
   touch-action: manipulation;
 }
 *:focus-visible {
-  outline: 3px solid #087b75;
+  outline: 3px solid var(--post-red);
   outline-offset: 4px;
 }
 button:disabled {
   cursor: not-allowed;
 }
 .wordmark {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: var(--ke-ink);
-  font: 700 18px/1.15 var(--font-display);
+  flex-shrink: 0;
+  gap: 11px;
+  color: var(--post-blue);
+  font: 800 clamp(21px, 1.86vw, 27px)/1.15 var(--font-display);
+  letter-spacing: -0.065em;
   text-decoration: none;
+  white-space: nowrap;
 }
-.brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-  background: var(--ke-amber);
-  color: #fff;
-  font: 700 27px/1 var(--font-display);
+.brand-stamp {
+  width: 42px;
+  height: auto;
+  flex: none;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 1px 1px #33447730);
 }
-.brand-mark > span {
-  font: 400 17px/1 var(--font-display);
-  color: var(--accent);
-  align-self: flex-start;
-  margin-top: 5px;
-}
-.brand-second {
-  display: block;
-  font: 400 10px/1.2 var(--font-display);
-  letter-spacing: 1.9px;
-  margin-top: 5px;
-  text-transform: uppercase;
+@media (max-width: 700px) {
+  .wordmark {
+    font-size: clamp(16px, 5vw, 21px);
+    gap: 7px;
+  }
+  .brand-stamp { width: clamp(28px, 8vw, 34px); }
 }
 .skip-link {
   position: fixed;

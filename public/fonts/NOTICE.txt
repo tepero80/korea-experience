@@ -22,3 +22,14 @@ Pretendard Variable 1.3.9: Copyright 2021 Kil Hyung-jin, Reserved Font Name Pret
 The Korean site uses the unmodified upstream dynamic WOFF2 subsets and stylesheet.
 See pretendard/OFL.txt for the complete SIL Open Font License 1.1.
 Source: https://github.com/orioncactus/pretendard/tree/v1.3.9/packages/pretendard/dist
+
+Instrument Serif, regular, version 1.000. Copyright 2022 The Instrument Serif Project Authors.
+https://github.com/Instrument/instrument-serif
+Distributed under the SIL Open Font License 1.1. See instrumentserif-OFL.txt.
+
+Yellowtail, regular, version 001.002. Copyright 2011 Brian J. Bonislawsky DBA Astigmatic (AOETI).
+https://github.com/google/fonts/tree/main/apache/yellowtail
+Distributed under the Apache License 2.0. See yellowtail-LICENSE.txt.
+
+The two display faces above use WOFF2 compression. Names, glyph order, Unicode
+mappings and advance widths are preserved from the approved reference fonts.

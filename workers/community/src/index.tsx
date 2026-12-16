@@ -616,12 +616,11 @@ function Shell({
             className="wordmark"
             aria-label="Korea Experience home"
           >
-            <span className="brand-mark" aria-hidden="true">
-              K<span>°</span>
-            </span>
-            <span>
-              Korea<span className="brand-second">Experience</span>
-            </span>
+            <img
+              src="https://koreaexperience.com/brand/stamp-small.webp"
+              className="brand-stamp" width="42" height="56" alt=""
+            />
+            <span>Korea Experience</span>
           </a>
           <nav className="community-desktop-nav" aria-label="Main navigation">
             <a href="https://koreaexperience.com/blog/category/plan-your-trip">Plan your trip</a>

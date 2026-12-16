@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { NAV_LINKS } from '@/lib/constants';
 import Search from './Search';
 import Icon from './site/Icon';
+import Wordmark from './site/Wordmark';
 
 export default function Header({ homeLanguage }: { homeLanguage?: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -30,13 +31,8 @@ export default function Header({ homeLanguage }: { homeLanguage?: ReactNode }) {
         Skip to content
       </a>
       <div className={showHomeLanguage ? 'site-header-inner home-header-inner' : 'site-header-inner'}>
-        <Link href="/" className="wordmark" aria-label="K° Korea Experience home">
-          <span className="brand-mark" aria-hidden="true">
-            K<span>°</span>
-          </span>
-          <span>
-            Korea{' '}<span className="brand-second">Experience</span>
-          </span>
+        <Link href="/" className="wordmark" aria-label="Korea Experience home">
+          <Wordmark />
         </Link>
         <nav aria-label="Main navigation" className="desktop-nav">
           {NAV_LINKS.map((link) => {
@@ -54,7 +50,7 @@ export default function Header({ homeLanguage }: { homeLanguage?: ReactNode }) {
         </nav>
         <div className="header-actions">
           <Search />
-          <Link href="/saved" className="icon-button" aria-label="Saved guides">
+          <Link href="/saved" className="icon-button header-saved" aria-label="Saved guides">
             <Icon name="bookmark" />
           </Link>
           <button
