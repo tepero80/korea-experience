@@ -16,18 +16,20 @@ export default function ConsentManager() {
       setError('');
       setVisible(false);
     } else {
-      setError('Your browser could not save this choice. Optional analytics stays off.');
-      if (value === 'essential') setVisible(false);
+      setError(
+        'Your browser could not save this choice. Google Analytics is off for this page but may resume on reload or on a new page.',
+      );
     }
   }
   if (!visible) return null;
   return (
     <aside className="consent-banner no-print" aria-label="Analytics preferences">
       <div>
-        <strong>Optional analytics</strong>
+        <strong>Analytics choices</strong>
         <p>
-          Analytics helps us improve this site. Essential storage keeps your guides and plans.
-          Manage ad choices separately through Google. <Link href="/privacy">Privacy details</Link>
+          Google Analytics receives page views without analytics cookies until you choose.
+          Allow cookies to measure how you use the site or choose Essential only to stop Google
+          Analytics. <Link href="/privacy">Privacy details</Link>
         </p>
         {error && <p role="status">{error}</p>}
       </div>
@@ -38,6 +40,11 @@ export default function ConsentManager() {
         <button className="button button-dark" onClick={() => choose('accepted')}>
           Allow analytics
         </button>
+        {error && (
+          <button className="button button-light" onClick={() => setVisible(false)}>
+            Dismiss
+          </button>
+        )}
       </div>
     </aside>
   );

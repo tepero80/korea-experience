@@ -2,7 +2,11 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import adConfig from '@/data/ad-config.json';
-import { readAnalyticsPreference, setAnalyticsPageContext } from '@/lib/analytics';
+import {
+  ANALYTICS_PREFERENCE_KEY,
+  readAnalyticsPreference,
+  setAnalyticsPageContext,
+} from '@/lib/analytics';
 import {
   ANALYTICS_ID,
   ANALYTICS_ORIGIN,
@@ -11,6 +15,7 @@ import {
 } from '@/lib/analytics-policy';
 export default function ProductionServices() {
   const path = usePathname();
+  const disabledBySite = useRef(false);
   const navigation = useRef<{
     path: string | null;
     context: ReturnType<typeof setAnalyticsPageContext>;
@@ -52,16 +57,24 @@ export default function ProductionServices() {
     }
     const visit = navigation.current;
     function sync() {
-      const accepted = readAnalyticsPreference() === 'accepted';
-      if (!accepted) {
-        try {
-          window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
-        } catch {}
-        return;
-      }
+      const preference = readAnalyticsPreference();
+      const accepted = preference === 'accepted';
       const context = visit.context;
-      if (!context) return;
+      const disableKey = `ga-disable-${ANALYTICS_ID}`;
       try {
+        if (preference === 'essential' || !context) {
+          if (!Reflect.get(window, disableKey)) {
+            Reflect.set(window, disableKey, true);
+            disabledBySite.current = true;
+          }
+          window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+          return;
+        }
+        if (disabledBySite.current) {
+          Reflect.set(window, disableKey, false);
+          disabledBySite.current = false;
+        }
+        if (Reflect.get(window, disableKey)) return;
         window.dataLayer ||= [];
         // The Google tag consumes the arguments object queued by its standard snippet.
         window.gtag ||= function () {
@@ -78,12 +91,14 @@ export default function ProductionServices() {
         // Set defaults before loading GA so automatic events cannot inherit a
         // private query/hash or a sign-in callback referrer.
         window.gtag('set', context);
-        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+        if (accepted || !firstLoad)
+          window.gtag('consent', 'update', { analytics_storage: accepted ? 'granted' : 'denied' });
         if (firstLoad) {
           const script = document.createElement('script');
           script.id = 'ke-ga';
           script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ANALYTICS_ID;
           script.async = true;
+          script.referrerPolicy = 'no-referrer';
           document.head.append(script);
           window.gtag('js', new Date());
           window.gtag('config', ANALYTICS_ID, {
@@ -97,14 +112,21 @@ export default function ProductionServices() {
           window.gtag('event', 'page_view', { ...context, page_title: document.title });
           visit.viewed = true;
         }
-        window.dispatchEvent(new Event(ANALYTICS_READY_EVENT));
+        if (accepted) window.dispatchEvent(new Event(ANALYTICS_READY_EVENT));
       } catch {
         /* Analytics failure cannot block the traveler task. */
       }
     }
     sync();
+    function onStorage(event: StorageEvent) {
+      if (event.key === ANALYTICS_PREFERENCE_KEY || event.key === null) sync();
+    }
+    window.addEventListener('storage', onStorage);
     window.addEventListener('ke-consent-change', sync);
-    return () => window.removeEventListener('ke-consent-change', sync);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('ke-consent-change', sync);
+    };
   }, [path]);
   return null;
 }

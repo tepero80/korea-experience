@@ -134,7 +134,7 @@ test('optional analytics never throws or consumes successful product actions whe
       assert.equal(calls.length, 0);
     }, options);
   }
-  browser(() => assert.equal(readAnalyticsPreference(), null), { storageFails: true });
+  browser(() => assert.equal(readAnalyticsPreference(), 'essential'), { storageFails: true });
   assert.equal(track('tool_complete', { tool: 'trip-budget' }), false);
 });
 

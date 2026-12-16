@@ -2,7 +2,8 @@
 import { ANALYTICS_ORIGIN, analyticsContext, analyticsEvent } from './analytics-policy';
 type EventValue = string | number | boolean;
 let currentPageContext: ReturnType<typeof analyticsContext> = null;
-let deniedInMemory = false;
+export const ANALYTICS_PREFERENCE_KEY = 'ke-consent-v1';
+let preferenceWriteFailed = false;
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -10,26 +11,26 @@ declare global {
   }
 }
 export function readAnalyticsPreference(): 'accepted' | 'essential' | null {
-  if (deniedInMemory) return 'essential';
+  if (preferenceWriteFailed) return 'essential';
   try {
-    const value = window.localStorage.getItem('ke-consent-v1');
+    const value = window.localStorage.getItem(ANALYTICS_PREFERENCE_KEY);
     return value === 'accepted' || value === 'essential' ? value : null;
   } catch {
-    return null;
+    // A blocked read may hide a saved refusal.
+    return 'essential';
   }
 }
 
 export function saveAnalyticsPreference(value: 'accepted' | 'essential'): boolean {
   // A failed storage write must still revoke an earlier acceptance in this view.
-  deniedInMemory = true;
-  let saved = false;
   try {
-    window.localStorage.setItem('ke-consent-v1', value);
-    deniedInMemory = value !== 'accepted';
-    saved = true;
-  } catch {}
+    window.localStorage.setItem(ANALYTICS_PREFERENCE_KEY, value);
+    preferenceWriteFailed = false;
+  } catch {
+    preferenceWriteFailed = true;
+  }
   window.dispatchEvent(new Event('ke-consent-change'));
-  return saved;
+  return !preferenceWriteFailed;
 }
 
 export function setAnalyticsPageContext(path: string, referrer: string) {

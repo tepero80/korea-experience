@@ -91,14 +91,25 @@ async function events(page: Page, name: string) {
     name,
   );
 }
-test('the production tag queues Google commands only after opt-in and in its supported format', async ({
+test('a public view queues with storage denied before a choice and is not repeated on opt-in', async ({
   page,
 }) => {
   await isolatedProductionOrigin(page, false, false);
   await page.goto(origin);
   const consent = page.getByRole('button', { name: 'Allow analytics', exact: true });
   await expect(consent).toBeVisible();
-  await expect(page.locator('#ke-ga')).toHaveCount(0);
+  await expect(page.locator('#ke-ga')).toHaveCount(1);
+  const initial = await page.evaluate(() =>
+    (window.dataLayer ?? []).map((entry) => Array.from(entry as IArguments)),
+  );
+  expect(initial[0]).toEqual(['consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  }]);
+  expect(JSON.stringify(initial)).not.toContain('granted');
+  expect(initial.filter(([kind, name]) => kind === 'event' && name === 'page_view')).toHaveLength(1);
   await consent.click();
   await expect(page.locator('#ke-ga')).toHaveCount(1);
   const commands = await page.evaluate(() =>
@@ -109,6 +120,38 @@ test('the production tag queues Google commands only after opt-in and in its sup
   );
   expect(commands).toContainEqual({ type: '[object Arguments]', values: ['event', 'page_view'] });
   expect(commands.filter((command) => command.values[0] === 'config')).toHaveLength(1);
+  expect(commands.filter((command) => command.values[1] === 'page_view')).toHaveLength(1);
+});
+
+test('an essential-only choice stops the tag and prevents loading it on the next visit', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.goto(origin);
+  await page.getByRole('button', { name: 'Essential only', exact: true }).click();
+  expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-8D8HNVWDR9'))).toBe(true);
+  await page.reload();
+  await expect(page.locator('#ke-ga')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Allow analytics', exact: true }).click();
+  await expect(page.locator('#ke-ga')).toHaveCount(1);
+  expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-8D8HNVWDR9'))).toBe(false);
+  expect(await events(page, 'page_view')).toHaveLength(1);
+});
+
+test('changing the choice in another tab updates measurement without replaying views', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.goto(origin);
+  await page.getByRole('button', { name: 'Essential only', exact: true }).click();
+  const other = await page.context().newPage();
+  await isolatedProductionOrigin(other);
+  await other.goto(origin);
+  await other.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+  await other.getByRole('button', { name: 'Allow analytics', exact: true }).click();
+  const disabled = () => page.evaluate(() => Reflect.get(window, 'ga-disable-G-8D8HNVWDR9'));
+  await expect.poll(disabled).toBe(false);
+  await other.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+  await other.getByRole('button', { name: 'Essential only', exact: true }).click();
+  await expect.poll(disabled).toBe(true);
+  expect(await events(page, 'page_view')).toHaveLength(1);
 });
 
 test('consent, SPA context and first-completion measurement preserve the traveler task', async ({
@@ -143,6 +186,11 @@ test('consent, SPA context and first-completion measurement preserve the travele
   });
   await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
   await page.getByRole('button', { name: 'Essential only', exact: true }).click();
+  await page.evaluate(() => {
+    Storage.prototype.getItem = () => {
+      throw new DOMException('Fixture blocked storage reads', 'SecurityError');
+    };
+  });
   await page
     .getByRole('navigation', { name: 'Resources', exact: true })
     .getByRole('link', { name: 'All guides', exact: true })
@@ -179,7 +227,7 @@ test('returning from an excluded SPA path records a public view without the priv
   expect(JSON.stringify(views)).not.toMatch(/FIXTURE_PRIVATE|\/community/);
 });
 
-test('unavailable consent storage leaves the calculator usable and analytics off', async ({
+test('failed consent writes keep cookies and calculator tracking off after the initial view', async ({
   page,
 }, info) => {
   await isolatedProductionOrigin(page, true);
@@ -203,11 +251,16 @@ test('unavailable consent storage leaves the calculator usable and analytics off
       test: info.title,
     }),
   );
-  expect(await events(page, 'page_view')).toHaveLength(0);
+  expect(await events(page, 'page_view')).toHaveLength(1);
+  expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-8D8HNVWDR9'))).toBe(true);
   await page.getByRole('button', { name: 'Essential only', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'may resume' })).toBeVisible();
+  await page.getByRole('button', { name: 'Dismiss', exact: true }).click();
   await page.getByRole('button', { name: 'Build my budget', exact: true }).click();
   await expect(page.locator('.tool-result')).toBeVisible();
   expect(await events(page, 'tool_complete')).toHaveLength(0);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Essential only', exact: true })).toBeVisible();
 });
 
 test('engaged reading qualifies only after consent and is counted once', async ({ page }) => {

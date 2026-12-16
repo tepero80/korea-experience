@@ -2,13 +2,15 @@
 
 ## Optional analytics
 
-Only `https://koreaexperience.com` public editorial/tool routes may queue events after analytics consent. Event schemas accept known public IDs, tool names, categories, relation types and coarse search intent. Raw searches, names, email, post text, private plan data and arbitrary properties are excluded. URL query/hash fields are removed; external referrers are reduced to origins. Community, account, callback, moderation and sharing-token routes are excluded from this tracker.
+On public `https://koreaexperience.com` routes, the site queues a single page view per navigation with analytics storage denied until a choice is made. Accepting enables analytics cookies and site interaction events. Essential only stops Google Analytics. Google may model traffic from cookieless signals when eligible. Check reporting identity and coverage before comparing active users across changes in measurement.
+
+Event schemas accept known public IDs, tool names, categories, relation types and coarse search intent. Raw searches, names, email, post text, private plan data and arbitrary properties are excluded. URL query/hash fields are removed; external referrers are reduced to origins. Community, account, callback, moderation and sharing-token routes are excluded from this tracker.
 
 Storage/tag exceptions must not interrupt saving, calculating or sharing. A failed persistence attempt revokes an earlier acceptance in the current view. Analytics consent and Google's advertising CMP are separate choices. Preview/synthetic runs must not send real provider events.
 
 | Event              | Qualification                                                                                                        | Interpretation                                                   |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `page_view`        | Accepted public path changes; repeated consent-open/accept does not add a view                                       | Locally queued page view, not guaranteed reporting receipt       |
+| `page_view`        | Eligible English page loads and path changes. Accepting after a cookieless view adds no second view.                 | The queue confirms local dispatch only.                         |
 | `guide_engaged`    | At least45 visible seconds after consent plus reaching the article midpoint; once per mounted guide                  | A defined reading signal, not proof of comprehension             |
 | Discovery clicks   | User activates a homepage or guide discovery link after consent                                                      | Entry clicks by source page and action type                     |
 | `tool_start`       | First focus/action that can queue after consent, once per mounted tool                                               | Tool interaction, not necessarily a new person/session           |

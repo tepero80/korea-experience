@@ -7,7 +7,7 @@ export const metadata = {
 export default function Privacy() {
   return (
     <div className="wrap document-page">
-      <p className="eyebrow">Updated November 23, 2026</p>
+      <p className="eyebrow">Updated December 16, 2026</p>
       <h1>Privacy and cookie choices</h1>
       <p>
         This page explains the data used by Korea Experience. Contact{' '}
@@ -21,7 +21,7 @@ export default function Privacy() {
         automatically. Clearing browser data removes those local copies. Do not put passport
         numbers, booking codes or sensitive details into travel notes.
       </p>
-      <h2>Optional measurement</h2>
+      <h2>Visitor measurement</h2>
       <p>
         Cloudflare Web Analytics provides aggregate visits, page views and page performance on our
         public site. Cloudflare describes this service as operating without analytics cookies.{' '}
@@ -31,10 +31,12 @@ export default function Privacy() {
         .
       </p>
       <p>
-        On the production site, optional Google Analytics measurement loads only after the analytics
-        choice is accepted. It measures pages and actions such as tool completion and sharing
-        handoffs. We do not send names, emails, private notes or the text of searches to analytics.
-        Choosing essential only keeps core reading and planning available.
+        Before you choose, Google Analytics receives limited signals about public page views,
+        including the page address and referring site, without reading or writing analytics cookies.
+        Google can use these signals to estimate traffic. Choosing Essential only stops further
+        Google Analytics measurement. Choosing Allow analytics enables analytics cookies and lets
+        us measure actions such as completing a tool or opening a sharing option. We exclude names,
+        emails, private notes and search text from our analytics events.
       </p>
       <p>
         You can change the analytics choice using the cookie settings control in the footer. Browser
