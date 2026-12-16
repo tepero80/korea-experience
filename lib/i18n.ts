@@ -1,4 +1,5 @@
 export const TRANSLATED_LOCALES = ['ko', 'ja', 'zh-hans', 'zh-hant', 'vi', 'id', 'th'] as const;
+export const EDITION_ORDER = ['en', ...TRANSLATED_LOCALES] as const;
 export type LocalizedLocale = (typeof TRANSLATED_LOCALES)[number];
 export type Locale = 'en' | LocalizedLocale;
 
@@ -24,7 +25,14 @@ export function localePath(locale: Locale, path: string): string {
 }
 
 export const LANGUAGE_CODES: Record<Locale, string> = {
-  en: 'EN', ko: 'KO', ja: 'JA', 'zh-hans': '简', 'zh-hant': '繁', vi: 'VI', id: 'ID', th: 'TH',
+  en: 'EN',
+  ko: 'KO',
+  ja: 'JA',
+  'zh-hans': '简',
+  'zh-hant': '繁',
+  vi: 'VI',
+  id: 'ID',
+  th: 'TH',
 };
 
 export function accountPath(locale: Locale) {
@@ -44,5 +52,7 @@ export function signInPath(locale: Locale, source: 'itinerary' | { guideSlug: st
     source === 'itinerary'
       ? localePath(locale, '/tools/itinerary')
       : '/blog/' + source.guideSlug + '#discussion';
-  return accountPath(locale) + (locale === 'en' ? '?' : '&') + 'returnTo=' + encodeURIComponent(target);
+  return (
+    accountPath(locale) + (locale === 'en' ? '?' : '&') + 'returnTo=' + encodeURIComponent(target)
+  );
 }

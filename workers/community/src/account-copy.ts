@@ -1,6 +1,11 @@
 import type { Locale } from '../../../lib/i18n';
 import { messageReader } from '../../../lib/message-reader';
 
+export const accountErrors = {
+  full: 'Keep up to 20 plans. Delete one before adding another.',
+  freshLogin: 'Sign out and sign in again within five minutes before deleting your account.',
+} as const;
+
 // English, Korean, Japanese, simplified and traditional Chinese, Vietnamese, Indonesian, Thai.
 export const accountRows = {
   title: [

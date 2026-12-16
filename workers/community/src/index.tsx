@@ -9,7 +9,8 @@ import { safeReturnTo } from '../../../lib/return-to';
 import { communityStyles } from './styles';
 import { accountLanguage, AccountLanguageTemplates, ReaderHeader } from './navigation';
 import { accountPath, LANGUAGES, type Locale } from '../../../lib/i18n';
-import { accountCopy, type AccountLabel } from './account-copy';
+import { accountCopy, accountErrors, type AccountLabel } from './account-copy';
+import { SITE_CONFIG } from '../../../lib/constants';
 import {
   accountPlanData,
   normalizePlan,
@@ -410,7 +411,7 @@ app.post('/api/plans', async (c) => {
   )
     .bind(id, p.id, title, data, p.id)
     .first();
-  if (!result) throw new Problem(429, 'Keep up to 20 plans. Delete one before adding another.');
+  if (!result) throw new Problem(429, accountErrors.full);
   return c.json({ id, private: true }, 201);
 });
 app.put('/api/plans/:id', async (c) => {
@@ -542,11 +543,7 @@ app.post('/api/moderation/profiles/:id', async (c) => {
 app.delete('/api/account', async (c) => {
   const p = await member(c, true),
     d = await body(c);
-  if (Date.now() - p.sessionCreatedAt > 300000)
-    throw new Problem(
-      401,
-      'Sign out and sign in again within five minutes before deleting your account.',
-    );
+  if (Date.now() - p.sessionCreatedAt > 300000) throw new Problem(401, accountErrors.freshLogin);
   if (d.confirm !== 'DELETE MY ACCOUNT' || !['delete', 'anonymize'].includes(d.contributions))
     throw new Problem(400, 'Choose how to handle public contributions and confirm deletion.');
   const statements = [
@@ -665,7 +662,7 @@ function accountLabel(locale: Locale) {
 function AccountFooter({ locale }: { locale: Locale }) {
   const label = accountLabel(locale);
   const policy = (path: string) =>
-    'https://koreaexperience.com/' + path + (locale === 'en' ? '' : '?lang=' + locale);
+    SITE_CONFIG.url + '/' + path + (locale === 'en' ? '' : '?lang=' + locale);
   return (
     <footer>
       <a href={policy('editorial-policy')} data-policy="" hreflang="en">
@@ -682,18 +679,14 @@ function AccountFooter({ locale }: { locale: Locale }) {
   );
 }
 
-function Login({
-  returnTo = '/community/account',
-  locale,
-  ordinary,
-}: { returnTo?: string; locale?: Locale; ordinary?: boolean } = {}) {
+function Login({ returnTo, locale }: { returnTo?: string; locale?: Locale } = {}) {
   const label = accountLabel(locale ?? 'en');
   return (
     <section
       className="panel"
       id="login-panel"
-      data-return-to={returnTo}
-      data-ordinary={ordinary ? 'true' : undefined}
+      data-return-to={returnTo ?? accountPath(locale ?? 'en')}
+      data-ordinary={locale && returnTo === undefined ? 'true' : undefined}
     >
       <h2>{locale ? label('signIn') : 'Sign in to your account'}</h2>
       <p>
@@ -975,11 +968,7 @@ app.get('/community/account', (c) => {
           </a>
         </p>
       )}
-      <Login
-        locale={locale}
-        returnTo={hasReturn ? returnTo : accountPath(locale)}
-        ordinary={!hasReturn}
-      />
+      <Login locale={locale} returnTo={hasReturn ? returnTo : undefined} />
       <section className="panel" data-member-only hidden>
         <h2>{label('profile')}</h2>
         <form data-action="profile">

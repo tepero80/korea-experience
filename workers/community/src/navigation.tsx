@@ -7,7 +7,7 @@ import {
   LANGUAGES,
   LANGUAGE_CODES,
   localePath,
-  TRANSLATED_LOCALES,
+  EDITION_ORDER,
   type Locale,
 } from '../../../lib/i18n';
 
@@ -15,19 +15,15 @@ export function accountLanguage(values?: string[]): Locale {
   return values?.length === 1 && isLocalizedLocale(values[0]) ? values[0] : 'en';
 }
 
-const languages = ['en', ...TRANSLATED_LOCALES] as const;
-
 // Swapping only the header keeps unsent edits and the challenge widget in place.
 export function AccountLanguageTemplates({ locale }: { locale: Locale }) {
   return (
     <>
-      {languages
-        .filter((lang) => lang !== locale)
-        .map((lang) => (
-          <template data-account-language="">
-            <ReaderHeader accountLocale={lang} />
-          </template>
-        ))}
+      {EDITION_ORDER.filter((lang) => lang !== locale).map((lang) => (
+        <template data-account-language="">
+          <ReaderHeader accountLocale={lang} />
+        </template>
+      ))}
     </>
   );
 }
@@ -115,7 +111,7 @@ export function ReaderHeader({ accountLocale }: { accountLocale?: Locale }) {
             <b aria-hidden="true">{LANGUAGE_CODES[locale]}</b>
           </summary>
           <ul>
-            {languages.map((lang) => (
+            {EDITION_ORDER.map((lang) => (
               <li lang={LANGUAGES[lang].tag}>
                 {lang === locale ? (
                   <span aria-current="page">{LANGUAGES[lang].label}</span>

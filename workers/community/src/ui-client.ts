@@ -1,8 +1,7 @@
-import { LANGUAGES, TRANSLATED_LOCALES } from '../../../lib/i18n';
-import { accountRows } from './account-copy';
+import { LANGUAGES, EDITION_ORDER } from '../../../lib/i18n';
+import { accountErrors, accountRows } from './account-copy';
 
-const editions = ['en', ...TRANSLATED_LOCALES] as const;
-const languageLabels = Object.fromEntries(editions.map((key) => [key, LANGUAGES[key].label]));
+const languageLabels = Object.fromEntries(EDITION_ORDER.map((key) => [key, LANGUAGES[key].label]));
 
 // The script contains public copy only. Member fields remain text in the active document.
 function readerScript(localized: boolean) {
@@ -16,7 +15,7 @@ const widgets = new WeakMap();
 let header = document.getElementById('reader-header');
 const words = ${JSON.stringify(rows)};
 const languageNames = ${JSON.stringify(languageLabels)};
-const order = ${JSON.stringify(editions)};
+const order = ${JSON.stringify(EDITION_ORDER)};
 const args = new WeakMap();
 function language() {
   return header?.dataset.edition || 'en';
@@ -25,12 +24,15 @@ function t(key,values={}) {
   const row=words[key];
   return (row[order.indexOf(language())] || row[0]).replace(/\{(\w+)\}/g, (match,k)=>Object.hasOwn(values,k)?String(values[k]):match);
 }
+function message(key,values,submitted){
+  const note=submitted&&submitted!==language()?' '+t('requestLanguage',{language:languageNames[submitted]}):'';
+  return t(key,values)+note;
+}
 function label(n,key,values,submitted){
   if(!n) return;
   if(n.dataset)n.dataset.accountLabel=key;
   args.set(n,{values,submitted});
-  const note=submitted&&submitted!==language()?' '+t('requestLanguage',{language:languageNames[submitted]}):'';
-  n.textContent=t(key,values)+note;
+  n.textContent=message(key,values,submitted);
 }
 function word(tag,key,values){
   const node=el(tag,'');
@@ -47,7 +49,7 @@ function relabel(){
   document.title=t('title')+' | Korea Experience';
   for(const node of document.querySelectorAll('[data-account-label]')){
     const {values,submitted}=args.get(node)||{};
-    label(node,node.dataset.accountLabel,values,submitted);
+    node.textContent=message(node.dataset.accountLabel,values,submitted);
   }
   for(const node of document.querySelectorAll('[data-account-aria]')){
     node.setAttribute('aria-label',t(node.dataset.accountAria));
@@ -123,8 +125,8 @@ async function api(path,method='GET',data){
   return result;
 }
 function failureKey(e){
-  if(e.message==='Keep up to 20 plans. Delete one before adding another.')return 'full';
-  if(e.message==='Sign out and sign in again within five minutes before deleting your account.')return 'freshLogin';
+  if(e.message===${JSON.stringify(accountErrors.full)})return 'full';
+  if(e.message===${JSON.stringify(accountErrors.freshLogin)})return 'freshLogin';
   if(e.status===429)return 'slowDown';
   if(e.status===401)return 'signInAgain';
   if(e.status===400&&/anti-spam/i.test(e.message))return 'verifyFirst';

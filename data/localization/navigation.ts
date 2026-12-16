@@ -21,7 +21,6 @@ export function navCopy(locale: Locale) {
   return messageReader(messages, locale);
 }
 
-/** Cover both the narrow language code and the full label shown on larger screens. */
 export function languageControlName(locale: Locale) {
   return navCopy(locale)('language') + ' ' + LANGUAGES[locale].label + ' · ' + LANGUAGE_CODES[locale];
 }
