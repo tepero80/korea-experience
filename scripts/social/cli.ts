@@ -31,11 +31,7 @@ async function main() {
     JSON.stringify(
       {
         command,
-        posts: queue.flatMap((c) =>
-          c.posts.map((p) =>
-            p.channel === 'threads' ? p : { ...p, title: c.title, card: c.card },
-          ),
-        ),
+        posts: queue.flatMap((c) => c.posts.map((p) => ({ ...p, title: c.title, card: c.card }))),
       },
       null,
       2,

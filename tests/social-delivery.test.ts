@@ -366,16 +366,19 @@ test('sends the approved image through the upload service and schedules each aut
   for (const p of f.creates) {
     assert.equal(p.schedulingType, 'automatic');
     assert.equal(p.mode, 'customScheduled');
-    if (p.channelId === 'th') assert.deepEqual(p.assets, []);
-    else {
-      assert.equal(p.assets[0].image.id, 'media');
-      assert.match(p.assets[0].image.metadata.altText, /Seoul Station/);
-    }
+    assert.equal(p.assets.length, 1, p.channelId);
+    assert.equal(p.assets[0].image.id, 'media');
+    assert.match(p.assets[0].image.metadata.altText, /Seoul Station/);
   }
   assert.equal(f.creates[0].metadata.pinterest!.boardServiceId, 'board');
   assert.match(f.creates[0].metadata.pinterest!.url, /utm_source=pinterest/);
   assert.deepEqual(f.creates[1].metadata.instagram, { type: 'post', shouldShareToFeed: true });
-  assert.match(f.creates[2].text, /utm_source=threads/);
+  assert.equal(f.creates[2].metadata, undefined, 'Threads must not attach a link preview');
+  assert.equal(
+    f.creates[2].text,
+    `${entry.threads}\n\n${origin}${route}` +
+      '?utm_source=threads&utm_medium=social&utm_campaign=ke90&utm_content=first-trip',
+  );
   await runSocial('publish', env);
   assert.equal(f.creates.length, 3);
   assert.equal(f.uploads.length, 1);
@@ -552,7 +555,8 @@ test('a confirmed refusal retries at most three times, after checking remote his
   f.failRead = false;
   for (let n = 0; n < 4; n++) await runSocial('publish', env);
   assert.equal(f.creates.length, 4);
-  assert.equal(f.uploads.length, 0);
+  assert.equal(f.uploads.length, 4);
+  for (const post of f.creates) assert.equal(post.assets[0].image.id, 'media');
 });
 
 test('an interrupted run never releases the lock for a second publisher', async (t) => {

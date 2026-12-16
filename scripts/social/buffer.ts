@@ -260,7 +260,7 @@ export async function connect(token: string) {
     account: Account,
     campaign: Campaign,
     post: CampaignPost,
-    assetId?: string,
+    assetId: string,
   ) {
     const metadata =
       post.channel === 'pinterest'
@@ -283,16 +283,14 @@ export async function connect(token: string) {
       metadata,
       saveToDraft: false,
       needsApproval: false,
-      assets: assetId
-        ? [
-            {
-              image: {
-                id: assetId,
-                metadata: { altText: campaign.title + '. ' + campaign.photo.alt },
-              },
-            },
-          ]
-        : [],
+      assets: [
+        {
+          image: {
+            id: assetId,
+            metadata: { altText: campaign.title + '. ' + campaign.photo.alt },
+          },
+        },
+      ],
     };
     const { createPost } = await graph<{ createPost: { __typename: string; post?: RemotePost } }>(
       mutation,

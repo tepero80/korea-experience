@@ -73,6 +73,8 @@ test('CLI ignores inventory without a manifest and previews only approved campai
   for (const [index, channel] of (['pinterest', 'instagram', 'threads'] as const).entries()) {
     const post = posts[index];
     assert.equal(post.channel, channel);
+    assert.equal(post.card, '.private/social/first-trip-v1.jpg', channel);
+    assert.equal(post.title, entry.title, channel);
     assert.equal(
       post.url,
       'https://koreaexperience.com/blog/first-trip-to-korea-planning-guide?utm_source=' +
@@ -116,17 +118,23 @@ test('an empty queue selects nothing and an omitted title uses the guide title',
   );
 });
 
-test('a long travel headline fits above the credit without truncating the title', async (t) => {
+test('a long headline leaves room for the reviewed tip and the photo credit', async (t) => {
   const { write, run, card } = fixture(t);
   const title =
     'Your First Korea Trip: A Practical Plan Before You Book Airport Transfers, Money and Transport';
-  write('data/social-queue.json', [{ ...entry, title }]);
+  const tip = 'Allow time to get from 서울역 to your hotel before booking an arrival-day activity.';
+  write('data/social-queue.json', [{ ...entry, title, tip }]);
   const result = run('preview');
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(result.stdout).posts[0].title, title);
   const image = await sharp(card).metadata();
   assert.deepEqual([image.width, image.height], [1080, 1350]);
-  const gap = await sharp(card)
+  const original = fs.readFileSync(card);
+  write('data/social-queue.json', [{ ...entry, title, tip: 'Check your route from 서울역.' }]);
+  const changed = run('preview');
+  assert.equal(changed.status, 0, changed.stderr);
+  assert.ok(!original.equals(fs.readFileSync(card)), 'The reviewed tip disappeared from the card');
+  const gap = await sharp(original)
     .extract({ left: 60, top: 1166, width: 960, height: 14 })
     .greyscale()
     .raw()

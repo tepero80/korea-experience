@@ -19,7 +19,7 @@ Only the entries in [the social queue](../../data/social-queue.json) are candida
 | `pinterest`, `instagram`, `threads` | Three distinct English captions. Check the facts against the current guide and its primary sources. Leave out URLs and photo credits. |
 | `approved`, `rightsApproved` | Set both to `true` only after reviewing copy, timing and the selected photograph’s rights for standalone social use. |
 
-Review [photo provenance](EDITORIAL_PHOTOGRAPHY.md), attribution, adaptation, depicted people, buildings and artwork. A license for article use alone is insufficient. If the photo has additional restrictions, choose an eligible in-article photo or hold the entry. Check the caption for current conditions and archive dates. Source labels, author and license come from the registered photograph. The card and captions link to the corresponding image credit. Share-alike terms follow the adaptation.
+Review [photo provenance](EDITORIAL_PHOTOGRAPHY.md), attribution, adaptation, depicted people, buildings and artwork. A license for article use alone is insufficient. If the photo has additional restrictions, choose an eligible in-article photo or hold the entry. Check the caption for current conditions and archive dates. The postcard prints the author, capture year when known, license, required source label, adaptation notice and image credit URL. Pinterest and Instagram also carry those credits in the caption. Share-alike terms follow the adaptation.
 
 Run `npm run social -- preview` from the project root with Node 24. This is also the default command. It needs no credentials or network access. Check the three output texts, destination URLs and the private 1080 × 1350 JPEG at `.private/social/<contentId>-v<version>.jpg` before release. Inspect the subject, crop, credit and legibility. A local font warning warrants checking the rendered letters. The card stays outside the static export.
 
@@ -27,7 +27,7 @@ Run `npm run social -- preview` from the project root with Node 24. This is also
 | --- | --- | --- |
 | Pinterest | 13:00 | Pin with the approved board, title, card, alternative text and tracked destination |
 | Instagram Professional | 20:00 | Automatic feed post with the same image, alternative text and URL in the caption. A caption URL may be plain text. |
-| Threads | 08:00 next day | Text and tracked link |
+| Threads | 08:00 next day | Same postcard and alternative text, with the tracked URL in the approved text and no separate [link attachment](https://developers.buffer.com/types/ThreadsPostMetadataInput.html) |
 
 Each URL points to the guide under `https://koreaexperience.com/blog/`, with the lowercase channel as `utm_source`, `utm_medium=social`, `utm_campaign=ke90` and the public key as `utm_content`. Confirm attribution separately in consented analytics. A share action or scheduled post provides no evidence of visits.
 
@@ -68,7 +68,7 @@ After verifying the exact Cloudflare Pages production commit and public routes, 
 }
 ```
 
-Keep the published checkout clean. The command rechecks the live production build, public English HTML, self-canonical URL, title, campaign marker, article body, hero and selected image bytes. It sends the approved JPEG directly to [Buffer’s upload service](https://developers.buffer.com/guides/hosting-media.html), then schedules the asset by ID. An expired entry is ignored. A missed slot is never sent immediately or automatically moved.
+Keep the published checkout clean. The command rechecks the live production build, public English HTML, self-canonical URL, title, campaign marker, article body, hero and selected image bytes. It sends the approved JPEG directly to [Buffer’s upload service](https://developers.buffer.com/guides/hosting-media.html) and uses the same ready image ID across eligible channels in that run. An expired entry is ignored. A missed slot is never sent immediately or automatically moved. Rendering a new card does not update an existing reservation.
 
 - Run `npm run social -- reconcile` to read Buffer history and update the private ledger. This issues no remote mutations and works after a manifest entry expires or leaves the queue.
 - Run `KE_SOCIAL_PUBLISH=1 npm run social -- publish` only for the authorized operation. Keep the switch out of persistent shell defaults. The command reconciles first and schedules eligible future slots. It can change the remote queue even if another channel later fails.

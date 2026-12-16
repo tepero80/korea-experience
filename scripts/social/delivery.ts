@@ -205,16 +205,14 @@ async function deliver(command: 'publish' | 'reconcile', token: string) {
       let submitted = false;
       record.attempts++;
       try {
-        const image = post.channel !== 'threads';
-        if (image && !assetId)
-          assetId = await buffer.upload(await renderCard(campaign), campaign.card);
+        assetId ??= await buffer.upload(await renderCard(campaign), campaign.card);
         if (Date.parse(post.dueAt) <= Date.now()) {
           report(post, 'missed', 'Slot passed during verification.');
           continue;
         }
         save(record);
         submitted = true;
-        const result = await buffer.schedule(account, campaign, post, image ? assetId : undefined);
+        const result = await buffer.schedule(account, campaign, post, assetId);
         buffer.posts.push(result);
         await observe(record, result);
       } catch (error) {
