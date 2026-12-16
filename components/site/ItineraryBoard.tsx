@@ -126,6 +126,7 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
     includeDates: false,
   });
   const file = useRef<HTMLInputElement>(null);
+  const review = useRef<HTMLDetailsElement>(null);
   function rememberAccount(id: string) {
     setRemoteId(id);
     try {
@@ -288,6 +289,20 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
       <aside className="answer-box">
         <strong>{t('boardPrivate')}</strong>
         <p>{t('boardIntro')}</p>
+        {locale === 'en' && community.enabled && !blocked && (plan.items.length || plan.notes) ? (
+          <button
+            type="button"
+            className="action-button no-print mt-3"
+            onClick={() => {
+              if (!review.current) return;
+              review.current.open = true;
+              review.current.querySelector('summary')?.focus();
+              review.current.scrollIntoView({ block: 'start' });
+            }}
+          >
+            Preview before sharing
+          </button>
+        ) : null}
       </aside>
       <p role="status" className="planner-status">
         {message}
@@ -362,6 +377,7 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
               maxLength={100}
               onChange={(e) => {
                 setTitle(e.target.value);
+                setShareUrl('');
                 try {
                   localStorage.setItem(
                     'ke-itinerary-title-v1',
@@ -736,7 +752,7 @@ export default function ItineraryBoard({ locale = 'en' }: { locale?: Locale } = 
                 {t('accountLocalStays')}
               </p>
             ) : null}
-            <details className="share-plan-review">
+            <details className="share-plan-review scroll-mt-24" ref={review}>
               <summary>{t('accountReview')}</summary>
               <p>{t('accountReviewNote')}</p>
               <div className="share-options">

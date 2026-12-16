@@ -342,6 +342,17 @@ export const PRACTICAL_TOOLS = [
     icon: '06',
     status: 'active',
   },
+  {
+    id: 107,
+    href: '/tools/trip-finder',
+    title: 'Korea Trip Finder',
+    category: 'Travel planning',
+    difficulty: '',
+    viral: 0,
+    description: 'Match your travel style to a destination and plan a day around a K-pop concert.',
+    icon: '07',
+    status: 'active',
+  },
 ];
 export const ALL_TOOLS = [
   ...PRACTICAL_TOOLS,
@@ -397,6 +408,7 @@ export const FOOTER_LINKS = {
     { href: '/saved', label: 'Saved guides' },
     { href: '/about', label: 'About us' },
     { href: '/contact', label: 'Contact & corrections' },
+    { href: '/advertise', label: 'Advertise with us' },
     { href: '/feed', label: 'RSS feed', fullPage: true },
   ],
 };

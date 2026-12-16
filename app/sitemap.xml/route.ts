@@ -18,6 +18,7 @@ export function GET() {
     '/',
     '/blog',
     '/about',
+    '/advertise',
     '/contact',
     '/editorial-policy',
     '/image-credits',

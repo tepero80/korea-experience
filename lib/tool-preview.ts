@@ -1,5 +1,9 @@
 import { PRACTICAL_TOOLS } from './constants';
 const facts: Record<string, [string, string]> = {
+  'trip-finder': [
+    'Choose a destination that fits your travel style.',
+    'Plan one outing or work around a concert.',
+  ],
   'airport-transfer': [
     'Start with terminal-exit time and your hotel area.',
     'Confirm the last connection and an overnight fallback.',

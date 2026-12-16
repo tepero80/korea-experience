@@ -186,7 +186,7 @@ interface MDXContentProps {
   source: string;
 }
 
-export async function compileGuideContent(source: string) {
+export async function compileGuideContent(source: string, insert?: { before: string; content: React.ReactNode }) {
   const { compileMDX } = await import('next-mdx-remote/rsc');
   const headings: { text: string; id: string }[] = [];
   // Case variants such as <expertTip> must not bypass the component contract
@@ -245,7 +245,15 @@ export async function compileGuideContent(source: string) {
   };
   const result = await compileMDX({
     source,
-    components,
+    components: insert ? {
+      ...components,
+      h2: (props: React.ComponentProps<'h2'>) => (
+        <>
+          {props.id === insert.before && insert.content}
+          <components.h2 {...props} />
+        </>
+      ),
+    } : components,
     options: {
       // Repository-authored MDX uses literal arrays/objects in component props.
       // User/community text is never compiled as MDX.
@@ -257,6 +265,8 @@ export async function compileGuideContent(source: string) {
       },
     },
   });
+  if (insert && headings.findIndex(heading => heading.id === insert.before) < 1)
+    throw Error('An in-article placement needs a reviewed section break after the opening section.');
   return { content: <div className="prose prose-lg max-w-none">{result.content}</div>, headings };
 }
 export default async function MDXContent({ source }: MDXContentProps) {

@@ -206,6 +206,23 @@ test('shared arrival and weather plans reopen their public conditions', async ({
     page.getByRole('heading', { name: 'Gwangjang Market + a short food stop', exact: true }),
   ).toBeVisible();
 });
+test('reading a guide offline needs no community requests until the reader opens questions', async ({ page }) => {
+  const calls: string[] = [];
+  await page.route('**/api/**', (route) => {
+    calls.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  await page.goto(prototypes[0]);
+  await page.locator('#discussion').scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
+  expect(calls).toEqual([]);
+  await page.getByRole('button', { name: 'Show questions and helpful votes' }).click();
+  await expect(page.getByRole('button', { name: 'Retry community' })).toBeVisible();
+  expect(calls).toContain('/api/community');
+  expect(calls).not.toContain('/api/config');
+  await expect(page.locator('article.article-body')).toBeVisible();
+});
+
 test('community retry distinguishes unknown sign-in from signed out and retains the question', async ({
   page,
 }) => {

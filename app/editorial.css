@@ -1029,6 +1029,28 @@
 .article-body th {
   color: #20322e;
 }
+.sponsor-offer {
+  margin: 40px 0;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid #d6dbd6;
+  border-radius: 12px;
+  background: #f7f9f5;
+  overflow-wrap: anywhere;
+}
+.sponsor-offer > span {
+  display: block;
+  margin-bottom: 12px;
+  color: #46554c;
+  font-size: 13px;
+}
+.sponsor-offer > strong { font-size: 1.3rem; }
+.sponsor-offer > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #08645d;
+  text-decoration: underline;
+}
 .ad-slot {
   min-height: 280px;
   margin: 40px 0;

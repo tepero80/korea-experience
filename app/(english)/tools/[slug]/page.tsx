@@ -8,7 +8,8 @@ import { toolPreviewFor } from '@/lib/tool-preview';
 type Params = Promise<{ slug: string }>;
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return PRACTICAL_TOOLS.filter((t) => t.href !== '/tools/trip-budget').map((t) => ({
+  const standalone = ['/tools/trip-budget', '/tools/trip-finder'];
+  return PRACTICAL_TOOLS.filter((t) => !standalone.includes(t.href)).map((t) => ({
     slug: t.href.split('/').pop()!,
   }));
 }

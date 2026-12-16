@@ -310,6 +310,8 @@ button:disabled {
   background: #fff;
   color: var(--ke-amber);
   border-color: #b8d2cc;
+  /* Switch text and fill together so contrasting hover colors never cross-fade. */
+  transition-property: border-color, box-shadow;
 }
 .action-button[aria-pressed='true'] {
   background: #e1f1ec;

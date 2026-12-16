@@ -1,4 +1,5 @@
 import { isLocalizedLocale } from './i18n';
+import { readTripFinderShare, tripFinderShareUrl } from './trip-finder';
 import {
   airportShareUrl,
   budgetShareUrl,
@@ -44,6 +45,10 @@ export function shareCardUrl(raw: string) {
   if (url.pathname === '/tools/rainy-day') {
     const v = readRainShare(url.search);
     return v ? rainShareUrl(v) : base;
+  }
+  if (url.pathname === '/tools/trip-finder') {
+    const v = readTripFinderShare(url.search);
+    return v ? tripFinderShareUrl(v) : base;
   }
   if (url.pathname === '/tools/itinerary') return base;
   throw Error('This destination has no reviewed public share-card contract.');

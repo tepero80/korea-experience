@@ -4,7 +4,7 @@ import type { OverlayOptions } from 'sharp';
 import { getLaunchGuides } from '../lib/posts';
 import media from '../data/media.json';
 import { cardFingerprint, toolCardFingerprint } from '../lib/card-fingerprint';
-import { TOOL_PREVIEWS, toolPreviewImage } from '../lib/tool-preview';
+import { TOOL_PREVIEWS, toolPreviewFor, toolPreviewImage } from '../lib/tool-preview';
 import { execFileSync } from 'node:child_process';
 import { HOME_DESCRIPTION, HOME_FEATURE, HOME_TITLE } from '../lib/home-feature';
 
@@ -42,6 +42,12 @@ async function text(
 }
 async function main() {
   fs.mkdirSync('public/images/cards', { recursive: true });
+  const tool = process.argv.find(arg => arg.startsWith('--tool='))?.slice('--tool='.length);
+  if (tool !== undefined) {
+    if (!toolPreviewFor(tool)) throw Error('Unknown tool: ' + tool);
+    await generateToolCards(tool);
+    return;
+  }
   const targets = new Set(process.argv.filter((arg) => arg.startsWith('--slug=')).map((arg) => arg.slice('--slug='.length)));
   const homeTarget = targets.size === 0 || targets.has('korea-experience');
   const guides = getLaunchGuides().filter((post) => targets.size === 0 || targets.has(post.slug));
@@ -213,8 +219,20 @@ async function main() {
     console.log(`Prepared ${targets.size} requested share cards.`);
     return;
   }
-  const toolCredits: Record<string, unknown> = {};
+  await generateToolCards();
+  execFileSync(process.execPath, ['--import', 'tsx', 'scripts/generate-routing.ts'], {
+    stdio: 'inherit',
+  });
+  console.log(
+    `Prepared ${guides.length + 1} guide/site cards and ${TOOL_PREVIEWS.length} tool cards with the bundled, licensed typefaces.`,
+  );
+}
+async function generateToolCards(slug?: string) {
+  const toolCredits: Record<string, unknown> = slug
+    ? JSON.parse(fs.readFileSync('data/tool-card-credits.json', 'utf8'))
+    : {};
   for (const [index, tool] of TOOL_PREVIEWS.entries()) {
+    if (slug && tool.slug !== slug) continue;
     const layers: OverlayOptions[] = [
       {
         input: Buffer.from(
@@ -263,13 +281,6 @@ async function main() {
     };
   }
   fs.writeFileSync('data/tool-card-credits.json', JSON.stringify(toolCredits, null, 2) + '\n');
-  // Use the same routing implementation as prebuild rather than a second redirect generator.
-  execFileSync(process.execPath, ['--import', 'tsx', 'scripts/generate-routing.ts'], {
-    stdio: 'inherit',
-  });
-  console.log(
-    `Prepared ${guides.length + 1} guide/site cards and ${TOOL_PREVIEWS.length} tool cards with the bundled, licensed typefaces.`,
-  );
 }
 void main().catch((error) => {
   console.error(error);

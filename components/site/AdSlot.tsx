@@ -1,23 +1,62 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import config from '@/data/ad-config.json';
+import type { Placement } from '@/lib/placements';
 declare global {
   interface Window {
     adsbygoogle?: unknown[];
   }
 }
-export default function AdSlot({ variant = 'article' }: { variant?: 'article' | 'hub' }) {
+export default function AdSlot({
+  placement,
+  inline = false,
+}: {
+  placement?: Placement | null;
+  inline?: boolean;
+}) {
+  const [today, setToday] = useState('');
+  useEffect(() => {
+    if (!placement || location.origin !== 'https://koreaexperience.com') return;
+    let timer: number;
+    function update() {
+      const korea = new Date(Date.now() + 9 * 3600000);
+      setToday(korea.toISOString().slice(0, 10));
+      korea.setUTCHours(24, 0, 0, 0);
+      timer = window.setTimeout(update, korea.getTime() - Date.now() - 9 * 3600000 + 100);
+    }
+    update();
+    return () => window.clearTimeout(timer);
+  }, [placement]);
+  if (placement && !today) return null;
+  const active = placement && today >= placement.start && today <= placement.end ? placement : null;
+  if (active?.kind === 'sponsor') {
+    return (
+      <aside className="sponsor-offer no-print" aria-label="Advertisement">
+        <span>Sponsored by {active.name}</span>
+        <strong>{active.headline}</strong>
+        <p>{active.description}</p>
+        <a rel="sponsored noopener noreferrer" href={active.href}>
+          {active.cta} ↗
+        </a>
+      </aside>
+    );
+  }
+  if ((inline && !active) || (!inline && active?.kind === 'move')) return null;
+  const slot = inline && active?.kind === 'second' ? active.secondSlot : config.articleSlot;
+  return slot ? <ResponsiveAd key={slot} slot={slot} /> : null;
+}
+
+function ResponsiveAd({ slot }: { slot: string }) {
   const ref = useRef<HTMLModElement>(null);
   const [production, setProduction] = useState(false);
-  const slot = variant === 'article' ? config.articleSlot : config.hubSlot;
   useEffect(() => {
-    setProduction(location.hostname === 'koreaexperience.com');
+    setProduction(location.origin === 'https://koreaexperience.com');
     if (
       !config.enabled ||
       !config.cmpVerified ||
       !production ||
       !slot ||
-      location.hostname !== 'koreaexperience.com'
+      location.origin !== 'https://koreaexperience.com'
     )
       return;
     try {

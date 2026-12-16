@@ -40,5 +40,11 @@
     "fingerprint": "c53a608126c1c7b7775d1a0459efcc77c894a208c00c9080765ff2b1ccf49fbf",
     "kind": "original editorial diagram",
     "note": "Original code-drawn route/decision illustration; no depicted facility or live result."
+  },
+  "trip-finder": {
+    "src": "/images/cards/tool-trip-finder.jpg",
+    "fingerprint": "728a95a76bb4299cebfc747b4120c86b89d3af839dc69ef8d1b2cd840fc17df0",
+    "kind": "original editorial diagram",
+    "note": "Original code-drawn route/decision illustration; no depicted facility or live result."
   }
 }

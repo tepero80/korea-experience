@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { getAllPosts, getLaunchGuides, getPostBySlug } from '../lib/posts';
 import { PLACES, RETIREMENTS } from '../lib/editorial';
 import { PRACTICAL_TOOLS } from '../lib/constants';
+import { validateSchedule } from '../lib/placements';
 import initialLaunch from '../data/launch-manifest.json';
 import { hasCompleteRetirementReview, unaccountedLaunchGuides } from '../lib/retirement';
 const posts = getAllPosts(),
@@ -9,6 +10,7 @@ const posts = getAllPosts(),
   slugs = new Set(posts.map((p) => p.slug)),
   ids = new Set<string>();
 const errors: string[] = [];
+validateSchedule(posts);
 for (const p of posts) {
   if (ids.has(p.id)) errors.push('Duplicate ID ' + p.id);
   ids.add(p.id);

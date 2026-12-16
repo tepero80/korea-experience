@@ -30,27 +30,16 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
   const [apiState, setApiState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle'),
     [spamError, setSpamError] = useState(false),
     [spamStatus, setSpamStatus] = useState('');
-  const section = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null),
     widget = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!config.enabled || !section.current) return;
-    if (!('IntersectionObserver' in window)) {
-      setActive(true);
-      return;
+    function openDiscussion() {
+      if (location.hash === '#discussion') setActive(true);
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setActive(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '400px' },
-    );
-    observer.observe(section.current);
-    return () => observer.disconnect();
-  }, []);
+    openDiscussion();
+    window.addEventListener('hashchange', openDiscussion);
+    return () => window.removeEventListener('hashchange', openDiscussion);
+  }, [id]);
   useEffect(() => {
     try {
       setBody(readGuideDraft(localStorage, id));
@@ -64,6 +53,9 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     if (!config.enabled || !active) return;
     setApiState('loading');
     let live = true;
+    const session = fetch('/api/me').then((r) =>
+      r.ok ? true : r.status === 401 ? false : Promise.reject(),
+    );
     void Promise.allSettled([
       fetch('/api/community?guide=' + encodeURIComponent(id)).then((r) =>
         r.ok ? r.json() : Promise.reject(),
@@ -71,8 +63,13 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
       fetch('/api/reactions/' + encodeURIComponent(id)).then((r) =>
         r.ok ? r.json() : Promise.reject(),
       ),
-      fetch('/api/me').then((r) => (r.ok ? true : r.status === 401 ? false : Promise.reject())),
-      fetch('/api/config').then((r) => (r.ok ? r.json() : Promise.reject())),
+      session,
+      session.then(async (signedIn) => {
+        if (!signedIn || !live) return '';
+        const response = await fetch('/api/config');
+        if (!response.ok) throw Error('Community configuration unavailable.');
+        return (await response.json()).turnstileSiteKey;
+      }),
     ]).then(([comments, reactions, me, settings]) => {
       if (!live) return;
       if (comments.status === 'fulfilled' && Array.isArray(comments.value.items))
@@ -82,7 +79,7 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
         setLiked(reactions.value.mine === true);
       }
       setSigned(me.status === 'fulfilled' ? me.value : null);
-      setKey(settings.status === 'fulfilled' ? settings.value.turnstileSiteKey : '');
+      setKey(settings.status === 'fulfilled' ? settings.value : '');
       const ok = [comments, reactions, me, settings].every((r) => r.status === 'fulfilled');
       setApiState(ok ? 'ready' : 'error');
       if (!ok)
@@ -170,7 +167,7 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
     }
   }
   return (
-    <section className="guide-discussion no-print" id="discussion" ref={section}>
+    <section className="guide-discussion no-print" id="discussion">
       <p className="eyebrow">Questions & useful updates</p>
       <h2>What would help your trip?</h2>
       {apiState === 'error' ? (
@@ -178,15 +175,21 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
           Retry community
         </button>
       ) : null}
-      <button
-        className="action-button"
-        onClick={helpful}
-        aria-pressed={liked}
-        disabled={apiState !== 'ready'}
-      >
-        {liked ? 'Marked helpful' : 'This helped me'}
-        {apiState === 'ready' ? ` · ${count}` : ''}
-      </button>
+      {!active ? (
+        <button className="action-button" onClick={() => setActive(true)}>
+          Show questions and helpful votes
+        </button>
+      ) : (
+        <button
+          className="action-button"
+          onClick={helpful}
+          aria-pressed={liked}
+          disabled={apiState !== 'ready'}
+        >
+          {liked ? 'Marked helpful' : 'This helped me'}
+          {apiState === 'ready' ? ` · ${count}` : ''}
+        </button>
+      )}
       {items.length ? (
         <ol className="discussion-list">
           {items.map((c) => (
@@ -312,7 +315,7 @@ export default function GuideCommunity({ id, slug }: { id: string; slug: string 
         ) : (
           <p role="status">
             {apiState === 'idle'
-              ? 'Sign-in options load when this section comes into view.'
+              ? 'Start writing to see sign-in options.'
               : apiState === 'loading'
                 ? 'Checking sign-in…'
                 : 'Sign-in status is unavailable. Retry community before signing in or sending your draft.'}

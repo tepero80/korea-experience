@@ -397,6 +397,7 @@ function Budget({ locale }: { locale: Locale }) {
     ['oneOff', t('budgetOther'), 0, 10000000],
     ['bufferPercent', t('budgetBuffer'), 0, 100],
   ];
+  const stale = r && fields.some(([key]) => v[key] !== r.assumptions[key]);
   return (
     <>
       <section className="budget-start" aria-labelledby="budget-start-title">
@@ -507,7 +508,7 @@ function Budget({ locale }: { locale: Locale }) {
       <p role="status">{saveNote}</p>
       {r ? (
         <section className="tool-result" aria-live="polite">
-          {JSON.stringify(v) !== JSON.stringify(r.assumptions) ? (
+          {stale ? (
             <p className="calculation-stale" role="status">
               {t('budgetStale')}
             </p>
@@ -524,6 +525,11 @@ function Budget({ locale }: { locale: Locale }) {
               days: r.assumptions.days,
             })}
           </p>
+          {locale === 'en' && !stale ? (
+            <a className="action-button no-print" href="#share-budget">
+              Share this budget
+            </a>
+          ) : null}
           <dl className="cost-list">
             {(
               ['accommodation', 'food', 'transport', 'activities', 'oneOff', 'buffer'] as const
@@ -561,25 +567,35 @@ function Budget({ locale }: { locale: Locale }) {
               </p>
             </aside>
           ) : null}
-          <ToolResultShare
-            slug="trip-budget"
-            locale={locale}
-            url={localizedShareUrl(locale, budgetShareUrl(r.assumptions))}
-            title={t('budgetShareTitle', { cost: money.format(r.total) })}
-            summary={t('budgetShareSummary', {
-              people: r.assumptions.travelers,
-              days: r.assumptions.days,
-              nights: r.assumptions.nights,
-              rooms: r.assumptions.rooms,
-            })}
-            facts={[
-              t('budgetShareFacts', {
-                room: money.format(r.assumptions.roomNight),
-                food: money.format(r.assumptions.foodDay),
-              }),
-              t('budgetShareOther', { buffer: r.assumptions.bufferPercent }),
-            ]}
-          />
+          {!stale ? (
+            <div className="no-print scroll-mt-24" id="share-budget" tabIndex={-1}>
+              {locale === 'en' ? (
+                <p>
+                  Anyone with the link can see and edit a copy of these amounts and group sizes.
+                  Your comparison stays on this page.
+                </p>
+              ) : null}
+              <ToolResultShare
+                slug="trip-budget"
+                locale={locale}
+                url={localizedShareUrl(locale, budgetShareUrl(r.assumptions))}
+                title={t('budgetShareTitle', { cost: money.format(r.total) })}
+                summary={t('budgetShareSummary', {
+                  people: r.assumptions.travelers,
+                  days: r.assumptions.days,
+                  nights: r.assumptions.nights,
+                  rooms: r.assumptions.rooms,
+                })}
+                facts={[
+                  t('budgetShareFacts', {
+                    room: money.format(r.assumptions.roomNight),
+                    food: money.format(r.assumptions.foodDay),
+                  }),
+                  t('budgetShareOther', { buffer: r.assumptions.bufferPercent }),
+                ]}
+              />
+            </div>
+          ) : null}
         </section>
       ) : null}
     </>
@@ -794,8 +810,16 @@ function Airport() {
     </>
   );
 }
+const monthFormat = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
+const months = Array.from({ length: 12 }, (_, i): [string, string] => [
+  String(i + 1),
+  monthFormat.format(new Date(Date.UTC(2026, i, 1))),
+]);
+
 function Packing() {
   const complete = useToolCompletion();
+  const shareId = useId();
+  const [monthOnly, setMonthOnly] = useState(false);
   const [month, setMonth] = useState(11),
     [needs, setNeeds] = useState({ children: false, dietary: false, accessibility: false }),
     [done, setDone] = useState<string[]>([]);
@@ -872,6 +896,9 @@ function Packing() {
     }
   }, [loaded, storageBlocked, month, needs, done]);
   const r = preparationChecklist(month, needs);
+  const publicNeeds = monthOnly ? { children: false, dietary: false, accessibility: false } : needs;
+  const shareUrl = checklistShareUrl({ month, ...publicNeeds });
+  const monthName = months[month - 1][1];
   return (
     <>
       <div className="tool-form">
@@ -883,12 +910,7 @@ function Packing() {
             setMonth(Number(v));
             setDone([]);
           }}
-          options={Array.from({ length: 12 }, (_, i) => [
-            String(i + 1),
-            new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(
-              new Date(Date.UTC(2026, i, 1)),
-            ),
-          ])}
+          options={months}
         />
         {(['children', 'dietary', 'accessibility'] as const).map((key) => (
           <label className="check-field" key={key}>
@@ -912,6 +934,9 @@ function Packing() {
           {done.filter((id) => r.items.some((i) => i.id === id)).length} of {r.items.length}{' '}
           complete
         </h2>
+        <a className="action-button no-print" href={'#' + shareId}>
+          Share a fresh checklist
+        </a>
         <ul className="checklist">
           {r.items.map((i) => (
             <li key={i.id}>
@@ -949,16 +974,30 @@ function Packing() {
             Korea Meteorological Administration ↗
           </a>
         </p>
-        <ToolResultShare
-          slug="packing-checklist"
-          title="My Korea visit-month checklist"
-          summary={`Month ${month} · ${needs.children ? 'with children · ' : ''}${needs.dietary ? 'dietary preparation · ' : ''}${needs.accessibility ? 'accessibility preparation · ' : ''}${r.season} planning.`}
-          url={checklistShareUrl({ month, ...needs })}
-          facts={[
-            r.items.find((i) => i.group === 'Seasonal packing')!.text,
-            'Confirm passport-specific entry requirements and the actual trip-date forecast.',
-          ]}
-        />
+        <div id={shareId} tabIndex={-1} className="no-print scroll-mt-24">
+          <p>Friends get a fresh {monthName} checklist. Your checkmarks stay private.</p>
+          {Object.values(needs).some(Boolean) ? (
+            <label className="check-field">
+              <input
+                type="checkbox"
+                checked={monthOnly}
+                onChange={(event) => setMonthOnly(event.target.checked)}
+              />
+              Share only the month and leave my selected travel needs out of the link and card
+            </label>
+          ) : null}
+          <ToolResultShare
+            key={shareUrl}
+            slug="packing-checklist"
+            title={`Korea packing checklist for ${monthName}`}
+            summary={`${publicNeeds.children ? 'With children · ' : ''}${publicNeeds.dietary ? 'Dietary preparation · ' : ''}${publicNeeds.accessibility ? 'Accessibility preparation · ' : ''}Start with an unchecked list.`}
+            url={shareUrl}
+            facts={[
+              r.items.find((i) => i.group === 'Seasonal packing')!.text,
+              'Confirm passport-specific entry requirements and the actual trip-date forecast.',
+            ]}
+          />
+        </div>
       </section>
     </>
   );
