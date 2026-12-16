@@ -11502,5 +11502,50 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2024-03-17. Resized and converted to WebP. Display and share versions may be cropped. The image adaptations retain CC BY-SA 4.0. Confirm current airport access and signs separately."
     }
+  },
+  {
+    "id": "seoul-light-ddp-plaza-2019",
+    "src": "/images/editorial/seoul-light-ddp-plaza-2019-1280.webp",
+    "srcSet": "/images/editorial/seoul-light-ddp-plaza-2019-640.webp 640w, /images/editorial/seoul-light-ddp-plaza-2019-1280.webp 900w",
+    "width": 900,
+    "height": 600,
+    "alt": "A winter crowd under the curved silver facade of Dongdaemun Design Plaza at night, with a footbridge beyond",
+    "focal": "58% 50%",
+    "originalId": "https://data.si.re.kr/photo/06X09006Ac80000",
+    "originalHash": "65738f66da1433b89328c093d14e0b39d01215f3f5627ee045737506656d586b",
+    "capturedAt": "2019-12-28",
+    "checkedAt": "2026-12-16",
+    "credit": {
+      "kind": "photograph",
+      "title": "Dongdaemun Design Plaza (동대문디자인플라자), 06X09006Ac80000",
+      "author": "Seoul Metropolitan Government",
+      "sourceUrl": "https://data.si.re.kr/photo/06X09006Ac80000",
+      "sourceLabel": "A Photographic Record of Seoul, via the Seoul Institute",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Archived by the Seoul Institute. The source also offers KOGL Type 1. Resized and converted to WebP, with a crop for the guide preview. The license covers the photograph. Check with the Seoul Design Foundation before using the building in advertising."
+    }
+  },
+  {
+    "id": "seoul-light-ddp-line-4-sign-2025",
+    "src": "/images/editorial/seoul-light-ddp-line-4-sign-2025-1280.webp",
+    "srcSet": "/images/editorial/seoul-light-ddp-line-4-sign-2025-640.webp 640w, /images/editorial/seoul-light-ddp-line-4-sign-2025-1280.webp 1280w",
+    "width": 1280,
+    "height": 2276,
+    "alt": "Blue Line 4 sign for Dongdaemun History and Culture Park (DDP), station 422, between Chungmuro and Dongdaemun",
+    "focal": "44% 37%",
+    "originalId": "https://commons.wikimedia.org/wiki/File:20250515_4호선_동대문역사문화공원역_역명판.jpg",
+    "originalHash": "ec1fab635d4a5e22489b8dcdce984916308aadb9cae820c563646c520091048c",
+    "capturedAt": "2025-05-15",
+    "checkedAt": "2026-12-16",
+    "credit": {
+      "kind": "photograph",
+      "title": "20250515 4호선 동대문역사문화공원역 역명판.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250515_4호선_동대문역사문화공원역_역명판.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Taken on May 15, 2025. Rotated to the original upright orientation, resized and converted to WebP. The photographer dedicated the image to the public domain."
+    }
   }
 ]

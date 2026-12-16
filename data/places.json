@@ -2687,10 +2687,11 @@
     "longitude": 127.009932239578,
     "address": "서울특별시 중구 을지로 281",
     "officialUrl": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67162",
-    "visitorUrl": "https://english.visitseoul.net/partners-en/seoul-goods",
-    "description": "Campus overview marker. Follow the B2 Design Store signs from Eoullim Plaza.",
-    "sourceNote": "VisitKorea supplies the campus point and address. Seoul Tourism identifies the store on B2 in the complex.",
-    "checkedAt": "2026-11-24"
+    "visitorUrl": "https://ddp.or.kr/?menuno=235",
+    "description": "This pin covers the DDP complex. Exit 1 is near Oullim Square (어울림광장), also called Eoullim Plaza. Follow the signs for your event or the B2 Design Store.",
+    "sourceNote": "VisitKorea lists the campus point and road address. DDP gives the station and square approach. The marker covers the complex as a whole.",
+    "checkedAt": "2026-12-16",
+    "nearestStation": "Dongdaemun History & Culture Park (동대문역사문화공원역), Lines 2, 4 and 5"
   },
   {
     "id": "seoul-unhyeongung-residence",

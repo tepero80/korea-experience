@@ -1,7 +1,7 @@
 import { test, expect, type Page, type TestInfo } from '@playwright/test';
 import fs from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
-import editorial from '../../data/editorial.json';
+import { getLaunchGuides } from '../../lib/posts';
 import sharp from 'sharp';
 import jsQR from 'jsqr';
 import { readBudgetShare } from '../../lib/tool-share';
@@ -63,10 +63,10 @@ test.beforeEach(async ({ page }) => {
     }),
   );
 });
-const coreGuides = Object.keys(editorial).map((slug) => '/blog/' + slug);
-const categoryPages = [
-  ...new Set(Object.values(editorial).map((e) => '/blog/category/' + e.categoryId)),
-];
+// Editorial records can be prepared before the scheduled guide goes live.
+const published = getLaunchGuides();
+const coreGuides = published.map(({ slug }) => '/blog/' + slug);
+const categoryPages = [...new Set(published.map((guide) => '/blog/category/' + guide.categoryId))];
 for (const path of new Set([
   '/',
   ...coreGuides,
