@@ -14,7 +14,7 @@ async function capturePage(page: Page, info: TestInfo, name = 'page') {
       await node.decode();
     });
   }
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForFunction(() => scrollY === 0);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
