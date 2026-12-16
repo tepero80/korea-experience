@@ -1,5 +1,5 @@
 import type { Locale } from '@/lib/i18n';
-import { messageReader } from './message-reader';
+import { messageReader } from '@/lib/message-reader';
 
 export const shareCopy = {
   shareCategory: [

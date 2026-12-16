@@ -4,7 +4,7 @@ import { calculatorCopy } from './calculator-copy';
 import { budgetCopy } from './budget-copy';
 import { boardCopy } from './board-copy';
 import { accountCopy } from './account-copy';
-import { messageReader } from './message-reader';
+import { messageReader } from '@/lib/message-reader';
 
 const messages = { ...calculatorCopy, ...budgetCopy, ...boardCopy, ...accountCopy };
 

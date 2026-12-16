@@ -1,9 +1,11 @@
 import { createHash } from 'node:crypto';
+import { cache } from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import release from '../data/localization/release.json';
 import { LANGUAGES, TRANSLATED_LOCALES, localePath, type Locale, type LocalizedLocale } from './i18n';
+import { editionLink, type EditionRoutes } from './edition-routes';
 import { placesFor } from './editorial';
 import { HOME_GUIDE_SLUGS, LOCALIZATION_COHORT } from './localization-cohort';
 import { getPostBySlug, type Post } from './posts';
@@ -170,12 +172,25 @@ export function getPublishedAlternates(sitePath: string) {
   return languageAlternates(sitePath, true);
 }
 
+let cachedRoutes: EditionRoutes | undefined;
+
+export const getEditionRoutes = cache(function getEditionRoutes(): EditionRoutes {
+  if (cachedRoutes && process.env.NODE_ENV === 'production') return cachedRoutes;
+  const locales = getLocalizationLocales();
+  const common: string[] = [];
+  const extra: Partial<Record<LocalizedLocale, string[]>> = {};
+  for (const path of localizationEnglishPaths) {
+    const approved = availableLocales(path, false);
+    if (!approved.length) continue;
+    if (approved.length === locales.length) common.push(path);
+    else for (const locale of approved) (extra[locale] ??= []).push(path);
+  }
+  cachedRoutes = { locales, common, extra };
+  return cachedRoutes;
+});
+
 export function getLocalizedLink(locale: Locale, href: string) {
-  if (locale === 'en' || !href.startsWith('/') || href.startsWith('//')) return { href, englishFallback: false };
-  const sitePath = href.split(/[?#]/, 1)[0].replace(/\/$/, '') || '/';
-  const localized = href.includes('#') ? undefined : getLanguageAlternates(sitePath)[LANGUAGES[locale].tag];
-  if (!localized) return { href, englishFallback: true };
-  return { href: localized + (href.includes('?') ? href.slice(href.indexOf('?')) : ''), englishFallback: false };
+  return editionLink(getEditionRoutes(), locale, href);
 }
 
 export function getPublishedLocalizedPaths() {
