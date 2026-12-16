@@ -15,15 +15,13 @@ interface Props {
   kind?: 'guide' | 'result';
   locale?: Locale;
 }
-function lines(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  width: number,
-  lineHeight: number,
-  maxLines = 10,
-) {
+const ink = '#133f9f';
+const red = '#b6300b';
+const night = '#132c50';
+const paper = '#fffcef';
+const sky = '#d8ebf8';
+
+function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
   const words = text.split(/\s+/).flatMap((word) => {
     if (ctx.measureText(word).width <= width) return [word];
     const chunks: string[] = [];
@@ -48,6 +46,28 @@ function lines(
     } else line = next;
   }
   if (line) rows.push(line);
+  return rows;
+}
+
+function lines(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  width: number,
+  lineHeight: number,
+  maxLines: number,
+  size: number,
+  face: 'display' | 'bold' | 'body' = 'body',
+  minimum = size,
+) {
+  let rows: string[];
+  do {
+    ctx.font = `${face === 'body' ? 400 : 700} ${size}px "${face === 'display' ? 'KE Manrope' : 'KE Sans'}", Arial, sans-serif`;
+    rows = wrap(ctx, text, width);
+    if (rows.length <= maxLines || size === minimum) break;
+    size = Math.max(minimum, size - 2);
+  } while (true);
   const visible = rows.slice(0, maxLines);
   if (rows.length > maxLines) {
     let last = visible[maxLines - 1];
@@ -60,6 +80,35 @@ function lines(
   }
   return y;
 }
+
+function stationery(
+  c: CanvasRenderingContext2D,
+  stamp: HTMLImageElement,
+  top: number,
+  bottom: number,
+) {
+  const { width, height } = c.canvas;
+  c.fillStyle = sky;
+  c.fillRect(0, 0, width, height);
+  c.save();
+  c.translate(width / 2, height / 2);
+  c.rotate(-0.035);
+  c.fillStyle = '#f7f0da';
+  c.fillRect(-481, top - height / 2, 962, bottom - top);
+  c.restore();
+  c.save();
+  c.shadowColor = 'rgba(19, 44, 80, .19)';
+  c.shadowBlur = 24;
+  c.shadowOffsetY = 9;
+  c.fillStyle = paper;
+  c.fillRect(54, top, 972, bottom - top);
+  c.restore();
+
+  c.save();
+  c.drawImage(stamp, 694, top - 24, 306, 211);
+  c.restore();
+}
+
 export default function ShareActions(props: Props) {
   const t = resultShareCopy(props.locale ?? 'en');
   const [status, setStatus] = useState('');
@@ -108,72 +157,101 @@ export default function ShareActions(props: Props) {
   async function download(story = false) {
     setBusy(true);
     try {
-      await Promise.all([
+      const stamp = new Image();
+      stamp.src = '/brand/postage.webp';
+      const [{ toCanvas }, { shareCardUrl }] = await Promise.all([
+        import('qrcode'),
+        import('@/lib/share-card-url'),
+        stamp.decode(),
         document.fonts.load('700 64px "KE Manrope"'),
         document.fonts.load('400 30px "KE Sans"'),
+        document.fonts.load('700 26px "KE Sans"'),
       ]);
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
       canvas.height = story ? 1920 : 1350;
       const c = canvas.getContext('2d');
       if (!c) throw new Error('Canvas unavailable');
-      c.fillStyle = '#ffffff';
-      c.fillRect(0, 0, canvas.width, canvas.height);
-      c.fillStyle = '#086b66';
-      c.fillRect(0, 0, 1080, 34);
-      c.fillStyle = '#086b66';
-      c.font = '700 22px "KE Sans", Arial, sans-serif';
-      c.fillText(t('shareBanner'), 80, 110);
-      c.font = '400 22px "KE Sans", Arial, sans-serif';
-      c.fillStyle = '#546c68';
-      c.fillText(props.category, 80, 175);
-      c.fillStyle = '#163632';
-      c.font = story
-        ? '700 64px "KE Manrope", Arial, sans-serif'
-        : '700 52px "KE Manrope", Arial, sans-serif';
-      let y = lines(c, props.title, 80, 260, 900, story ? 77 : 64, 3) + 25;
-      c.font = '400 27px "KE Sans", Arial, sans-serif';
-      c.fillStyle = '#546c68';
-      y = lines(c, props.summary, 80, y, 900, 40, 3) + 25;
-      c.font = '400 30px "KE Sans", Arial, sans-serif';
-      for (const fact of props.facts.slice(0, story ? 3 : 2)) {
-        c.fillStyle = '#edf7f3';
-        c.fillRect(65, y - 30, 950, 140);
-        c.fillStyle = '#163632';
-        lines(c, fact, 90, y + 10, 890, 42, 3);
-        y += 165;
+      const top = story ? 148 : 54;
+      const bottom = canvas.height - top;
+      const footer = bottom - 320;
+      stationery(c, stamp, top, bottom);
+      c.fillStyle = ink;
+      lines(c, t('shareBanner'), 98, top + 72, 570, 31, 2, 27, 'bold', 22);
+      c.fillStyle = red;
+      lines(c, props.category, 98, top + 150, 570, 30, 1, 26, 'bold', 21);
+      c.fillStyle = ink;
+      let y = lines(
+        c,
+        props.title,
+        98,
+        top + (story ? 270 : 230),
+        884,
+        story ? 78 : 65,
+        story ? 4 : 3,
+        story ? 65 : 54,
+        'display',
+        42,
+      );
+      c.fillStyle = night;
+      y = lines(c, props.summary, 98, y + 12, 884, story ? 44 : 38, 3, story ? 33 : 29, 'body', 24);
+
+      const facts = props.facts.slice(0, story ? 3 : 2);
+      const space = footer - y - 10;
+      const slot = Math.min(story ? 220 : 170, Math.floor(space / Math.max(1, facts.length)));
+      y += Math.floor((space - slot * facts.length) / 2);
+      for (const [index, fact] of facts.entries()) {
+        const baseline = y + 42;
+        c.fillStyle = '#bdcbe0';
+        c.fillRect(98, y, 884, 2);
+        c.fillStyle = red;
+        lines(c, String(index + 1).padStart(2, '0'), 98, baseline, 56, 34, 1, 27, 'display');
+        c.fillStyle = night;
+        lines(c, fact, 164, baseline, 818, story ? 44 : 39, 3, story ? 33 : 30, 'body', 23);
+        y += slot;
       }
-      c.fillStyle = '#546c68';
-      c.font = '400 21px "KE Sans", Arial, sans-serif';
-      const [{ toCanvas }, { shareCardUrl }] = await Promise.all([
-        import('qrcode'),
-        import('@/lib/share-card-url'),
-      ]);
+
+      c.fillStyle = ink;
+      c.fillRect(98, footer, 884, 3);
       const publicUrl = shareCardUrl(props.url);
       const qr = document.createElement('canvas');
       await toCanvas(qr, publicUrl, {
         errorCorrectionLevel: 'M',
         margin: 4,
         width: 256,
-        color: { dark: '#163632', light: '#ffffff' },
+        color: { dark: night, light: '#ffffff' },
       });
-      c.drawImage(qr, 744, canvas.height - 310, 256, 256);
+      c.drawImage(qr, 726, footer + 32, 256, 256);
+      c.fillStyle = night;
       if (props.checkedAt)
-        lines(c, t('shareQrCheck', { date: props.checkedAt }), 80, canvas.height - 230, 610, 28, 2);
+        lines(c, t('shareQrCheck', { date: props.checkedAt }), 98, footer + 62, 595, 30, 2, 23);
       lines(
         c,
         props.kind === 'result'
           ? t('shareQrScan')
           : 'Scan the QR for the full guide and official sources.',
-        80,
-        canvas.height - 160,
-        610,
-        29,
+        98,
+        footer + 140,
+        595,
+        32,
         2,
+        26,
+        'bold',
       );
-      c.font = '400 23px "KE Sans", Arial, sans-serif';
+      c.fillStyle = ink;
       const readableUrl = new URL(publicUrl);
-      lines(c, readableUrl.host + readableUrl.pathname, 80, canvas.height - 80, 610, 27, 2);
+      lines(
+        c,
+        readableUrl.host + readableUrl.pathname,
+        98,
+        footer + 218,
+        595,
+        28,
+        3,
+        23,
+        'body',
+        19,
+      );
       const blob = await new Promise<Blob>((resolve, reject) =>
         canvas.toBlob(
           (b) => (b ? resolve(b) : reject(new Error('Image unavailable'))),
