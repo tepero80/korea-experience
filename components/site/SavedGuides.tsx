@@ -5,7 +5,7 @@ import { EditionLink, useEdition } from '@/components/localized/Edition';
 import community from '@/data/community-config.json';
 import { navCopy } from '@/data/localization/navigation';
 import { savedCopy } from '@/data/localization/saved';
-import { LANGUAGES } from '@/lib/i18n';
+import { accountPath, LANGUAGES } from '@/lib/i18n';
 import {
   mergeAccountSaves,
   readSaved,
@@ -177,7 +177,7 @@ export default function SavedGuides({ titles = {} }: { titles?: Record<string, s
           <p role="status">{t(loadingDetails ? 'loading' : account.status)}</p>
           <p>{t('history')}</p>
         </div>
-        <a className="button button-dark" href="/community/account" hrefLang="en">
+        <a className="button button-dark" href={accountPath(locale)} hrefLang="en">
           {t('manage')} ({nav('english')})
         </a>
       </section>

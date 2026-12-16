@@ -57,7 +57,8 @@ for (const locale of TRANSLATED_LOCALES) {
     const account = page.locator('#account');
     await expect(account.getByRole('status')).toHaveText(t('guest'));
     await expect(account).toContainText(t('history'));
-    const handoff = account.locator('a[href="/community/account"]');
+    const handoff = account.locator('a[href^="/community/account"]');
+    await expect(handoff).toHaveAttribute('href', '/community/account?lang=' + locale);
     await expect(handoff).toHaveAttribute('hreflang', 'en');
     await expect(handoff).toContainText(navCopy(locale)('english'));
     await expect(page.locator(`.saved-list a[href="/${locale}${guide}"]`)).toContainText(title);

@@ -22,7 +22,9 @@ export default function LanguageMenu() {
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
       <summary aria-label={`${navCopy(locale)('language')} ${current.label}`}>
-        <span className={styles.languageName} data-code={LANGUAGE_CODES[locale]} lang={current.tag}>{current.label}</span>
+        <span className={styles.languageName} data-code={LANGUAGE_CODES[locale]} lang={current.tag}>
+          {current.label}
+        </span>
       </summary>
       <ul>
         {languages.map((language) => {
@@ -32,9 +34,13 @@ export default function LanguageMenu() {
           return (
             <li key={language}>
               {language === locale ? (
-                <span aria-current="page" lang={tag}>{label}</span>
+                <span aria-current="page" lang={tag}>
+                  {label}
+                </span>
               ) : (
-                <a href={href} hrefLang={translated ? tag : 'en'} lang={tag}>{label}</a>
+                <a href={href} hrefLang={translated ? tag : 'en'} lang={tag}>
+                  {label}
+                </a>
               )}
             </li>
           );

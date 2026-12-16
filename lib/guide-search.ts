@@ -71,10 +71,18 @@ export function guideQueryTerms(query: string) {
 }
 
 function normalized(value: string) {
-  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').normalize('NFC');
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .normalize('NFC');
 }
 
-export function indexGuides(guides: SearchGuide[], translations: SearchTranslation[] = []): IndexedGuide[] {
+export function indexGuides(
+  guides: SearchGuide[],
+  translations: SearchTranslation[] = [],
+): IndexedGuide[] {
   const bySlug = new Map(translations.map((guide) => [guide.slug, guide]));
   return guides.map((guide) => {
     const translation = bySlug.get(guide.slug);
@@ -93,8 +101,12 @@ export function indexGuides(guides: SearchGuide[], translations: SearchTranslati
 }
 
 function preferredGuide(phrase: string) {
-  const otherAirport = /\b(?:jeju|cju|gimpo|gmp|gimhae|pus|gwangju|kwj|daegu|tae|cheongju|cjj|yangyang|yny|muan|mwx)\b/.test(phrase);
-  const airport = /\b(?:incheon|icn)\b/.test(phrase) || (/\bairport\b/.test(phrase) && !otherAirport);
+  const otherAirport =
+    /\b(?:jeju|cju|gimpo|gmp|gimhae|pus|gwangju|kwj|daegu|tae|cheongju|cjj|yangyang|yny|muan|mwx)\b/.test(
+      phrase,
+    );
+  const airport =
+    /\b(?:incheon|icn)\b/.test(phrase) || (/\bairport\b/.test(phrase) && !otherAirport);
   if (/\bterminals?\b/.test(phrase) && (airport || /\b(flight|airline)\b/.test(phrase))) {
     return 'incheon-terminal-flight-check';
   }
@@ -139,17 +151,50 @@ function preferredGuide(phrase: string) {
 }
 
 const namedTravelSearches = [
-  [/\bgwangmyeong\b.*\b(?:incheon|airport|6770)\b/, ['gwangmyeong-station-to-incheon-airport-bus-6770', 'incheon-terminal-flight-check']],
-  [/\b(?:osong.*(?:gongju|buyeo|c tour)|c tour.*(?:gongju|buyeo))\b/, ['osong-station-to-gongju-and-buyeo-c-tour-bus']],
-  [/\bcentral city\b.*\bjeonju\b/, ['seoul-central-city-to-jeonju-express-bus', 'jeonju-station-to-hanok-village']],
-  [/\bseoul museum of history\b/, ['seoul-museum-of-history-city-model-visit', 'gyeonghuigung-palace-from-seodaemun']],
-  [/\bgyeongju national museum\b/, ['gyeongju-national-museum-silla-and-wolji-galleries', 'gyeongju-donggung-wolji-woljeonggyo-evening-walk']],
+  [
+    /\bgwangmyeong\b.*\b(?:incheon|airport|6770)\b/,
+    ['gwangmyeong-station-to-incheon-airport-bus-6770', 'incheon-terminal-flight-check'],
+  ],
+  [
+    /\b(?:osong.*(?:gongju|buyeo|c tour)|c tour.*(?:gongju|buyeo))\b/,
+    ['osong-station-to-gongju-and-buyeo-c-tour-bus'],
+  ],
+  [
+    /\bcentral city\b.*\bjeonju\b/,
+    ['seoul-central-city-to-jeonju-express-bus', 'jeonju-station-to-hanok-village'],
+  ],
+  [
+    /\bseoul museum of history\b/,
+    ['seoul-museum-of-history-city-model-visit', 'gyeonghuigung-palace-from-seodaemun'],
+  ],
+  [
+    /\bgyeongju national museum\b/,
+    [
+      'gyeongju-national-museum-silla-and-wolji-galleries',
+      'gyeongju-donggung-wolji-woljeonggyo-evening-walk',
+    ],
+  ],
   [/\bgwanggyo lake\b/, ['suwon-gwanggyo-lake-park-short-walk']],
   [/\bbomun lake\b/, ['gyeongju-bomun-lake-walk-short-or-loop']],
-  [/\bsorae\b.*\bwetlands?\b/, ['sorae-wetland-ecology-park-winter-walk', 'songdo-central-park-visit-plan']],
-  [/\bjongmyo\b.*\b(?:shrine|guided|gate|admission|tour)\b/, ['jongmyo-shrine-guided-entry-and-north-gate', 'changgyeonggung-ordinary-evening-visit']],
-  [/\bgimpo\b.*\baviation museum\b/, ['gimpo-domestic-terminal-to-national-aviation-museum', 'seoul-botanic-park-winter-family']],
-  [/\b(?:u square|usquare)\b.*\b(?:culture center|acc)\b/, ['gwangju-u-square-bus-terminal-to-asia-culture-center', 'gwangju-songjeong-station-to-asia-culture-center']],
+  [
+    /\bsorae\b.*\bwetlands?\b/,
+    ['sorae-wetland-ecology-park-winter-walk', 'songdo-central-park-visit-plan'],
+  ],
+  [
+    /\bjongmyo\b.*\b(?:shrine|guided|gate|admission|tour)\b/,
+    ['jongmyo-shrine-guided-entry-and-north-gate', 'changgyeonggung-ordinary-evening-visit'],
+  ],
+  [
+    /\bgimpo\b.*\baviation museum\b/,
+    ['gimpo-domestic-terminal-to-national-aviation-museum', 'seoul-botanic-park-winter-family'],
+  ],
+  [
+    /\b(?:u square|usquare)\b.*\b(?:culture center|acc)\b/,
+    [
+      'gwangju-u-square-bus-terminal-to-asia-culture-center',
+      'gwangju-songjeong-station-to-asia-culture-center',
+    ],
+  ],
   [/\b(?:sasang|seobu)\b.*\b(?:gimhae|airport)\b/, ['busan-seobu-bus-terminal-to-gimhae-airport']],
   [/\bkspo dome\b/, ['kspo-dome-olympic-park-station-concert-route']],
 ] as const;
@@ -162,10 +207,7 @@ function focusedGuides(phrase: string) {
     /\bwolyeonggyo\b/.test(phrase) ||
     (/\b(?:woryeonggyo|moonlight bridge)\b/.test(phrase) && /\bandong\b/.test(phrase))
   ) {
-    return [
-      'andong-wolyeonggyo-evening-walk',
-      'andong-station-and-bus-terminal-to-downtown',
-    ];
+    return ['andong-wolyeonggyo-evening-walk', 'andong-station-and-bus-terminal-to-downtown'];
   }
   if (/\bmokpo\b/.test(phrase) && /\bcable car\b/.test(phrase)) {
     return [
@@ -185,25 +227,39 @@ function focusedGuides(phrase: string) {
   if (/\bmyeongdong\b/.test(phrase) && /\b(?:prayer|halal|iftar)\b/.test(phrase)) {
     return ['myeongdong-prayer-and-evening-meal-plan'];
   }
-  if (/\bbusan\b/.test(phrase) && /\b(?:nampo|jagalchi|biff square)\b/.test(phrase) && /\b(?:halal|muslim)\b/.test(phrase)) {
+  if (
+    /\bbusan\b/.test(phrase) &&
+    /\b(?:nampo|jagalchi|biff square)\b/.test(phrase) &&
+    /\b(?:halal|muslim)\b/.test(phrase)
+  ) {
     return ['busan-station-to-nampo-muslim-friendly-dining'];
   }
   if (/\binspire arena\b/.test(phrase) && /\b(?:shuttle|airport|return)\b/.test(phrase)) {
     return ['inspire-arena-event-shuttle-and-airport-return'];
   }
   if (/\bdaejeon station\b/.test(phrase) && /\b(?:metro|subway|line 1|line one)\b/.test(phrase)) {
-    return ['daejeon-station-ktx-to-metro-line-one', 'daejeon-station-to-jungang-market-short-visit'];
+    return [
+      'daejeon-station-ktx-to-metro-line-one',
+      'daejeon-station-to-jungang-market-short-visit',
+    ];
   }
   if (/\b(?:namchuncheon|chuncheon national)\b/.test(phrase) && /\bmuseum\b/.test(phrase)) {
     return ['namchuncheon-to-chuncheon-national-museum'];
   }
-  if (/\bsuncheon\b/.test(phrase) && /\bnational garden\b/.test(phrase) && /\b(?:station|bus|east gate)\b/.test(phrase)) {
+  if (
+    /\bsuncheon\b/.test(phrase) &&
+    /\bnational garden\b/.test(phrase) &&
+    /\b(?:station|bus|east gate)\b/.test(phrase)
+  ) {
     return ['suncheon-station-to-national-garden-east-gate'];
   }
   if (/\btaejongdae\b/.test(phrase) && /\b(?:bus|busan station|transport)\b/.test(phrase)) {
     return ['busan-station-to-taejongdae-by-city-bus'];
   }
-  if (/\bsongdo\b/.test(phrase) && /\b(?:incheon airport|incheon international airport|icn)\b/.test(phrase)) {
+  if (
+    /\bsongdo\b/.test(phrase) &&
+    /\b(?:incheon airport|incheon international airport|icn)\b/.test(phrase)
+  ) {
     return ['incheon-airport-to-songdo-hotels'];
   }
   if (
@@ -221,8 +277,7 @@ function focusedGuides(phrase: string) {
     const itinerary = 'seoul-to-busan-weekend-planner-train-neighborhood-base-and-route-choices';
     if (/\b(?:bus|coach)\b/.test(phrase)) return [bus, itinerary];
     if (/\b(?:ktx|srt|rail|trains?)\b/.test(phrase)) return [rail, itinerary];
-    if (/\b(?:weekend|itinerary|two days|2 days)\b/.test(phrase))
-      return [itinerary, rail, bus];
+    if (/\b(?:weekend|itinerary|two days|2 days)\b/.test(phrase)) return [itinerary, rail, bus];
     return [rail, bus, itinerary];
   }
   if (
@@ -258,8 +313,8 @@ export function findGuideMatches(
   const phrase = words(query).join(' ');
   const translatedTerms = terms.map(normalized);
   const fullQuery = normalized(query.trim());
-  const exact = index.filter(({ sourceTitle, translation }) =>
-    sourceTitle === fullQuery || translation?.title === fullQuery,
+  const exact = index.filter(
+    ({ sourceTitle, translation }) => sourceTitle === fullQuery || translation?.title === fullQuery,
   );
   if (exact.length) return exact.map(({ guide }) => guide);
   // For known travel tasks, give a short reviewed list instead of unrelated city-name matches.
@@ -279,7 +334,10 @@ export function findGuideMatches(
         if (wordMatch(entry.title, term) || entry.translation?.title.includes(translatedTerms[i])) {
           score += 8;
           summaryMatch = true;
-        } else if (wordMatch(entry.excerpt, term) || entry.translation?.excerpt.includes(translatedTerms[i])) {
+        } else if (
+          wordMatch(entry.excerpt, term) ||
+          entry.translation?.excerpt.includes(translatedTerms[i])
+        ) {
           score += 3;
           summaryMatch = true;
         } else if (wordMatch(entry.body, term)) {
@@ -295,6 +353,7 @@ export function findGuideMatches(
       return {
         guide: entry.guide,
         preferred: entry.guide.reviewed && entry.guide.slug === preferred,
+        translated: Boolean(entry.translation),
         score,
       };
     })
@@ -302,7 +361,8 @@ export function findGuideMatches(
     .sort(
       (a, b) =>
         Number(Boolean(b.preferred)) - Number(Boolean(a.preferred)) ||
-        b.score + (b.guide.reviewed ? 5 : 0) - (a.score + (a.guide.reviewed ? 5 : 0)),
+        b.score + (b.guide.reviewed ? 5 : 0) - (a.score + (a.guide.reviewed ? 5 : 0)) ||
+        Number(b.translated) - Number(a.translated),
     )
     .slice(0, 8)
     .map((entry) => entry.guide);

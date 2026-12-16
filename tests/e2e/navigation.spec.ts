@@ -6,17 +6,23 @@ import { LANGUAGES, TRANSLATED_LOCALES, localePath } from '../../lib/i18n';
 
 const englishStory = '/blog/dadaepo-beach-from-busan-metro';
 const languages = ['en', ...TRANSLATED_LOCALES] as const;
-test.skip(!release.published && process.env.KE_LOCALIZATION_PREVIEW !== '1', 'Requires localized pages');
+test.skip(
+  !release.published && process.env.KE_LOCALIZATION_PREVIEW !== '1',
+  'Requires localized pages',
+);
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
-    if (url.origin !== 'http://127.0.0.1:3000' || url.pathname.startsWith('/api/')) return route.abort();
+    if (url.origin !== 'http://127.0.0.1:3000' || url.pathname.startsWith('/api/'))
+      return route.abort();
     return route.continue();
   });
 });
 
-test('every edition exposes the same sections, account actions and language menu', async ({ page }) => {
+test('every edition exposes the same sections, account actions and language menu', async ({
+  page,
+}) => {
   for (const locale of languages) {
     const nav = navCopy(locale);
     const tag = LANGUAGES[locale].tag;
@@ -24,11 +30,15 @@ test('every edition exposes the same sections, account actions and language menu
     const banner = page.getByRole('banner');
     await expect(banner).toHaveAttribute('lang', tag);
     await expect(page.getByRole('contentinfo')).toHaveAttribute('lang', tag);
-    await expect(page.locator('.site-header a[href^="/community"], .site-footer a[href^="/community"]')).toHaveCount(0);
+    await expect(
+      page.locator('.site-header a[href^="/community"], .site-footer a[href^="/community"]'),
+    ).toHaveCount(0);
     await expect(banner.getByRole('button', { name: nav('search'), exact: true })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     expect((await banner.boundingBox())!.height).toBeLessThanOrEqual(89);
-    expect(await banner.evaluate((node) => node.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    expect(
+      await banner.evaluate((node) => node.scrollWidth <= document.documentElement.clientWidth),
+    ).toBe(true);
 
     const mobile = page.viewportSize()!.width <= 980;
     const menu = banner.locator('.mobile-menu-button summary');
@@ -37,12 +47,21 @@ test('every edition exposes the same sections, account actions and language menu
       await menu.press('Enter');
     }
     const links = banner.getByRole('navigation').getByRole('link');
+    const targets = await links.evaluateAll((items) => items.map((node) => node.getBoundingClientRect().width));
+    expect(Math.min(...targets)).toBeGreaterThanOrEqual(44);
     const paths = ['/blog/category/plan-your-trip', '/destinations', '/blog', '/tools'];
     if (mobile) paths.push('/saved', '/saved#account');
-    expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute('href'))))
-      .toEqual(paths.map((path) => localePath(locale, path)));
-    await expect(banner.getByRole('link', { name: nav('saved'), exact: true })).toHaveAttribute('href', localePath(locale, '/saved'));
-    await expect(banner.getByRole('link', { name: nav('account'), exact: true })).toHaveAttribute('href', localePath(locale, '/saved#account'));
+    expect(
+      await links.evaluateAll((items) => items.map((item) => item.getAttribute('href'))),
+    ).toEqual(paths.map((path) => localePath(locale, path)));
+    await expect(banner.getByRole('link', { name: nav('saved'), exact: true })).toHaveAttribute(
+      'href',
+      localePath(locale, '/saved'),
+    );
+    await expect(banner.getByRole('link', { name: nav('account'), exact: true })).toHaveAttribute(
+      'href',
+      localePath(locale, '/saved#account'),
+    );
 
     const summary = banner.locator('summary').filter({ hasText: LANGUAGES[locale].label });
     await summary.click();
@@ -59,10 +78,17 @@ test('every edition exposes the same sections, account actions and language menu
   }
 });
 
-test('search retries and opens translated or English guides without losing the chosen edition', async ({ page }) => {
-  test.skip(process.env.KE_LOCALIZATION_PREVIEW === '1', 'Preview translations are excluded from the public search index');
+test('search retries and opens translated or English guides without losing the chosen edition', async ({
+  page,
+}) => {
+  test.skip(
+    process.env.KE_LOCALIZATION_PREVIEW === '1',
+    'Preview translations are excluded from the public search index',
+  );
   let loads = 0;
-  await page.route('**/search-index-ko.json', (route) => ++loads === 1 ? route.abort() : route.continue());
+  await page.route('**/search-index-ko.json', (route) =>
+    ++loads === 1 ? route.abort() : route.continue(),
+  );
   await page.goto('/ko');
   const banner = page.getByRole('banner');
   const summary = banner.locator('summary').filter({ hasText: '한국어' });
@@ -100,7 +126,9 @@ test('search retries and opens translated or English guides without losing the c
   expect(loads).toBe(2);
 });
 
-test('a newly selected postcard city survives a language switch and outside clicks dismiss the menu', async ({ page }) => {
+test('a newly selected postcard city survives a language switch and outside clicks dismiss the menu', async ({
+  page,
+}) => {
   await page.goto('/?utm_source=fixture');
   const banner = page.getByRole('banner');
   const summary = banner.locator('summary').filter({ hasText: 'English' });
@@ -109,7 +137,10 @@ test('a newly selected postcard city survives a language switch and outside clic
   await expect(banner.locator('details[open]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Seoul', exact: true }).click();
   await summary.click();
-  await expect(banner.getByRole('link', { name: '한국어' })).toHaveAttribute('href', '/ko#map-seoul');
+  await expect(banner.getByRole('link', { name: '한국어' })).toHaveAttribute(
+    'href',
+    '/ko#map-seoul',
+  );
 });
 
 test.describe('without JavaScript', () => {
@@ -118,6 +149,21 @@ test.describe('without JavaScript', () => {
     await page.goto(englishStory);
     const banner = page.getByRole('banner');
     await banner.locator('summary').filter({ hasText: 'English' }).click();
-    await expect(banner.getByRole('link', { name: '한국어' })).toHaveAttribute('href', englishStory + '?lang=ko');
+    await expect(banner.getByRole('link', { name: '한국어' })).toHaveAttribute(
+      'href',
+      englishStory + '?lang=ko',
+    );
   });
+});
+
+test('the account service can open local guide search without sending a query', async ({
+  page,
+}) => {
+  await page.goto('/ko/blog#search');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('searchbox')).toBeFocused();
+  await expect(dialog.getByRole('searchbox')).toHaveValue('');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
 });

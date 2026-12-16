@@ -7,7 +7,11 @@ import { navCopy } from '@/data/localization/navigation';
 import { uiCopy } from '@/data/localization/ui';
 import { track } from '@/lib/analytics';
 import {
-  findGuideMatches, guideQueryTerms, indexGuides, type SearchGuide, type SearchTranslation,
+  findGuideMatches,
+  guideQueryTerms,
+  indexGuides,
+  type SearchGuide,
+  type SearchTranslation,
 } from '@/lib/guide-search';
 import { LANGUAGES, type Locale } from '@/lib/i18n';
 import { searchIntent } from '@/lib/search-intents';
@@ -35,7 +39,8 @@ function loadGuideIndex(locale: Locale) {
   const request = Promise.all([
     sourceGuides,
     locale === 'en' ? [] : fetchGuides<SearchTranslation>(`/search-index-${locale}.json`),
-  ]).then(([guides, translations]) => indexGuides(guides, translations))
+  ])
+    .then(([guides, translations]) => indexGuides(guides, translations))
     .catch((error: unknown) => {
       indexes.delete(locale);
       throw error;
@@ -76,6 +81,7 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
         if (!document.querySelector('dialog[open]')) open();
       }
     };
+    if (window.location.hash === '#search') open();
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [variant]);
@@ -100,7 +106,10 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
       setSettledQuery(query);
       if (locale !== 'en' || !terms.length || found.length) return;
       const intent = searchIntent(query);
-      if (!reported.current.has(intent) && track('search_no_results', { term_count: terms.length, intent }))
+      if (
+        !reported.current.has(intent) &&
+        track('search_no_results', { term_count: terms.length, intent })
+      )
         reported.current.add(intent);
     }, 160);
     return () => clearTimeout(timer);
@@ -110,6 +119,7 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
     <>
       <button
         ref={trigger}
+        id={variant === 'icon' ? 'search' : undefined}
         lang={tag}
         onClick={open}
         className={variant === 'hero' ? 'home-search-trigger' : 'icon-button header-search'}
@@ -121,7 +131,9 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
             <span>{t('where')}</span>
             <span className="home-search-label">{nav('search')}</span>
           </>
-        ) : <span>{locale === 'en' ? 'Search' : nav('search')}</span>}
+        ) : (
+          <span>{locale === 'en' ? 'Search' : nav('search')}</span>
+        )}
       </button>
       <dialog
         ref={dialog}
@@ -137,7 +149,9 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
         }}
       >
         <div className="search-dialog-top">
-          <label id={`${inputId}-label`} htmlFor={inputId}>{t('searchHeading')}</label>
+          <label id={`${inputId}-label`} htmlFor={inputId}>
+            {t('searchHeading')}
+          </label>
           <button className="icon-button" aria-label={t('closeSearch')} onClick={close}>
             <Icon name="close" />
           </button>
@@ -160,12 +174,16 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
             <div className="search-message">
               <p>{t('unavailable')}</p>
               <button onClick={load}>{t('retry')}</button>
-              <EditionLink href="/blog" onClick={close}>{t('allGuides')}</EditionLink>
+              <EditionLink href="/blog" onClick={close}>
+                {t('allGuides')}
+              </EditionLink>
             </div>
           ) : query.trim() && settledQuery !== query ? (
             <p>{t('finding')}</p>
           ) : !query.trim() ? (
-            <p>{ui?.searchPrompt ?? 'Search by question, place, or travel need.'} {t('escape')}</p>
+            <p>
+              {ui?.searchPrompt ?? 'Search by question, place, or travel need.'} {t('escape')}
+            </p>
           ) : results.length ? (
             <ul>
               {results.map((result) => {
@@ -177,7 +195,9 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
                   <li key={result.slug}>
                     <EditionLink href={path} onClick={close} prefetch={false}>
                       <span className="eyebrow">
-                        {category && locale !== 'en' ? homeCategories[category.slug].title[locale] : result.category}
+                        {category && locale !== 'en'
+                          ? homeCategories[category.slug].title[locale]
+                          : result.category}
                         {englishFallback && <small>{nav('english')}</small>}
                       </span>
                       <strong lang={language}>{result.title}</strong>
@@ -191,9 +211,12 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
           ) : (
             <div className="search-message">
               <p>{t('noMatches')}</p>
-              <EditionLink href="/blog" onClick={close}>{t('browse')}</EditionLink>
+              <EditionLink href="/blog" onClick={close}>
+                {t('browse')}
+              </EditionLink>
               <EditionLink href="/contact" onClick={close}>
-                {t('contact')}{ui && <small> ({nav('english')})</small>}
+                {t('contact')}
+                {ui && <small> ({nav('english')})</small>}
               </EditionLink>
             </div>
           )}

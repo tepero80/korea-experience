@@ -7,6 +7,7 @@ export const communityStyles =
 @media(max-width:1100px){header{width:calc(100% - 40px);min-height:70px;flex-wrap:wrap;gap:0;padding:14px 0}.community-desktop-nav{display:none}header .community-menu{display:block;margin-left:auto}header .community-menu>summary{padding:8px 14px;color:var(--ke-amber);font-weight:600}.community-menu nav{display:flex;flex-direction:column;align-items:stretch;gap:0}.community-menu nav a{padding:10px 0;border-bottom:1px solid var(--ke-line)}.panel{padding:20px}main{padding-top:26px}button{margin-right:6px;font-size:16px}.brand-stamp{max-width:32px}}
 
 .community-desktop-nav{flex:1;white-space:nowrap;gap:clamp(14px,1.7vw,34px)}
+.community-desktop-nav>a{min-width:44px;justify-content:center}
 .community-desktop-nav>a:first-child,.community-desktop-nav .reader-search{margin-left:auto}
 .community-desktop-nav .reader-search{padding:0 18px;gap:10px;border:1px solid currentColor;border-radius:99px}
 .community-desktop-nav .reader-action{width:44px;justify-content:center;margin-left:-12px}
