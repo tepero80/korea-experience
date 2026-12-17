@@ -11,6 +11,18 @@ const messages = {
   allow: ['Allow analytics', '분석 허용', '解析を許可', '允许分析', '允許分析', 'Cho phép phân tích', 'Izinkan analitik', 'อนุญาตการวิเคราะห์'],
   dismiss: ['Dismiss', '닫기', '閉じる', '关闭', '關閉', 'Đóng', 'Tutup', 'ปิด'],
   error: ['Your browser could not save this choice. Google Analytics is off for this page but may resume on reload or on a new page.', '브라우저에 선택을 저장하지 못했습니다. 이 페이지에서는 Google Analytics가 꺼졌지만 새로고침하거나 다른 페이지를 열면 다시 시작될 수 있습니다.', '選択を保存できませんでした。このページではGoogle Analyticsは停止中ですが、再読み込み時や新しいページで再開する場合があります。', '浏览器无法保存选择。Google Analytics 在本页已关闭，但刷新或打开新页面后可能恢复。', '瀏覽器無法儲存選擇。Google Analytics 在本頁已停用，但重新整理或開啟新頁面後可能恢復。', 'Trình duyệt không lưu được lựa chọn. Google Analytics đã tắt ở trang này nhưng có thể bật lại khi tải lại hoặc mở trang mới.', 'Peramban gagal menyimpan pilihan Anda. Google Analytics nonaktif di halaman ini, tetapi dapat aktif kembali saat dimuat ulang atau membuka halaman baru.', 'เบราว์เซอร์บันทึกตัวเลือกไม่ได้ Google Analytics ปิดอยู่ในหน้านี้ แต่อาจกลับมาทำงานเมื่อโหลดใหม่หรือเปิดหน้าอื่น'],
+  advertisement: ['Advertisement', '광고', '広告', '广告', '廣告', 'Quảng cáo', 'Iklan', 'โฆษณา'],
+  manageAdPrivacy: ['Manage advertising privacy choices', '광고 관련 개인정보 설정 변경', '広告のプライバシー設定を管理', '管理广告隐私设置', '管理廣告隱私設定', 'Quản lý quyền riêng tư trong quảng cáo', 'Kelola privasi iklan', 'จัดการความเป็นส่วนตัวด้านโฆษณา'],
+  adPrivacyHelp: [
+    'Google offers the choices applicable to your region. If this control is unavailable, check your browser’s blocking settings or try again later. Reading and planning remain available.',
+    'Google에서 제공하는 선택 항목은 지역에 따라 다릅니다. 이 버튼을 사용할 수 없으면 브라우저의 차단 설정을 확인하거나 나중에 다시 시도해 주세요. 계속해서 가이드를 읽고 여행 계획을 세울 수 있습니다.',
+    'Googleが提供する選択肢は地域によって異なります。このボタンが使えない場合は、ブラウザのブロック設定を確認するか、しばらくしてからもう一度お試しください。引き続きガイドを読んだり、旅行の計画を立てたりできます。',
+    'Google 提供的选项因地区而异。如果此按钮不可用，请检查浏览器的拦截设置或稍后重试。您仍可阅读指南和规划行程。',
+    'Google 提供的選項因地區而異。如果無法使用此按鈕，請檢查瀏覽器的封鎖設定或稍後再試。您仍可閱讀指南和規劃行程。',
+    'Google cung cấp các lựa chọn phù hợp với khu vực của bạn. Nếu không dùng được nút này, hãy kiểm tra chế độ chặn của trình duyệt hoặc thử lại sau. Bạn vẫn có thể đọc cẩm nang và lên kế hoạch cho chuyến đi.',
+    'Pilihan yang tersedia dari Google bergantung pada wilayah Anda. Jika tombol ini tidak dapat digunakan, periksa pengaturan pemblokiran di peramban atau coba lagi nanti. Anda tetap bisa membaca panduan dan merencanakan perjalanan.',
+    'ตัวเลือกที่ Google มีให้จะแตกต่างกันไปตามภูมิภาค หากใช้ปุ่มนี้ไม่ได้ โปรดตรวจสอบการตั้งค่าการบล็อกของเบราว์เซอร์หรือลองอีกครั้งในภายหลัง คุณยังอ่านคู่มือและวางแผนการเดินทางได้ตามปกติ',
+  ],
 } as const;
 
 export function consentCopy(locale: Locale) {

@@ -7,6 +7,7 @@ import {
   Pagination,
 } from '@/components/localized/Reading';
 import BlogCard from '@/components/BlogCard';
+import AdSlot from './AdSlot';
 import { getAllPosts } from '@/lib/posts';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 export const GUIDES_PER_PAGE = 24;
@@ -45,6 +46,7 @@ export default function GuideLibrary({ page = 1 }: { page?: number }) {
         ))}
       </div>
       <Pagination page={page} total={count} />
+      {slice.some((post) => post.reviewed) && <AdSlot key={page} />}
     </div>
   );
 }

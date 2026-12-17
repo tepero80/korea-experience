@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
+import DiscoveryLink from '@/components/site/DiscoveryLink';
 import Icon from '@/components/site/Icon';
 import { LOCALIZED_DESTINATION_IDS } from '@/data/localization/destinations';
 import { homeCategories, homeJourney, homeSections, homeToolDetails, homeWinterFeatures, homeWinterMonths } from '@/data/localization/home';
 import { homeGuides, homeTools, uiCopy } from '@/data/localization/ui';
+import type { DiscoveryEvent } from '@/lib/analytics-policy';
 import { getDestinations } from '@/lib/destinations';
 import { HOME_FEATURE } from '@/lib/home-feature';
 import { localePath, type LocalizedLocale } from '@/lib/i18n';
@@ -16,13 +18,18 @@ import { LocalizedAtlas } from './LocalizedPostcards';
 import LocalizedSearch from './LocalizedSearch';
 import styles from './Localized.module.css';
 
-function HomeLink({ locale, to, className, children }: {
-  locale: LocalizedLocale; to: string; className?: string; children: ReactNode;
+function HomeLink({ locale, to, className, event, children }: {
+  locale: LocalizedLocale; to: string; className?: string; event?: DiscoveryEvent; children: ReactNode;
 }) {
   const { href, englishFallback } = getLocalizedLink(locale, to);
-  return (
+  const label = (
+    <>{children}{englishFallback && <> <small className={styles.fallback}>({uiCopy[locale].english})</small></>}</>
+  );
+  return event ? (
+    <DiscoveryLink className={className} event={event} href={to}>{label}</DiscoveryLink>
+  ) : (
     <a className={className} href={href} hrefLang={englishFallback ? 'en' : undefined}>
-      {children}{englishFallback && <> <small className={styles.fallback}>({uiCopy[locale].english})</small></>}
+      {label}
     </a>
   );
 }
@@ -88,8 +95,8 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
     <div className={`home-magazine editorial-travel-surface ${styles.home}`}>
       <LocalizedAtlas locale={locale} translations={new Map(index.map((guide) => [guide.slug, guide]))}>
         <nav aria-label={t.travelTips}>
-          <HomeLink locale={locale} to="/blog/first-trip-to-korea-planning-guide">{t.firstTrip}</HomeLink>
-          <a href="#home-destinations">{t.explore}</a>
+          <HomeLink locale={locale} event="home_first_trip" to="/blog/first-trip-to-korea-planning-guide">{t.firstTrip}</HomeLink>
+          <DiscoveryLink event="home_destinations" href="#home-destinations">{t.explore}</DiscoveryLink>
         </nav>
       </LocalizedAtlas>
       <section className="magazine-opening wrap" aria-labelledby="search-heading">
@@ -109,7 +116,7 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
               </figcaption>
             </figure>
           )}
-          <HomeLink locale={locale} className="magazine-feature-link" to={`/destinations/${HOME_FEATURE.region}`}>
+          <HomeLink locale={locale} className="magazine-feature-link" event="home_destination" to={`/destinations/${HOME_FEATURE.region}`}>
             <span><strong>{t.featureTitle}</strong><span>{t.featureSummary}</span></span><Icon name="arrow" />
           </HomeLink>
         </div>
@@ -118,11 +125,11 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
       <section className="wrap home-destinations" id="home-destinations" tabIndex={-1} aria-labelledby="destinations-title">
         <header className="home-destination-heading">
           <h2 className="section-title" id="destinations-title">{t.destinations}</h2>
-          <HomeLink className="text-link" locale={locale} to="/destinations">
+          <HomeLink className="text-link" locale={locale} event="home_all_destinations" to="/destinations">
             {homeSections.allDestinations[locale].replace('{count}', String(destinations.length))} <Icon name="next" />
           </HomeLink>
         </header>
-        <DestinationCards locale={locale} regions={homeCities} />
+        <DestinationCards locale={locale} regions={homeCities} home />
       </section>
 
       <nav className="wrap home-quick-links" aria-label={homeSections.quickLinks[locale]}>

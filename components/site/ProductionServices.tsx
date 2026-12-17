@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import adConfig from '@/data/ad-config.json';
+import { loadAdSense } from './AdSlot';
 import {
   ANALYTICS_PREFERENCE_KEY,
   readAnalyticsPreference,
@@ -24,23 +24,8 @@ export default function ProductionServices() {
   } | null>(null);
   useEffect(() => {
     if (location.origin !== ANALYTICS_ORIGIN) return;
-    // AdSense's own certified message handles advertising consent; the analytics banner does not.
-    const article = /^\/blog\/(?!category(?:\/|$)|page(?:\/|$))[^/]+\/?$/.test(path);
-    if (
-      (article || path === '/privacy') &&
-      adConfig.enabled &&
-      adConfig.cmpVerified &&
-      !document.getElementById('ke-adsense')
-    ) {
-      const ads = document.createElement('script');
-      ads.id = 'ke-adsense';
-      ads.async = true;
-      ads.crossOrigin = 'anonymous';
-      ads.src =
-        'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
-        adConfig.publisher;
-      document.head.append(ads);
-    }
+    // The privacy page needs Google's regional controls even though it has no ad slot.
+    if (path === '/privacy') loadAdSense();
     const publicPath = publicAnalyticsPath(path);
     if (!navigation.current || navigation.current.path !== publicPath) {
       const previous = navigation.current;

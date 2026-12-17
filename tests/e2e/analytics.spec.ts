@@ -4,6 +4,8 @@ import { existsSync, statSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { activeCampaigns, socialQueue } from '../../lib/social-queue';
 import { getPostBySlug } from '../../lib/posts';
+import { TRANSLATED_LOCALES } from '../../lib/i18n';
+import { consentCopy } from '../../data/localization/consent';
 
 const origin = 'https://koreaexperience.com';
 test.afterEach(async ({ page }) => {
@@ -57,6 +59,8 @@ async function isolatedProductionOrigin(
         contentType: 'application/javascript',
         body: '/* isolated no-network tag fixture */',
       });
+    if (url.hostname === 'pagead2.googlesyndication.com')
+      return route.fulfill({ contentType: 'application/javascript', body: '/* isolated ad fixture */' });
     if (url.origin === origin && url.pathname.startsWith('/api/'))
       return route.fulfill({ status: 401, contentType: 'application/json', body: '{}' });
     return route.abort();
@@ -430,4 +434,214 @@ test('a save uses the public topic ID only after opt-in and never includes the g
   await page.getByRole('button', { name: '필수 항목만' }).click();
   await save.click();
   expect(await events(page, 'guide_unsave')).toHaveLength(1);
+});
+
+for (const locale of TRANSLATED_LOCALES) {
+  test('edition measurement and one approved ad · ' + locale, async ({ page }) => {
+    await isolatedProductionOrigin(page);
+    const copy = consentCopy(locale);
+    const article = '/' + locale + '/blog/first-trip-to-korea-planning-guide';
+    await page.goto(origin + article);
+    await expect(page.locator('.consent-banner')).toBeVisible();
+    await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);
+    expect((await events(page, 'page_view'))[0][2]).toMatchObject({ page_path: article });
+    await expect(page.locator('#ke-adsense')).toHaveCount(1);
+    await expect(page.locator('.ad-slot')).toHaveCount(1);
+    await expect(page.locator('#guide-planning-links + .ad-slot > span')).toHaveText(copy('advertisement'));
+    await page.getByRole('button', { name: copy('allow'), exact: true }).click();
+    await expect(page.locator('.consent-banner')).toHaveCount(0);
+    expect(await events(page, 'page_view')).toHaveLength(1);
+    expect(await page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
+    await page.locator('.cookie-settings').click();
+    await page.getByRole('button', { name: copy('essential'), exact: true }).click();
+    await page.goto(origin + '/' + locale);
+    await expect(page.locator('.ad-slot')).toHaveCount(1);
+    await expect(page.locator('#ke-ga')).toHaveCount(0);
+    expect(await events(page, 'page_view')).toHaveLength(0);
+  });
+}
+
+test('public content has one placement and private or navigation surfaces have none', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  for (const route of ['/', '/destinations', '/ko/destinations/seoul', '/blog/category/food-dining', '/ja/blog', '/tools', '/tools/trip-budget', '/ko/tools/trip-budget']) {
+    await page.goto(origin + route);
+    await expect(page.locator('.ad-slot:visible'), route).toHaveCount(1);
+    await expect(page.locator('#ke-adsense')).toHaveCount(1);
+    await expect(page.locator('button .ad-slot, form .ad-slot, nav .ad-slot, a .ad-slot')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  }
+  for (const route of ['/saved', '/ko/saved', '/instagram', '/contact', '/ko/tools/trip-budget?email=PRIVATE#token', '/tools/itinerary#account-plan=PRIVATE', '/ko/tools/itinerary#account-plan=PRIVATE12345', '/tools/itinerary']) {
+    await page.goto(origin + route);
+    await expect(page.locator('.consent-banner')).toBeVisible();
+    await expect(page.locator('.ad-slot, #ke-adsense'), route).toHaveCount(0);
+    expect(await page.evaluate(() => window.adsbygoogle?.length ?? 0)).toBe(0);
+    expect(JSON.stringify(await events(page, 'page_view'))).not.toContain('PRIVATE');
+  }
+});
+
+test('unfilled and blocked ads leave translated reading and privacy controls usable', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  const article = origin + '/ko/blog/first-trip-to-korea-planning-guide';
+  await page.goto(article);
+  await expect(page.locator('.ad-slot')).toBeVisible();
+  await page.locator('.adsbygoogle').evaluate((ad) => ad.setAttribute('data-ad-status', 'unfilled'));
+  await expect(page.locator('.ad-slot')).toBeHidden();
+  await page.route('https://pagead2.googlesyndication.com/**', (route) => route.abort());
+  await page.reload();
+  await expect(page.locator('#ke-adsense')).toHaveCount(1);
+  await expect(page.locator('.ad-slot')).toBeHidden();
+  await expect(page.locator('#share-guide')).toBeVisible();
+  await page.goto(origin + '/privacy?lang=ko#advertising-choices');
+  const button = page.getByRole('button', {name: consentCopy('ko')('manageAdPrivacy')});
+  await expect(button).toBeDisabled();
+  await expect(page.locator('#advertising-choices')).toHaveAttribute('lang', 'ko');
+  await expect(page.locator('.ad-slot')).toHaveCount(0);
+});
+
+test('translated reading and discovery only count after acceptance on the actual body', async ({page}) => {
+  await isolatedProductionOrigin(page, false, true, true);
+  await page.clock.install();
+  const path = '/ko/blog/first-trip-to-korea-planning-guide';
+  await page.goto(origin + path);
+  const copy = consentCopy('ko');
+  await expect(page.locator('.consent-banner')).toBeVisible();
+  await page.clock.runFor(46000);
+  expect(await events(page, 'guide_engaged')).toHaveLength(0);
+  await page.getByRole('button', {name: copy('allow'),exact:true}).click();
+  const beforeBody = await page.locator('[data-guide-body]').evaluate(el => {
+    el.scrollIntoView({block:'start', behavior:'instant'});
+    window.dispatchEvent(new Event('scroll'));
+    const bounds = el.getBoundingClientRect();
+    return bounds.top + bounds.height/2 > innerHeight;
+  });
+  expect(beforeBody).toBe(true);
+  await page.clock.runFor(46000);
+  expect(await events(page, 'guide_engaged')).toHaveLength(0);
+  await page.locator('[data-guide-body]').evaluate(el => {
+    el.scrollIntoView({block:'end', behavior:'instant'});
+    window.dispatchEvent(new Event('scroll'));
+  });
+  await page.clock.runFor(47000);
+  const read = await events(page, 'guide_engaged');
+  expect(read).toHaveLength(1);
+  expect(read[0][2]).toMatchObject({content_id:'plan-first-trip',page_path:path});
+  await page.locator('#guide-planning-links a[href="/ko/blog/category/plan-your-trip"]').click();
+  await expect(page).toHaveURL(origin + '/ko/blog/category/plan-your-trip');
+  await expect.poll(async () => (await events(page, 'guide_more_planning')).length).toBe(1);
+});
+
+test('a shared calculator excludes ads and keeps its inputs out of analytics', async ({page}) => {
+  await isolatedProductionOrigin(page);
+  await page.goto(origin + '/ko/tools/trip-budget?note=PRIVATE#account-plan=SECRET');
+  await expect(page.locator('.consent-banner')).toBeVisible();
+  await expect(page.locator('#ke-adsense, .ad-slot')).toHaveCount(0);
+  await expect.poll(async () => (await events(page,'page_view')).length).toBe(1);
+  expect(JSON.stringify(await events(page,'page_view'))).not.toMatch(/PRIVATE|SECRET/);
+});
+
+test('missing content never starts measurement or an ad, including apparent destination URLs', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  for (const route of ['/destinations/missing-city', '/ko/destinations/missing-city', '/ko/about']) {
+    const res = await page.goto(origin + route);
+    expect(res?.status()).toBe(404);
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    expect(await events(page, 'page_view')).toHaveLength(0);
+    await expect(page.locator('#ke-ga, #ke-adsense, .ad-slot')).toHaveCount(0);
+  }
+});
+
+test('translated headings retain a single ad and request through hash jumps', async ({page}) => {
+  await isolatedProductionOrigin(page);
+  const url = origin + '/ko/blog/first-trip-to-korea-planning-guide';
+  await page.goto(url);
+  const heading = page.locator('[data-guide-body] h2[id]').first();
+  const anchor = await heading.getAttribute('id');
+  expect(anchor).toBeTruthy();
+  await page.goto(url + '#' + encodeURIComponent(anchor!));
+  await page.reload();
+  await expect(page.locator('.ad-slot')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'share-guide'; });
+  await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
+  await expect(page.locator('.ad-slot')).toHaveCount(1);
+});
+
+test('localized no-result searches record only coarse consented signals', async ({page}) => {
+  await isolatedProductionOrigin(page);
+  await page.clock.install();
+  await page.goto(origin + '/ko');
+  const input = page.locator('main input[type=search]').first();
+  await expect(page.locator('.consent-banner')).toBeVisible();
+  await input.fill('NONEXISTENTPRIVATE');
+  await page.clock.runFor(400);
+  expect(await events(page,'search_no_results')).toHaveLength(0);
+  await page.getByRole('button',{name:consentCopy('ko')('allow')}).click();
+  await input.fill('NONEXISTENTPRIVATE2');
+  await page.clock.runFor(400);
+  await input.fill('NONEXISTENTPRIVATE3');
+  await page.clock.runFor(400);
+  const rows=await events(page,'search_no_results');
+  expect(rows).toHaveLength(1);
+  expect(rows[0][2]).toMatchObject({term_count:1,intent:'unclassified'});
+  expect(JSON.stringify(rows)).not.toContain('PRIVATE');
+});
+
+test('privacy choices can recover from an unsafe URL without serving an ad', async ({page}) => {
+  await isolatedProductionOrigin(page);
+  await page.route('https://pagead2.googlesyndication.com/**', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `const pending = window.googlefc?.callbackQueue ?? [];
+      const notify = task => typeof task === 'function' ? task() : task.CONSENT_API_READY();
+      window.googlefc = {callbackQueue:{push:notify}, showRevocationMessage:()=>{
+        document.body.dataset.revoked='yes';
+      }};
+      pending.forEach(notify);`,
+  }));
+  await page.goto(origin + '/privacy?lang=ko&secret=PRIVATE');
+  await expect(page.locator('.consent-banner')).toBeVisible();
+  await expect(page.locator('#ke-adsense')).toHaveCount(0);
+  await page.getByRole('button',{name:consentCopy('ko')('essential')}).click();
+  await page.locator('footer a[href*="advertising-choices"]').click();
+  await expect(page.locator('#ke-adsense')).toHaveCount(1);
+  await page.getByRole('button', {name:consentCopy('ko')('manageAdPrivacy')}).click();
+  await expect(page.locator('body')).toHaveAttribute('data-revoked','yes');
+  await expect(page.locator('.ad-slot')).toHaveCount(0);
+  await page.goto(origin + '/privacy?fc=alwaysshow&fctype=gdpr');
+  await expect(page.locator('#ke-adsense')).toHaveCount(1);
+  await expect(page.getByRole('button',{name:consentCopy('en')('manageAdPrivacy')})).toBeEnabled();
+  await expect(page.locator('.ad-slot')).toHaveCount(0);
+});
+
+test('a live calculator switches to private inputs without new ad requests', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.goto(origin + '/ko/tools/trip-budget');
+  await expect(page.locator('.ad-slot')).toBeVisible();
+  await page.evaluate(() => history.pushState(null,'','?share=PRIVATE'));
+  await expect(page.locator('.ad-slot')).toHaveCount(0);
+  expect(await page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
+  await page.evaluate(() => history.pushState(null,'',location.pathname));
+  await expect(page.locator('.ad-slot')).toBeVisible();
+  const count = await page.evaluate(() => window.adsbygoogle?.length);
+  await page.evaluate(() => {location.hash = 'account-plan=PRIVATE12345'});
+  await expect(page.locator('.ad-slot')).toHaveCount(0);
+  expect(await page.evaluate(() => window.adsbygoogle?.length)).toBe(count);
+  await expect(page.locator('#ke-adsense')).toHaveCount(1);
+});
+
+test('opening saved guides or the itinerary leaves the advertising document', async ({page}) => {
+  await isolatedProductionOrigin(page);
+  for (const [from, to] of [['/ko','/ko/saved'],['/ja/tools','/ja/tools/itinerary'],['/','/tools/itinerary']]) {
+    await page.goto(origin + from);
+    await expect(page.locator('#ke-adsense')).toHaveCount(1);
+    const choice = page.locator('.consent-banner button').first();
+    if (await choice.isVisible()) await choice.click();
+    await page.evaluate(() => { document.documentElement.dataset.adDocument='active'; });
+    const target = page.locator('a[href="'+to+'"]:visible').first();
+    if (to.endsWith('/saved') && !(await target.isVisible())) {
+      await page.locator('.mobile-menu-button summary').click();
+    }
+    await target.click();
+    await expect(page).toHaveURL(origin + to);
+    await expect(page.locator('html[data-ad-document], #ke-adsense, .ad-slot')).toHaveCount(0);
+  }
 });

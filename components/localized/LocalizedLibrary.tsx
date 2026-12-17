@@ -3,6 +3,8 @@ import { homeCategories } from '@/data/localization/home';
 import { libraryCopy } from '@/data/localization/library';
 import { homeTools, uiCopy } from '@/data/localization/ui';
 import { getGuideDirectory } from '@/lib/guide-directory';
+import { isLocalizationPreview } from '@/lib/localized-content';
+import AdSlot from '@/components/site/AdSlot';
 import { localePath, type LocalizedLocale } from '@/lib/i18n';
 import { TRAVEL_CATEGORIES, type CategoryId } from '@/lib/taxonomy';
 import { LocalizedImage, LocalizedPhotoCredit } from './LocalizedPhoto';
@@ -141,6 +143,7 @@ export default function LocalizedLibrary({ locale, category }: LibraryProps) {
       <DirectorySection locale={locale} category={category} id="native" guides={translated} />
       <DirectorySection locale={locale} category={category} id="english" guides={english} />
       <DirectorySection locale={locale} category={category} id="archive" guides={archive} />
+      {featured.length > 0 && !isLocalizationPreview() && <AdSlot key={category ?? 'library'} />}
     </div>
   );
 }

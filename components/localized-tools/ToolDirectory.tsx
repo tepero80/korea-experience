@@ -48,11 +48,11 @@ export default function ToolDirectory({ locale }: { locale: Locale }) {
       </section>
       <div className="tools-grid">
         {tools.map((t, i) => (
-          <Link className="tool-card" href={t.href} key={t.href}>
+          <a className="tool-card" href={t.href} key={t.href}>
             <span className="eyebrow">0{i + 1}</span>
             <h2>{t.title} ↗</h2>
             <p>{t.description}</p>
-          </Link>
+          </a>
         ))}
       </div>
       <aside className="answer-box">

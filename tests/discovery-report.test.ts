@@ -15,15 +15,19 @@ test('discovery totals aggregate event counts across article paths and keep miss
     data: {
       rows: [
         row('home_first_trip', '/', '5'),
+        row('home_first_trip', '/ko', '2'),
+        row('home_first_trip', '/zh-hant/', '3'),
         row('guide_destination', '/blog/a', '3'),
         row('guide_destination', '/blog/b/', '2'),
+        row('guide_destination', '/ja/blog/a', '4'),
+        row('guide_destination', '/zh-hans/blog/b/', '1'),
         row('page_view', '/', '100'),
       ],
     },
   });
   assert.equal(result.status, 'observed');
-  assert.equal(result.clicks.home_first_trip, 5);
-  assert.equal(result.clicks.guide_destination, 5);
+  assert.equal(result.clicks.home_first_trip, 10);
+  assert.equal(result.clicks.guide_destination, 10);
   assert.equal(result.clicks.home_destinations, null);
   assert.equal(result.clicks.page_view, undefined);
 });
@@ -36,7 +40,16 @@ test('discovery totals preserve provider limitations and unexpected rows', () =>
     name,
     status: 'observed',
     data: {
-      rows: [row('home_first_trip', '/blog/a', '5'), row('guide_destination', '/blog/a', 'bad')],
+      rows: [
+        row('home_first_trip', '/blog/a', '5'),
+        row('home_first_trip', '', '2'),
+        row('home_first_trip', '/ko/community/account', '3'),
+        row('home_first_trip', '/ja//', '1'),
+        row('guide_destination', '/blog/a', 'bad'),
+        row('guide_destination', '/fr/blog/a', '2'),
+        row('guide_destination', '/ko/blog/a?token=private', '1'),
+        row('guide_destination', '/vi/blog/category/food-dining', '3'),
+      ],
     },
   });
   assert.equal(invalid.status, 'partial');

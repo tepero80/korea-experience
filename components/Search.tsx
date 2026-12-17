@@ -5,7 +5,7 @@ import { headerCopy } from '@/data/localization/header';
 import { homeCategories } from '@/data/localization/home';
 import { navCopy } from '@/data/localization/navigation';
 import { uiCopy } from '@/data/localization/ui';
-import { track } from '@/lib/analytics';
+import { reportMissingSearch } from '@/lib/search-measurement';
 import {
   findGuideMatches,
   guideQueryTerms,
@@ -13,7 +13,6 @@ import {
   type SearchGuide,
 } from '@/lib/guide-search';
 import { LANGUAGES } from '@/lib/i18n';
-import { searchIntent } from '@/lib/search-intents';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import { EditionLink, useEdition } from './localized/Edition';
 import Icon from './site/Icon';
@@ -75,13 +74,7 @@ export default function Search({ variant = 'icon' }: { variant?: 'icon' | 'hero'
       const found = findGuideMatches(index.current ?? [], query, terms);
       setResults(found);
       setSettledQuery(query);
-      if (locale !== 'en' || !terms.length || found.length) return;
-      const intent = searchIntent(query);
-      if (
-        !reported.current.has(intent) &&
-        track('search_no_results', { term_count: terms.length, intent })
-      )
-        reported.current.add(intent);
+      if (!found.length) reportMissingSearch(query, reported.current);
     }, 160);
     return () => clearTimeout(timer);
   }, [query, status, locale]);

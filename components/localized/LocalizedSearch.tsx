@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { reportMissingSearch } from '@/lib/search-measurement';
 import { EditionLink } from './Edition';
 import { filterLocalizedGuides, type SearchableGuide } from './guide-filter';
 import styles from './Localized.module.css';
@@ -18,6 +19,12 @@ export default function LocalizedSearch({ items, copy }: { items: SearchableGuid
   const [query, setQuery] = useState('');
   const matches = query.trim() ? filterLocalizedGuides(items, query) : items;
   const visible = query.trim() ? matches : matches.slice(0, 8);
+  const reported = useRef(new Set<string>());
+  useEffect(() => {
+    if (!items.length || matches.length || value !== query || composing.current) return;
+    const timer = setTimeout(() => reportMissingSearch(query, reported.current), 160);
+    return () => clearTimeout(timer);
+  }, [items.length, matches.length, value, query]);
 
   return (
     <div className={styles.search}>

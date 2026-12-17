@@ -17,7 +17,7 @@ export default function GuideSignals({ id, category }: { id: string; category: s
       }
     }, 1000);
     const onScroll = () => {
-      const article = document.querySelector('.article-body');
+      const article = document.querySelector('article.article-body, [data-guide-body]');
       if (article) {
         const r = article.getBoundingClientRect();
         deep = r.top + r.height * 0.5 < innerHeight;

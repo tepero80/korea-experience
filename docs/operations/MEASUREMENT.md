@@ -10,7 +10,7 @@ Storage/tag exceptions must not interrupt saving, calculating or sharing. A fail
 
 | Event              | Qualification                                                                                                        | Interpretation                                                   |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `page_view`        | Eligible English page loads and path changes. Accepting after a cookieless view adds no second view.                 | The queue confirms local dispatch only.                         |
+| `page_view`        | Eligible public loads and path changes across all eight editions. Accepting after a cookieless view adds no second view.                 | The queue confirms local dispatch only.                         |
 | `guide_engaged`    | At least45 visible seconds after consent plus reaching the article midpoint; once per mounted guide                  | A defined reading signal, not proof of comprehension             |
 | Discovery clicks   | User activates a homepage or guide discovery link after consent                                                      | Entry clicks by source page and action type                     |
 | `tool_start`       | First focus/action that can queue after consent, once per mounted tool                                               | Tool interaction, not necessarily a new person/session           |
@@ -19,6 +19,14 @@ Storage/tag exceptions must not interrupt saving, calculating or sharing. A fail
 | Share events       | Copy, native handoff, channel click or card download, separately                                                     | Not proof of social publication or recipient visits              |
 
 Do not divide all-time event counts into a unique-user funnel. Analyze compatible sessions/users, eligible starts, date windows and consent coverage. Route reloads/mounts can produce another milestone. A local queue assertion is not GA4 DebugView or Data API receipt. Keep actual receipt verification separate and exclude identifiable test traffic from growth conclusions; do not create irreversible data filters without evidence and approval.
+
+## Advertising and measurement coverage
+
+The December 17 edition release extends the December 16 English reporting change to translated public paths. Compare like periods after the recorded production deployment. Keep locale prefixes, remove query strings and fragments and withhold optional interaction events until analytics acceptance. No choice uses denied analytics storage. Essential-only stops further GA4 collection. A queued event does not prove provider receipt. Keep true translated paths separate from an English page displaying localized controls.
+
+A standard responsive unit follows planning links on approved translated guides. Editorial home, destination, useful guide collections and public planning tools can host one unit outside interactive content. Omit units on incomplete or preview translations, private itinerary boards, shared results, saved lists, account pages, pure navigation and error states. Do not test ad clicks. Confirm both the isolated request and actual delayed publisher reports. Monitor ad coverage, mobile viewability and reader outcomes by release period.
+
+Use the validated AdSense period total when supplied. Daily USD amounts are rounded separately. Reconcile the page-view count before trusting a period total. Keep estimates, settled revenue and direct contracts separate.
 
 ## Official reporting
 

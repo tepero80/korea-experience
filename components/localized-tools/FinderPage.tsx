@@ -64,7 +64,7 @@ export default function FinderPage({ locale }: { locale: Locale }) {
       </ToolMeasurement>
       <aside className="tool-footnote">
         <Link href={localePath(locale, '/destinations')}>{t('all')}</Link> ·{' '}
-        <Link href={localePath(locale, '/tools/itinerary')}>{t('board')}</Link>
+        <a href={localePath(locale, '/tools/itinerary')}>{t('board')}</a>
       </aside>
     </div>
   );

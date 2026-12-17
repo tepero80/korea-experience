@@ -1,4 +1,5 @@
 import { DISCOVERY_EVENTS } from '../../lib/analytics-policy';
+import { sitePathFor } from '../../lib/edition-routes';
 import type { ReportResult } from './client';
 
 type DiscoveryRow = {
@@ -24,9 +25,11 @@ export function summarizeDiscovery(report?: ReportResult) {
     const [, name, from] = row.dimensionValues ?? [];
     const event = name?.value;
     if (!event || !counts.has(event)) continue;
+    const path = from?.value;
+    const surface = path?.startsWith('/') && !path.includes('//') ? sitePathFor(path) : '';
     const fromExpectedSurface = event.startsWith('home_')
-      ? from?.value === '/'
-      : /^\/blog\/[a-z0-9-]+\/?$/.test(from?.value ?? '');
+      ? surface === '/'
+      : /^\/blog\/[a-z0-9-]+$/.test(surface);
     const value = row.metricValues?.[0]?.value;
     const count = value && /^\d+$/.test(value) ? Number(value) : NaN;
     if (!fromExpectedSurface || !Number.isSafeInteger(count)) {

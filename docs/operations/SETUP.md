@@ -33,7 +33,7 @@ AdSense: record existing Auto Ads/auto-optimize/auto-apply and exclusions, creat
 
 References: [Google message preview](https://support.google.com/adsense/answer/10924669?hl=en), [Google privacy API](https://developers.google.com/funding-choices/fc-api-docs). The AdSense detail editor itself failed to render during this session, so the published message was tested directly on the real site. Recheck the new production template after deployment; a local development hostname deliberately cannot render live ads.
 
-The existing GA4 property receives cookieless page views on eligible English pages before a choice. Only enable analytics storage and site interaction events after acceptance. Stop GA4 measurement on Essential only. See [measurement rules](MEASUREMENT.md). Official read API adapters require separately authorized read credentials; browser reports supplement them. Until connected, reports must say unavailable rather than show invented zeros. Store access credentials privately and scope them to the needed property/account. No reporting credential should be sent to a client bundle.
+The existing GA4 property receives cookieless page views on eligible public pages in all eight editions before a choice. Only enable analytics storage and site interaction events after acceptance. Stop GA4 measurement on Essential only. See [measurement rules](MEASUREMENT.md). Official read API adapters require separately authorized read credentials; browser reports supplement them. Until connected, reports must say unavailable rather than show invented zeros. Store access credentials privately and scope them to the needed property/account. No reporting credential should be sent to a client bundle.
 
 ### Reporting from this Mac
 

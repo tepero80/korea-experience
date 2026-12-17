@@ -1,12 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DISCOVERY_EVENTS, analyticsContext, analyticsEvent, publicAnalyticsPath } from '../lib/analytics-policy';
+import { TRANSLATED_LOCALES } from '../lib/i18n';
+import { searchIntent } from '../lib/search-intents';
+
 import {
   readAnalyticsPreference,
   saveAnalyticsPreference,
   setAnalyticsPageContext,
   track,
 } from '../lib/analytics';
+
+test('short search terms do not turn private rooms or taxis into tax queries', () => {
+  assert.equal(searchIntent('private room'), 'accommodation');
+  assert.equal(searchIntent('airport taxi'), 'airport-transfer');
+  assert.equal(searchIntent('VAT refund'), 'tax-refund');
+  assert.equal(searchIntent('tax free'), 'tax-refund');
+  assert.equal(searchIntent('VAT'), 'tax-refund');
+});
 
 function browser<T>(
   run: (calls: unknown[][]) => T,
@@ -59,6 +70,9 @@ function browser<T>(
 }
 
 test('analytics accepts only named public event fields and finite bounded values', () => {
+  const fallback = { content_id: 'guide-one', target_id: 'guide-two', relation: 'context' };
+  assert.deepEqual(analyticsEvent('related_guide_click', fallback), fallback);
+  assert.equal(analyticsEvent('related_guide_click', { ...fallback, relation: 'private' }), null);
   assert.deepEqual(
     analyticsEvent('tool_complete', {
       tool: 'trip-budget',
@@ -88,6 +102,23 @@ test('analytics accepts only named public event fields and finite bounded values
     analyticsEvent('search_no_results', { term_count: 2, intent: 'raw private query' }),
     null,
   );
+});
+
+test('translated public paths retain their language, with the same privacy boundary', () => {
+  for (const locale of TRANSLATED_LOCALES) {
+    const root = '/' + locale;
+    for (const path of ['', '/tools/trip-budget', '/blog/plan', '/blog/category/shopping', '/destinations/seoul']) {
+      const url = root + path;
+      assert.deepEqual(analyticsContext(url + '?email=PRIVATE#token', 'https://koreaexperience.com' + root + '/?x=PRIVATE'), {
+        page_path: url,
+        page_location: 'https://koreaexperience.com' + url,
+        page_referrer: 'https://koreaexperience.com' + root,
+      });
+    }
+    for (const excluded of ['/api/auth', '/community/account', '/admin', '/community/shared/secret', '/th/blog/test', '//blog/test'])
+      assert.equal(publicAnalyticsPath(root + excluded), null);
+  }
+  assert.equal(publicAnalyticsPath('/unknown/blog/test'), null);
 });
 
 test('all event contexts strip private queries/fragments and exclude account, callback and share tokens', () => {

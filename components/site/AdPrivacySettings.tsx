@@ -1,6 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useEdition } from '@/components/localized/Edition';
 import config from '@/data/ad-config.json';
+import { consentCopy } from '@/data/localization/consent';
+import { LANGUAGES } from '@/lib/i18n';
 declare global {
   interface Window {
     googlefc?: {
@@ -10,6 +13,8 @@ declare global {
   }
 }
 export default function AdPrivacySettings() {
+  const { locale } = useEdition();
+  const t = consentCopy(locale);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (location.hostname !== 'koreaexperience.com' || !config.enabled || !config.cmpVerified)
@@ -23,7 +28,7 @@ export default function AdPrivacySettings() {
     };
   }, []);
   return (
-    <div id="advertising-choices">
+    <div id="advertising-choices" lang={LANGUAGES[locale].tag}>
       <button
         className="button button-light"
         disabled={!ready}
@@ -31,12 +36,9 @@ export default function AdPrivacySettings() {
           window.googlefc?.callbackQueue.push(() => window.googlefc?.showRevocationMessage?.());
         }}
       >
-        Manage advertising privacy choices
+        {t('manageAdPrivacy')}
       </button>
-      <p className="small-note">
-        Google offers the choices applicable to your region. If this control is unavailable, check
-        your browser’s blocking settings or try again later. Reading and planning remain available.
-      </p>
+      <p className="small-note">{t('adPrivacyHelp')}</p>
     </div>
   );
 }

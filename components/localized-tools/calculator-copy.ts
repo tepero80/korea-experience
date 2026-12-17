@@ -101,7 +101,7 @@ export const calculatorCopy = {
     'กำลังโหลดเครื่องคำนวณ…',
   ],
   toolNote: [
-    'Core tools work without signing in. Estimates and checklists are planning aids. Operators provide current rules and availability. These pages contain no advertising.',
+    'Core tools work without signing in. Estimates and checklists are planning aids. Operators provide current rules and availability.',
     '주요 도구는 로그인 없이 사용할 수 있습니다. 예상액과 체크리스트는 계획용입니다. 최신 조건과 이용 가능 여부는 운영 기관에서 확인하세요.',
     '主要ツールはログイン不要です。見積もりやチェックリストは計画の目安です。最新の条件と利用可否は運営元にご確認ください。',
     '主要工具无需登录。估算和清单仅供规划参考。最新规定和可用情况请向运营商确认。',

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import hubStyles from '@/app/(english)/destinations/destinations.module.css';
+import DiscoveryLink from '@/components/site/DiscoveryLink';
 import Icon from '@/components/site/Icon';
 import { destinationConnections, destinationPlanLabels, destinationPlans } from '@/data/localization/destination-plans';
 import { destinationCopy, isLocalizedDestinationId, localizedDestinations } from '@/data/localization/destinations';
@@ -22,7 +23,7 @@ import library from './Library.module.css';
 
 type Destinations = ReturnType<typeof getDestinations>;
 
-export function DestinationCards({ locale, regions }: { locale: LocalizedLocale; regions: Destinations }) {
+export function DestinationCards({ locale, regions, home = false }: { locale: LocalizedLocale; regions: Destinations; home?: boolean }) {
   const photos = regions.map(({ id, coverMediaId, name, nameKo, intro }) => {
     const native = isLocalizedDestinationId(id) ? localizedDestinations[id] : undefined;
     const link = getLocalizedLink(locale, `/destinations/${id}`);
@@ -39,9 +40,8 @@ export function DestinationCards({ locale, regions }: { locale: LocalizedLocale;
     <>
       <ul className={`home-destination-grid ${styles.destinationCards}`}>
         {photos.map(({ id, href, englishFallback, photo, name, nameKo, intro }) => {
-          return (
-            <li key={id}>
-              <Link className="home-destination-card" href={href} hrefLang={englishFallback ? 'en' : undefined} prefetch={false}>
+          const card = (
+            <>
                 {photo && <LocalizedImage photo={photo} sizes="(max-width: 480px) 100vw, (max-width: 700px) 50vw, (max-width: 900px) 33vw, 305px" />}
                 <div className={`home-destination-caption ${styles.destinationCaption}`}>
                   <span>
@@ -51,7 +51,19 @@ export function DestinationCards({ locale, regions }: { locale: LocalizedLocale;
                   </span>
                   <Icon name="arrow" />
                 </div>
-              </Link>
+            </>
+          );
+          return (
+            <li key={id}>
+              {home ? (
+                <DiscoveryLink className="home-destination-card" href={`/destinations/${id}`} event="home_destination">
+                  {card}
+                </DiscoveryLink>
+              ) : (
+                <Link className="home-destination-card" href={href} hrefLang={englishFallback ? 'en' : undefined} prefetch={false}>
+                  {card}
+                </Link>
+              )}
             </li>
           );
         })}

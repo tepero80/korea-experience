@@ -8,6 +8,7 @@ import './korean-typography.css';
 import { LANGUAGES, isLocalizedLocale } from '@/lib/i18n';
 import { getLocalizationLocales, isLocalizationPreview, verifyLocalizationReleaseHistory } from '@/lib/localized-content';
 import { SITE_CONFIG } from '@/lib/constants';
+import ProductionServices from '@/components/site/ProductionServices';
 
 export const dynamicParams = false;
 
@@ -33,7 +34,10 @@ export default async function LocalizedLayout({ children, params }: {
       {locale === 'ko' && <head>
         <link rel="stylesheet" href="/fonts/pretendard/pretendardvariable-dynamic-subset.css" />
       </head>}
-      <body>{children}</body>
+      <body>
+        {children}
+        {!isLocalizationPreview() && <ProductionServices />}
+      </body>
     </html>
   );
 }

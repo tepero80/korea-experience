@@ -1,7 +1,7 @@
 export function searchIntent(value: string) {
   const q = value.toLowerCase();
   const groups: [string, RegExp][] = [
-    ['tax-refund', /tax|refund|vat/],
+    ['tax-refund', /\b(?:tax(?:es|free)?|vat)\b|refund/],
     ['dietary', /allerg|vegan|vegetarian|halal|gluten/],
     ['palace-night', /starlight|moonlight|palace.*night|night.*palace/],
     ['airport-transfer', /airport|incheon|arex|icn/],

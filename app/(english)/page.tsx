@@ -238,7 +238,7 @@ export default function Home() {
       </section>
       <nav className="wrap home-quick-links" aria-label="Popular starting points">
         <Link href="/blog/airport-limousine-bus-vs-arex-express-train">Airport to hotel</Link>
-        <Link href="/tools/itinerary">Your day-by-day plan</Link>
+        <a href="/tools/itinerary">Your day-by-day plan</a>
         <Link href="/blog/korea-travel-problem-solving-guide">Need help now?</Link>
         <a href="#winter-trip-planning">Winter trip planning</a>
         {hasGangwonGuides ? <a href="/destinations#gangwon">Explore Gangwon</a> : null}
@@ -380,14 +380,14 @@ export default function Home() {
           </div>
           <div className="tool-feature-list">
             {PRIMARY_TRAVEL_TOOLS.map((t, index) => (
-              <Link href={t.href} key={t.id}>
+              <a href={t.href} key={t.id}>
                 <span className="tool-number">{String(index + 1).padStart(2, '0')}</span>
                 <div>
                   <h3>{t.title}</h3>
                   <p>{t.description}</p>
                 </div>
                 <Icon name="arrow" />
-              </Link>
+              </a>
             ))}
           </div>
         </div>

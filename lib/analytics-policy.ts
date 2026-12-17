@@ -1,4 +1,5 @@
 import { isSocialSource, socialCampaign, socialMedium } from './social-link';
+import { sitePathFor } from './edition-routes';
 
 export const ANALYTICS_ORIGIN = 'https://koreaexperience.com';
 export const ANALYTICS_ID = 'G-8D8HNVWDR9';
@@ -76,7 +77,7 @@ const intents = new Set([
   'entry-preparation',
   'unclassified',
 ]);
-const relations = new Set(['prepare', 'next', 'nearby', 'interest', 'alternative']);
+const relations = new Set(['prepare', 'next', 'nearby', 'interest', 'alternative', 'context']);
 type Value = string | number | boolean;
 type Validator = (value: unknown) => value is Value;
 const identifier: Validator = (v): v is string =>
@@ -132,23 +133,24 @@ export function analyticsEvent(
   return output;
 }
 
+const publicPages = new Set([
+  '/',
+  '/saved',
+  '/about',
+  '/contact',
+  '/editorial-policy',
+  '/privacy',
+  '/terms',
+  '/disclaimer',
+  '/image-credits',
+]);
+
 export function publicAnalyticsPath(value: string): string | null {
   const path = value.split(/[?#]/, 1)[0].replace(/\/$/, '') || '/';
-  if (/^\/(?:api|admin|community)(?:\/|$)/.test(path)) return null;
-  if (/^\/(?:blog|tools|destinations)(?:\/[a-z0-9-]+){0,2}$/.test(path)) return path;
-  return new Set([
-    '/',
-    '/saved',
-    '/about',
-    '/contact',
-    '/editorial-policy',
-    '/privacy',
-    '/terms',
-    '/disclaimer',
-    '/image-credits',
-  ]).has(path)
-    ? path
-    : null;
+  if (!path.startsWith('/') || path.includes('//')) return null;
+  const sitePath = sitePathFor(path);
+  if (/^\/(?:blog|tools|destinations)(?:\/[a-z0-9-]+){0,2}$/.test(sitePath)) return path;
+  return publicPages.has(sitePath) ? path : null;
 }
 
 export function analyticsContext(pathname: string, referrer: string) {

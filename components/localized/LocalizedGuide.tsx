@@ -5,8 +5,12 @@ import type { ComponentProps } from 'react';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import articleStyles from '@/app/(english)/blog/[slug]/article-editorial.module.css';
+import AdSlot from '@/components/site/AdSlot';
+import DiscoveryLink from '@/components/site/DiscoveryLink';
+import GuideSignals from '@/components/site/GuideSignals';
 import { PlaceActions, TripBoardLink } from '@/components/site/PlaceMap';
 import ShareActions from '@/components/site/ShareActions';
+import TrackedLink from '@/components/site/TrackedLink';
 import { homeCategories } from '@/data/localization/home';
 import { readingCopy } from '@/data/localization/reading';
 import SaveButton from '@/components/site/SaveButton';
@@ -104,7 +108,7 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
   const hero = guideHeroPhotograph(editorial?.heroMediaId, post.image);
   const heroCopy = hero && photoCopy(hero.id, locale);
   const home = localePath(locale, '/');
-  const canShare = !isLocalizationPreview() && guide.status === 'approved';
+  const isPublishedGuide = !isLocalizationPreview() && guide.status === 'approved';
   const saveActions = (
     <div className="article-actions no-print">
       <SaveButton
@@ -114,10 +118,10 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
         category={post.category}
         categoryId={post.categoryId}
       />
-      <Link href={localePath(locale, '/saved')} className="action-button">
+      <a href={localePath(locale, '/saved')} className="action-button">
         {nav('saved')}
-      </Link>
-      {canShare && (
+      </a>
+      {isPublishedGuide && (
         <a className="action-button" href="#share-guide">
           {readingCopy(locale)('share')}
         </a>
@@ -317,7 +321,8 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
             </details>
           )}
         </div>
-        <div className="article-body" id={headings.length === 1 ? 'guide-details' : undefined}>
+        <div className="article-body" data-guide-body id={headings.length === 1 ? 'guide-details' : undefined}>
+          {isPublishedGuide && <GuideSignals id={post.id} category={post.categoryId} />}
           {content}
         </div>
         {places.length > 0 && (
@@ -423,22 +428,33 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
         >
           <h2 id="guide-next-title">{labels.continuePlanning}</h2>
           <ul className={styles.guideLinks}>
-            {slug !== 'first-trip-to-korea-planning-guide' && (
+            {slug === 'first-trip-to-korea-planning-guide' ? (
               <li>
-                <GuideLink locale={locale} href="/blog/first-trip-to-korea-planning-guide">
+                <DiscoveryLink event="guide_more_planning" href="/blog/category/plan-your-trip">
+                  {readingCopy(locale)('morePlanning')}
+                </DiscoveryLink>
+              </li>
+            ) : (
+              <li>
+                <DiscoveryLink event="guide_first_trip" href="/blog/first-trip-to-korea-planning-guide">
                   {t.firstTrip}
-                </GuideLink>
+                  {!getLocalizedGuide(locale, 'first-trip-to-korea-planning-guide') && (
+                    <> <small className={styles.fallback}>({t.english})</small></>
+                  )}
+                </DiscoveryLink>
               </li>
             )}
             {regions.map((region) => (
               <li key={region}>
-                <Link href={localePath(locale, `/destinations/${region}`)}>
+                <DiscoveryLink event="guide_destination" href={`/destinations/${region}`}>
                   {destinationCopy[region][locale].name}
-                </Link>
+                </DiscoveryLink>
               </li>
             ))}
             <li>
-              <Link href={localePath(locale, '/destinations')}>{labels.allDestinations}</Link>
+              <DiscoveryLink event="guide_destinations" href="/destinations">
+                {labels.allDestinations}
+              </DiscoveryLink>
             </li>
           </ul>
           {tools.length > 0 && (
@@ -461,11 +477,22 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
               <ul className={styles.guideLinks}>
                 {recommendations.map((next) => {
                   const translation = getLocalizedGuide(locale, next.slug);
+                  const relation = editorial?.relations.find((r) => r.slug === next.slug);
                   return (
                     <li key={next.id}>
-                      <GuideLink locale={locale} href={`/blog/${next.slug}`}>
-                        {translation?.title ?? <span lang="en">{next.title}</span>}
-                      </GuideLink>
+                      <TrackedLink
+                        href={`/blog/${next.slug}`}
+                        from={post.id}
+                        to={next.id}
+                        relation={relation?.type ?? 'context'}
+                      >
+                        {translation?.title ?? (
+                          <>
+                            <span lang="en">{next.title}</span>{' '}
+                            <small className={styles.fallback}>({t.english})</small>
+                          </>
+                        )}
+                      </TrackedLink>
                     </li>
                   );
                 })}
@@ -473,7 +500,8 @@ export default async function LocalizedGuide({ guide }: { guide: Guide }) {
             </>
           )}
         </nav>
-        {canShare && (
+        {isPublishedGuide && <AdSlot key={post.id} />}
+        {isPublishedGuide && (
           <div id="share-guide">
             <ShareActions
               id={post.id}

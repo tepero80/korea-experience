@@ -14,6 +14,7 @@ import { categoryPosts } from '@/lib/guide-directory';
 import { getAllPosts } from '@/lib/posts';
 import { breadcrumbSchema, guideCollectionMetadata, jsonLd } from '@/lib/seo';
 import BlogCard from '@/components/BlogCard';
+import AdSlot from '@/components/site/AdSlot';
 type Params = Promise<{ slug: string }>;
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -132,6 +133,7 @@ export default async function Hub({ params }: { params: Params }) {
           </details>
         </section>
       ) : null}
+      {reviewed.length > 0 && <AdSlot key={slug} />}
     </div>
   );
 }

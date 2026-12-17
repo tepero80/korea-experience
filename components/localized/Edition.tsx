@@ -120,11 +120,17 @@ export function EditionLink({
 }: Omit<ComponentProps<typeof Link>, 'href'> & { href: string }) {
   const { link, locale } = useEdition();
   const target = link(href);
+  const path = sitePathFor(target.href.split(/[?#]/, 1)[0]);
   return (
     <Link
       prefetch={false}
       hrefLang={target.englishFallback ? 'en' : LANGUAGES[locale].tag}
       {...props}
+      onNavigate={path === '/saved' || path === '/tools/itinerary' ? (event) => {
+        // A new document isolates private lists from scripts loaded on public pages.
+        event.preventDefault();
+        window.location.assign(target.href);
+      } : props.onNavigate}
       href={target.href}
     />
   );
