@@ -23,8 +23,17 @@ const night = '#132c50';
 const paper = '#fffcef';
 const sky = '#d8ebf8';
 
-function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
-  const words = text.split(/\s+/).flatMap((word) => {
+function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, address = false) {
+  if (address) {
+    if (ctx.measureText(text).width <= width) return [text];
+    const boundary = text.lastIndexOf('/') + 1;
+    const prefix = text.slice(0, boundary);
+    const slug = text.slice(boundary);
+    if (ctx.measureText(prefix).width <= width && ctx.measureText(slug).width <= width)
+      return [prefix, slug];
+  }
+  const parts = address ? text.match(/[^/-]*[/-]|[^/-]+$/g) || [] : text.split(/\s+/);
+  const words = parts.flatMap((word) => {
     if (ctx.measureText(word).width <= width) return [word];
     const chunks: string[] = [];
     let part = '';
@@ -41,7 +50,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
   let line = '';
   const rows: string[] = [];
   for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
+    const next = line && !address ? `${line} ${word}` : line + word;
     if (ctx.measureText(next).width > width && line) {
       rows.push(line);
       line = word;
@@ -60,17 +69,18 @@ type LineLayout = {
   size: number;
   face?: 'display' | 'bold' | 'body';
   minimum?: number;
+  address?: boolean;
 };
 
 function drawLines(
   ctx: CanvasRenderingContext2D,
   text: string,
-  { x, y, width, lineHeight, maxLines, size, face = 'body', minimum = size }: LineLayout,
+  { x, y, width, lineHeight, maxLines, size, face = 'body', minimum = size, address }: LineLayout,
 ) {
   let rows: string[];
   do {
     ctx.font = `${face === 'body' ? 400 : 700} ${size}px "${face === 'display' ? 'KE Manrope' : 'KE Sans'}", Arial, sans-serif`;
-    rows = wrap(ctx, text, width);
+    rows = wrap(ctx, text, width, address);
     if (rows.length <= maxLines || size === minimum) break;
     size = Math.max(minimum, size - 2);
   } while (true);
@@ -295,6 +305,7 @@ export default function ShareActions(props: Props) {
       c.fillStyle = ink;
       const readableUrl = new URL(publicUrl);
       drawLines(c, readableUrl.host + readableUrl.pathname, {
+        address: true,
         x: 98,
         y: footer + 218,
         width: 595,

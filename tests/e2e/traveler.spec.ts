@@ -541,6 +541,29 @@ test('family pass totals count separate cards and per-traveler journeys', async 
   await expect(page.locator('.tool-result')).toContainText('₩1,800');
 });
 
+test('downloaded guide cards keep a long address intact across readable lines', async ({
+  page,
+}) => {
+  const slug = 'korea-trip-booking-checklist-eight-weeks';
+  await page.goto('/blog/' + slug + '?lang=ko&note=private');
+  const printed = await page.evaluateHandle(() => {
+    const lines: string[] = [];
+    const original = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y, maxWidth) {
+      if (text.startsWith('koreaexperience.com/') || lines.length) lines.push(text);
+      original.call(this, text, x, y, maxWidth);
+    };
+    return lines;
+  });
+  for (const index of [2, 3]) {
+    await printed.evaluate((lines) => lines.splice(0));
+    const card = page.waitForEvent('download');
+    await page.locator('#share-guide button').nth(index).click();
+    await card;
+    expect(await printed.jsonValue()).toEqual(['koreaexperience.com/blog/', slug]);
+  }
+});
+
 test('family budget changes rooms without multiplying meals and keeps the breakdown before sharing', async ({
   page,
 }, testInfo) => {
