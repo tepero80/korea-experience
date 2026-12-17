@@ -361,7 +361,11 @@ function audienceWeek(end: string, values: Map<string, number>) {
   };
 }
 
-function adPeriod(end: string, rows: Map<string, AdsValue>): AdsPeriod | null {
+function adPeriod(
+  end: string,
+  rows: Map<string, AdsValue>,
+  totals?: { cells?: { value?: string }[] } | null,
+): AdsPeriod | null {
   let estimatedUsd = 0,
     pageViews = 0;
   for (const date of datesEnding(end, 30)) {
@@ -369,6 +373,14 @@ function adPeriod(end: string, rows: Map<string, AdsValue>): AdsPeriod | null {
     if (!row) return null;
     estimatedUsd += row.estimatedUsd;
     pageViews += row.pageViews;
+  }
+  // AdSense rounds each daily USD value separately from the period total.
+  if (totals !== undefined) {
+    const cells = totals?.cells;
+    if (!Array.isArray(cells)) return null;
+    const periodUsd = numberFromProvider(cells[2]?.value);
+    if (periodUsd === null || numberFromProvider(cells[3]?.value, true) !== pageViews) return null;
+    estimatedUsd = periodUsd;
   }
   return { ...range(end, 30), estimatedUsd, pageViews };
 }
@@ -614,6 +626,7 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
                 : [[date, { estimatedUsd: value, pageViews }] as const],
           ),
         ),
+        ads.report.data?.totals,
       )
     : browser.ads;
   const rate = manual.fx;

@@ -252,7 +252,7 @@ test('all checkpoints and review actions use settled seven-day averages; missing
   assert.equal(report.reviews.at(-1)?.status, 'review');
 });
 
-test('API reports stay scoped, preserve explicit zero days and isolate unavailable viewability', async () => {
+async function campaignReports() {
   const calls: unknown[] = [];
   const transport: typeof fetch = async (input, init) => {
     const url = new URL(String(input));
@@ -303,6 +303,11 @@ test('API reports stay scoped, preserve explicit zero days and isolate unavailab
     });
   };
   const growthReports = await observeGrowth90(now, { ga: 'fixture', ads: 'fixture' }, transport);
+  return { calls, growthReports };
+}
+
+test('API reports stay scoped, preserve explicit zero days and isolate unavailable viewability', async () => {
+  const { calls, growthReports } = await campaignReports();
   const result = summarizeGrowth90(now, { at: observedAt, growthReports }, { fx });
   assert.deepEqual(calls, [
     [
@@ -337,6 +342,50 @@ test('API reports stay scoped, preserve explicit zero days and isolate unavailab
   const incomplete = summarizeGrowth90(now, { at: observedAt, growthReports });
   assert.equal(incomplete.adsense.estimatedUsd, null);
   assert.equal(incomplete.audience.actual, null);
+});
+
+test('AdSense scores use period earnings before daily rounding, including explicit zero', async () => {
+  const { growthReports } = await campaignReports();
+  const data = growthReports.adsense.report.data!;
+  const summary = () => summarizeGrowth90(now, { at: observedAt, growthReports }, { fx, direct });
+  data.totals = { cells: [{}, {}, { value: '29.01' }, { value: '300' }, {}] };
+  const result = summary();
+  assert.equal(result.adsense.estimatedUsd, 29.01);
+  assert.equal(result.adsense.estimatedKrw.actual, 43_515);
+  assert.equal(result.adsense.pageViews.actual, 300);
+  assert.equal(result.adsense.pageRpmKrw.actual, 145_050);
+  assert.equal(result.combinedKrw.actual, 40_043_515);
+  for (const row of data.rows) row.cells[2].value = '0.00';
+  data.rows[0].cells[2].value = '0.01';
+  data.totals.cells[2].value = '0.00';
+  assert.equal(summary().adsense.estimatedUsd, 0);
+});
+
+test('AdSense totals require valid metrics, matching page views and complete USD rows', async () => {
+  const { growthReports } = await campaignReports();
+  const data = growthReports.adsense.report.data!;
+  const assertUnscored = (totals: unknown) => {
+    data.totals = totals;
+    const result = summarizeGrowth90(now, { at: observedAt, growthReports }, manual);
+    assert.equal(result.adsense.estimatedUsd, null);
+    assert.equal(result.adsense.estimatedKrw.actual, null);
+    assert.equal(result.combinedKrw.actual, null);
+  };
+  const totals = (usd: string, views: string) => ({
+    cells: [{}, {}, { value: usd }, { value: views }, {}],
+  });
+  assertUnscored(null);
+  assertUnscored({ cells: [] });
+  assertUnscored({ cells: { 2: { value: '29.01' }, 3: { value: '300' } } });
+  assertUnscored(totals('', '300'));
+  assertUnscored(totals('29.01', '300.5'));
+  assertUnscored(totals('29.01', '299'));
+  data.headers[2].currencyCode = 'KRW';
+  assertUnscored(totals('29.01', '300'));
+  data.headers[2].currencyCode = 'USD';
+  data.rows.shift();
+  data.totalMatchedRows = '29';
+  assertUnscored(totals('29.01', '290'));
 });
 
 test('acquisition and the operations ledger stay separately dated and contain no raw labels, queries or contacts', () => {
