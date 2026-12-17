@@ -67,6 +67,8 @@ export function assessRetirement(e: RetirementEvidence) {
       action: 'keep',
       reason: 'Indexing or demonstrated reader, link, season or journey value protects this URL.',
     };
+  if (e.improvedAtDaysAgo !== undefined && e.improvedAtDaysAgo < 28)
+    return { action: 'observe', reason: 'Allow the 28-day improvement review window.' };
   if (e.duplicateTarget)
     return {
       action: 'merge',
@@ -77,8 +79,6 @@ export function assessRetirement(e: RetirementEvidence) {
       action: 'improve',
       reason: 'One focused improvement, followed by a review in 28 days.',
     };
-  if (e.improvedAtDaysAgo !== undefined && e.improvedAtDaysAgo < 28)
-    return { action: 'observe', reason: 'Allow the 28-day improvement review window.' };
   return {
     action: 'retire',
     reason: 'No demonstrated protection or useful remaining role after the review.',

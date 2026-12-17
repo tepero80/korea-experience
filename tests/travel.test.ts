@@ -176,6 +176,11 @@ test('unknown evidence protects content; a useful guide gets one improvement cyc
   assert.equal(assessRetirement({ ...unindexed, seasonalValue: true }).action, 'keep');
   assert.equal(assessRetirement({ ...unindexed, duplicateTarget: 'equivalent' }).action, 'merge');
 });
+test('a duplicate still gets the full 28 days after an improvement before a merge', () => {
+  const duplicate = { ...unindexed, duplicateTarget: 'equivalent' };
+  assert.equal(assessRetirement({ ...duplicate, improvedAtDaysAgo: 27 }).action, 'observe');
+  assert.equal(assessRetirement({ ...duplicate, improvedAtDaysAgo: 28 }).action, 'merge');
+});
 test('medical scope decisions record unknown indexing without weakening ordinary indexing reviews', () => {
   const record = {
     slug: 'medical-example',
