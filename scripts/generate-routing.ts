@@ -7,10 +7,7 @@ import legacy from '../data/legacy-og-slugs.json';
 const posts = getAllPosts();
 const redirects = posts
   .filter((p) => legacy.includes(p.slug))
-  .map(
-    (p) =>
-      `/blog/${p.slug}/opengraph-image ${guidePreviewImage(p)} 301`,
-  );
+  .map((p) => `/blog/${p.slug}/opengraph-image ${guidePreviewImage(p)} 301`);
 for (const t of ALL_TOOLS)
   redirects.push(`${t.href}/opengraph-image /images/cards/korea-experience.jpg 301`);
 for (const r of RETIREMENTS)
@@ -20,10 +17,19 @@ for (const r of RETIREMENTS)
 const guideAliases = [
   ['national-museum-korea-childrens-museum', 'national-museum-korea-childrens-museum-reservation'],
   ['national-museum-korea-children', 'national-museum-korea-childrens-museum-reservation'],
-  ['winter-ski-resorts-comparison-viv', 'winter-ski-resorts-comparison-vivaldi-park-vs-yongpyong-vs-alpensia-2026'],
-  ['winter-ski-resorts-comparison-vivaldi-park-vs-yongpong-vs-alpensia-2026', 'winter-ski-resorts-comparison-vivaldi-park-vs-yongpyong-vs-alpensia-2026'],
+  [
+    'winter-ski-resorts-comparison-viv',
+    'winter-ski-resorts-comparison-vivaldi-park-vs-yongpyong-vs-alpensia-2026',
+  ],
+  [
+    'winter-ski-resorts-comparison-vivaldi-park-vs-yongpong-vs-alpensia-2026',
+    'winter-ski-resorts-comparison-vivaldi-park-vs-yongpyong-vs-alpensia-2026',
+  ],
   ['1330-for-medical-translation-2026', 'medical-emergencies-1330-vs-119-2026'],
-  ['luxury-resale-market-korea', 'luxury-resale-market-in-korea-shopping-for-pre-loved-designer-bags-2026'],
+  [
+    'luxury-resale-market-korea',
+    'luxury-resale-market-in-korea-shopping-for-pre-loved-designer-bags-2026',
+  ],
 ];
 const postsBySlug = new Map(posts.map((post) => [post.slug, post]));
 const retiredSlugs = new Set(RETIREMENTS.map((retirement) => retirement.slug));
@@ -33,14 +39,32 @@ for (const [from, to] of guideAliases) {
   redirects.push(`/blog/${from} /blog/${to} 301`, `/blog/${from}/ /blog/${to} 301`);
 }
 
+function invalidAssetAlias(from: string, to: string) {
+  return (
+    fs.existsSync('public' + from) ||
+    !fs.statSync('public' + to, { throwIfNoEntry: false })?.isFile()
+  );
+}
+
 const assetAliases = [
   ['/logo.png', SITE_CONFIG.logo],
   ['/og-image.jpg', '/images/cards/korea-experience.jpg'],
 ];
 for (const [from, to] of assetAliases) {
-  if (fs.existsSync('public' + from) || !fs.statSync('public' + to, { throwIfNoEntry: false })?.isFile())
-    throw Error(`Invalid legacy asset alias: ${from} -> ${to}`);
+  if (invalidAssetAlias(from, to)) throw Error(`Invalid legacy asset alias: ${from} -> ${to}`);
   redirects.push(`${from} ${to} 301`);
+}
+
+for (const name of fs.readdirSync('assets/legacy-covers').sort()) {
+  if (!/^[a-z0-9-]+\.webp$/.test(name)) throw Error('Unexpected archived cover ' + name);
+  const slug = name.slice(0, -5);
+  if (retiredSlugs.has(slug)) continue;
+  const post = postsBySlug.get(slug);
+  const from = '/images/' + name;
+  const to = '/images/cards/' + slug + '.jpg';
+  if (!post || post.image === from || guidePreviewImage(post) !== to || invalidAssetAlias(from, to))
+    throw Error('Missing matching card for archived cover ' + name);
+  redirects.push(`${from} ${to} 302`);
 }
 
 if (redirects.length > 2000) throw Error('Review Cloudflare redirect budget.');
