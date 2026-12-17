@@ -10,7 +10,7 @@ import { runSocial } from '../scripts/social/delivery';
 import { renderCard } from '../scripts/social/card';
 import sharp from 'sharp';
 import { discoverAccounts } from '../scripts/social/buffer';
-import { verifyGuide } from '../scripts/social/verification';
+import { publicPost, verifyGuide } from '../scripts/social/verification';
 
 const day = '2099-12-31';
 const slug = 'first-trip-to-korea-planning-guide';
@@ -24,6 +24,27 @@ const links = [
   'https://www.instagram.com/p/Abc123/',
   'https://www.threads.com/@example/post/123',
 ];
+test('Buffer can omit the trailing slash on a pin without granting redirect permission', async (t) => {
+  const address = links[0];
+  const requests: string[] = [];
+  let destination = address;
+  t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
+    requests.push(url);
+    assert.equal(options.redirect, 'error');
+    if (url !== address) return new Response(null, { status: 301, headers: { location: address } });
+    return new Response('<link rel="canonical" href="' + destination + '">', {
+      headers: { 'content-type': 'text/html' },
+    });
+  });
+  assert.equal(await publicPost('pinterest', address.slice(0, -1)), true);
+  assert.deepEqual(requests, [address]);
+  destination = 'https://www.pinterest.com/pin/999/';
+  assert.equal(await publicPost('pinterest', address), false);
+  destination = 'https://www.pinterest.com/login/';
+  assert.equal(await publicPost('pinterest', address), false);
+  assert.equal(await publicPost('pinterest', 'https://untrusted.example/pin/123'), false);
+  assert.equal(requests.length, 3);
+});
 const env = { KE_SOCIAL_PUBLISH: '1', BUFFER_ACCESS_TOKEN: 'fixture-secret' };
 const entry = {
   slug,

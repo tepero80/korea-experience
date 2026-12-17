@@ -152,7 +152,9 @@ export async function publicPost(channel: Channel, value?: string) {
   try {
     const expected = postPath(channel, value);
     if (!expected) return false;
-    const nodes = await page(value);
+    const publicUrl =
+      channel === 'pinterest' ? 'https://www.pinterest.com' + expected + '/' : value;
+    const nodes = await page(publicUrl);
     return nodes.some((n) => {
       const link =
         n.tagName === 'link' && attr(n, 'rel') === 'canonical'
