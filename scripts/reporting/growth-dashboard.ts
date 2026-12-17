@@ -40,7 +40,7 @@ function markdown(report: Dashboard) {
     '',
     'Metric | Eligible result | Target | Gap | Status',
     '---|---:|---:|---:|---',
-    row('GA4 mean daily active users', audience),
+    row('GA4 mean daily page views', audience),
     row('AdSense estimated KRW', adsense.estimatedKrw),
     row('AdSense page views', adsense.pageViews),
     row('Page RPM in KRW', adsense.pageRpmKrw),
@@ -49,6 +49,7 @@ function markdown(report: Dashboard) {
     row('Combined KRW including estimates', combinedKrw),
     '',
     `- GA4 apex host · ${dates(audience)} KST · ${audience.source} · ${audience.observedDays}/7 dates. Consent and measurement limit audience estimates.`,
+    `- Page views on ${audience.endDate} KST · ${number(audience.latest)}. Previous daily mean · ${dates(audience.previousWeek)} · ${number(audience.previousWeek.average)}. Weekly change · ${percent(audience.changePercent)}.`,
     `- AdSense domain · ${dates(adsense)} PT · ${adsense.source} · estimated USD ${number(adsense.estimatedUsd)}. Direct ads for these dates confirmed ${direct.observedAt ?? '—'}.`,
     `- FX · ${fx ? number(fx.krwPerUsd) + ' KRW/USD on ' + fx.date + ' (' + fx.source.replace(/[\r\n<>\[\]]/g, ' ') + ')' : 'unverified'}`,
     delivery &&
@@ -107,7 +108,7 @@ function markdown(report: Dashboard) {
     '## Dated browser observations',
     '',
     manual.ga4.observedAt
-      ? `- GA4 · ${manual.ga4.status} · ${dates(manual.ga4)} KST · daily mean ${number(manual.ga4.average)} · captured ${manual.ga4.observedAt}`
+      ? `- GA4 · ${dates(manual.ga4)} KST · mean daily page views ${number(manual.ga4.average)} (${manual.ga4.status}) · mean daily active users ${number(manual.ga4.activeUsersAverage)} · captured ${manual.ga4.observedAt}`
       : '- GA4 · ' + manual.ga4.status,
     manual.adsense.observedAt
       ? `- AdSense · ${manual.adsense.status} · ${dates(manual.adsense)} PT · USD ${number(manual.adsense.estimatedUsd)}, ${number(manual.adsense.pageViews)} page views, ${number(manual.adsense.impressions)} impressions, Active View ${percent(manual.adsense.activeViewPercent)} · captured ${manual.adsense.observedAt}`
@@ -137,7 +138,7 @@ function markdown(report: Dashboard) {
         ' against a target of 80%.'
       : null,
     '',
-    '## Audience checks',
+    '## Page-view checks',
     '',
     'Day | Seven days ending KST | Daily mean | Target | Status',
     '---:|---|---:|---:|---',
@@ -163,7 +164,7 @@ function markdown(report: Dashboard) {
     'The 28-day comparisons and legacy daily targets in metrics-latest.json remain separate. Cloudflare visits cannot establish the GA4 goal.',
     '',
   ];
-  return lines.filter((line) => line != null).join('\n');
+  return lines.filter((line) => typeof line === 'string').join('\n');
 }
 
 export function writeGrowthDashboard(now: Date, latest?: Parameters<typeof summarizeGrowth90>[1]) {

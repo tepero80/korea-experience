@@ -1,4 +1,4 @@
-import { periodPerformance } from './period-performance';
+import { gaRows, periodPerformance } from './period-performance';
 import { REPORTING_TARGETS } from './auth';
 import { isSocialSource, socialCampaign } from '../../lib/social-link';
 import socialHistory from '../../data/social-history.json';
@@ -18,11 +18,11 @@ import {
   numberFromProvider,
   revenueForDays,
   shiftDate,
-  visitorsForDays,
 } from './growth-goals';
 
 export const periodStart = '2026-12-17';
 export const periodEnd = '2027-03-16';
+const campaignMetric = 'screenPageViews';
 const milestones = [
   [7, 30],
   [14, 100],
@@ -70,12 +70,12 @@ export async function observeGrowth90(
   const ga = { startDate: dates[0], endDate: dates.at(-1)! };
   const ads = range(endDate(now, adsZone), 30);
   const [ga4, adsense, delivery] = await Promise.all([
-    gaReport('Campaign daily GA4 audience', ga, ['date'], ['activeUsers'], tokens.ga, transport),
+    gaReport('Campaign daily GA4 page views', ga, ['date'], [campaignMetric], tokens.ga, transport),
     adsenseReport('Campaign AdSense daily revenue', ads, 'day', tokens.ads, transport),
     adsenseReport('Campaign AdSense delivery', ads, 'delivery', tokens.ads, transport),
   ]);
   return {
-    ga4: { window: ga, report: ga4 },
+    ga4: { window: ga, hostname: REPORTING_TARGETS.host, report: ga4 },
     adsense: { window: ads, report: adsense },
     delivery: { window: ads, report: delivery },
   };
@@ -102,7 +102,7 @@ type Manual = {
     observedAt: string;
     hostname: string;
     timeZone: string;
-    days?: { date: string; activeUsers: number }[];
+    days?: { date: string; activeUsers?: number; pageViews?: number }[];
     channels?: WindowDates & { rows: Channel[] };
   };
   gsc?: WindowDates & Search & { site: string; observedAt: string; timeZone: string };
@@ -334,6 +334,22 @@ function daysMap<T extends { date: string }>(
   return result;
 }
 
+function apiPageViews(dates: string[], report: ReportResult) {
+  const views = new Map<string, number>();
+  const rows = gaRows(report.data, ['date'], [campaignMetric]);
+  if (report.truncated || !rows) return views;
+  for (const row of rows) {
+    const raw = row?.dimensionValues?.[0]?.value;
+    const value = numberFromProvider(row?.metricValues?.[0]?.value, true);
+    if (typeof raw !== 'string' || !/^\d{8}$/.test(raw) || value === null)
+      return new Map<string, number>();
+    const date = raw.slice(0, 4) + '-' + raw.slice(4, 6) + '-' + raw.slice(6);
+    if (!dates.includes(date) || views.has(date)) return new Map<string, number>();
+    views.set(date, value);
+  }
+  return views;
+}
+
 function audienceWeek(end: string, values: Map<string, number>) {
   const known = datesEnding(end, 7).flatMap((date) =>
     values.has(date) ? [values.get(date)!] : [],
@@ -375,7 +391,12 @@ function manualReports(now: Date, manual: Manual) {
       ? new Date(adsense.observedAt)
       : null;
   const ga =
-    gaAt && daysMap(ga4?.days, localDate(gaAt, analyticsZone), (row) => count(row.activeUsers));
+    gaAt &&
+    daysMap(
+      ga4?.days,
+      localDate(gaAt, analyticsZone),
+      (row) => count(row.pageViews) || count(row.activeUsers),
+    );
   const ads = adsAt && daysMap(adsense?.days, localDate(adsAt, adsZone), validAds);
   const period = adsense?.period;
   const validPeriod =
@@ -385,9 +406,14 @@ function manualReports(now: Date, manual: Manual) {
     period.endDate <= localDate(adsAt, adsZone) &&
     period.startDate === shiftDate(period.endDate, -29) &&
     validAds(period);
-  const gaValues = new Map(Array.from(ga ?? [], ([date, row]) => [date, row.activeUsers]));
+  const gaValues = new Map<string, number>();
+  const users = new Map<string, number>();
+  for (const [date, row] of ga ?? []) {
+    if (count(row.pageViews)) gaValues.set(date, row.pageViews);
+    if (count(row.activeUsers)) users.set(date, row.activeUsers);
+  }
   const adsValues = new Map<string, AdsValue>(ads);
-  const gaLast = [...gaValues.keys()].sort().at(-1);
+  const gaLast = [...(ga?.keys() ?? [])].sort().at(-1);
   const adsLast = validPeriod ? period.endDate : [...adsValues.keys()].sort().at(-1);
   const recent = gaLast ? audienceWeek(gaLast, gaValues) : null;
   const total = validPeriod ? period : adsLast ? adPeriod(adsLast, adsValues) : null;
@@ -431,10 +457,17 @@ function manualReports(now: Date, manual: Manual) {
       channels: channelWindow && rows ? { ...channelWindow, rows } : null,
       ga4: {
         observedAt: gaAt?.toISOString() ?? null,
-        status: state(!!ga4, gaAt, analyticsZone, gaLast, recent?.average != null),
+        status: state(
+          !!ga4 && (!ga || gaValues.size > 0),
+          gaAt,
+          analyticsZone,
+          gaLast,
+          recent?.average != null,
+        ),
         startDate: recent?.startDate ?? null,
         endDate: recent?.endDate ?? null,
         average: recent?.average ?? null,
+        activeUsersAverage: gaLast ? audienceWeek(gaLast, users).average : null,
       },
       adsense: {
         observedAt: adsAt?.toISOString() ?? null,
@@ -530,28 +563,36 @@ function earnedRevenue(now: Date, direct: Manual['direct'], end: string) {
 export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, ledger?: unknown) {
   const manual = (input ?? {}) as Manual;
   const browser = manualReports(now, manual);
-  const api = captured(metrics.at, now) ? metrics.growthReports : undefined;
+  const metricsAt = captured(metrics.at, now) ? metrics.at : null;
+  const capturedAt = metricsAt ? new Date(metricsAt) : null;
+  const api = capturedAt ? metrics.growthReports : undefined;
   const dates = campaignDates(now);
   const gaEnd = dates.at(-1)!,
     adsEnd = endDate(now, adsZone);
   const ga = api?.ga4,
     ads = api?.adsense;
+  const adsSettled = capturedAt && adsEnd <= endDate(capturedAt, adsZone);
   const sameMonth = (window?: WindowDates) =>
-    window?.endDate === adsEnd && window.startDate === shiftDate(adsEnd, -29);
+    adsSettled && window?.endDate === adsEnd && window.startDate === shiftDate(adsEnd, -29);
   const useGa =
+    capturedAt &&
+    gaEnd <= endDate(capturedAt, analyticsZone) &&
+    ga?.hostname === REPORTING_TARGETS.host &&
     ga?.window?.endDate === gaEnd &&
     ga.window.startDate === dates[0] &&
     ga.report?.status === 'observed';
   const useAds = ads?.report?.status === 'observed' && sameMonth(ads.window);
-  const daily = useGa
-    ? new Map(
-        visitorsForDays(dates, ga.report).days.flatMap(({ date, value }) =>
-          value === null ? [] : [[date, value] as const],
-        ),
-      )
-    : browser.eligible;
+  const daily = useGa ? apiPageViews(dates, ga.report) : browser.eligible;
   const week = audienceWeek(gaEnd, daily);
+  const previousWeek = audienceWeek(shiftDate(gaEnd, -7), daily);
   const audience = {
+    metric: campaignMetric,
+    latest: daily.get(gaEnd) ?? null,
+    previousWeek,
+    changePercent:
+      week.average !== null && previousWeek.average
+        ? (100 * (week.average - previousWeek.average)) / previousWeek.average
+        : null,
     hostname: REPORTING_TARGETS.host,
     timeZone: analyticsZone,
     ...week,
@@ -652,7 +693,7 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
           : 'below';
   const warnings = [];
   if (audience.actual === null)
-    warnings.push('Seven eligible GA4 daily counts are unavailable or incomplete.');
+    warnings.push('Seven eligible GA4 daily page-view counts are unavailable or incomplete.');
   if (!amount) warnings.push('The full 30-day AdSense domain period is unavailable or incomplete.');
   if (!fx) warnings.push('A dated, sourced KRW per USD rate is missing or invalid.');
   if (direct.earnedKrw.actual === null)
@@ -683,7 +724,7 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
     direct,
     combinedKrw,
     fx,
-    metricsAt: captured(metrics.at, now) ? metrics.at : null,
+    metricsAt,
     acquisition: { current, previous: acquisition(metrics, 'previous') },
     operations: operationsSummary(ledger, now),
     checkpoints,

@@ -6,9 +6,9 @@ import { eligibleAudienceMetadata, numberFromProvider, shiftDate } from './growt
 type Rows = ReportResult['data'];
 const guides = new Set(catalog.map((item) => item.slug));
 
-function gaRows(data: Rows, dimensions: string[], metrics: string[]) {
+export function gaRows(data: Rows, dimensions: string[], metrics: string[]) {
   const names = (headers: { name?: string }[] | undefined) =>
-    Array.isArray(headers) ? headers.map((h) => h.name).join() : '';
+    Array.isArray(headers) ? headers.map((h) => h?.name).join() : '';
   if (
     !eligibleAudienceMetadata(data?.metadata) ||
     !Array.isArray(data?.rows) ||

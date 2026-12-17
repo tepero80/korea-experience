@@ -51,7 +51,10 @@ test('offline dashboard writes private files only and does not echo analytics, l
     }),
   );
   const captured = run();
-  assert.equal(captured.report.manual.ga4.average, 673912);
+  assert.equal(captured.report.manual.ga4.activeUsersAverage, 673912);
+  assert.equal(captured.report.manual.ga4.average, null);
+  assert.match(captured.md, /GA4 mean daily page views/);
+  assert.doesNotMatch(captured.md, /^false$/m);
   assert.match(captured.md, /673,912/);
   assert.match(captured.md, /2026-01-01/);
   fs.writeFileSync(file, '{sensitive');
