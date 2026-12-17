@@ -50812,7 +50812,7 @@
     "id": "culture-seoul-light-ddp-winter-night-route",
     "categoryId": "culture-events",
     "format": "seasonal",
-    "checkedAt": "2026-12-16",
+    "checkedAt": "2026-12-17",
     "answer": "Take Lines 2, 4 or 5 to Dongdaemun History & Culture Park and follow Exit 1 to Oullim Square. The free shows start at 18:00 from December 17 to 31, 2026. Choose December 31 for the midnight fireworks.",
     "forWhom": "Visitors choosing between a short evening at DDP and the New Year’s Eve countdown",
     "conditions": [
@@ -50865,70 +50865,70 @@
         "id": "seoul-light-ddp-winter",
         "title": "Seoul Metropolitan Government · Winter show at DDP",
         "url": "https://english.seoul.go.kr/ddps-222-meter-facade-to-become-a-giant-christmas-gift-box-as-seoul-light-ddp-2026-winter-opens-december-17/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "Free admission, dates, evening hours, Christmas displays and the shelter’s last day. The venue gives an earlier time for the December 31 pre-show."
       },
       {
         "id": "seoul-light-ddp-program",
         "title": "Dongdaemun Design Plaza · Seoul Light DDP 2026 Winter (Korean)",
         "url": "https://ddp.or.kr/index.html?menuno=230&siteno=2&bbsno=800&boardno=16&bbstopno=800&act=view",
-        "checkedAt": "2026-12-16",
-        "note": "The venue lists 30-minute repeats, the opening performance, photo areas and warming shelter hours. Weather and site conditions can change the program."
+        "checkedAt": "2026-12-17",
+        "note": "The venue lists 30-minute repeats, the 18:20 opening performance, public access to the outdoor show, the four special dates and warming shelter hours. Check for changes on the day."
       },
       {
         "id": "seoul-light-ddp-countdown",
         "title": "Dongdaemun Design Plaza · 2027 First Light (Korean)",
         "url": "https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "The detailed timetable starts with the 22:30 pre-show, followed by fireworks at midnight and performances until 01:00. The event is free. Access may be limited by crowding."
       },
       {
         "id": "seoul-light-ddp-directions",
         "title": "Dongdaemun Design Plaza · Subway directions (Korean)",
         "url": "https://ddp.or.kr/?menuno=235",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "Lines 2, 4 and 5 serve Dongdaemun History & Culture Park. Exit 1 is close to 어울림광장."
       },
       {
         "id": "seoul-light-ddp-campus",
         "title": "VisitKorea · Dongdaemun Design Plaza",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67162",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "Campus address and map coordinates. The visitor listing uses the name Eoullim Plaza."
       },
       {
         "id": "seoul-light-ddp-access",
         "title": "Seoul Metropolitan Government · Subway accessibility facilities",
         "url": "https://english.seoul.go.kr/service/movement/public-transportation/subway-accessibility-facilities/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "Station order on Lines 2, 4 and 5 and elevator listings by line. Ask staff about current access."
       },
       {
         "id": "seoul-light-ddp-transport",
         "title": "Seoul Metropolitan Government · Public transportation",
         "url": "https://english.seoul.go.kr/service/movement/public-transportation/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "The Seoul Subway app offers route planning and directions inside stations."
       },
       {
         "id": "seoul-light-ddp-night",
         "title": "Seoul Metropolitan Government · Night bus routes (Korean)",
         "url": "https://news.seoul.go.kr/traffic/archives/27974",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "Night routes, endpoints and service windows. Verify the time at your own boarding stop."
       },
       {
         "id": "seoul-light-ddp-bus",
         "title": "Seoul Bus · Stop and arrival information (Korean)",
         "url": "https://bus.go.kr/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "Look up the current bus direction and arrival for the stop you can reach."
       },
       {
         "id": "seoul-light-ddp-festival",
         "title": "Seoul Metropolitan Government · 2026 Seoul Winter Festival",
         "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-17",
         "note": "The detailed DDP calendar separates the December 17–31 projections from the January 1–31 program. The Cheonggyecheon lantern festival also runs through January 31."
       }
     ],
@@ -50952,7 +50952,8 @@
       "note": "Archived by the Seoul Institute. The source also offers KOGL Type 1. Resized and converted to WebP, with a crop for the guide preview. The license covers the photograph. Check with the Seoul Design Foundation before using the building in advertising."
     },
     "cardImageLabel": "Dongdaemun Design Plaza · December 2019",
-    "cardImageCrop": "east"
+    "cardImageCrop": "east",
+    "experienceVersion": 2
   },
   "coex-mall-complete-shopping-and-dining-guide": {
     "experienceVersion": 2,

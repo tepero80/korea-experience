@@ -7074,5 +7074,21 @@
       "note": "Photographed in May 2021. Resized and converted to WebP, with a crop for the guide preview. Adaptations retain CC BY-SA 4.0."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "seoul-light-ddp-winter-night-route": {
+    "src": "/images/cards/seoul-light-ddp-winter-night-route.jpg",
+    "fingerprint": "e8cd999fb3e9d78c433c7829d2eab310c96f00c9938e8e730cdf552974bf33ca",
+    "sourceImage": "/images/editorial/seoul-light-ddp-plaza-2019-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Dongdaemun Design Plaza (동대문디자인플라자), 06X09006Ac80000",
+      "author": "Seoul Metropolitan Government",
+      "sourceUrl": "https://data.si.re.kr/photo/06X09006Ac80000",
+      "sourceLabel": "A Photographic Record of Seoul, via the Seoul Institute",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Archived by the Seoul Institute. The source also offers KOGL Type 1. Resized and converted to WebP, with a crop for the guide preview. The license covers the photograph. Check with the Seoul Design Foundation before using the building in advertising."
+    },
+    "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

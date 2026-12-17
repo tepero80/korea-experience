@@ -10,21 +10,26 @@ tags:
   - festivals
   - dongdaemun
   - new year's eve
-draft: true
+date: '2026-12-17'
 ---
 
-**For a short evening, aim for 18:30 at Oullim Square and allow about an hour before heading back to the subway.** That gives you time to find a viewing spot and catch the next screening if you arrive halfway through. [DDP’s winter program](https://ddp.or.kr/index.html?menuno=230&siteno=2&bbsno=800&boardno=16&bbstopno=800&act=view) lists a repeat every 30 minutes. If you want fireworks, plan for midnight on December 31.
+**For a short evening, aim for 18:30 at Oullim Square on a regular night and allow about an hour before heading back to the subway.** That gives you time to find a viewing spot and catch the next screening if you arrive halfway through. [DDP’s winter program](https://ddp.or.kr/index.html?menuno=230&siteno=2&bbsno=800&boardno=16&bbstopno=800&act=view) lists a repeat every 30 minutes. If you want fireworks, plan for midnight on December 31.
 
 ## Which night should you go?
 
 The outdoor show is **free from December 17 to 31, 2026**. All times below are local to Seoul. The [city’s event announcement](https://english.seoul.go.kr/ddps-222-meter-facade-to-become-a-giant-christmas-gift-box-as-seoul-light-ddp-2026-winter-opens-december-17/) gives the regular hours and holiday extensions.
 
-| December nights | Screening hours |
+| Dec 2026 | Show times |
 | --- | --- |
-| 17, 20–23, 27–31 | 18:00–22:00 |
-| 18–19, 24–26 | 18:00–23:00 |
+| 17 | 18:00–22:00 |
+| 18–19 | 18:00–23:00 |
+| 20–23 | 18:00–22:00 |
+| 24–26 | 18:00–23:00 |
+| 27–31 | 18:00–22:00 |
 
-December 17 has an opening performance. For the special Christmas videos, choose December 24 or 25.
+On **December 17**, DDP lists an opening performance at 18:20. The formal opening is mainly for invited guests. Everyone can watch the outdoor projections for free. To skip the 18:00–19:00 opening program, plan for a screening after 19:00.
+
+[DDP’s program](https://ddp.or.kr/index.html?menuno=230&siteno=2&bbsno=800&boardno=16&bbstopno=800&act=view) lists a Christmas special on **December 17, 24, 25 and 31**. The city also highlights special Christmas videos on December 24 and 25.
 
 **Visiting in January?** The [citywide festival calendar](https://english.seoul.go.kr/2026-seoul-winter-festival/) lists a separate DDP program called 365 Light Show for January 1–31, 2027. Check its hours separately. For a walk by the water, the [Seoul Lantern Festival along Cheonggyecheon](/blog/seoul-lantern-festival-2026-planning-guide) also runs through January 31.
 
@@ -56,3 +61,5 @@ Check that schedule again before leaving. Weather can change the program, and st
 1. **Check the whole trip before the show.** Use the [Seoul Subway app](https://english.seoul.go.kr/service/movement/public-transportation/) to plan your route. For Myeongdong, return on Line 4 via Chungmuro. Check the last train that reaches your stop and any final connection. Allow time to leave the square and get to the platform.
 2. **For a midnight return, check January 1 departures.** Confirm any extended service for your line and direction. For a backup, look up a route in [Seoul’s night bus list](https://news.seoul.go.kr/traffic/archives/27974) and verify the boarding stop, direction and arrival in [Seoul Bus](https://bus.go.kr/). Route departure times are measured from the ends of the line.
 3. **Set a leave-by time.** If you cannot confirm a ride home after midnight, take an earlier train or [compare a taxi with other ways back](/blog/seoul-transportation-guide-for-tourists-2026). Save your hotel’s Korean address and a meeting point on your [itinerary](/tools/itinerary).
+
+**Match the bus stop number.** On [Seoul Bus](https://bus.go.kr/), search for **동대문역사문화공원** and select **정류장** (stops). Several results share the same name, including **02173** and **02174**. Match the five-digit number on the sign, then check **방면** (direction). If you see **운행종료**, service has ended for that bus.
