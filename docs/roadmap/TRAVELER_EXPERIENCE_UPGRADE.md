@@ -91,7 +91,7 @@ Use mobile and desktop, keyboard and zoom, long content and error/empty/loading 
 5. Record and execute evidence-based archive repairs/merges/retirements; protect unknown usage and seasonal value.
 6. Independent traveler task critique, visual/factual/security regression loops and verified production deployment.
 
-Use existing daily 10:00 and Monday 10:30 KST automations; extend their quality checks without duplicating schedules. Match 28-day cohorts; low samples remain inconclusive. Measure useful onward clicks, saves, shares, tool completion, repeat visits, real questions and revenue together. Observe branded discovery 7/28/56 days after changes; no ranking, indexing or AI-citation guarantees. Keep audit-only records out of deployment-triggering commits when practical. Warn at 14,000 exported files, block file-increasing normal releases at 16,000, preserve framework RSC files and the provider's hard limits.
+Use the [current Mac operating schedule](GROWTH_90_DAYS.md) and extend its checks without duplicating tasks. Match 28-day cohorts; low samples remain inconclusive. Measure useful onward clicks, saves, shares, tool completion, repeat visits, real questions and revenue together. Observe branded discovery 7/28/56 days after changes; no ranking, indexing or AI-citation guarantees. Keep audit-only records out of deployment-triggering commits when practical. Warn at 14,000 exported files, block file-increasing normal releases at 16,000, preserve framework RSC files and the provider's hard limits.
 
 ## Execution log
 

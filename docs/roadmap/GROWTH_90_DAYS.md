@@ -1,6 +1,8 @@
 # Korea Experience · December 17, 2026 to March 16, 2027
 
-The owner approved a 90-day campaign on December 16. The objectives are a mean of one million daily active users on March 10–16 in Korea and KRW 100 million in combined advertising revenue on February 15–March 16 in Pacific time. Compare actual earned direct advertising with the same dates. AdSense amounts remain estimated until settlement. Keep actual receipts and contracts private.
+On December 17 the owner set the campaign goals at **one million daily page views** and **KRW 100 million in monthly advertising revenue**. Track each Korean day's GA4 page views on koreaexperience.com and judge sustained reach by the March 10–16 mean. Show March 16 separately. Combine AdSense estimates and verified earned direct advertising for February 15–March 16 in Pacific time. Keep source reports and contracts private. These targets and the interim review thresholds are planning assumptions.
+
+The owner delegated routine editorial, publication, distribution, maintenance and strategy decisions. Stop ineffective experiments when the evidence supports it. Escalate incremental spending, contracts and material changes of business direction. Keep the existing quality, privacy and account protections. The Windows test schedules have no operational role.
 
 ## Daily publishing
 
@@ -12,20 +14,24 @@ The daily publishing window starts at 10:00 KST on the operating machine. Observ
 4. Commit the verified change, including generated catalogs and cards. Run `npm run growth:preflight` against the last observed production release. Push the approved change to main and verify the exact Cloudflare Pages check for that commit. Then run `npm run growth:after-release`. It requires GitHub CLI access, the clean matching checkout, a built export and the private release baseline. It matches the deployed revision and unique build host against the live domain using [Cloudflare Pages build variables](https://developers.cloudflare.com/pages/configuration/build-configuration/). Preview builds cannot provide a production receipt. It checks production health, live titles, article text and canonical URLs, records dated URL inspections, and notifies [IndexNow](https://www.indexnow.org/documentation) for verified changes using the site’s public ownership file. HTTP 200 indicates receipt and 202 indicates pending key validation. Check real indexing separately. Resolve failures before retrying on the same commit. Preserve the original receipt under `.private/reports/releases/`.
 5. In [the approved social queue](../../data/social-queue.json), use one distinct reviewed English campaign per day. Confirm imagery is cleared for redistribution and inspect the preview. Follow [Buffer setup](../operations/SOCIAL_PUBLISHING.md). In the authorized operating process only, `KE_SOCIAL_PUBLISH=1` enables scheduling on verified channels with current evidence. Other runs can preview, or reconcile without writes. Verify each public destination after its scheduled time. Never record a missed or unverified slot as delivered. Keep only registered official identities on the site.
 
-The daily commands run when invoked. They do not provision a scheduler or content writer. Local work requires an awake host and actual credentials. If the recorded daily or weekly task is absent on this machine, retain the schedule as pending and avoid duplicating a running task elsewhere.
+The Mac project task starts December 18 after the December 17 release. Read the current decisions in `.private/editorial/strategy.md` before selecting work. Check the next seven social editions, preserve existing reservations and replenish open dates with reviewed campaigns. Check earlier posts at the next run. Never wait in the foreground for a future slot. The regular three-channel pattern ends with the March 15 edition because Threads runs the following morning. Only schedule March 16 posts whose actual send time is within the campaign. Check the Buffer key before the final week.
+
+The Mac and Codex app must be available. Verify actual runs from dated evidence. Resume only missing stages after interruptions. End publishing March 16. The March 20 18:00 KST closeout checks the two settled windows once and reports the outcome without extending operations.
 
 ## Monday decisions
 
-At 10:30 KST review the [private dashboard](../operations/MEASUREMENT.md) and 7/14/28-day inspection evidence. Assess traffic, channel engagement, audience coverage, partner outreach, paid delivery, site errors and quota trends. Confirm current Google data access, host, timezone, consent changes, sample limitations and any lag before deciding. Preserve campaign snapshots before changing reporting thresholds.
+From December 21 through March 15, review the [private dashboard](../operations/MEASUREMENT.md) and 7/14/28-day inspection evidence at 16:00 KST. Compare adjacent settled seven-day means and review search, channel, guide and delivery signals across the two 28-day periods. Flag prelaunch dates, incomplete samples, consent changes and provider lag. Keep low-volume results inconclusive. Check the separate 30-day revenue window. Never count outreach or unearned bookings as revenue.
+
+Archive the prior strategy and a concise Korean report under `.private/reports/YYYY-MM-DD/`. Report actual results, gaps, evidence limits, what changed and why, and the next test in the owner’s chat. Write the next seven days of editorial priorities, distribution choices, work to stop, success criteria and review dates to `.private/editorial/strategy.md` for the daily editor. Keep existing reservations. Cap decisions at the campaign end. Use the following checkpoints in addition to the weekly review.
 
 | Check | Decision |
 |---|---|
-| Day 14 | Below 100 daily users, inspect campaign links and test a different creative and search title. |
+| Day 14 | Below 100 daily page views, inspect campaign links and test a different creative and search title. |
 | Day 30 | Below 1,000, concentrate on the best landing questions and verified distribution partners. |
 | Day 45 | Below 10,000, prioritize reader sharing and partner reach. |
 | Day 60 | Below 100,000, recalculate the daily growth and earned revenue required. |
 | Day 75 | Below 500,000, update the forecast and prioritize productive channels. |
-| Day 90 | Wait for both reporting windows to settle, then verify audience, ad estimates, adjustments and earned contracts. |
+| Day 90 | End publication. At closeout verify page views, ad estimates, adjustments and earned contracts. |
 
 Read `.private/reports/search-coverage-latest.json` after `npm run growth:coverage`. The local input `.private/reports/search-coverage.json` uses `property: sc-domain:koreaexperience.com`, `scope: submitted`, a common `asOf` date and three `groups` called `indexed`, `discovered` and `crawled`. Each holds a numeric `total` and an `examples` object mapping canonical URLs to their last crawl date. Use the submitted pages report and its dated detail exports. Confirm the selected UI filter, compare each total with the chart and check all included URLs against that snapshot of the sitemap. The example limit leaves some URLs unknown. Never use a missing example to classify an individual article, infer its publication date or remove it.
 

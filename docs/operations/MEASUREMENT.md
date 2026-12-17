@@ -49,7 +49,7 @@ Save the four observed totals in `.private/reports/cloudflare-visits-latest.json
 }
 ```
 
-The example includes one synthetic range only. Copy provider display text as shown, including abbreviated totals such as `1.55k`. Weekly changes and daily averages based on abbreviated values are approximate. Leave missing ranges absent. If the dashboard is inaccessible, preserve the previous capture and record the access problem. `npm run metrics` reads the local observation and labels missing, incomplete and stale ranges. The command does not fetch Cloudflare automatically. Keep actual dashboard capture time and report generation time separate. Use the existing check schedule and browser session for this observation. The output is `growthGoals.cloudflareVisits`, a legacy traffic trend. Cloudflare’s bot filter and sampling affect coverage. Keep visits separate from GA4 daily active users and AdSense domain page views. Only GA4 counts toward the current audience target.
+The example includes one synthetic range only. Copy provider display text as shown, including abbreviated totals such as `1.55k`. Weekly changes and daily averages based on abbreviated values are approximate. Leave missing ranges absent. If the dashboard is inaccessible, preserve the previous capture and record the access problem. `npm run metrics` reads the local observation and labels missing, incomplete and stale ranges. The command does not fetch Cloudflare automatically. Keep actual dashboard capture time and report generation time separate. Use the existing check schedule and browser session for this observation. The output is `growthGoals.cloudflareVisits`, a legacy traffic trend. Cloudflare’s bot filter and sampling affect coverage. Keep visits separate from GA4 daily active users and AdSense domain page views. Only GA4 page views count toward the campaign traffic target.
 
 The local reporting project is separate from public sign-in. Scopes are exactly GSC, Analytics and AdSense read-only; OAuth permissions themselves can cover reports the owner can access. Code further restricts requests to `sc-domain:koreaexperience.com`, GA4 property522514411 with exact apex-host filter and AdSense `accounts/pub-7793293419727384` with apex-domain revenue filter. No write, billing or public-login scope is requested.
 
@@ -103,7 +103,7 @@ The campaign runs from 2026-12-17 through 2027-03-16. These figures are objectiv
 
 | Goal | Evidence and calculation |
 | --- | --- |
-| 1,000,000 daily active users | Mean of seven separate GA4 `activeUsers` counts on the exact apex hostname, March 10–16 in Asia/Seoul. A user active on two dates can count on each. Never divide the deduplicated weekly total by seven. |
+| 1,000,000 daily page views | Show the latest eligible day and compare mean daily GA4 `screenPageViews` on koreaexperience.com for two adjacent seven-day windows in Asia/Seoul. The final mean covers March 10–16. Report March 16 separately. Active users, Cloudflare visits and AdSense page views have their own measures. |
 | KRW 60,000,000 in AdSense estimates | Domain estimated USD earnings from February 15 through March 16 in America/Los_Angeles, converted with an explicit dated KRW/USD rate. The result is an estimate, subject to provider adjustments. |
 | 30,000,000 AdSense page views and KRW 2,000 page RPM | Sum the same domain's page views. Divide the period KRW estimate by page views and multiply by 1,000. Zero page views leave RPM unknown. |
 | KRW 40,000,000 from eight advertisers | Count private, confirmed earned direct advertising for the same 30 dates. Exclude proposals, pipeline, bookings without earned income and duplicate advertisers. |
@@ -119,7 +119,7 @@ Record only reports actually seen in a signed-in dashboard. Each top-level secti
 
 | Section in `growth-observations.json` | Required fields |
 | --- | --- |
-| `ga4` | `observedAt`, `hostname` equal to `koreaexperience.com`, `timeZone` equal to `Asia/Seoul`, and `days` with one `date` and `activeUsers` per day. Include at least seven consecutive dates. Optional `channels` has `startDate`, `endDate` and `rows` containing an English default `channel`, `sessions` and `engagedSessions` per group. |
+| `ga4` | `observedAt`, `hostname` equal to `koreaexperience.com`, `timeZone` equal to `Asia/Seoul`, and `days` with one `date` and `pageViews` per day. Include seven consecutive dates for a mean and 14 for the comparison. Optional `activeUsers` stays separate. Legacy user-only captures cannot score the campaign. Optional `channels` has `startDate`, `endDate` and `rows` containing an English default `channel`, `sessions` and `engagedSessions` per group. |
 | `gsc` | `observedAt`, `site` equal to `sc-domain:koreaexperience.com`, `timeZone` equal to `America/Los_Angeles`, `startDate`, `endDate`, Web `clicks`, `impressions` and optional `position`. |
 | `adsense` | `observedAt`, `domain` equal to `koreaexperience.com`, `timeZone` equal to `America/Los_Angeles` and `currency` equal to `USD`. Supply `days` with `date`, `estimatedUsd` and `pageViews` for all 30 dates, or a single domain `period` with `startDate`, `endDate`, `estimatedUsd`, `pageViews`, optional `impressions` and `activeViewPercent` from 0 to 100. |
 | `fx` | `date` inside the scored 30-day window, positive `krwPerUsd` and the public `source` of the rate used. No default exchange rate applies. |

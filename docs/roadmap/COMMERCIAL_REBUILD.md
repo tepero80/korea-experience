@@ -28,7 +28,7 @@ The traveler-focused upgrade is published at 40e7926. See [its acceptance record
 - Preserve existing GitHub main → Cloudflare Pages (npm run build, out, Node 24).
 - Free services only; Google image generation is permitted only as fallback, KRW 10,000/month maximum including a conservative exchange/tax allowance. No paid auto-upgrade.
 - Google and email magic-link accounts; comments, helpful reactions, saved plans and moderated travel questions/reports/updates.
-- Daily 10:00 KST checks, Monday 10:30 KST improvements; first-week monthly performance/retirement review. No unsolicited scheduled new articles. Notify meaningful changes/errors/action required, stay quiet otherwise.
+- Follow the [current campaign](GROWTH_90_DAYS.md) for daily publication at 10:00 KST, Monday review at 16:00 KST, the first-week monthly review and owner decisions.
 
 ## Product
 
@@ -53,7 +53,7 @@ Relationships include prerequisites, next actions, nearby stops, interests, alte
 - [x] Worker/D1 auth, comments, likes, plans, moderation and SSR community; six local integration tests and 40 remote staging checks pass. Published on the owner's existing free configuration for an observed trial.
 - [x] Real Google/email round trips, verified sender DNS and hostname-bound Turnstile; ownership, deletion and isolated remote-export restore checks. CPU measured, with spikes above the nominal Free budget: this is an explicit owner-accepted operational limitation, not a passed CPU-compliance gate.
 - [x] Private reporting adapters, operational skill and setup instructions. The separate read-only Google reporting connection passed actual GSC/GA4/AdSense reads and a separate-process forced refresh on 2026-10-31. Credentials use current-user Windows DPAPI and restricted local ACLs.
-- [x] Daily/weekly heartbeat automations registered and verified: korea-experience at 10:00 KST; korea-experience-2 on Monday 10:30 KST, both attached to this chat.
+- [x] The December 17 Mac registration replaces the Windows test instructions. The local project handles daily work and the owner's conversation receives the Monday review. Verify actual execution separately.
 - [x] AdSense responsive unit 9886001322 created; Auto Ads and auto optimization saved OFF, automatic winner unchecked. Published Google EU CMP verified on the production domain, including rejection. One manual protected article slot enabled; other regional settings remain an ongoing review item.
 - [x] Source restore hash check, remote staging fixture export/isolated restore, and actual production D1 export/isolated restore after the owner's first real login. No restore was executed against the live production database.
 - [x] Static browser QA and release guards. See docs/operations/QA.md. The actual pushed commit, Cloudflare deployment and public URL checks belong in .private/reports/release-latest.json after verification; this source checklist does not itself prove deployment.
