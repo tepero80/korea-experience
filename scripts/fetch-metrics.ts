@@ -6,6 +6,7 @@ import { compareGrowth } from './reporting/growth-comparison';
 import { observeGrowthGoals } from './reporting/growth-goals';
 import { observeGrowth90 } from './reporting/growth-90';
 import { writeGrowthDashboard } from './reporting/growth-dashboard';
+import { collectTraffic } from './reporting/cloudflare-traffic';
 import { cloudflareVisitsSnapshot, summarizeCloudflareVisits } from './reporting/cloudflare-visits';
 import { summarizeDiscovery } from './reporting/discovery';
 import {
@@ -96,7 +97,7 @@ async function main() {
     }
     periods[period] = results;
   }
-  const [policy, alerts, sitemaps, growthGoals, growthReports] = await Promise.all([
+  const [policy, alerts, sitemaps, growthGoals, growthReports, cloudflare] = await Promise.all([
     readOfficial(
       'AdSense policy issues',
       `https://adsense.googleapis.com/v2/${REPORTING_TARGETS.adsense}/policyIssues`,
@@ -114,6 +115,7 @@ async function main() {
     ),
     observeGrowthGoals(now, tokens),
     observeGrowth90(now, tokens),
+    collectTraffic(now),
   ]);
   let visitsSnapshot: unknown = undefined;
   if (fs.existsSync(cloudflareVisitsSnapshot)) {
@@ -221,12 +223,14 @@ async function main() {
   ]);
   const growth90 = writeGrowthDashboard(now, {
     at: now.toISOString(),
+    cloudflare,
     windows,
     periods,
     growthReports,
   });
   const report = {
     at: now.toISOString(),
+    cloudflare,
     windows,
     resources: REPORTING_TARGETS,
     authorization,
@@ -265,6 +269,13 @@ async function main() {
   fs.writeFileSync('.private/reports/metrics-latest.json', JSON.stringify(report, null, 2));
   fs.writeFileSync(historyPath + '.tmp', JSON.stringify(successes, null, 2));
   fs.renameSync(historyPath + '.tmp', historyPath);
+  const settled = cloudflare.ranges.find((row) => row.key === 'settled');
+  console.log(
+    'Cloudflare settled day · browser',
+    settled?.browser ? 'observed' : 'unavailable',
+    '· server',
+    settled?.server ? 'observed' : 'unavailable',
+  );
   for (const [period, results] of Object.entries(periods))
     for (const result of results)
       console.log(

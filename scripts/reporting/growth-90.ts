@@ -1,4 +1,5 @@
 import { gaRows, periodPerformance } from './period-performance';
+import { readTraffic, type Traffic } from './cloudflare-traffic';
 import { REPORTING_TARGETS } from './auth';
 import { isSocialSource, socialCampaign } from '../../lib/social-link';
 import socialHistory from '../../data/social-history.json';
@@ -83,6 +84,7 @@ export async function observeGrowth90(
 
 type Metrics = {
   at?: string;
+  cloudflare?: Traffic;
   growthReports?: Awaited<ReturnType<typeof observeGrowth90>>;
   periods?: Record<string, ReportResult[]>;
   windows?: Record<string, WindowDates>;
@@ -738,6 +740,8 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
     combinedKrw,
     fx,
     metricsAt,
+    cloudflare: metricsAt && metrics.cloudflare?.at === metricsAt
+      ? readTraffic(metrics.cloudflare, now) : null,
     acquisition: { current, previous: acquisition(metrics, 'previous') },
     operations: operationsSummary(ledger, now),
     checkpoints,

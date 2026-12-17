@@ -7,7 +7,7 @@ export const metadata = {
 export default function Privacy() {
   return (
     <div className="wrap document-page">
-      <p className="eyebrow">Updated December 16, 2026</p>
+      <p className="eyebrow">Updated December 17, 2026</p>
       <h1>Privacy and cookie choices</h1>
       <p>
         This page explains the data used by Korea Experience. Contact{' '}
@@ -23,12 +23,19 @@ export default function Privacy() {
       </p>
       <h2>Visitor measurement</h2>
       <p>
-        Cloudflare Web Analytics provides aggregate visits, page views and page performance on our
-        public site. Cloudflare describes this service as operating without analytics cookies.{' '}
+        Cloudflare Web Analytics measures visits, page views and page performance in the browser
+        without analytics cookies.{' '}
         <a href="https://developers.cloudflare.com/web-analytics/about/">
           About Cloudflare Web Analytics
         </a>
         .
+      </p>
+      <p>
+        We also use aggregate counts of public pages served by Cloudflare. A page request can
+        count even if you leave before the page finishes loading or never choose an analytics
+        option. These Cloudflare counts can include repeat visits and bots. We retrieve only totals
+        and sampling information, without individual IP addresses, cookies or search terms.
+        Your Google Analytics choice does not change these Cloudflare counts.
       </p>
       <p>
         Before you choose, Google Analytics receives limited signals about public page views,

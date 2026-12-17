@@ -24,6 +24,8 @@ The owner chose the current Better Auth/Workers Free observed production trial o
 
 ## Monday 16:00 KST
 
+Review the [Cloudflare browser and server counts](MEASUREMENT.md#browser-and-server-counts) beside GA4 on identical Korean dates. Report visits, browser page views, server HTML responses and GA4 users separately. Check consent and release dates, abnormal bot or preview activity, sampling and missing observations before changing the editorial plan. Never backfill a missing source with another.
+
 Review today's evidence first. Check official read access and refresh only missing or outdated reports with `npm run metrics` or `npm run inspect:urls -- --due`. Use `--baseline` only for an explicit initial observation. Read `docs/operations/MEASUREMENT.md` and private connection, metrics and inspection evidence. Preserve the last successful observation on failure. Use read-only Google inspections. Notify IndexNow only for changed public routes following release verification. Keep browser observations, API periods and pre/post-release evidence separate.
 
 Compare equal 28-day periods for GSC queries/countries/devices, actual analytics engagement and next-guide transitions, tools, saves/shares, internal no-results and repeated community needs, and site-specific AdSense revenue/RPM. Never mix account-wide and site-only values. Look for opportunity after 200 impressions for CTR, 10 same-intent no-results, three independent similar questions, or 20 tool starts with <40% completion. Small samples remain inconclusive. AI referrals need observed source attribution; keep unknowns unknown. Record 16 stable monthly question probes without treating the sample as a ranking guarantee.

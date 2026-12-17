@@ -64,6 +64,35 @@ function markdown(report: Dashboard) {
     '',
     ...report.warnings.map((warning) => '- ' + warning),
     '',
+    '## Anonymous traffic · Cloudflare',
+    '',
+    report.cloudflare?.ranges.some((row) => row.browser || row.server)
+      ? 'Captured ' +
+        report.cloudflare.at +
+        ' · ' +
+        report.cloudflare.hostname +
+        ' · Korean dates. Today and yesterday are provisional.'
+      : 'Cloudflare aggregation unavailable. Check the local Wrangler session.',
+    '',
+    'Browser visits count entries, not people. Web Analytics requires a browser beacon. Server requests count successful HTML GETs even without JavaScript. These can include repeat loads, prefetches and unidentified bots, and can miss in-app navigation. Do not add or subtract these measures. A sampling interval above 1 indicates an estimate. A dash means unverified or outside retention.',
+    '',
+    'Window | Dates | Browser visits | Browser page views | Server HTML requests | Mean sample interval (browser / server)',
+    '---|---|---:|---:|---:|---:',
+    ...(report.cloudflare?.ranges ?? []).map((r) =>
+      [
+        r.key,
+        dates(r),
+        number(r.browser?.visits),
+        number(r.browser?.count),
+        number(r.server?.count),
+        [r.browser, r.server]
+          .map((p) =>
+            p && p.sampleInterval > 1 && p.sampleInterval < 1.01 ? '>1' : number(p?.sampleInterval),
+          )
+          .join(' / '),
+      ].join(' | '),
+    ),
+    '',
     '## Search and acquisition',
     '',
     'GSC final Web totals and AdSense use Pacific dates. GA4 counts active users across each 28-day window in Korea. Session groups show sessions / engaged sessions. Ad segments show page views / estimated USD page RPM, ordered by views. Privacy and consent affect coverage.',
