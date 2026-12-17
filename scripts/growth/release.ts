@@ -8,6 +8,7 @@ import { SITE_CONFIG } from '../../lib/constants';
 import { getAllPosts } from '../../lib/posts';
 import { activeCampaigns, socialQueue } from '../../lib/social-queue';
 import { assertProductionProof } from './deployment';
+import { selectScope } from '../quality/scope.mjs';
 import { localDate, analyticsZone } from '../reporting/growth-goals';
 import type { TrackedInspection } from '../reporting/inspection-checkpoints';
 import {
@@ -23,10 +24,13 @@ const origin = SITE_CONFIG.url;
 const repository = 'tepero80/korea-experience';
 const latest = root + '/release-latest.json';
 const archive = root + '/growth-releases.json';
+const guideAsset = /^public\/images\/(?:editorial|cards)\/[a-z0-9-]+\.(?:jpe?g|png|webp)$/;
 type Receipt = ReleaseDay & {
   commit: string;
   at: string;
   notify: string[];
+  checkedGuides?: string[];
+  checkedAssets?: string[];
   exportFiles?: number;
   indexNow?: { status: number; at: string };
 };
@@ -124,7 +128,20 @@ function changes(base: string, commit: string) {
   for (const route of ['/advertise', '/tools/trip-finder']) {
     if (files.includes('app/(english)' + route + '/page.tsx')) notify.push(route);
   }
-  return { guides, notify };
+  const checkedAssets = files.filter((file) => guideAsset.test(file));
+  const registryChanged = files.some((file) => file.startsWith('data/') && file.endsWith('.json'));
+  const impact =
+    registryChanged || checkedAssets.length ? selectScope({ base, head: commit }) : null;
+  if (impact?.comparisonFailed) throw Error('Verify the release comparison before publishing.');
+  const checkedGuides = impact?.slugs.filter((slug) => posts.has(slug)) ?? [];
+  return { guides, notify, checkedGuides, checkedAssets };
+}
+
+// Pages can obfuscate both visible addresses and mailto targets. The first byte is the XOR key.
+function pagesEmail(token: string) {
+  const bytes = Buffer.from(token, 'hex');
+  for (let i = 1; i < bytes.length; i++) bytes[i] ^= bytes[0];
+  return bytes.toString('utf8', 1);
 }
 
 function pageIdentity(html: string) {
@@ -133,11 +150,25 @@ function pageIdentity(html: string) {
     article = '',
     noindex = false;
   let canonicalCount = 0;
+  const supporting: string[][] = [];
+  const textBlocks = ['opening-answer', 'answer-conditions', 'place-card', 'source-box'];
+  const linkBlocks = [
+    'article-body',
+    'article-cover',
+    'article-destinations',
+    'guide-tools',
+    'next-steps',
+  ];
   function text(node: Tree.Node): string {
     if ('value' in node) return node.value;
+    if ('tagName' in node) {
+      if (node.tagName === 'script') return '';
+      const email = node.attrs.find((a) => a.name === 'data-cfemail');
+      if (email) return pagesEmail(email.value);
+    }
     return 'childNodes' in node ? node.childNodes.map(text).join('') : '';
   }
-  function visit(node: Tree.Node) {
+  function visit(node: Tree.Node, inGuide = false) {
     if ('tagName' in node) {
       const attr = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
       if (node.tagName === 'link' && attr.rel === 'canonical') {
@@ -151,22 +182,53 @@ function pageIdentity(html: string) {
       )
         noindex = true;
       if (node.tagName === 'h1') title = text(node);
-      if (node.tagName === 'article' && attr.class?.split(/\s+/).includes('article-body'))
-        article = text(node);
+      const classes: string[] = attr.class?.split(/\s+/) ?? [];
+      const block = classes.find((c) => textBlocks.includes(c));
+      if (block) supporting.push([block, text(node)]);
+      if (node.tagName === 'article' && classes.includes('article-body')) article = text(node);
+      if (node.tagName === 'header' && attr['data-campaign-id'])
+        supporting.push(['campaign', attr['data-campaign-id']]);
+      inGuide ||=
+        !!block ||
+        classes.some((c) => linkBlocks.includes(c)) ||
+        attr['aria-labelledby'] === 'route-heading';
+      if (inGuide && node.tagName === 'a' && attr.href) {
+        // Plain addresses acquire a wrapper link. Only an encoded fragment denotes a mailto.
+        const protectedText = attr.href === '/cdn-cgi/l/email-protection' && attr['data-cfemail'];
+        const token = attr.href.match(/^\/cdn-cgi\/l\/email-protection#([a-f0-9]+)$/i)?.[1];
+        if (!protectedText)
+          supporting.push(['href', token ? 'mailto:' + pagesEmail(token) : attr.href]);
+      }
+      if (node.tagName === 'img' && attr.src?.startsWith('/images/')) {
+        const srcset = inGuide
+          ? attr.srcset?.trim().replace(/\s*,\s*/g, ',').replace(/\s+/g, ' ')
+          : '';
+        supporting.push(['img', attr.src, attr.alt ?? '', srcset ?? '']);
+      }
     }
-    if ('childNodes' in node) node.childNodes.forEach(visit);
+    if ('childNodes' in node) node.childNodes.forEach((child) => visit(child, inGuide));
   }
   visit(parse(html));
-  return { canonical: canonicalCount === 1 ? canonical : '', title, article, noindex };
+  return {
+    canonical: canonicalCount === 1 ? canonical : '',
+    title,
+    article,
+    noindex,
+    supporting: JSON.stringify(supporting),
+  };
 }
 
-async function checkRoute(route: string, indexable: boolean) {
-  const expected = pageIdentity(fs.readFileSync('out' + route + '.html', 'utf8'));
-  const response = await fetch(origin + route, {
+function fetchPublic(route: string) {
+  return fetch(origin + route, {
     redirect: 'error',
     signal: AbortSignal.timeout(20000),
     headers: { 'User-Agent': 'KoreaExperienceOwnerHealthCheck/1.0' },
   });
+}
+
+async function checkRoute(route: string, indexable: boolean) {
+  const expected = pageIdentity(fs.readFileSync('out' + route + '.html', 'utf8'));
+  const response = await fetchPublic(route);
   const result = pageIdentity(await response.text());
   const canonical = result.canonical === origin + route && result.canonical === expected.canonical;
   const ok =
@@ -179,6 +241,7 @@ async function checkRoute(route: string, indexable: boolean) {
     result.title &&
     result.title === expected.title &&
     result.article === expected.article &&
+    result.supporting === expected.supporting &&
     (!route.startsWith('/blog/') || !!result.article);
   if (!ok) throw Error('Public content or canonical mismatch: ' + route);
   return { route, status: response.status, canonical, ok };
@@ -197,7 +260,12 @@ async function run(mode: 'record' | 'preflight') {
     throw Error('Missing the private production baseline. Check the last known live commit.');
   const history = read<Receipt[]>(archive, []);
   let receipt = history.find((item) => item.commit === commit);
-  const { guides, notify } = receipt ?? changes(previous.commit, commit);
+  const {
+    guides,
+    notify,
+    checkedGuides = [],
+    checkedAssets = [],
+  } = receipt ?? changes(previous.commit, commit);
   const deployment = mode === 'record' ? await verifiedDeployment(commit) : null;
   const day = localDate(deployment ? new Date(deployment.completedAt) : new Date(), analyticsZone);
   checkCadence(day, guides, history);
@@ -219,19 +287,34 @@ async function run(mode: 'record' | 'preflight') {
   )
     throw Error('Run npm run health successfully on the current production release first.');
   const routes = new Map(guides.map((guide) => [guide.route, guide.indexable !== false]));
+  const affected = new Set(checkedGuides);
+  for (const post of getAllPosts()) {
+    if (affected.has(post.slug)) routes.set('/blog/' + post.slug, post.indexable);
+  }
   for (const route of notify) routes.set(route, true);
   for (const entry of activeCampaigns(socialQueue)) {
     if (entry.approved && entry.rightsApproved) routes.set('/blog/' + entry.slug, true);
   }
   const checks = [];
   for (const [route, indexable] of routes) checks.push(await checkRoute(route, indexable));
+  for (const file of checkedAssets) {
+    if (!guideAsset.test(file)) throw Error('Invalid release asset.');
+    const route = file.slice('public'.length);
+    const response = await fetchPublic(route);
+    if (
+      response.status !== 200 ||
+      !fs.readFileSync('out' + route).equals(Buffer.from(await response.arrayBuffer()))
+    )
+      throw Error('Public image mismatch: ' + route);
+    checks.push({ route, status: response.status, ok: true });
+  }
   await assertProductionProof(commit, deployment.host);
   const at = new Date().toISOString();
   const exportFiles = read(root + '/export-budget.json', {
     count: undefined as number | undefined,
   }).count;
   if (!receipt) {
-    receipt = { commit, day, at, guides, notify, exportFiles };
+    receipt = { commit, day, at, guides, notify, checkedGuides, checkedAssets, exportFiles };
     history.push(receipt);
     save(archive, history);
   }

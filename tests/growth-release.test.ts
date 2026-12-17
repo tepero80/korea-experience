@@ -100,13 +100,37 @@ test('only current Pages, health and public article evidence can release and not
   const previous = { commit: base, domain, branch: 'main' };
   fs.writeFileSync(latest, JSON.stringify(previous));
   fs.writeFileSync('public/indexnow.txt', 'testowner1234');
-  const html = (route: string) =>
-    '<link rel="canonical" href="' +
-    domain +
-    route +
-    '"><h1>Guide</h1><article class="article-body"><p>Checked</p></article>';
+  const otherSlug = 'gwangjang-market-complete-food-guide';
+  const registryOnly = '/blog/' + otherSlug;
+  const image = '/images/cards/' + guide.slice('/blog/'.length) + '.jpg';
+  fs.mkdirSync('out/images/cards', { recursive: true });
+  fs.writeFileSync('out' + image, 'approved image');
+  let liveImage = 'approved image';
+  let bodyChange = true;
+  const html = (
+    route: string,
+    content = '<h1>Guide</h1><article class="article-body"><p>Checked</p></article>',
+  ) => `<link rel="canonical" href="${domain + route}">${content}`;
   for (const route of [guide, ...queue.map((campaign) => '/blog/' + campaign.slug)])
     fs.writeFileSync('out' + route + '.html', html(route));
+  const other = html(
+    registryOnly,
+    `<nav><a href="/menu">Menu</a></nav>
+    <header class="article-header" data-campaign-id="market-trip"><h1>Guide</h1></header>
+    <p class="opening-answer">Use the correct exit</p>
+    <figure class="article-cover"><img src="/images/market.webp" alt="Market"
+      srcSet="/images/small.webp 640w, /images/market.webp 1280w"></figure>
+    <section aria-labelledby="route-heading"><a href="https://map.naver.com/p/search/market">Naver Map</a></section>
+    <article class="article-body">
+      <p>Checked <a href="/blog/itinerary">Plan the day</a></p>
+      <p><a href="mailto:guide@example.com">guide@example.com</a> or raw@example.com</p>
+    </article>
+    <div class="place-card"><div><a href="https://map.kakao.com/link/map/market,37,127">Kakao Map</a></div></div>
+    <section class="source-box"><a href="https://example.com/?a=1&amp;b=2">Official source</a></section>
+    <section class="next-steps"><a href="/blog/food">Food</a></section>`,
+  );
+  fs.writeFileSync('out' + registryOnly + '.html', other);
+  let liveOther = other;
   const check = {
     head_sha: commit,
     name: 'Cloudflare Pages',
@@ -148,10 +172,29 @@ test('only current Pages, health and public article evidence can release and not
         return remote + '\trefs/heads/main';
       case 'diff':
         assert.ok(args.includes('--no-renames'));
-        return source;
+        if (args.includes('--raw'))
+          return (
+            bodyChange ? [source, 'data/editorial.json', 'public' + image] : ['data/editorial.json']
+          )
+            .map((file) => ':100644 100644 1111111 2222222 M\0' + file + '\0')
+            .join('');
+        return bodyChange
+          ? source + '\ndata/editorial.json\npublic' + image
+          : 'data/editorial.json';
       case 'ls-tree':
         return source;
       case 'show':
+        if (args[1].endsWith(':public/content-catalog.json'))
+          return JSON.stringify([{ slug: guide.slice(6) }, { slug: otherSlug, id: 'market' }]);
+        if (args[1].endsWith(':data/editorial.json'))
+          return JSON.stringify({
+            [otherSlug]: {
+              id: 'market',
+              answer: args[1].startsWith(base) ? 'Old' : 'Use the correct exit',
+            },
+          });
+        if (args[1].endsWith(':data/social-queue.json')) return '[]';
+        if (args[1].startsWith(commit + ':')) return '---\ndate: 2026-01-01\n---\nChecked';
         return '---\ndraft: false\n---\nPrevious edition';
       default:
         assert.fail('Unexpected command');
@@ -167,6 +210,9 @@ test('only current Pages, health and public article evidence can release and not
     assert.equal(target.origin, domain);
     if (target.pathname === '/release-proof.txt') return new Response(liveProof);
     if (target.pathname === '/indexnow.txt') return new Response('testowner1234');
+    if (target.pathname === image) return new Response(liveImage);
+    if (target.pathname === registryOnly)
+      return new Response(liveOther, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     return new Response(target.pathname === guide ? body : html(target.pathname), {
       headers: { 'Content-Type': 'text/html; charset=utf-8' },
     });
@@ -205,6 +251,47 @@ test('only current Pages, health and public article evidence can release and not
   assert.deepEqual(read(latest), previous);
   assert.equal(fs.existsSync(root + 'url-tracking.json'), false);
   body = html(guide);
+  liveOther = other.replace('Use the correct exit', 'Old');
+  await assert.rejects(release('record'), /mismatch/);
+  bodyChange = false;
+  await assert.rejects(release('record'), /mismatch/);
+  for (const [name, current, stale] of [
+    ['source URL', 'b=2', 'b=1'],
+    ['place coordinates', 'market,37,127', 'market,36,127'],
+    ['opening directions', 'search/market', 'search/station'],
+    ['in-body link', '/blog/itinerary', '/blog/old'],
+    ['recommended guide', '/blog/food', '/blog/old'],
+    ['campaign ID', 'market-trip', 'old-trip'],
+    ['responsive photo', 'small.webp', 'old.webp'],
+    ['email recipient', 'mailto:guide@', 'mailto:old@'],
+  ]) {
+    await t.test('rejects stale ' + name + ' with unchanged text', async () => {
+      liveOther = other.replace(current, stale);
+      await assert.rejects(release('record'), {
+        message: 'Public content or canonical mismatch: ' + registryOnly,
+      });
+    });
+  }
+  assert.deepEqual(read(latest), previous);
+  assert.deepEqual(submissions, []);
+  bodyChange = true;
+  const encoded = '5334263a373613362b323e233f367d303c3e';
+  liveOther = other
+    .replace('/menu', '/another-menu')
+    .replace('&amp;', '&#38;')
+    .replace('640w, ', '640w,')
+    .replace('mailto:guide@example.com', '/cdn-cgi/l/email-protection#' + encoded)
+    .replace(
+      'guide@example.com',
+      `<span class="__cf_email__" data-cfemail="${encoded}">[email protected]</span>`,
+    )
+    .replace(
+      'raw@example.com',
+      '<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5321322413362b323e233f367d303c3e">[email protected]</a>',
+    );
+  liveImage = 'stale';
+  await assert.rejects(release('record'), /image mismatch/);
+  liveImage = 'approved image';
   response = 429;
   await assert.rejects(release('record'), /429/);
   assert.equal(read(latest).commit, commit);
@@ -216,6 +303,9 @@ test('only current Pages, health and public article evidence can release and not
   const saved = read(root + 'growth-releases.json');
   assert.equal(saved.length, 1);
   assert.equal(saved[0].indexNow.status, 202);
+  assert.equal(saved[0].guides.length, 1);
+  assert(read(latest).checks.some((c: { route: string }) => c.route === registryOnly));
+  assert(read(latest).checks.some((c: { route: string }) => c.route === image));
   assert.equal(read(root + 'url-tracking.json')[0].substantiveUpdates.length, 1);
 });
 

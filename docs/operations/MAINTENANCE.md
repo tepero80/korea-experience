@@ -42,6 +42,28 @@ Keep data/launch-manifest.json as the original forty-guide delivery history, not
 
 Review region/language demand, useful community answers, ad experiment results, quotas, privacy settings and a real restoration drill. File warning 14,000, block ordinary file-increasing deployment at 16,000; platform maximum 20,000/25MiB per file. Keep framework output intact. No paid upgrades. Image-generation exception is KRW10,000/month, reserved with current prices/FX/tax before any Google call; unknown cost means no paid call.
 
+## Selecting checks
+
+Run `npm run verify:changed -- --plan` to see the comparison, affected files, guides and reason. For verification use `npm run verify:changed` once. The local default compares tracked, staged and nonignored new files with the successful production receipt. Pass `-- --base <revision>` for a deliberate comparison against another known good ancestor. Use the production comparison for a release.
+
+| Change | Checks |
+| --- | --- |
+| Instructions or documentation only | Report selection without running application checks. |
+| Only unpublished drafts | Check source, editorial rules, media and unit tests. A public guide becoming a draft takes the broad path. |
+| Account service code or tests alone | Check the Worker and isolated account browser fixtures. Inspect staging and production separately before declaring an account change live. |
+| Isolated published guides and their owned records | Build the export once, including global identity, card, link, localization, sitemap and file-budget checks. Verify affected Worker IDs when needed. Test each guide at four widths, its entry pages and matching regression tests. |
+| Shared rendering, mixed or uncertain changes, missing baseline or removals | Run the complete suite, including the archive. Keep performance measurement in CI. |
+
+For focused runs, inspect the first and expanded views, mobile menu and both downloadable cards in `test-results/quality/`. Every internal link is checked in the export. Repeated referring article layouts are sampled per language and target. Check the intended publishing day, primary evidence, rights and the actual usefulness of the answer separately.
+
+The private receipt in `.private/reports/quality-latest.json` records the comparison, selected cases and elapsed milliseconds. A successful local pass can be reused when inputs, environment, day, export and saved evidence still match. Use `npm run verify:changed -- --fresh` to bypass reuse. Use `npm run verify:full` for a fresh complete local pass. CI checks out its own revision. On a push, it requires a successful earlier quality run for the base before narrowing the checks. A missing or cancelled predecessor widens the run.
+
+### Archive inputs
+
+`npm run audit:archive` uses the submitted-URL export described in [the growth procedure](../roadmap/GROWTH_90_DAYS.md), the latest link audit and local publication records. Keep supporting evidence under `.private/reports/archive-evidence/`. A dated historical build record (`earlier-build.json`) and its unmodified `public-sitemap.xml` establish that a URL was public by that observation. Record only aggregate page observations in `search-and-audience.json`. Absent evidence stays unknown. An explicit owner exception can advance the review date for a private list of slugs on a single Korean day. This never deletes anything or removes protections. Check the Markdown and detailed JSON at `.private/reports/archive-review-latest.*`.
+
+Old generated illustrations with no remaining consumers may be preserved under `assets/legacy-covers/`. Keep the original bytes, the guide’s current preview, the old URL redirect and the recovery record together. Retiring a guide also retires its image aliases.
+
 ## Release and recovery
 
-Use npm run check, npm run check:community when affected, and npm run build. Inspect exported pages and the browser tasks, then commit/push the reviewed change. Verify Cloudflare's production commit and public routes. Source recovery: rebuild-baseline-2026-10-30 plus subsequent Git commits. Use a revert commit for production rollback. D1 recovery requires an export and an actual isolated restore test; do not claim Git restores member data. Never put secrets, private metrics, user content or backups in the public repository.
+Use the selected checks above and commit the reviewed source, generated files and previews. Verify Cloudflare's production commit and public routes. The local check does not deploy the site or replace a production receipt. Use a revert commit for production rollback. D1 recovery requires an export and an actual isolated restore test. Git does not restore member data. Keep credentials, private metrics, member content and backups outside Git.

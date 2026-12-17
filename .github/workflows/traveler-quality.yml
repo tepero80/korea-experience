@@ -20,34 +20,53 @@ concurrency:
   group: traveler-quality-${{ github.ref }}-${{ inputs.review_type || 'full' }}
   cancel-in-progress: true
 jobs:
-  archive-impact:
-    if: inputs.review_type != 'performance'
+  scope:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
     outputs:
-      required: ${{ steps.impact.outputs.required }}
+      mode: ${{ steps.change.outputs.mode }}
+      guides: ${{ steps.change.outputs.guides }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - id: impact
-        shell: bash
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import { execFileSync } from 'node:child_process';
-          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-          let required = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
-          try {
-            const base = event.before || event.pull_request?.base?.sha || 'HEAD^';
-            const files = execFileSync('git', ['diff', '--name-only', base, 'HEAD'], {encoding:'utf8'}).split('\n');
-            required ||= files.some(file => /^(?:components\/MDXContent\.tsx|components\/mdx\/(?:StatCard|LocationCard|PriceTable|StepGuide)\.tsx|lib\/archive-integrity\.ts|data\/(?:archive-corrections|media)\.json|styles\/design-system\.css|tests\/e2e\/archive-integrity\.spec\.ts)$/.test(file));
-          } catch { required = true; }
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'required=' + required + '\n');
-          NODE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - id: change
+        run: node scripts/quality/ci-scope.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: contains(fromJSON('["content","draft","worker"]'), steps.change.outputs.mode)
+        run: npm ci
+      - if: steps.change.outputs.mode == 'worker' || (steps.change.outputs.mode == 'content' && steps.change.outputs.worker == 'true')
+        run: npm ci --prefix workers/community
+      - if: steps.change.outputs.mode == 'content' || steps.change.outputs.mode == 'worker'
+        run: npx playwright install --with-deps chromium
+      - if: contains(fromJSON('["content","draft","worker"]'), steps.change.outputs.mode)
+        run: npm run verify:changed -- --base "$BASE"
+        env:
+          BASE: ${{ steps.change.outputs.base }}
+          KE_EXPECTED_SCOPE: ${{ steps.change.outputs.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.change.outputs.mode == 'content'
+        with:
+          name: affected-guide-evidence
+          path: |
+            test-results/quality/**/*.jpg
+            test-results/quality/**/*.png
+            test-results/quality/**/error-context.md
+          retention-days: 1
+
   export-and-journeys:
-    if: inputs.review_type != 'performance'
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
@@ -61,13 +80,28 @@ jobs:
       - run: npm ci
       - if: matrix.project == 'chromium-320'
         run: npm ci --prefix workers/community
-      - if: matrix.project == 'chromium-320'
-        run: npm run check:community
       - run: npm run build
+      - name: Require committed catalogs and Worker IDs
+        run: |
+          if test -n "$(git status --porcelain --untracked-files=all)"; then
+            git status --short
+            exit 1
+          fi
       - run: npx playwright install --with-deps chromium
+      - if: matrix.project == 'chromium-320'
+        run: |
+          npm run check:community
+          npm --prefix workers/community run test:account
+      - if: needs.scope.outputs.guides != ''
+        env:
+          GUIDES: ${{ needs.scope.outputs.guides }}
+        run: echo "KE_QUALITY_GUIDES=$GUIDES" >> "$GITHUB_ENV"
       - run: npm run test:browser -- --project=${{ matrix.project }}
         env:
+          ARCHIVE_REVIEW_SHARD: all
           COMMUNITY_REVIEW_BASE_URL: ${{ github.ref == 'refs/heads/main' && 'https://koreaexperience.com' || 'https://korea-experience-community-staging.yeomds.workers.dev' }}
+      - if: matrix.project == 'chromium-320'
+        run: node scripts/lab-performance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -77,8 +111,12 @@ jobs:
             test-results/**/*.jpg
             test-results/**/error-context.md
             test-results/**/*-info.json
+            test-results/lab-performance
           retention-days: 1
+
   lab-performance:
+    needs: scope
+    if: needs.scope.outputs.mode == 'performance'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -92,71 +130,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/lab-performance.mjs
         env:
-          LAB_PREVIEW_BASE_URL: ${{ inputs.review_type == 'performance' && inputs.preview_url || '' }}
+          LAB_PREVIEW_BASE_URL: ${{ inputs.preview_url }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: traveler-lab-performance
           path: test-results/lab-performance
-          retention-days: 1
-  archive-evidence:
-    needs: archive-impact
-    if: needs.archive-impact.outputs.required == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/e2e/archive-integrity.spec.ts
-        env:
-          ARCHIVE_REVIEW_SHARD: ${{ matrix.shard }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: archive-evidence-${{ matrix.shard }}-320
-          path: |
-            test-results/*-chromium-320/*.jpg
-            test-results/*-chromium-320/*.png
-            test-results/*-chromium-320/*-info.json
-            test-results/*-chromium-320/error-context.md
-          retention-days: 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: archive-evidence-${{ matrix.shard }}-390
-          path: |
-            test-results/*-chromium-390/*.jpg
-            test-results/*-chromium-390/*.png
-            test-results/*-chromium-390/*-info.json
-            test-results/*-chromium-390/error-context.md
-          retention-days: 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: archive-evidence-${{ matrix.shard }}-768
-          path: |
-            test-results/*-chromium-768/*.jpg
-            test-results/*-chromium-768/*.png
-            test-results/*-chromium-768/*-info.json
-            test-results/*-chromium-768/error-context.md
-          retention-days: 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: archive-evidence-${{ matrix.shard }}-1440
-          path: |
-            test-results/*-chromium-1440/*.jpg
-            test-results/*-chromium-1440/*.png
-            test-results/*-chromium-1440/*-info.json
-            test-results/*-chromium-1440/error-context.md
           retention-days: 1

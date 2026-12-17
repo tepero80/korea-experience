@@ -6,6 +6,10 @@ Accepted 2026-10-30 (Asia/Seoul). This is the implementation record, not a claim
 
 The [December 2026 to March 2027 plan](GROWTH_90_DAYS.md) governs the owner-approved daily guide, weekly improvements, distribution checks, advertising tests and separate direct contracts. The campaign includes a private dated report, release ledger and delivery checks. Verify today's Google access, scheduler, brand channels and production deployment on the current machine. The October account and automation checks below describe their original environment.
 
+## Publishing checks and archive review
+
+The [change review procedure](../operations/MAINTENANCE.md#selecting-checks) covers focused guide review, the full fallback and private evidence reuse. The [implementation plan](../plans/2026-12-17-1039-feat-targeted-publishing-checks-plan.md) includes reader checks, the archive shortlist and preserved original illustrations. The December 17 owner exception advances only that batch’s editorial review. Continue the ordinary 90-day and 28-day review policy for subsequent work. Actual publication and deletion status belongs in verified release records.
+
 ## Postcard design
 
 The [December 16 design](../intent/TRAVEL_EDITORIAL_DESIGN.md) uses an illustrated map with six cities, photo galleries on the 24 English destination pages and their available translations, and a matching guide and sharing layout. The postmark crosses the stamp in a single image. Verify the static export, the separate community Worker, social profiles and edits to existing reservations independently. The release ledger and delivery receipts stay private.

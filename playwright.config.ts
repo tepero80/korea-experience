@@ -19,6 +19,6 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/preview.mjs',
     url: 'http://127.0.0.1:3000',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && !process.env.KE_QUALITY_STRICT_PREVIEW,
   },
 });

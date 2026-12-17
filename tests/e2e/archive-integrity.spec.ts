@@ -5,12 +5,11 @@ import { getAllPosts } from '../../lib/posts';
 
 // Only the explicit isolated archive matrix runs this larger coverage set.
 // Both metadata rewrites and shared-component changes must be rendered.
-const shard = Number(process.env.ARCHIVE_REVIEW_SHARD || '0');
+const all = process.env.ARCHIVE_REVIEW_SHARD === 'all';
+const shard = all ? 1 : Number(process.env.ARCHIVE_REVIEW_SHARD || '0');
 if (shard) {
-  // Shared MDX changes can affect any legacy guide, including those without
-  // the initially suspected components. Keep the complete754-guide archive.
   const affected = getAllPosts().filter((post) => !post.reviewed);
-  for (const post of affected.filter((_, index) => index % 4 === shard - 1)) {
+  for (const post of affected.filter((_, index) => all || index % 4 === shard - 1)) {
     test(`archive evidence display: ${post.slug}`, async ({ page }, info) => {
       await page.route('**/api/**', (route) =>
         route.fulfill({ status: 401, contentType: 'application/json', body: '{}' }),

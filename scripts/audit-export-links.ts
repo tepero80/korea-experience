@@ -99,6 +99,7 @@ const redirects = new Map(
 );
 const errors: { page: string; type: string; target: string }[] = [];
 const incoming = new Map<string, number>();
+const guideReferrers: Record<string, string[]> = {};
 const external = new Set<string>(),
   dynamic = new Set<string>();
 const resolve = (pathname: string) => {
@@ -169,9 +170,12 @@ for (const p of pages.values()) {
       }
       const resolved = resolve(pathname),
         article = pages.get(resolved);
+      if (kind === 'image' && pathname.startsWith('/images/') && pathname !== resolved)
+        errors.push({ page: p.url, type: 'obsolete-image-reference', target });
       if (kind === 'link' && article && resolved !== p.url && !linkedPages.has(resolved)) {
         linkedPages.add(resolved);
         incoming.set(resolved, (incoming.get(resolved) ?? 0) + 1);
+        if (/^\/blog\/[a-z0-9-]+$/.test(resolved)) (guideReferrers[resolved] ??= []).push(p.url);
       }
       const asset = path.resolve(root, '.' + resolved);
       if (
@@ -204,6 +208,7 @@ const report = {
   baseline,
   pages: pages.size,
   incomingPages: Object.fromEntries([...pages.keys()].map((url) => [url, incoming.get(url) ?? 0])),
+  guideReferrers,
   renderedLinks: [...pages.values()].reduce((n, p) => n + p.links.length, 0),
   externalLinks: [...external],
   dynamicRoutesNeedingWorkerChecks: [...dynamic],
