@@ -12,6 +12,7 @@
     "sync:design": "node scripts/sync-design.mjs",
     "audit:experience": "tsx scripts/audit-experience.ts",
     "test:browser": "playwright test",
+    "test:social": "tsc --noEmit && tsx --test tests/social*.test.ts",
     "verify:changed": "node scripts/quality/verify.mjs",
     "verify:full": "node scripts/quality/verify.mjs --full",
     "audit:archive": "node --import tsx scripts/quality/archive.ts",

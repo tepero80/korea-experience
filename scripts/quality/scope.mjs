@@ -7,6 +7,8 @@ const article = /^content\/(?:posts|deep-dive)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/
 const draftFlag =
   /^(?:draft:[ \t]+true|status:[ \t]+(?:draft|'draft'|"draft"))(?:[ \t]+#.*)?[ \t]*\r?$/m;
 const docs = /^(?:README|AGENTS|docs\/[^\r\n]+|\.agents\/skills\/[^/]+\/SKILL)\.md$/;
+const socialTool =
+  /^(?:scripts\/social\/(?:verification|delivery|buffer|campaign|card|cli)\.ts|tests\/social(?:-delivery|-queue)?\.test\.ts)$/;
 const catalog = 'public/content-catalog.json';
 const search = 'public/search-index.json';
 const ids = 'data/content-ids.json';
@@ -100,7 +102,7 @@ function imageReferences(git, head, row) {
 /**
  * The caller supplies a verified ancestor. Omit head to include staged, unstaged and new files.
  * @param {{ base: string, head?: string, cwd?: string }} input
- * @returns {{ mode: 'none'|'docs'|'draft'|'content'|'worker'|'full', base: string, head: string, files: string[], slugs: string[], worker: boolean, social: boolean, reason: string, comparisonFailed?: boolean }}
+ * @returns {{ mode: 'none'|'docs'|'draft'|'content'|'worker'|'social'|'full', base: string, head: string, files: string[], slugs: string[], worker: boolean, social: boolean, reason: string, comparisonFailed?: boolean }}
  */
 export function selectScope({ base, head, cwd = process.cwd() }) {
   const git = (...args) =>
@@ -139,6 +141,15 @@ export function selectScope({ base, head, cwd = process.cwd() }) {
     const changes = changedFiles(git, cwd, base, head);
     files = [...changes.keys()].sort();
     if (!files.length) return result('none', 'No changes since the verified base');
+    if (
+      files.some((f) => socialTool.test(f)) &&
+      files.every(
+        (f) => ['A', 'M'].includes(changes.get(f)) && (docs.test(f) || socialTool.test(f)),
+      )
+    ) {
+      social = true;
+      return result('social', 'Only the offline publishing tools or their tests changed');
+    }
     worker = files.some((file) => file === ids || file.startsWith('workers/'));
     if (
       worker &&

@@ -135,6 +135,17 @@ test('instructions and isolated account changes do not request a whole-site brow
   assert.equal(scope().mode, 'full');
 });
 
+test('social operations stay isolated until a page or shared campaign definition changes', (t) => {
+  const { write, scope } = fixture(t);
+  write('docs/operations/SOCIAL_PUBLISHING.md', 'Verify the provider permalink');
+  write('scripts/social/verification.ts', 'export function verify() {}');
+  write('tests/social-delivery.test.ts', 'export {};');
+  assert.equal(scope().mode, 'social');
+  assert.equal(scope().social, true);
+  write('lib/social-link.ts', 'export const campaign = "test";');
+  assert.equal(scope().mode, 'full');
+});
+
 test('CI keeps guide interactions in a broad run and requires a green push on the exact base', (t) => {
   const { cwd, base, write, commit } = fixture(t);
   const original = childProcess.execFileSync;

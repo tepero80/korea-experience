@@ -7,7 +7,7 @@ export const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 export function ciMode(event, manual, mode, trustedBase) {
   if (event === 'workflow_dispatch') return manual === 'performance' ? 'performance' : 'full';
   if (!['push', 'pull_request'].includes(event) || !trustedBase) return 'full';
-  return ['docs', 'none', 'content', 'draft', 'worker'].includes(mode) ? mode : 'full';
+  return ['docs', 'none', 'content', 'draft', 'worker', 'social'].includes(mode) ? mode : 'full';
 }
 
 export function verificationSteps(mode, worker) {

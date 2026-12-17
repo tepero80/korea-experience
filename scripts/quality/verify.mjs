@@ -146,6 +146,10 @@ function main() {
   }
   const npm = (...args) =>
     execFileSync(process.execPath, [process.env.npm_execpath, ...args], { stdio: 'inherit' });
+  if (scope.mode === 'social') {
+    step('social', () => npm('run', 'test:social'));
+    return;
+  }
   function serviceChecks() {
     const checks = verificationSteps(scope.mode, scope.worker);
     if (checks.worker) step('worker', () => npm('run', 'check:community'));

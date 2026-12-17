@@ -50,6 +50,7 @@ Run `npm run verify:changed -- --plan` to see the comparison, affected files, gu
 | --- | --- |
 | Instructions or documentation only | Report selection without running application checks. |
 | Only unpublished drafts | Check source, editorial rules, media and unit tests. A public guide becoming a draft takes the broad path. |
+| Social publishing tools or their tests alone | Run TypeScript and the three local social suites using fixtures. This does not contact Buffer or change scheduled posts. Changes to shared links and live campaigns follow the wider or guide checks. |
 | Account service code or tests alone | Check the Worker and isolated account browser fixtures. Inspect staging and production separately before declaring an account change live. |
 | Isolated published guides and their owned records | Build the export once, including global identity, card, link, localization, sitemap and file-budget checks. Verify affected Worker IDs when needed. Test each guide at four widths, its entry pages and matching regression tests. |
 | Shared rendering, mixed or uncertain changes, missing baseline or removals | Run the complete suite, including the archive. Keep performance measurement in CI. |

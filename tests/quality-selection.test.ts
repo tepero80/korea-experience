@@ -48,7 +48,7 @@ test('no quiet skips for missing output or publication, no double testing change
 test('an incomplete preceding push cannot be hidden behind a later small change', () => {
   assert.equal(ciMode('workflow_dispatch', 'full', 'docs', true), 'full');
   assert.equal(ciMode('workflow_dispatch', 'performance', 'docs', true), 'performance');
-  for (const mode of ['content', 'draft', 'worker', 'docs', 'none']) {
+  for (const mode of ['content', 'draft', 'worker', 'social', 'docs', 'none']) {
     assert.equal(ciMode('push', '', mode, false), 'full');
     assert.equal(ciMode('push', '', mode, true), mode);
     assert.equal(ciMode('pull_request', '', mode, true), mode);

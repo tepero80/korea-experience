@@ -41,13 +41,13 @@ jobs:
         run: node scripts/quality/ci-scope.mjs
         env:
           GH_TOKEN: ${{ github.token }}
-      - if: contains(fromJSON('["content","draft","worker"]'), steps.change.outputs.mode)
+      - if: contains(fromJSON('["content","draft","worker","social"]'), steps.change.outputs.mode)
         run: npm ci
       - if: steps.change.outputs.mode == 'worker' || (steps.change.outputs.mode == 'content' && steps.change.outputs.worker == 'true')
         run: npm ci --prefix workers/community
       - if: steps.change.outputs.mode == 'content' || steps.change.outputs.mode == 'worker'
         run: npx playwright install --with-deps chromium
-      - if: contains(fromJSON('["content","draft","worker"]'), steps.change.outputs.mode)
+      - if: contains(fromJSON('["content","draft","worker","social"]'), steps.change.outputs.mode)
         run: npm run verify:changed -- --base "$BASE"
         env:
           BASE: ${{ steps.change.outputs.base }}
