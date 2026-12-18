@@ -2850,5 +2850,21 @@
     "sourceNote": "Visit Seoul lists the map coordinates, Line 6 approach and Korean address. The restaurant also gives number 36.",
     "checkedAt": "2026-12-16",
     "nearestStation": "Itaewon (이태원역, Line 6), Exit 3"
+  },
+  {
+    "id": "seoul-plaza-seasonal-rink",
+    "name": "Seoul Plaza Ice Skating Rink",
+    "nameKo": "서울광장 스케이트장",
+    "latitude": 37.5655671649856,
+    "longitude": 126.978332859567,
+    "address": "서울특별시 중구 을지로 12 서울광장",
+    "description": "Choose 서울광장스케이트장 in Jung-gu (중구), near City Hall Exit 5. The rink is outside on the plaza. Check the session time on your ticket before entering.",
+    "officialUrl": "https://seoulskate.kr/",
+    "addressSource": "https://booking.naver.com/booking/12/bizes/1044609",
+    "visitorUrl": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=355",
+    "sourceNote": "The operator’s booking page and city recreation listing use 12 Eulji-ro. FUN SEOUL supplies the event pin on the plaza and the subway exit. Search the venue name to avoid City Hall offices and underground access points.",
+    "nearestStation": "City Hall (시청역), Lines 1 and 2, Exit 5",
+    "region": "seoul",
+    "checkedAt": "2026-12-18"
   }
 ]

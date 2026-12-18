@@ -569,5 +569,17 @@
     "expectedSha1": "5506b469f09074b2867245b0285a0f66e8989f8e",
     "alt": "Blue Line 4 sign for Dongdaemun History and Culture Park (DDP), station 422, between Chungmuro and Dongdaemun",
     "focal": "44% 37%"
+  },
+  {
+    "id": "seoul-city-hall-line-two-platform-2025",
+    "file": "20250515 2호선 시청역 승강장.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/38/20250515_2%ED%98%B8%EC%84%A0_%EC%8B%9C%EC%B2%AD%EC%97%AD_%EC%8A%B9%EA%B0%95%EC%9E%A5.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250515_2호선_시청역_승강장.jpg",
+    "author": "Striker9498",
+    "capturedAt": "2025-05-15",
+    "license": "CC0",
+    "expectedSha1": "71ebdede622daa8fde7c51041a9eb5132954d687",
+    "alt": "Line 2 platform at City Hall Station, with an overhead sign toward Euljiro 1-ga and Dongdaemun History and Culture Park",
+    "focal": "50% 50%"
   }
 ]

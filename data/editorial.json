@@ -51303,5 +51303,145 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed in May 2021. Resized and converted to WebP, with a crop for the guide preview. Adaptations retain CC BY-SA 4.0."
     }
+  },
+  "seoul-plaza-ice-skating-booking-and-rentals": {
+    "id": "season-seoul-plaza-rink-booking",
+    "categoryId": "culture-events",
+    "format": "seasonal",
+    "checkedAt": "2026-12-18",
+    "answer": "For a regular session, try Naver on Monday at 10:00 Seoul time for the following week. Sold out online? The booth has a separate allocation of 300 same-day tickets. One hour costs ₩1,000 with skates and a helmet. Bring full gloves.",
+    "forWhom": "Travelers choosing a time on the ice, especially if online reservations are full or a child needs small skates",
+    "conditions": [
+      "The season runs December 18, 2026 to February 9, 2027. On December 18, free skating starts at 17:30 with tickets issued only at the rink.",
+      "The operator lists a 2020 birth-year cutoff and a minimum rental size of 180 mm. Check both before traveling with children."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "getting-around",
+      "exploring"
+    ],
+    "interests": [
+      "Seoul",
+      "ice skating",
+      "winter",
+      "City Hall",
+      "family trips",
+      "reservations"
+    ],
+    "relations": [
+      {
+        "slug": "korea-winter-packing-checklist",
+        "type": "prepare",
+        "label": "Pack for the outdoor rink",
+        "reason": "Plan the extra layer and gloves you will carry on a heated train."
+      },
+      {
+        "slug": "seoul-lantern-festival-2026-planning-guide",
+        "type": "alternative",
+        "label": "Switch to an evening walk",
+        "reason": "Choose a stretch of Cheonggyecheon if skating is sold out and conditions suit a walk."
+      },
+      {
+        "slug": "seoul-in-winter-complete-guide-ice-skating-and-more-2026",
+        "type": "next",
+        "label": "Plan the rest of a winter day",
+        "reason": "Choose an indoor warm-up or another event using your actual session time."
+      }
+    ],
+    "tools": [
+      "itinerary",
+      "packing-checklist"
+    ],
+    "placeIds": [
+      "seoul-plaza-seasonal-rink"
+    ],
+    "sources": [
+      {
+        "id": "season-seoul-plaza-rink-booking-tickets",
+        "title": "Seoul Plaza Ice Rink · Tickets (Korean)",
+        "url": "https://seoulskate.kr/tickets",
+        "checkedAt": "2026-12-18",
+        "note": "The operator links to Naver. The regular split is 300 per channel and the ceremony has special terms."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-sessions",
+        "title": "Seoul Plaza Ice Rink · Public skating (Korean)",
+        "url": "https://seoulskate.kr/PublicSkatingGuide",
+        "checkedAt": "2026-12-18",
+        "note": "Fees, rental limits, age requirement, weekday pattern, holiday sessions and refunds."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-rules",
+        "title": "Seoul Plaza Ice Rink · Conditions of entry (Korean)",
+        "url": "https://seoulskate.kr/SafetyRules",
+        "checkedAt": "2026-12-18",
+        "note": "The operator requires full hand coverage, helmet and skates."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-booking",
+        "title": "Naver Booking · Operator reservation page",
+        "url": "https://booking.naver.com/booking/12/bizes/1044609",
+        "checkedAt": "2026-12-18",
+        "note": "The venue listing identifies the rink as Seoul Plaza Ice Rink, at 12 Eulji-ro. The city event map supplies the plaza coordinates."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-festival",
+        "title": "Seoul Metropolitan Government · Seoul on Ice (Korean)",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=355",
+        "checkedAt": "2026-12-18",
+        "note": "The event page confirms the season, City Hall Exit 5, price and the possibility of weather or air-quality suspensions."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-city",
+        "title": "Seoul Metropolitan Government · Rink opening notice",
+        "url": "https://english.seoul.go.kr/skate-past-midnight-at-seoul-plaza-ice-skating-rink-to-open-on-december-18/",
+        "checkedAt": "2026-12-18",
+        "note": "The city confirms December 18 through February 9 and the equipment included."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-identity",
+        "title": "Seoul Metropolitan Government · Reservation announcement (Korean)",
+        "url": "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&cntPerPage=10&curPage=1&nttNo=471245",
+        "checkedAt": "2026-12-18",
+        "note": "The city announces passport verification for foreign visitors. It does not guarantee an individual account will complete checkout."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-opening",
+        "title": "Seoul Metropolitan Government · Opening day and walk-up tickets (Korean)",
+        "url": "https://mediahub.seoul.go.kr/archives/2020384",
+        "checkedAt": "2026-12-18",
+        "note": "The city specifies free sessions from 17:30 on opening day and confirms the walk-up cancellation deadline."
+      },
+      {
+        "id": "season-seoul-plaza-rink-booking-market",
+        "title": "Seoul Metropolitan Government · Activities around the rink",
+        "url": "https://english.seoul.go.kr/seoul-plaza-ice-skating-rink-opens-december-18-bringing-a-white-christmas-and-new-years-celebrations-to-the-ice/",
+        "checkedAt": "2026-12-18",
+        "note": "No skating ticket is needed for the café, Strawberry Ice Market or Hechi shop."
+      }
+    ],
+    "shareFacts": [
+      "Book online Mondays at 10:00 KST for the following week",
+      "300 advance and 300 walk-up places per regular session",
+      "₩1,000 includes skates and helmet. Full gloves required."
+    ],
+    "launchOrder": 1710,
+    "changeType": "new",
+    "heroMediaId": "seoul-plaza-ice-rink-sign-2013",
+    "heroCaption": "Seoul Plaza Ice Skating Rink in December 2013. Look for the Korean name 서울광장 스케이트장. The sign shows the old season. This season runs from December 18, 2026 to February 9, 2027.",
+    "cardImageLabel": "Seoul Plaza rink · December 2013",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Seoul city hall plaza ice-rink.jpg",
+      "author": "Salamander724",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg#Licensing",
+      "note": "Photographed December 19, 2013. The uploader identifies the photo as their own work and released it into the public domain. Resized and converted to WebP. The dates on the sign belong to the 2013–14 season."
+    },
+    "experienceVersion": 2
   }
 }

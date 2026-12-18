@@ -11635,5 +11635,49 @@
     "width": 1280,
     "height": 720,
     "srcSet": "/images/editorial/coex-bongeunsa-line-9-sign-2026-640.webp 640w, /images/editorial/coex-bongeunsa-line-9-sign-2026-1280.webp 1280w"
+  },
+  {
+    "id": "seoul-plaza-ice-rink-sign-2013",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg",
+    "originalHash": "f80b0007e5921f0a884204715757e21be06c6bd22640cdb3db8deeb8a7359b29",
+    "capturedAt": "2013-12-19",
+    "checkedAt": "2026-12-18",
+    "src": "/images/editorial/seoul-plaza-ice-rink-sign-2013-1280.webp",
+    "srcSet": "/images/editorial/seoul-plaza-ice-rink-sign-2013-640.webp 640w, /images/editorial/seoul-plaza-ice-rink-sign-2013-1280.webp 1280w",
+    "width": 1280,
+    "height": 960,
+    "alt": "Vertical 서울광장 스케이트장 sign beside the outdoor rink in Seoul Plaza in 2013, with skaters and The Plaza hotel behind them",
+    "focal": "36% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul city hall plaza ice-rink.jpg",
+      "author": "Salamander724",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg#Licensing",
+      "note": "Photographed December 19, 2013. The uploader identifies the photo as their own work and released it into the public domain. Resized and converted to WebP. The dates on the sign belong to the 2013–14 season."
+    }
+  },
+  {
+    "id": "seoul-city-hall-line-two-platform-2025",
+    "originalId": "https://commons.wikimedia.org/wiki/File:20250515_2호선_시청역_승강장.jpg",
+    "originalHash": "60679f4c8e8c09857a0495801a562adc3453942e4c324e296ea394efd05fd083",
+    "capturedAt": "2025-05-15",
+    "checkedAt": "2026-12-18",
+    "src": "/images/editorial/seoul-city-hall-line-two-platform-2025-1280.webp",
+    "srcSet": "/images/editorial/seoul-city-hall-line-two-platform-2025-640.webp 640w, /images/editorial/seoul-city-hall-line-two-platform-2025-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Line 2 platform at City Hall Station, with an overhead sign toward Euljiro 1-ga and Dongdaemun History and Culture Park",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "20250515 2호선 시청역 승강장.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20250515_2호선_시청역_승강장.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2025-05-15. Resized and converted to WebP. Use the current visitor information for access and hours."
+    }
   }
 ]

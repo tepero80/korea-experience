@@ -7090,5 +7090,20 @@
       "note": "Archived by the Seoul Institute. The source also offers KOGL Type 1. Resized and converted to WebP, with a crop for the guide preview. The license covers the photograph. Check with the Seoul Design Foundation before using the building in advertising."
     },
     "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "seoul-plaza-ice-skating-booking-and-rentals": {
+    "src": "/images/cards/seoul-plaza-ice-skating-booking-and-rentals.jpg",
+    "fingerprint": "cea924541b6b8cc11f6f42a8c33e814e8e78970de2e2fa23b1c72a9abfd94139",
+    "sourceImage": "/images/editorial/seoul-plaza-ice-rink-sign-2013-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul city hall plaza ice-rink.jpg",
+      "author": "Salamander724",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Seoul_city_hall_plaza_ice-rink.jpg#Licensing",
+      "note": "Photographed December 19, 2013. The uploader identifies the photo as their own work and released it into the public domain. Resized and converted to WebP. The dates on the sign belong to the 2013–14 season."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }
