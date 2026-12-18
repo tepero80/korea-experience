@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { pendingSaves } from '@/lib/saved';
 import { usePathname } from 'next/navigation';
 import {
   createContext,
@@ -114,6 +115,19 @@ export function useLanguageSwitch() {
   return (locale: Locale) => editionLink(routes, locale, source).href;
 }
 
+let privateNavigation = 0;
+
+async function openPrivatePage(href: string) {
+  const choice = ++privateNavigation;
+  const from = window.location.href;
+  // A full navigation discards the in-memory queue. Include edits made while waiting.
+  for (let writes = pendingSaves(); writes; writes = pendingSaves()) {
+    await writes;
+    if (choice !== privateNavigation || window.location.href !== from) return;
+  }
+  window.location.assign(href);
+}
+
 export function EditionLink({
   href,
   ...props
@@ -129,7 +143,7 @@ export function EditionLink({
       onNavigate={path === '/saved' || path === '/tools/itinerary' ? (event) => {
         // A new document isolates private lists from scripts loaded on public pages.
         event.preventDefault();
-        window.location.assign(target.href);
+        void openPrivatePage(target.href);
       } : props.onNavigate}
       href={target.href}
     />

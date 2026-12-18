@@ -214,10 +214,14 @@ test('opening Saved during an article PUT and removing immediately survives relo
   const menu = page.locator('header details.mobile-menu-button summary');
   if (await menu.isVisible()) await menu.click();
   await page.locator('header a[href="/saved"]:visible').first().click();
+  // Private pages open in a fresh document only after the old one drains its writes.
+  expect(new URL(page.url()).pathname).toBe(article);
+  expect(api.reads).toBe(0);
+  hold.resolve();
+  await expect(page).toHaveURL('/saved');
   await expect(page.locator('.saved-list li')).toHaveCount(1);
   await page.getByRole('button', { name: 'Remove' }).click();
   expect(await stored(page)).toEqual([]);
-  hold.resolve();
   await expect.poll(() => api.writes).toEqual(['first PUT', 'first DELETE']);
   await expect(
     page.getByText('Removed from this browser and your account.', { exact: false }),
@@ -336,18 +340,23 @@ test('a slow article deletion finishes before taking an account snapshot on navi
   const api = await account(context, [trip.id]);
   const hold = Promise.withResolvers<void>();
   api.onWrite = () => hold.promise;
-  await browserTrip(page);
+  const seed = await browserTrip(page);
   await page.goto(article);
+  await seed.dispose();
   const button = page.locator('.save-action button');
   await expect(button).toHaveAttribute('aria-pressed', 'true');
   await button.click();
   await expect.poll(() => api.writes).toEqual(['first DELETE']);
+  expect(await stored(page)).toEqual([]);
   const menu = page.locator('header details.mobile-menu-button summary');
   if (await menu.isVisible()) await menu.click();
   await page.locator('header a[href="/saved"]:visible').first().click();
-  await expect(page.locator('#account')).toBeVisible();
+  // Private pages open in a fresh document only after the old one drains its writes.
+  expect(new URL(page.url()).pathname).toBe(article);
   expect(api.reads).toBe(0);
   hold.resolve();
+  await expect(page).toHaveURL('/saved');
+  await expect(page.locator('#account')).toBeVisible();
   await expect(page.locator('#account [role=status]')).toHaveText('Signed in.');
   await expect(page.locator('.saved-list li')).toHaveCount(0);
 });
