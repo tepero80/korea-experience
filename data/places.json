@@ -2866,5 +2866,24 @@
     "nearestStation": "City Hall (시청역), Lines 1 and 2, Exit 5",
     "region": "seoul",
     "checkedAt": "2026-12-18"
+  },
+  {
+    "id": "seoul-coex-convention",
+    "name": "COEX Convention & Exhibition Center",
+    "nameKo": "코엑스 전시장",
+    "address": "서울특별시 강남구 영동대로 513",
+    "latitude": 37.5116911792902,
+    "longitude": 127.059137371294,
+    "description": "Choose 코엑스, listed as a convention center (컨벤션센터) at 513 Yeongdong-daero. Check your event hall and the indoor directory for Hall E, the information desk or bag storage.",
+    "officialUrl": "https://www.coex.co.kr/en/visit-coex/directions/",
+    "addressSource": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=104996",
+    "visitorUrl": "https://www.coex.co.kr/en/visit-coex/amenities/",
+    "sourceNote": "VisitKorea lists 513 Yeongdong-daero and the convention venue coordinates. COEX publishes separate floor and gate directions. The mall at the same address has its own directory.",
+    "nearestStation": "Samseong (삼성역), Line 2 or Bongeunsa (봉은사역), Line 9",
+    "accessibilityNote": "The East Gate information desk and West Gate security office on 1F list wheelchair loans between 08:30 and 18:00. Confirm the step-free route for your hall.",
+    "accessibilityUrl": "https://www.coex.co.kr/en/visit-coex/amenities/",
+    "region": "seoul",
+    "checkedAt": "2026-12-19",
+    "naverMapQuery": "코엑스 컨벤션센터"
   }
 ]

@@ -121,5 +121,20 @@
     "instagram": "Take Exit 5 at City Hall for the Seoul Plaza ice rink. A regular session costs ₩1,000 with skates and a helmet. Need gloves and a locker? Budget ₩3,500 in total.",
     "threads": "Booked the 11:30 pm session at Seoul Plaza this Friday? You’ll come off the ice at 12:30 am on Saturday. Check Saturday’s ride home and leave time to return your skates.",
     "photoMediaId": "seoul-city-hall-line-two-platform-2025"
+  },
+  {
+    "slug": "coex-prayer-room-and-convention-break",
+    "contentId": "coex-break",
+    "title": "A break between sessions at COEX",
+    "tip": "Prayer room near Hall E, 3F, 08:30–18:00. Ask about re-entry before leaving your hall.",
+    "version": 1,
+    "day": "2026-12-25",
+    "expires": "2027-01-24",
+    "approved": true,
+    "rightsApproved": true,
+    "heroMediaId": "seoul-coex-prayer-room-break-hero",
+    "pinterest": "Save these three floors for a convention at COEX in Seoul. The Muslim prayer room is near Hall E on 3F. Find bag storage on 1F and Kervan on B1. Check your event’s re-entry rules before stepping out.",
+    "instagram": "Back in your seat by 1:50 pm? If it took 12 minutes to walk to lunch and you expect five minutes at the badge scanner, leave the restaurant by 1:33. Save your COEX hall and door number before you go.",
+    "threads": "Can you step out of your COEX event and come back in? Ask at the door while you still have your badge handy. 잠깐 나갔다가 다시 들어올 수 있나요?"
   }
 ]

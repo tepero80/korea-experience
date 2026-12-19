@@ -51443,5 +51443,131 @@
       "note": "Photographed December 19, 2013. The uploader identifies the photo as their own work and released it into the public domain. Resized and converted to WebP. The dates on the sign belong to the 2013–14 season."
     },
     "experienceVersion": 2
+  },
+  "coex-prayer-room-and-convention-break": {
+    "id": "seoul-coex-prayer-room-break",
+    "categoryId": "food-dining",
+    "format": "how-to",
+    "checkedAt": "2026-12-19",
+    "answer": "The COEX Muslim prayer room is on 3F near Hall E, open 08:30–18:00. Check re-entry before leaving your hall. Wheelchair loans and bag storage are on 1F. For a meal on B1, allow time to get back through the admission line.",
+    "forWhom": "Conference visitors planning prayer, a meal and the return to a session in a different part of COEX",
+    "conditions": [
+      "Check re-entry for your particular event before you leave the hall.",
+      "Wheelchair loans are free. Ask what identification the desk can hold and confirm the return time."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "getting-around",
+      "exploring"
+    ],
+    "interests": [
+      "Seoul",
+      "COEX",
+      "prayer room",
+      "conventions",
+      "accessible travel",
+      "halal dining"
+    ],
+    "relations": [
+      {
+        "slug": "halal-korean-food-muslim-friendly-restaurants",
+        "type": "prepare",
+        "label": "Check restaurant claims",
+        "reason": "Use the Korean questions to check ingredients, preparation and the scope of a certificate."
+      },
+      {
+        "slug": "coex-mall-complete-shopping-and-dining-guide",
+        "type": "nearby",
+        "label": "Plan a longer break on B1",
+        "reason": "Find the library and choose another meal stop if the conference ends early."
+      },
+      {
+        "slug": "myeongdong-prayer-and-evening-meal-plan",
+        "type": "alternative",
+        "label": "Plan prayer and dinner in Myeongdong",
+        "reason": "Use the separate evening route if you will be back downtown by mealtime."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "seoul-coex-convention"
+    ],
+    "sources": [
+      {
+        "id": "seoul-coex-prayer-room-break-facilities",
+        "title": "COEX · Visitor services",
+        "url": "https://www.coex.co.kr/en/visit-coex/amenities/",
+        "checkedAt": "2026-12-19",
+        "note": "Prayer room and wheelchair hours, information desk, accessible restrooms and 1F luggage storage."
+      },
+      {
+        "id": "seoul-coex-prayer-room-break-korean",
+        "title": "COEX · 편의시설 (Korean)",
+        "url": "https://www.coex.co.kr/guide/amenities/",
+        "checkedAt": "2026-12-19",
+        "note": "The Korean text names the desks, wheelchair identification requirement and 3F prayer room."
+      },
+      {
+        "id": "seoul-coex-prayer-room-break-directions",
+        "title": "COEX · Public transportation",
+        "url": "https://www.coex.co.kr/en/visit-coex/directions/",
+        "checkedAt": "2026-12-19",
+        "note": "Line 9 and Line 2 approaches through the mall. Temporary signs at Samseong take precedence."
+      },
+      {
+        "id": "seoul-coex-prayer-room-break-venue",
+        "title": "VisitKorea · Convention and Exhibition Center",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=104996",
+        "checkedAt": "2026-12-19",
+        "note": "Venue-level address and coordinates. No indoor navigation to the prayer room is implied."
+      },
+      {
+        "id": "seoul-coex-prayer-room-break-dining",
+        "title": "Starfield COEX Mall · Kervan (Korean)",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560344.do",
+        "checkedAt": "2026-12-19",
+        "note": "The operator lists the B1 restaurant, hours, phone number and halal description."
+      },
+      {
+        "id": "seoul-coex-prayer-room-break-map",
+        "title": "Starfield COEX Mall · Floor map",
+        "url": "https://www.starfield.co.kr/coexmall/tenant/floorInfo.do",
+        "checkedAt": "2026-12-19",
+        "note": "The mall map is the locator for the B1 dining stop."
+      },
+      {
+        "id": "seoul-coex-prayer-room-break-fair",
+        "title": "Craft Trend Fair 2026 · Admission and facilities FAQ (Korean)",
+        "url": "https://www.crafttrendfair.co.kr/",
+        "checkedAt": "2026-12-19",
+        "note": "Hall A, December 17–20 only. The organizer lists acceptable proof for same-day re-entry and separates coat storage from baggage."
+      }
+    ],
+    "shareFacts": [
+      "Muslim prayer room by Hall E on 3F, 08:30–18:00",
+      "Wheelchair loans on 1F at the West Gate or East Gate",
+      "Check your return hall before heading down to B1"
+    ],
+    "launchOrder": 1711,
+    "changeType": "new",
+    "heroMediaId": "seoul-coex-prayer-room-break-hero",
+    "heroCaption": "Samseong, station 219, on Line 2 in June 2026. The World Trade Center Seoul lettering helps identify the stop for COEX. Follow the current exhibition signs once you get off.",
+    "cardImageLabel": "Samseong Station · Line 2",
+    "cardImageCrop": "contain",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "20260609 삼성역 역명판.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260609_삼성역_역명판.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2026-06-09. Resized and converted to WebP. Use the current visitor information for access and hours."
+    },
+    "experienceVersion": 2
   }
 }

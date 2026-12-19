@@ -7105,5 +7105,20 @@
       "note": "Photographed December 19, 2013. The uploader identifies the photo as their own work and released it into the public domain. Resized and converted to WebP. The dates on the sign belong to the 2013–14 season."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "coex-prayer-room-and-convention-break": {
+    "src": "/images/cards/coex-prayer-room-and-convention-break.jpg",
+    "fingerprint": "7499a6fb5bb854ddc7e2e683740d0ac7f2ed6f3cbb53776943b938f32776871c",
+    "sourceImage": "/images/editorial/seoul-coex-prayer-room-break-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "20260609 삼성역 역명판.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260609_삼성역_역명판.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2026-06-09. Resized and converted to WebP. Use the current visitor information for access and hours."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

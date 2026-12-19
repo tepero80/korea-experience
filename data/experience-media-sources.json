@@ -581,5 +581,17 @@
     "expectedSha1": "71ebdede622daa8fde7c51041a9eb5132954d687",
     "alt": "Line 2 platform at City Hall Station, with an overhead sign toward Euljiro 1-ga and Dongdaemun History and Culture Park",
     "focal": "50% 50%"
+  },
+  {
+    "id": "seoul-coex-prayer-room-break-hero",
+    "file": "20260609 삼성역 역명판.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/2c/20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260609_삼성역_역명판.jpg",
+    "author": "Striker9498",
+    "capturedAt": "2026-06-09",
+    "license": "CC0",
+    "expectedSha1": "c6f3bc5b10915ab31aea76975c8df86a4f625841",
+    "alt": "Green circle 219 above the name Samseong and World Trade Center Seoul in English and Korean on a Line 2 station column",
+    "focal": "50% 50%"
   }
 ]

@@ -11679,5 +11679,27 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "note": "Photographed 2025-05-15. Resized and converted to WebP. Use the current visitor information for access and hours."
     }
+  },
+  {
+    "id": "seoul-coex-prayer-room-break-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:20260609_삼성역_역명판.jpg",
+    "originalHash": "5eb7449e5468310765c80e1f42778daa73cc38eb38386098884e6fe78642eb96",
+    "capturedAt": "2026-06-09",
+    "checkedAt": "2026-12-19",
+    "src": "/images/editorial/seoul-coex-prayer-room-break-hero-1280.webp",
+    "srcSet": "/images/editorial/seoul-coex-prayer-room-break-hero-640.webp 640w, /images/editorial/seoul-coex-prayer-room-break-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 1707,
+    "alt": "Green circle 219 above the name Samseong and World Trade Center Seoul in English and Korean on a Line 2 station column",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "20260609 삼성역 역명판.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260609_삼성역_역명판.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2026-06-09. Resized and converted to WebP. Use the current visitor information for access and hours."
+    }
   }
 ]
