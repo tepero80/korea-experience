@@ -2885,5 +2885,20 @@
     "region": "seoul",
     "checkedAt": "2026-12-19",
     "naverMapQuery": "코엑스 컨벤션센터"
+  },
+  {
+    "id": "seoul-gwanghwamun-square-surface",
+    "name": "Gwanghwamun Square",
+    "nameKo": "광화문광장",
+    "latitude": 37.5726489283156,
+    "longitude": 126.976954755469,
+    "address": "서울특별시 종로구 세종대로 172",
+    "officialUrl": "https://gwanghwamun.seoul.go.kr/ghm/contents/16.do?mid=1009",
+    "addressSource": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=93163",
+    "description": "Choose 광화문광장 in Jongno-gu (종로구), on Sejong-daero. The pin marks the outdoor square. Start at the southern stalls and head north toward the gate when the route is open.",
+    "sourceNote": "VisitKorea identifies the surface square with the road address and coordinates. The city market listing covers the square and Sejongno Park. This is separate from the underground station address.",
+    "nearestStation": "Gwanghwamun (광화문역), Line 5, Exit 7 or the Haechi Madang passage",
+    "region": "seoul",
+    "checkedAt": "2026-12-20"
   }
 ]

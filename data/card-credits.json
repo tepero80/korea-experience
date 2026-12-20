@@ -7120,5 +7120,20 @@
       "note": "Photographed 2026-06-09. Resized and converted to WebP. Use the current visitor information for access and hours."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "gwanghwamun-winter-market-and-light-show-walk": {
+    "src": "/images/cards/gwanghwamun-winter-market-and-light-show-walk.jpg",
+    "fingerprint": "58fb1309179a71858c1010b8f9b7e5f7508bde9c6698f98cf6a28991341dfa5d",
+    "sourceImage": "/images/editorial/seoul-gwanghwamun-market-lights-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Gwanghwamun at Night.jpg",
+      "author": "Smin630",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_at_Night.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2016-09-14. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

@@ -136,5 +136,20 @@
     "pinterest": "Save these three floors for a convention at COEX in Seoul. The Muslim prayer room is near Hall E on 3F. Find bag storage on 1F and Kervan on B1. Check your event’s re-entry rules before stepping out.",
     "instagram": "Back in your seat by 1:50 pm? If it took 12 minutes to walk to lunch and you expect five minutes at the badge scanner, leave the restaurant by 1:33. Save your COEX hall and door number before you go.",
     "threads": "Can you step out of your COEX event and come back in? Ask at the door while you still have your badge handy. 잠깐 나갔다가 다시 들어올 수 있나요?"
+  },
+  {
+    "slug": "gwanghwamun-winter-market-and-light-show-walk",
+    "contentId": "gwanghwamun-walk",
+    "title": "Gwanghwamun Market and the gate lights",
+    "tip": "Gate projections end January 3. The market stays open through January 10, 2027.",
+    "version": 1,
+    "day": "2026-12-26",
+    "expires": "2027-01-03",
+    "approved": true,
+    "rightsApproved": true,
+    "heroMediaId": "seoul-gwanghwamun-market-lights-hero",
+    "pinterest": "Save a two-hour winter walk in Seoul. Start at Gwanghwamun Station on Line 5. Browse the market from 17:30, then walk north for the gate projections from 18:00. Check the next screening before you queue for food.",
+    "instagram": "Only 45 minutes at Gwanghwamun Square? Choose the stalls in the south or the gate in the north. If the market is your pick, look for the big tree for gifts and Taste Garden for food trucks.",
+    "threads": "How are you getting back from the gate if the market is too crowded to retrace your steps? If Line 3 works for you, ask staff which way to Gyeongbokgung Station. 경복궁역으로 가려면 어디로 가야 하나요?"
   }
 ]

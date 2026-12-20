@@ -593,5 +593,17 @@
     "expectedSha1": "c6f3bc5b10915ab31aea76975c8df86a4f625841",
     "alt": "Green circle 219 above the name Samseong and World Trade Center Seoul in English and Korean on a Line 2 station column",
     "focal": "50% 50%"
+  },
+  {
+    "id": "seoul-gwanghwamun-market-lights-hero",
+    "file": "Gwanghwamun at Night.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/96/Gwanghwamun_at_Night.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_at_Night.jpg",
+    "author": "Smin630",
+    "capturedAt": "2016-09-14",
+    "license": "CC BY-SA 4.0",
+    "expectedSha1": "645eae81d221891d07f38c950c37c05e7f24d828",
+    "alt": "Gwanghwamun Gate and the palace walls lit in warm white against a dark sky, seen from across the road",
+    "focal": "50% 50%"
   }
 ]

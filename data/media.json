@@ -11701,5 +11701,49 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "note": "Photographed 2026-06-09. Resized and converted to WebP. Use the current visitor information for access and hours."
     }
+  },
+  {
+    "id": "gwanghwamun-line-five-exit-seven-2024",
+    "originalId": "https://commons.wikimedia.org/wiki/File:20240413_광화문_7번출구.jpg",
+    "originalHash": "dd3a18fd76f5d95e4bc36d93c4d83360943bbae2907422b622a9ab3b69b76265",
+    "capturedAt": "2024-04-13",
+    "checkedAt": "2026-12-20",
+    "src": "/images/editorial/gwanghwamun-line-five-exit-seven-2024-1280.webp",
+    "srcSet": "/images/editorial/gwanghwamun-line-five-exit-seven-2024-640.webp 640w, /images/editorial/gwanghwamun-line-five-exit-seven-2024-1280.webp 1280w",
+    "width": 1280,
+    "height": 960,
+    "alt": "A yellow 7 on a tall green Gwanghwamun Station sign beside a glass-railed subway entrance",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "20240413 광화문 7번출구.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240413_광화문_7번출구.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2024-04-13. Resized and converted to WebP. Check the current signs and access route when you arrive."
+    }
+  },
+  {
+    "id": "seoul-gwanghwamun-market-lights-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_at_Night.jpg",
+    "originalHash": "8dcebd13ff728813d7b5f26de413d505f104082b4a54a260da827731203c1d62",
+    "capturedAt": "2016-09-14",
+    "checkedAt": "2026-12-20",
+    "src": "/images/editorial/seoul-gwanghwamun-market-lights-hero-1280.webp",
+    "srcSet": "/images/editorial/seoul-gwanghwamun-market-lights-hero-640.webp 640w, /images/editorial/seoul-gwanghwamun-market-lights-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Gwanghwamun Gate and the palace walls lit in warm white against a dark sky, seen from across the road",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Gwanghwamun at Night.jpg",
+      "author": "Smin630",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_at_Night.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2016-09-14. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
+    }
   }
 ]

@@ -51569,5 +51569,144 @@
       "note": "Photographed 2026-06-09. Resized and converted to WebP. Use the current visitor information for access and hours."
     },
     "experienceVersion": 2
+  },
+  "gwanghwamun-winter-market-and-light-show-walk": {
+    "id": "seoul-gwanghwamun-market-lights",
+    "categoryId": "culture-events",
+    "format": "itinerary",
+    "checkedAt": "2026-12-20",
+    "answer": "Start at the market on the south side of Gwanghwamun Square at 17:30. Walk north for the lights after 18:00. The gate projections finish January 3, 2027. The market and other installations continue through January 10.",
+    "forWhom": "Visitors choosing a route for a single evening in central Seoul from December 11, 2026 to January 10, 2027",
+    "conditions": [
+      "The suggested walk is an estimate. Join the next available screening and allow extra time for lines.",
+      "December 31 has a separate countdown stage. Check the crowd route before committing to a meeting point."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "getting-around",
+      "exploring"
+    ],
+    "interests": [
+      "Seoul",
+      "winter market",
+      "Christmas",
+      "night walk",
+      "Seoul Light",
+      "Gwanghwamun"
+    ],
+    "relations": [
+      {
+        "slug": "seoul-lantern-festival-2026-planning-guide",
+        "type": "alternative",
+        "label": "Choose the stream instead",
+        "reason": "Check which Cheonggyecheon section fits your return station and dates."
+      },
+      {
+        "slug": "gyeongbokgung-to-tongin-market-lunch",
+        "type": "nearby",
+        "label": "Give the palace area a daytime visit",
+        "reason": "Visit Tongin for lunch on a separate outing before the outdoor stalls open."
+      },
+      {
+        "slug": "korea-winter-packing-checklist",
+        "type": "prepare",
+        "label": "Dress for the outdoor wait",
+        "reason": "Pack gloves and a layer you can remove on the subway."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "seoul-gwanghwamun-square-surface"
+    ],
+    "sources": [
+      {
+        "id": "seoul-gwanghwamun-market-lights-market",
+        "title": "FUN SEOUL · Gwanghwamun Market (Korean)",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=984",
+        "checkedAt": "2026-12-20",
+        "note": "Market dates, hours, free entry, stalls and the Sejongno Park area."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-light",
+        "title": "Seoul Metropolitan Government · Gwanghwamun light program",
+        "url": "https://english.seoul.go.kr/seoul-light-gwanghwamun-opens-december-11-explore-a-tunnel-of-light-and-shimmering-ripples-at-gwanghwamun/",
+        "checkedAt": "2026-12-20",
+        "note": "The gate has ten daily screenings starting at 18:00 through January 3. Installations continue until January 10. December 31 has a separate stage program."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-map",
+        "title": "Seoul Metropolitan Government · Winter festival overview",
+        "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
+        "checkedAt": "2026-12-20",
+        "note": "North and south sections and regular market hours. Its light program end times differ from the festival directory."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-listing",
+        "title": "Seoul Winter Festival · Programs",
+        "url": "https://www.winterfestival.co.kr/en/program-festivals",
+        "checkedAt": "2026-12-20",
+        "note": "The light program is listed as 18:00–23:00. Use the individual display timetable on the night."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-transit",
+        "title": "Gwanghwamun Square · Subway directions (Korean)",
+        "url": "https://gwanghwamun.seoul.go.kr/ghm/contents/16.do?mid=1009",
+        "checkedAt": "2026-12-20",
+        "note": "Line 5 via the Haechi Madang passage or Exit 7. Line 3 access is via Gyeongbokgung Station Exit 6."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-plaza",
+        "title": "VisitKorea · Gwanghwamun Square",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=93163",
+        "checkedAt": "2026-12-20",
+        "note": "Street address and plaza coordinates for navigation. The pin is not a particular vendor or queue."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-culture",
+        "title": "Seoul Culture · Program and countdown (Korean)",
+        "url": "https://news.seoul.go.kr/culture/archives/535691",
+        "checkedAt": "2026-12-20",
+        "note": "Gate dates, 18:00–23:00 program, traffic advice and the 22:00 stage start. The English release gives 22:45. Both end at 00:30."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-village",
+        "title": "Seoul Tourism Organization · Market areas (Korean)",
+        "url": "https://www.sto.or.kr/press/%EC%84%9C%EC%9A%B8%EB%B9%9B%EC%B4%88%EB%A1%B1%EC%B6%95%EC%A0%9C/16891",
+        "checkedAt": "2026-12-20",
+        "note": "Market Village stalls and tree past the main entrance, food trucks in Taste Garden and the stamp tour for carousel rides."
+      },
+      {
+        "id": "seoul-gwanghwamun-market-lights-traffic",
+        "title": "Seoul TOPIS · Live transport notices",
+        "url": "https://topis.seoul.go.kr/",
+        "checkedAt": "2026-12-20",
+        "note": "Check the notices for temporary road closures before departure."
+      }
+    ],
+    "shareFacts": [
+      "Market at the southern end from 17:30",
+      "Gate projections start at 18:00 and end January 3",
+      "Market and square installations through January 10"
+    ],
+    "launchOrder": 1712,
+    "changeType": "new",
+    "heroMediaId": "seoul-gwanghwamun-market-lights-hero",
+    "heroCaption": "Gwanghwamun Gate in September 2016. Look for the two-tiered roof at the north end of the walk. This archive photo shows the landmark before the winter projections.",
+    "cardImageLabel": "Gwanghwamun Gate · September 2016",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Gwanghwamun at Night.jpg",
+      "author": "Smin630",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gwanghwamun_at_Night.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2016-09-14. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
+    },
+    "experienceVersion": 2
   }
 }
