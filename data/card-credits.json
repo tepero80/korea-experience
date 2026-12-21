@@ -7047,7 +7047,7 @@
   },
   "coex-mall-complete-shopping-and-dining-guide": {
     "src": "/images/cards/coex-mall-complete-shopping-and-dining-guide.jpg",
-    "fingerprint": "3e1042012f943ddc0aac8c9732708098013b3d67b0d73434ae5f40af633fc5c7",
+    "fingerprint": "4973ed662c46bb685c85d0b956a57798633a9b85c7ef2bf4868a3056a4adfaa9",
     "sourceImage": "/images/editorial/archive-coex-library-mezzanine-1280.webp",
     "credit": {
       "kind": "photograph",
@@ -7133,6 +7133,21 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2016-09-14. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "seoul-new-years-eve-bosingak-or-ddp": {
+    "src": "/images/cards/seoul-new-years-eve-bosingak-or-ddp.jpg",
+    "fingerprint": "df07304de5abf7a5d0eb27484b0182c97958539299c1af1d1453c83c7f08ba2a",
+    "sourceImage": "/images/editorial/seoul-countdown-bosingak-ddp-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "20240413 Bosingak 01.jpg",
+      "author": "Jjw",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240413_Bosingak_01.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Photographed 2024-04-13. Resized and converted to WebP. Use the current visitor information for access and hours."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }

@@ -15,3 +15,7 @@ Checked December 16, 2026 for [the existing guide](/blog/coex-mall-complete-shop
 
 - The [September 30, 2026 mezzanine view by Dr. Thomas Liptak](https://commons.wikimedia.org/wiki/File:Seoul%2C_Gangnam_District%2C_COEX_Mall%2C_Starfield_Library.jpg) matches the registered SHA-256. Keep the source and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with the resized WebP and preview crop. Retain the same license on adaptations. It shows the mall interior for visitor orientation. Avoid implying venue endorsement in separate promotional material.
 - [Striker9498’s August 30, 2026 Line 9 photograph](https://commons.wikimedia.org/wiki/File:20260830_%EB%B4%89%EC%9D%80%EC%82%AC%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg) is [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The [original file](https://upload.wikimedia.org/wikipedia/commons/d/dc/20260830_%EB%B4%89%EC%9D%80%EC%82%AC%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg) shows 929, 봉은사, Bongeunsa and both neighboring stations. Use this image for a separate social post about identifying the stop. It gives no information about the status of an exit.
+
+## December 21, 2026
+
+Rechecked the library and six B1 tenants, aquarium cutoff, storage, mobility and airport sources above. The convention lunch example uses a hypothetical 15-minute return allowance. Starfield requires an ID deposit and closes the loan desk two hours before the library. The September 2025 station notice describes past detours only. Both original images still match their recorded hashes and licenses.

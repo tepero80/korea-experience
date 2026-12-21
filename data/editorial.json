@@ -51011,6 +51011,12 @@
         "type": "next",
         "label": "Prepare your airport refund",
         "reason": "Check your receipt and identify goods you need to present before baggage drop."
+      },
+      {
+        "slug": "coex-prayer-room-and-convention-break",
+        "type": "prepare",
+        "label": "Plan a break between sessions",
+        "reason": "Check re-entry, the hall floor and the prayer room before going downstairs for lunch."
       }
     ],
     "tools": [
@@ -51033,123 +51039,123 @@
         "id": "coex-directions",
         "title": "Starfield COEX Mall · Subway approaches (Korean)",
         "url": "https://starfield.co.kr/coexmall/about/directions.do?type=metro",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "Standard signs for Samseong toward Millennium Plaza and Bongeunsa toward ASEM Plaza. Both lead into the mall at 513 Yeongdong-daero."
       },
       {
         "id": "coex-detour",
         "title": "COEX · Samseong construction notice (Korean)",
         "url": "https://www.coex.co.kr/eventpopup/%EC%82%BC%EC%84%B1%EC%97%AD-%ED%99%95%EC%9E%A5%EA%B3%B5%EC%82%AC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EC%BD%94%EC%97%91%EC%8A%A4-%EC%97%B0%EA%B2%B0-%EC%B6%9C%EC%9E%85%EA%B5%AC-%ED%8F%90%EC%87%84-%EB%B0%8F/",
-        "checkedAt": "2026-12-16",
-        "note": "The venue has announced temporary passages during station works. Follow posted directions on the day."
+        "checkedAt": "2026-12-21",
+        "note": "September 2025 construction notice for historical context. Use current signs for the open passage."
       },
       {
         "id": "coex-library",
         "title": "Starfield · Library access and hours (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/starfieldLibrary/library.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "The library is open to everyone free of charge from 10:30 to 22:00."
       },
       {
         "id": "coex-b1",
         "title": "VisitKorea · Starfield Library",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=351&vcontsId=60729",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "The Seoul library is on B1 at the mall’s Yeongdong-daero address."
       },
       {
         "id": "coex-map",
         "title": "Starfield COEX Mall · Floor directory (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/tenant/floorInfo.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "Choose B1 and use the Korean shop name. The operator’s coordinates mark the complex."
       },
       {
         "id": "coex-shops",
         "title": "Starfield COEX Mall · 8 Seconds (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560478.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "The operator places the fashion store on B1."
       },
       {
         "id": "coex-beauty",
         "title": "Starfield COEX Mall · Olive Young (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105570624.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "Branch floor, contact information and product categories. Check individual stock directly."
       },
       {
         "id": "coex-butter",
         "title": "Starfield COEX Mall · Butter (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105570627.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "B1 home accessories and gifts."
       },
       {
         "id": "coex-soup",
         "title": "Starfield COEX Mall · Hadongkwan (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560352.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "B1 gomtang restaurant. The directory gives hours and contact details."
       },
       {
         "id": "coex-tofu",
         "title": "Starfield COEX Mall · Bukchangdong Sundubu (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN202409241517175607.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "B1 soft tofu restaurant. Confirm the broth and sides of your order."
       },
       {
         "id": "coex-kervan",
         "title": "Starfield COEX Mall · Kervan (Korean)",
         "url": "https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560344.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "This listing covers the Turkish restaurant at COEX. Ask the branch about any certification or dietary requirements."
       },
       {
         "id": "coex-aquarium",
         "title": "SEA LIFE COEX · Hours and admission cutoff",
         "url": "https://www.visitsealife.com/coex-seoul/en/plan-your-visit/before-you-visit/opening-hours/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "The last admission precedes closing by an hour. Check the calendar for your visit date."
       },
       {
         "id": "coex-visit",
         "title": "SEA LIFE COEX · Getting there",
         "url": "https://www.visitsealife.com/coex-seoul/en/plan-your-visit/before-you-visit/directions-parking/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "B1 entrance and the approach from Bongeunsa Station."
       },
       {
         "id": "coex-duration",
         "title": "SEA LIFE COEX · Visit planning",
         "url": "https://www.visitsealife.com/coex-seoul/en/plan-your-visit/information/help-center/",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "The operator suggests allowing 90 to 120 minutes and rules out re-entry."
       },
       {
         "id": "coex-lockers",
         "title": "Starfield COEX Mall · Services FAQ (Korean)",
         "url": "https://starfield.co.kr/coexmall/service/faq.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "B1 locker locations, customer service at Live Plaza and wheelchair loans near Megabox."
       },
       {
         "id": "coex-bus",
         "title": "CALT · Airport bus 6103",
         "url": "https://www.calt.co.kr/m/EN/limousine/04.php",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "Bus stops and timetable between COEX City Airport Terminal and Incheon Airport."
       },
       {
         "id": "coex-checkin",
         "title": "Incheon Airport · City airport terminals",
         "url": "https://www.airport.kr/ap_en/1420/subview.do",
-        "checkedAt": "2026-12-16",
+        "checkedAt": "2026-12-21",
         "note": "The airport lists Seoul Station and Gwangmyeong Station for city check-in, with airline and service conditions."
       }
     ],
-    "checkedAt": "2026-12-16",
+    "checkedAt": "2026-12-21",
     "changeType": "rewrite",
     "imageCredit": {
       "kind": "photograph",
@@ -51706,6 +51712,146 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2016-09-14. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
+    },
+    "experienceVersion": 2
+  },
+  "seoul-new-years-eve-bosingak-or-ddp": {
+    "id": "seoul-countdown-bosingak-ddp",
+    "categoryId": "culture-events",
+    "format": "decision",
+    "checkedAt": "2026-12-21",
+    "answer": "Choose Bosingak for the 33 strikes of the bell or DDP for fireworks and music until 01:00. Both count down to the same midnight. If your last ride leaves too early, see the DDP projections before 22:00.",
+    "forWhom": "Travelers choosing one outdoor event on December 31, 2026 and a return trip on January 1, 2027",
+    "conditions": [
+      "Bosingak is listed from 23:15 to 00:25. The detailed DDP program starts at 22:30 and ends at 01:00.",
+      "The listed hours are program times. Check the crowd plan and return services again on December 31."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "getting-around",
+      "exploring"
+    ],
+    "interests": [
+      "Seoul",
+      "New Year’s Eve",
+      "Bosingak",
+      "DDP",
+      "midnight",
+      "night buses"
+    ],
+    "relations": [
+      {
+        "slug": "seoul-light-ddp-winter-night-route",
+        "type": "prepare",
+        "label": "Find the DDP viewing area",
+        "reason": "Check the station sign, regular screenings and earlier return."
+      },
+      {
+        "slug": "seoul-transportation-guide-for-tourists-2026",
+        "type": "prepare",
+        "label": "Plan your last connection",
+        "reason": "Compare route, fare and pickup options before choosing a venue."
+      },
+      {
+        "slug": "seoul-lantern-festival-2026-planning-guide",
+        "type": "alternative",
+        "label": "Choose an earlier evening walk",
+        "reason": "Pick a short section of illuminated Cheonggyecheon if a midnight return is impractical."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "seoul-bosingak-pavilion",
+      "seoul-ddp-design-campus"
+    ],
+    "sources": [
+      {
+        "id": "seoul-countdown-bosingak-ddp-event",
+        "title": "FUN SEOUL · New Year’s Eve bell ceremony (Korean)",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=389",
+        "checkedAt": "2026-12-21",
+        "note": "Program, times, street address and location for this year’s bell ceremony."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-bells",
+        "title": "Seoul Metropolitan Government · December 2026 newsletter, page 2",
+        "url": "https://english.seoul.go.kr/wp-content/uploads/2026/11/2026_december_newsletter_eng.pdf#page=2",
+        "checkedAt": "2026-12-21",
+        "note": "The city describes 33 strikes of the bell."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-city",
+        "title": "Seoul Metropolitan Government · Winter festival",
+        "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
+        "checkedAt": "2026-12-21",
+        "note": "Bosingak event time and the distinction between DDP’s evening and midnight programs."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-jonggak",
+        "title": "Seoul tourist guidebook · Bosingak Pavilion, page 21",
+        "url": "https://world.seoul.go.kr/wp-content/uploads/2025/01/2025-Tourist-guidebookENG.pdf#page=21",
+        "checkedAt": "2026-12-21",
+        "note": "Ordinary location and reference station only. This guidebook cannot establish special night service."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-ddp",
+        "title": "DDP · 2027 First Light, venue timetable (Korean)",
+        "url": "https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0",
+        "checkedAt": "2026-12-21",
+        "note": "Pre-event from 22:30, countdown at midnight, live show until 01:00, possible crowd limits."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-fireworks",
+        "title": "Seoul Metropolitan Government · DDP winter event",
+        "url": "https://english.seoul.go.kr/ddps-222-meter-facade-to-become-a-giant-christmas-gift-box-as-seoul-light-ddp-2026-winter-opens-december-17/",
+        "checkedAt": "2026-12-21",
+        "note": "City summary lists a 23:00 start for the countdown program and confirms planned fireworks."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-subway",
+        "title": "DDP · Transportation guide (Korean)",
+        "url": "https://ddp.or.kr/?menuno=235",
+        "checkedAt": "2026-12-21",
+        "note": "Lines 2, 4 and 5. Normal access to the square via Exit 1."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-late",
+        "title": "Seoul Metropolitan Government · December 15 transport update",
+        "url": "https://english.seoul.go.kr/seoul-to-expand-late-night-transportation-for-year-end-season-adding-1000-taxis-and-extending-bus-service-until-1-am/",
+        "checkedAt": "2026-12-21",
+        "note": "Selected bus extensions through December 31 are measured at near-garage stops. The notice does not promise a train or bus from either stage at 01:00."
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-traffic",
+        "title": "Seoul TOPIS · Service notices and bus arrivals",
+        "url": "https://topis.seoul.go.kr/",
+        "note": "Check the route and stop on the day. A general year-end extension cannot confirm an individual ride.",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "shareFacts": [
+      "Bosingak bell ceremony in Jongno, 23:15–00:25",
+      "DDP pre-show 22:30, fireworks at midnight, finish 01:00",
+      "Save one venue and check your January 1 return route"
+    ],
+    "launchOrder": 1713,
+    "changeType": "new",
+    "heroMediaId": "seoul-countdown-bosingak-ddp-hero",
+    "heroCaption": "Bosingak in April 2024. Look for the broad tiled roof and red columns. Follow the event signs for access on December 31.",
+    "cardImageLabel": "Bosingak · April 2024",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "20240413 Bosingak 01.jpg",
+      "author": "Jjw",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240413_Bosingak_01.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Photographed 2024-04-13. Resized and converted to WebP. Use the current visitor information for access and hours."
     },
     "experienceVersion": 2
   }

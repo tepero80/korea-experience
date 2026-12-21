@@ -11745,5 +11745,27 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2016-09-14. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
     }
+  },
+  {
+    "id": "seoul-countdown-bosingak-ddp-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:20240413_Bosingak_01.jpg",
+    "originalHash": "73912b34fa46939fec3d45f28d87cc658890cf359309c5c6428e134249fa1eed",
+    "capturedAt": "2024-04-13",
+    "checkedAt": "2026-12-21",
+    "src": "/images/editorial/seoul-countdown-bosingak-ddp-hero-1280.webp",
+    "srcSet": "/images/editorial/seoul-countdown-bosingak-ddp-hero-640.webp 640w, /images/editorial/seoul-countdown-bosingak-ddp-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Front of the Bosingak bell pavilion in Jongno, with red columns and broad tiled eaves, seen from across the pavement",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "20240413 Bosingak 01.jpg",
+      "author": "Jjw",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240413_Bosingak_01.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Photographed 2024-04-13. Resized and converted to WebP. Use the current visitor information for access and hours."
+    }
   }
 ]

@@ -1,7 +1,7 @@
 ---
 title: 'COEX Mall in Seoul for Shopping, Dining and Starfield Library'
 date: '2026-01-05'
-updated: '2026-12-16'
+updated: '2026-12-21'
 excerpt: >-
   Find Starfield Library, three shops and three restaurants from Samseong or
   Bongeunsa. Choose a 90-minute stop or a longer visit with the aquarium.
@@ -29,7 +29,7 @@ Save **스타필드 코엑스몰 · 서울 강남구 영동대로 513**. The [ma
 | **Line 9, Bongeunsa (봉은사역)** | Take the **Exit 7** connection to ASEM Plaza (아셈광장). Choose this approach if the aquarium is your first stop. |
 | **Line 2, Samseong (삼성역)** | Head toward **Exits 5 and 6** for Millennium Plaza (밀레니엄광장). Follow the current indoor COEX signs through any construction detour. |
 
-[Starfield’s subway map](https://starfield.co.kr/coexmall/about/directions.do?type=metro) shows both approaches. [COEX has posted temporary routes](https://www.coex.co.kr/eventpopup/%EC%82%BC%EC%84%B1%EC%97%AD-%ED%99%95%EC%9E%A5%EA%B3%B5%EC%82%AC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EC%BD%94%EC%97%91%EC%8A%A4-%EC%97%B0%EA%B2%B0-%EC%B6%9C%EC%9E%85%EA%B5%AC-%ED%8F%90%EC%87%84-%EB%B0%8F/) during construction at Samseong, so treat the exit numbers as directions within the station. If your group splits up, agree on the return station before shopping.
+[Starfield’s subway map](https://starfield.co.kr/coexmall/about/directions.do?type=metro) shows both approaches. A [September 2025 COEX notice about temporary routes](https://www.coex.co.kr/eventpopup/%EC%82%BC%EC%84%B1%EC%97%AD-%ED%99%95%EC%9E%A5%EA%B3%B5%EC%82%AC%EB%A1%9C-%EC%9D%B8%ED%95%9C-%EC%BD%94%EC%97%91%EC%8A%A4-%EC%97%B0%EA%B2%B0-%EC%B6%9C%EC%9E%85%EA%B5%AC-%ED%8F%90%EC%87%84-%EB%B0%8F/) shows how the Samseong approach has changed. Use the exit numbers to orient yourself inside the station and follow today’s signs to Millennium Plaza. If your group splits up, agree on the return station before shopping.
 
 <GuidePhoto id="coex-bongeunsa-line-9-sign-2026" caption="Look for Bongeunsa (봉은사), station 929, on Line 9. Samseong Jungang is the neighboring stop. For COEX, follow the Exit 7 signs after you leave this platform." />
 
@@ -73,6 +73,8 @@ If your shopping list is mainly cosmetics, use the [Olive Young checkout guide](
 | A hot soft tofu stew | [Bukchangdong Sundubu · 북창동순두부](https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN202409241517175607.do). Check the broth and side dishes if you avoid meat or seafood. |
 | Turkish food | [Kervan · 케르반](https://www.starfield.co.kr/coexmall/tenant/tenantDetail/TN201708291105560344.do). The mall describes this branch as halal. Use these [Korean questions about certification and preparation](/blog/halal-korean-food-muslim-friendly-restaurants) if you need specific assurances. |
 
+**Back in the exhibition hall at 14:00?** If it is 13:10 and you allow 15 minutes to return and show your badge, you have 35 minutes to queue, order and eat. With a 20-minute wait, that leaves just 15 minutes for service and lunch. Ask about re-entry before leaving the hall. If the queue is long, pick up something ready to eat or save the sit-down meal for later. The [COEX convention break guide](/blog/coex-prayer-room-and-convention-break) has the Korean question to show at the door and directions to the prayer room near Hall E.
+
 For a late meal, ask **오늘 마지막 주문은 몇 시예요?** (“What time is the last order today?”). A shop’s closing time will not tell you when the kitchen stops taking orders. If you have a fixed departure, decide how long you can wait before switching restaurants.
 
 <span id="coex-aquarium" />
@@ -86,7 +88,7 @@ The [SEA LIFE COEX aquarium entrance](https://www.visitsealife.com/coex-seoul/en
 ## Tax refunds, lockers and wheelchair loans
 
 - **Bags.** The [mall FAQ](https://starfield.co.kr/coexmall/service/faq.do) lists B1 lockers near Zara, McDonald’s and Megabox, among other locations. Check size, price and retrieval hours on the machine. Photograph the locker number and nearby shop. If you cannot find a suitable locker, ask at the B1 Live Plaza customer center.
-- **Mobility.** The same FAQ lists wheelchair loans at the stroller desk by Megabox from 10:30 to 20:00, with ID. Check availability before relying on a loan.
+- **Mobility.** The same FAQ lists wheelchair loans at the stroller desk by Megabox from 10:30 to 20:00. You leave ID at the desk. If you plan to stay at the library until 22:00, arrange to return the chair before the desk closes. Check availability before relying on a loan.
 - <span id="tax-refund">**Receipts.**</span> Ask each store whether it offers a tourist refund and whether you still need to [complete a claim at the airport](/blog/tax-refund-for-tourists-how-to-claim). Keep the receipt and the goods accessible.
 
 ### The City Airport Terminal (CALT)
