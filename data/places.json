@@ -2915,5 +2915,20 @@
     "nearestStation": "Jonggak (종각역), Line 1 on a regular service day",
     "region": "seoul",
     "checkedAt": "2026-12-21"
+  },
+  {
+    "id": "seoul-noon-square-kgs",
+    "name": "Noon Square, Myeongdong",
+    "nameKo": "명동 눈스퀘어",
+    "address": "서울특별시 중구 명동길 14",
+    "latitude": 37.5634327,
+    "longitude": 126.9828804,
+    "officialUrl": "https://en.koreagrandsale.co.kr/welcomecenter_seoul",
+    "addressSource": "https://www.koreagrandsale.co.kr/welcomecenter_seoul",
+    "description": "The event map locates Noon Square. Follow the signs to 1F during the campaign. The opening ceremony uses another street with the same building number.",
+    "nearestStation": "Myeongdong (명동역), Line 4, or Euljiro 1-ga (을지로입구역), Line 2",
+    "sourceNote": "The English Welcome Center’s direction panel supplies the coordinates and road address. The Korean center page and VisitKorea building listing confirm the same location.",
+    "region": "seoul",
+    "checkedAt": "2026-12-22"
   }
 ]

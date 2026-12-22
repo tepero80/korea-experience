@@ -617,5 +617,17 @@
     "expectedSha1": "ad3b04d13f2e93327ea954f61ddfcc21ed2b6e9a",
     "alt": "Front of the Bosingak bell pavilion in Jongno, with red columns and broad tiled eaves, seen from across the pavement",
     "focal": "50% 50%"
+  },
+  {
+    "id": "sale-myeongdong-coupon-center-hero",
+    "file": "Myeongdong-7gil-2023.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Myeongdong-7gil-2023.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myeongdong-7gil-2023.jpg",
+    "author": "SKTakek",
+    "capturedAt": "2023-08-17",
+    "license": "CC0",
+    "expectedSha1": "e8f541d143940c97df47cbcf2bc7bb0a60bc8ac9",
+    "alt": "Shoppers and a street cart on Myeongdong 7-gil, with illuminated signs and shops on both sides",
+    "focal": "50% 50%"
   }
 ]

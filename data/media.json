@@ -11767,5 +11767,50 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "note": "Photographed 2024-04-13. Resized and converted to WebP. Use the current visitor information for access and hours."
     }
+  },
+  {
+    "id": "sale-myeongdong-coupon-center-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Myeongdong-7gil-2023.jpg",
+    "originalHash": "d18e25e1f86d673f12acbad0a70f23c145081b02862b9aba390f4a2400950cfa",
+    "capturedAt": "2023-08-17",
+    "checkedAt": "2026-12-22",
+    "src": "/images/editorial/sale-myeongdong-coupon-center-hero-1280.webp",
+    "srcSet": "/images/editorial/sale-myeongdong-coupon-center-hero-640.webp 640w, /images/editorial/sale-myeongdong-coupon-center-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 1707,
+    "alt": "Shoppers and a street cart on Myeongdong 7-gil, with illuminated signs and shops on both sides",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Myeongdong-7gil-2023.jpg",
+      "author": "SKTakek",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myeongdong-7gil-2023.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2023-08-17. Resized and converted to WebP. Use the current visitor information for access and hours."
+    }
+  },
+  {
+    "id": "myeongdong-gil-noon-square-2009",
+    "originalId": "https://data.si.re.kr/photo/04x01120db3000",
+    "originalHash": "2f6aff96203508d13f7292ce6394ea43a8ae327969d211eed3816e667ba58129",
+    "capturedAt": "2009-03",
+    "checkedAt": "2026-12-22",
+    "src": "/images/editorial/myeongdong-gil-noon-square-2009-1280.webp",
+    "srcSet": "/images/editorial/myeongdong-gil-noon-square-2009-640.webp 640w, /images/editorial/myeongdong-gil-noon-square-2009-1280.webp 900w",
+    "width": 900,
+    "height": 1353,
+    "alt": "Archival view along Myeongdong-gil from above the entrance, with two covered stairways in front and a glass-fronted building on the right",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Myeongdong (명동), 04X01120db3000",
+      "author": "Seoul Metropolitan Government",
+      "sourceUrl": "https://data.si.re.kr/photo/04x01120db3000",
+      "sourceLabel": "A Photographic Record of Seoul, via the Seoul Institute",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Photographed 2009-03. Resized and converted to WebP. The Seoul Institute record also carries KOGL Type 1. Check the current signs and access route when you arrive."
+    }
   }
 ]

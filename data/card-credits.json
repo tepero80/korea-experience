@@ -1651,7 +1651,7 @@
   },
   "korea-grand-sale-2026": {
     "src": "/images/cards/korea-grand-sale-2026.jpg",
-    "fingerprint": "e7275b9445aeb2655ad87c488e95b84fc21c5cc8524796a6fc809d9f622869e4",
+    "fingerprint": "6128220e06353aa7e2703e1b7e0855a35d3f8c0d6fae8174a729f1ecac162f39",
     "sourceImage": "/images/editorial/korea-grand-sale-2027-offer-checklist-illustration.svg",
     "credit": {
       "kind": "illustration",
@@ -7148,6 +7148,21 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "note": "Photographed 2024-04-13. Resized and converted to WebP. Use the current visitor information for access and hours."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "korea-grand-sale-myeongdong-welcome-center": {
+    "src": "/images/cards/korea-grand-sale-myeongdong-welcome-center.jpg",
+    "fingerprint": "b4d5a9c6653c533b77a5ec7d9d608623f6ff162f63a5c75c3da4294b9736110b",
+    "sourceImage": "/images/editorial/sale-myeongdong-coupon-center-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Myeongdong-7gil-2023.jpg",
+      "author": "SKTakek",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myeongdong-7gil-2023.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2023-08-17. Resized and converted to WebP. Use the current visitor information for access and hours."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }

@@ -9914,11 +9914,11 @@
     "id": "guide:korea-grand-sale-2026",
     "categoryId": "shopping-kbeauty",
     "format": "how-to",
-    "checkedAt": "2026-11-17",
-    "answer": "The official Korea Grand Sale site lists the 2027 campaign for foreign visitors from Dec 23, 2026 through Feb 13, 2027; offers span several travel categories, and each participating company's terms must be checked individually.",
+    "checkedAt": "2026-12-22",
+    "answer": "For the December 23, 2026 to February 13, 2027 Korea Grand Sale, find your provider, check the branch or booking channel and compare final prices for the same terms. The campaign is for international visitors.",
     "forWhom": "Foreign visitors comparing Korea Grand Sale offers before booking or shopping",
     "conditions": [
-      "This is a rewrite of the existing /blog/korea-grand-sale-2026 URL; preserve that URL.",
+      "Compare the same dates, inclusions and cancellation terms before you book.",
       "Offer inventory and provider terms can change during the campaign.",
       "A category listing does not mean all providers or branches participate.",
       "No specific discount is promised and campaign offers are not assumed to combine with tax refunds or other promotions."
@@ -9939,6 +9939,12 @@
     ],
     "relations": [
       {
+        "slug": "korea-grand-sale-myeongdong-welcome-center",
+        "type": "next",
+        "label": "Find the Myeongdong coupon desk",
+        "reason": "Save the correct street address and check which receipts to take back to Noon Square."
+      },
+      {
         "slug": "seoul-shopping-districts-complete-guide-myeongdong-to-gangnam",
         "type": "next",
         "label": "Choose a shopping area",
@@ -9958,15 +9964,29 @@
         "id": "korea-grand-sale-2027-official",
         "title": "Korea Grand Sale: Official 2027 Campaign Site",
         "url": "https://en.koreagrandsale.co.kr/kgs",
-        "checkedAt": "2026-11-17",
-        "note": "Current official homepage search result lists foreign visitors, Dec 23, 2026–Feb 13, 2027, seven offer categories, and instructs users to check benefit details with each participating company. Direct page fetch returned 502; do not report dynamic offer inventory as verified."
+        "checkedAt": "2026-12-22",
+        "note": "The organizer lists the audience, dates and seven categories. Check each offer with the company."
       },
       {
         "id": "visitkorea-grand-sale-2027",
         "title": "VISITKOREA: Korea Grand Sale",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=40029",
-        "checkedAt": "2026-11-17",
+        "checkedAt": "2026-12-22",
         "note": "Opened successfully. Korea Tourism Organization lists Dec 23, 2026–Feb 13, 2027, offers nationwide and online, the Visit Korea Year Committee as organizer, and the Ministry of Culture, Sports and Tourism as host."
+      },
+      {
+        "id": "kgs-overview-5",
+        "title": "Korea Grand Sale · Travel & Shopping",
+        "url": "https://en.koreagrandsale.co.kr/shop?category=Shopping",
+        "checkedAt": "2026-12-22",
+        "note": "Search a merchant by name. Inspect the current offer, validity and offline branch list before choosing a store."
+      },
+      {
+        "id": "kgs-overview-0",
+        "title": "Korea Grand Sale · Myeongdong Welcome Center",
+        "url": "https://en.koreagrandsale.co.kr/welcomecenter_seoul",
+        "checkedAt": "2026-12-22",
+        "note": "Noon Square on 1F, calendar, daily hours, coupons, recommendations, and the separate receipt event."
       }
     ],
     "shareFacts": [
@@ -51852,6 +51872,131 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "note": "Photographed 2024-04-13. Resized and converted to WebP. Use the current visitor information for access and hours."
+    },
+    "experienceVersion": 2
+  },
+  "korea-grand-sale-myeongdong-welcome-center": {
+    "id": "sale-myeongdong-coupon-center",
+    "categoryId": "shopping-kbeauty",
+    "format": "how-to",
+    "checkedAt": "2026-12-22",
+    "answer": "Ask for coupons before you pay. The ₩50,000 minimum applies to a separate receipt reward. The desk at Noon Square 1F, 14 Myeongdong-gil, opens December 23, 2026 and runs daily 11:00–20:00 through February 13, 2027.",
+    "forWhom": "International visitors deciding whether to visit the Myeongdong desk before or after a purchase",
+    "conditions": [
+      "Save 명동길 14 for the Welcome Center. The opening ceremony lists a different street.",
+      "Check the actual coupon for branch restrictions, minimum spend and how to show it at checkout."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "getting-around",
+      "exploring"
+    ],
+    "interests": [
+      "Myeongdong",
+      "Seoul",
+      "Korea Grand Sale",
+      "shopping",
+      "winter",
+      "visitor information"
+    ],
+    "relations": [
+      {
+        "slug": "myeongdong-shopping-guide-beauty-and-fashion",
+        "type": "nearby",
+        "label": "Choose a shopping route",
+        "reason": "Compare the shopping streets and station-side stores. Verify each offer separately."
+      },
+      {
+        "slug": "korea-winter-packing-checklist",
+        "type": "prepare",
+        "label": "Pack for a winter day outdoors",
+        "reason": "Carry a bag and a layer you can remove in the heated shopping centers."
+      },
+      {
+        "slug": "personal-shopping-services-english-speaking-help",
+        "type": "alternative",
+        "label": "Get help with a shopping list",
+        "reason": "Consider a paid guide only if your shopping questions need more time than an information desk can give."
+      },
+      {
+        "slug": "korea-grand-sale-2026",
+        "type": "prepare",
+        "label": "Check an offer before booking",
+        "reason": "Compare eligible dates, channels and the price you would pay without the offer."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "seoul-noon-square-kgs"
+    ],
+    "sources": [
+      {
+        "id": "sale-myeongdong-coupon-center-center",
+        "title": "Korea Grand Sale · Myeongdong Welcome Center",
+        "url": "https://en.koreagrandsale.co.kr/welcomecenter_seoul",
+        "checkedAt": "2026-12-22",
+        "note": "Noon Square on 1F, calendar, daily hours, coupons, recommendations, and the separate receipt event."
+      },
+      {
+        "id": "sale-myeongdong-coupon-center-centerko",
+        "title": "Korea Grand Sale · 명동 웰컴센터 (Korean)",
+        "url": "https://www.koreagrandsale.co.kr/welcomecenter_seoul",
+        "checkedAt": "2026-12-22",
+        "note": "The Korean address is 명동길 14. The ₩50,000 threshold is in the receipt event description."
+      },
+      {
+        "id": "sale-myeongdong-coupon-center-eligibility",
+        "title": "Korea Grand Sale · Season and eligibility",
+        "url": "https://en.koreagrandsale.co.kr/kgs",
+        "checkedAt": "2026-12-22",
+        "note": "The organizer describes this as a shopping and travel campaign for foreign visitors."
+      },
+      {
+        "id": "sale-myeongdong-coupon-center-opening",
+        "title": "Korea Grand Sale · Opening ceremony",
+        "url": "https://en.koreagrandsale.co.kr/benefit/3316",
+        "checkedAt": "2026-12-22",
+        "note": "The one-time opening ceremony lists 14 Myeongdong 11-gil, a separate venue."
+      },
+      {
+        "id": "sale-myeongdong-coupon-center-building",
+        "title": "VisitKorea · NOON Square",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=93568",
+        "checkedAt": "2026-12-22",
+        "note": "The tourism listing confirms the building at 14 Myeongdong-gil."
+      },
+      {
+        "id": "sale-myeongdong-coupon-center-shops",
+        "title": "Korea Grand Sale · Travel & Shopping",
+        "url": "https://en.koreagrandsale.co.kr/shop?category=Shopping",
+        "checkedAt": "2026-12-22",
+        "note": "Search a merchant by name. Inspect the current offer, validity and offline branch list before choosing a store."
+      }
+    ],
+    "shareFacts": [
+      "Noon Square 1F · 14 Myeongdong-gil, Seoul",
+      "Daily 11:00–20:00 from December 23 to February 13",
+      "Coupon pickup and the receipt reward are separate"
+    ],
+    "launchOrder": 1714,
+    "changeType": "new",
+    "heroMediaId": "sale-myeongdong-coupon-center-hero",
+    "heroCaption": "Myeongdong 7-gil in August 2023. This is a street view of the shopping area. For the Welcome Center, check that your map says 눈스퀘어 on 명동길 and follow the signs inside.",
+    "cardImageLabel": "Myeongdong · August 2023",
+    "cardImageCrop": "contain",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Myeongdong-7gil-2023.jpg",
+      "author": "SKTakek",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myeongdong-7gil-2023.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2023-08-17. Resized and converted to WebP. Use the current visitor information for access and hours."
     },
     "experienceVersion": 2
   }
