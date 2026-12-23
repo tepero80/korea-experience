@@ -7165,5 +7165,20 @@
       "note": "Photographed 2023-08-17. Resized and converted to WebP. Use the current visitor information for access and hours."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "korea-grand-sale-myeongdong-shopping-day": {
+    "src": "/images/cards/korea-grand-sale-myeongdong-shopping-day.jpg",
+    "fingerprint": "f9df586ca4ad72077b16923ca13cb762bd0b2cf8681a5af3cb82340880819563",
+    "sourceImage": "/images/editorial/sale-myeongdong-store-check-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Myeongdong Crowd at Christmas, Seoul.jpg",
+      "author": "Ken Eckert",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myeongdong_Crowd_at_Christmas,_Seoul.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2017-12-24. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

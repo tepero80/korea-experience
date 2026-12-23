@@ -629,5 +629,17 @@
     "expectedSha1": "e8f541d143940c97df47cbcf2bc7bb0a60bc8ac9",
     "alt": "Shoppers and a street cart on Myeongdong 7-gil, with illuminated signs and shops on both sides",
     "focal": "50% 50%"
+  },
+  {
+    "id": "sale-myeongdong-store-check-hero",
+    "file": "Myeongdong Crowd at Christmas, Seoul.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/72/Myeongdong_Crowd_at_Christmas%2C_Seoul.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myeongdong_Crowd_at_Christmas,_Seoul.jpg",
+    "author": "Ken Eckert",
+    "capturedAt": "2017-12-24",
+    "license": "CC BY-SA 4.0",
+    "expectedSha1": "cd61f7bacb5bda86a5615b79b27ac6ab80670189",
+    "alt": "Busy pedestrian shopping street in Myeongdong at night, with winter coats, signs and lights above the crowd",
+    "focal": "50% 50%"
   }
 ]

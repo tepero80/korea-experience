@@ -2930,5 +2930,35 @@
     "sourceNote": "The English Welcome Center’s direction panel supplies the coordinates and road address. The Korean center page and VisitKorea building listing confirm the same location.",
     "region": "seoul",
     "checkedAt": "2026-12-22"
+  },
+  {
+    "id": "seoul-mplayground-migliore",
+    "name": "M PLAYGROUND at Migliore",
+    "nameKo": "엠플레이그라운드 명동역점",
+    "address": "서울특별시 중구 퇴계로 115 밀리오레 지하 1층",
+    "latitude": 37.561049180070164,
+    "longitude": 126.98452391631629,
+    "description": "The pin marks Migliore Myeongdong by the station. Check the building number 115, then look for M PLAYGROUND on B1.",
+    "officialUrl": "https://m.mplayground.kr/article/%EB%A7%A4%EC%9E%A5%EC%95%88%EB%82%B4%EC%98%81%EC%96%B4/3/1977/",
+    "addressSource": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=220958",
+    "nearestStation": "Myeongdong (명동역), Line 4",
+    "sourceNote": "VisitKorea supplies the building coordinates and address. The merchant lists the counter on B1. The campaign shows this branch as Store 03.",
+    "region": "seoul",
+    "checkedAt": "2026-12-23"
+  },
+  {
+    "id": "seoul-mplayground-mplaza",
+    "name": "M PLAYGROUND at M Plaza",
+    "nameKo": "엠플레이그라운드 센트럴명동",
+    "address": "서울특별시 중구 명동8길 27 엠플라자 지하 1층",
+    "latitude": 37.5625312330845,
+    "longitude": 126.985166774442,
+    "description": "The central branch is in M Plaza on Myeongdong 8-gil. Confirm number 27 and go to B1 for the store.",
+    "officialUrl": "https://mplayground.kr/article/%EB%A7%A4%EC%9E%A5%EC%95%88%EB%82%B4%EC%98%81%EC%96%B4/3/1474/",
+    "addressSource": "https://japanese.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=1575854",
+    "nearestStation": "Myeongdong (명동역), Line 4",
+    "sourceNote": "VisitKorea supplies the central branch coordinates and address. The retailer places its shop on B1. The campaign shows this branch as Store 04.",
+    "region": "seoul",
+    "checkedAt": "2026-12-23"
   }
 ]

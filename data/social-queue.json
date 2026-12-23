@@ -181,5 +181,21 @@
     "pinterest": "Bring your shopping list and keep your receipt. Save 눈스퀘어, 14 Myeongdong-gil. The Korea Grand Sale desk is on 1F, open daily 11:00–20:00 through February 13, 2027. Ask which branch accepts your coupon.",
     "instagram": "Before paying, ask for coupons. Already paid? Take your Myeongdong receipt to Noon Square 1F. The ₩50,000 threshold belongs to the separate receipt event. The Myeongdong guide has Korean questions to show staff.",
     "threads": "Can you combine two Myeongdong receipts for the ₩50,000 reward? The organizer leaves that open. Ask at Noon Square 1F before spending more. Show staff “영수증 두 장을 합산할 수 있나요?”"
+  },
+  {
+    "slug": "korea-grand-sale-myeongdong-shopping-day",
+    "contentId": "myeongdong-exit-six",
+    "title": "Exit 6 in Myeongdong",
+    "tip": "M PLAYGROUND: Migliore faces Exit 6. For M Plaza, walk to 27 Myeongdong 8-gil.",
+    "version": 1,
+    "day": "2026-12-29",
+    "expires": "2027-02-13",
+    "approved": true,
+    "rightsApproved": true,
+    "heroMediaId": "sale-myeongdong-store-check-hero",
+    "photoMediaId": "myeongdong-line-four-ticket-gates-2018",
+    "pinterest": "Exit 6, Myeongdong Station. Save 115 Toegye-ro for Migliore or 27 Myeongdong 8-gil for M Plaza. Both M PLAYGROUND shops are on B1. Show the Korea Grand Sale offer before paying.",
+    "instagram": "Back to the train or deeper into the shopping streets? Find M PLAYGROUND at Migliore by Exit 6 or at M Plaza, 27 Myeongdong 8-gil. The same 10% offer starts at ₩10,000 in both shops. Check the basket examples before adding an item.",
+    "threads": "Should you add a ₩4,000 item to a ₩9,000 basket for 10% off at M PLAYGROUND? If both qualify, you pay ₩11,700. That’s ₩2,700 more than taking just the first item. Show the Korea Grand Sale offer before checkout."
   }
 ]

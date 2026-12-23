@@ -11812,5 +11812,50 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "note": "Photographed 2009-03. Resized and converted to WebP. The Seoul Institute record also carries KOGL Type 1. Check the current signs and access route when you arrive."
     }
+  },
+  {
+    "id": "sale-myeongdong-store-check-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Myeongdong_Crowd_at_Christmas,_Seoul.jpg",
+    "originalHash": "57b9e9357e7debe0141f92069923d01d134bb750a6c1093c07e48eb8a7933c62",
+    "capturedAt": "2017-12-24",
+    "checkedAt": "2026-12-23",
+    "src": "/images/editorial/sale-myeongdong-store-check-hero-1280.webp",
+    "srcSet": "/images/editorial/sale-myeongdong-store-check-hero-640.webp 640w, /images/editorial/sale-myeongdong-store-check-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 910,
+    "alt": "Busy pedestrian shopping street in Myeongdong at night, with winter coats, signs and lights above the crowd",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Myeongdong Crowd at Christmas, Seoul.jpg",
+      "author": "Ken Eckert",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Myeongdong_Crowd_at_Christmas,_Seoul.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2017-12-24. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
+    }
+  },
+  {
+    "id": "myeongdong-line-four-ticket-gates-2018",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Seoul-metro-424-Myeongdong-station-gate-20181124-081950.jpg",
+    "originalHash": "fcd6270dd59b5ae08a55785e0e860fddcdae6d6d683cf912f181f319c287d158",
+    "capturedAt": "2018-11-24",
+    "checkedAt": "2026-12-23",
+    "src": "/images/editorial/myeongdong-line-four-ticket-gates-2018-1280.webp",
+    "srcSet": "/images/editorial/myeongdong-line-four-ticket-gates-2018-640.webp 640w, /images/editorial/myeongdong-line-four-ticket-gates-2018-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "A yellow 나가는 곳 and Way Out sign over the ticket gates at Myeongdong Station on Line 4",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-424-Myeongdong-station-gate-20181124-081950.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-424-Myeongdong-station-gate-20181124-081950.jpg",
+      "sourceLabel": "Seoul-metro-424-Myeongdong-station-gate-20181124-081950.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-24. Resized and converted to WebP. This adaptation is available under the same CC BY-SA 4.0 license. Check the current signs and access route when you arrive."
+    }
   }
 ]
