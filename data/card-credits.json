@@ -7180,5 +7180,21 @@
       "note": "Photographed 2017-12-24. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "seoulcon-ddp-tickets-and-id": {
+    "src": "/images/cards/seoulcon-ddp-tickets-and-id.jpg",
+    "fingerprint": "801064c98afb3b520988e4f7cd870c2d2e68dfc88ae0838f71718ce02ef50ed6",
+    "sourceImage": "/images/editorial/seoulcon-ddp-entry-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+      "sourceLabel": "Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-22. Resized for WebP and cropped for cards. Adaptations retain the same license. Follow current station signs."
+    },
+    "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

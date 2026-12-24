@@ -52146,5 +52146,173 @@
       "note": "Photographed 2017-12-24. Resized and converted to WebP. This adaptation retains the original license. Use the current visitor information for access and hours."
     },
     "experienceVersion": 2
+  },
+  "seoulcon-ddp-tickets-and-id": {
+    "id": "seoulcon-ddp-entry",
+    "experienceVersion": 2,
+    "categoryId": "culture-events",
+    "format": "seasonal",
+    "checkedAt": "2026-12-24",
+    "answer": "At SEOULCon, sign up for free dance sessions on site at DDP from December 29 to 31. For the December 31 concert, bring your mobile ticket and ID. Everyone in the booking must collect wristbands together.",
+    "forWhom": "International visitors choosing a free session or the ticketed indoor countdown at DDP",
+    "conditions": [
+      "The dance and exhibition have different registration deadlines.",
+      "Billboard Korea NIGHT admits people born in 2007 or earlier. Every guest needs ID."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "getting-around",
+      "exploring"
+    ],
+    "interests": [
+      "winter",
+      "festivals",
+      "K-pop",
+      "DDP",
+      "Dongdaemun"
+    ],
+    "relations": [
+      {
+        "slug": "seoul-light-ddp-winter-night-route",
+        "type": "next",
+        "label": "Stay for the free projections",
+        "reason": "Find the viewing area and the stop numbers for the trip home after the dance."
+      },
+      {
+        "slug": "seoul-new-years-eve-bosingak-or-ddp",
+        "type": "alternative",
+        "label": "Choose an outdoor countdown",
+        "reason": "Compare the square at DDP with the bell ceremony at Bosingak."
+      },
+      {
+        "slug": "seoul-transportation-guide-for-tourists-2026",
+        "type": "prepare",
+        "label": "Plan the ride back",
+        "reason": "Compare the bus and taxi options for your hotel after the concert."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "seoul-ddp-design-campus"
+    ],
+    "sources": [
+      {
+        "id": "seoulcon-ddp-entry-dance",
+        "title": "SEOULCon · K-pop Random Play Dance",
+        "url": "https://seoul-con.com/en/day1/174",
+        "checkedAt": "2026-12-24",
+        "note": "The session list gives two start and finish times per day, an online deadline and on-site sign-up."
+      },
+      {
+        "id": "seoulcon-ddp-entry-program",
+        "title": "SEOULCon · Registration by program (Korean)",
+        "url": "https://seoul-con.com/ko/notice/47",
+        "checkedAt": "2026-12-24",
+        "note": "See the second free program for the public date, application link and conditional walk-up entry to Source; Seoul."
+      },
+      {
+        "id": "seoulcon-ddp-entry-day",
+        "title": "SEOULCon · December 31 timetable",
+        "url": "https://seoul-con.com/en/day3/",
+        "checkedAt": "2026-12-24",
+        "note": "Match Art Halls 1 and 2 and Oullim Square to each event."
+      },
+      {
+        "id": "seoulcon-ddp-entry-billboard",
+        "title": "SEOULCon · Billboard Korea NIGHT",
+        "url": "https://seoul-con.com/en/day3/163",
+        "checkedAt": "2026-12-24",
+        "note": "Show hours, standing ticket price and payment options. See the ticket poster for the birth-year rule."
+      },
+      {
+        "id": "seoulcon-ddp-entry-ticket",
+        "title": "NOL World · Concert tickets and entry notice",
+        "url": "https://world.nol.com/en/ticket/products/26017371",
+        "checkedAt": "2026-12-24",
+        "note": "Expand Details. The Korean poster lists the 2007 cutoff, mobile ticket, wristband procedure, accepted IDs, bag limit and station exits. Check remaining tickets separately."
+      },
+      {
+        "id": "seoulcon-ddp-entry-city",
+        "title": "Seoul Metropolitan Government · SEOULCon 2026",
+        "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=336",
+        "checkedAt": "2026-12-24",
+        "note": "Festival dates and DDP location. Individual program access varies."
+      },
+      {
+        "id": "seoulcon-ddp-entry-directions",
+        "title": "DDP · Subway access (Korean)",
+        "url": "https://ddp.or.kr/?menuno=235",
+        "checkedAt": "2026-12-24",
+        "note": "Lines 2, 4 and 5, Exit 1 for the square. Follow directions on site if access changes."
+      },
+      {
+        "id": "seoulcon-ddp-entry-access",
+        "title": "Seoul Metropolitan Government · Stations by line",
+        "url": "https://english.seoul.go.kr/service/movement/public-transportation/subway-accessibility-facilities/",
+        "checkedAt": "2026-12-24",
+        "note": "Check the Line 4 stop sequence through Chungmuro."
+      },
+      {
+        "id": "seoulcon-ddp-entry-campus",
+        "title": "VisitKorea · Dongdaemun Design Plaza",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67162",
+        "checkedAt": "2026-12-24",
+        "note": "Street address and map for the complex."
+      },
+      {
+        "id": "seoulcon-ddp-entry-countdown",
+        "title": "DDP · Outdoor countdown (Korean)",
+        "url": "https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0",
+        "checkedAt": "2026-12-24",
+        "note": "Free program from 22:30 on December 31 to 01:00 on January 1."
+      },
+      {
+        "id": "seoulcon-ddp-entry-winter",
+        "title": "Seoul Metropolitan Government · Winter projections",
+        "url": "https://english.seoul.go.kr/ddps-222-meter-facade-to-become-a-giant-christmas-gift-box-as-seoul-light-ddp-2026-winter-opens-december-17/",
+        "checkedAt": "2026-12-24",
+        "note": "Outdoor show from 18:00 during the dance dates."
+      },
+      {
+        "id": "seoulcon-ddp-entry-transport",
+        "title": "Seoul Metropolitan Government · Transit apps",
+        "url": "https://english.seoul.go.kr/service/movement/public-transportation/",
+        "checkedAt": "2026-12-24",
+        "note": "Check the route and last subway connection on the travel date."
+      },
+      {
+        "id": "seoulcon-ddp-entry-bus",
+        "title": "Seoul Bus · Live stop information (Korean)",
+        "url": "https://bus.go.kr/",
+        "checkedAt": "2026-12-24",
+        "note": "Check the stop and direction for overnight travel."
+      }
+    ],
+    "shareFacts": [
+      "Exit 1 for Oullim Square, December 29–31, 2026",
+      "Free dance starts at 14:00 and 16:00",
+      "Concert wristbands require the buyer and every guest with ID"
+    ],
+    "launchOrder": 1716,
+    "changeType": "new",
+    "heroMediaId": "seoulcon-ddp-entry-hero",
+    "heroCaption": "The Line 2 platform at Dongdaemun History & Culture Park in 2018. Follow Exit 1 for Oullim Square or check the hall number on your ticket.",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+      "sourceLabel": "Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-22. Resized for WebP and cropped for cards. Adaptations retain the same license. Follow current station signs."
+    },
+    "cardImageLabel": "DDP station · Line 2, 2018",
+    "cardImageCrop": "east"
   }
 }

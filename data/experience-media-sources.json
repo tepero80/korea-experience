@@ -641,5 +641,17 @@
     "expectedSha1": "cd61f7bacb5bda86a5615b79b27ac6ab80670189",
     "alt": "Busy pedestrian shopping street in Myeongdong at night, with winter coats, signs and lights above the crowd",
     "focal": "50% 50%"
+  },
+  {
+    "id": "seoulcon-ddp-entry-hero",
+    "file": "Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+    "author": "LERK",
+    "capturedAt": "2018-11-22",
+    "license": "CC BY-SA 4.0",
+    "expectedSha1": "63a114ebbe456dc83c3c962bf56c9ff8153ac598",
+    "alt": "Passengers waiting by the green Line 2 platform doors at Dongdaemun History & Culture Park Station in Seoul",
+    "focal": "50% 50%"
   }
 ]

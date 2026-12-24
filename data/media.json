@@ -11857,5 +11857,51 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2018-11-24. Resized and converted to WebP. This adaptation is available under the same CC BY-SA 4.0 license. Check the current signs and access route when you arrive."
     }
+  },
+  {
+    "id": "seoulcon-ddp-entry-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+    "originalHash": "2ae9efe94f10c8ea63dbf725158e64902e3a4366b43790536c996e346bfa6bde",
+    "capturedAt": "2018-11-22",
+    "checkedAt": "2026-12-24",
+    "src": "/images/editorial/seoulcon-ddp-entry-hero-1280.webp",
+    "srcSet": "/images/editorial/seoulcon-ddp-entry-hero-640.webp 640w, /images/editorial/seoulcon-ddp-entry-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Passengers waiting by the green Line 2 platform doors at Dongdaemun History & Culture Park Station in Seoul",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg",
+      "sourceLabel": "Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-22. Resized for WebP and cropped for cards. Adaptations retain the same license. Follow current station signs."
+    }
+  },
+  {
+    "id": "seoulcon-ddp-line-four-sign",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Seoul-metro-422-Dongdaemun-history-and-culture-park-station-sign-20181126-150944.jpg",
+    "originalHash": "d06b3129d197734a65d3dc896f3a5cb52900d9ec09f29bc202e22a4b992a243f",
+    "capturedAt": "2018-11-26",
+    "checkedAt": "2026-12-24",
+    "src": "/images/editorial/seoulcon-ddp-line-four-sign-1280.webp",
+    "srcSet": "/images/editorial/seoulcon-ddp-line-four-sign-640.webp 640w, /images/editorial/seoulcon-ddp-line-four-sign-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Line 4 sign for Dongdaemun History & Culture Park, number 422, between Chungmuro and Dongdaemun",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-422-Dongdaemun-history-and-culture-park-station-sign-20181126-150944.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-422-Dongdaemun-history-and-culture-park-station-sign-20181126-150944.jpg",
+      "sourceLabel": "Seoul-metro-422-Dongdaemun-history-and-culture-park-station-sign-20181126-150944.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-26. Resized for WebP and cropped for cards. Adaptations retain the same license. Follow current station signs."
+    }
   }
 ]
