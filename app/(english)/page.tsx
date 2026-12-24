@@ -11,7 +11,11 @@ import { getDestinations } from '@/lib/destinations';
 import { HOME_DESCRIPTION, HOME_FEATURE, HOME_TITLE } from '@/lib/home-feature';
 import { languageMetadata } from '@/lib/localized-seo';
 import { homePostcards } from '@/lib/postcards';
+import { analyticsZone, localDate } from '@/lib/reporting-date';
 import PostcardAtlas from '@/components/postcards/PostcardAtlas';
+import styles from './latest-guides.module.css';
+
+const publicationDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
 const featuredGuides = [
   {
@@ -111,6 +115,17 @@ export const metadata = {
 };
 export default function Home() {
   const guides = getAllPosts();
+  const today = localDate(new Date(), analyticsZone);
+  const latest = guides
+    .filter(
+      (guide) =>
+        guide.reviewed &&
+        guide.indexable &&
+        guide.publicationStatus === 'verified-release' &&
+        guide.date <= today,
+    )
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+    .slice(0, 7);
   const picks = featuredGuides.flatMap(({ slug, photoId, title, summary }) => {
     const post = guides.find((guide) => guide.slug === slug && guide.indexable && guide.reviewed);
     const photo = mediaFor(photoId);
@@ -300,6 +315,22 @@ export default function Home() {
             ))}
           </ul>
         </details>
+      </section>
+      <section className={`wrap ${styles.latest}`} aria-labelledby="latest-guides">
+        <h2 className="section-title" id="latest-guides">
+          Latest guides
+        </h2>
+        <ol>
+          {latest.map(({ slug, date, title }) => (
+            <li key={slug}>
+              <time dateTime={date}>{publicationDate.format(new Date(date))}</time>
+              <a href={`/blog/${slug}`}>
+                {title}
+                <Icon name="arrow" />
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
       {/* Keep the fragment and its outgoing links in native browser history so Back restores focus and position. */}
       <section className="season-section" aria-labelledby="winter-trip-planning">
