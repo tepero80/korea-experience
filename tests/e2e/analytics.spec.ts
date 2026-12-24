@@ -100,7 +100,7 @@ async function events(page: Page, name: string) {
 const campaign = activeCampaigns(socialQueue).find((entry) => entry.approved && entry.rightsApproved);
 test('the Instagram bio page opens the selected guide with its reviewed campaign code', async ({ page }) => {
   await isolatedProductionOrigin(page);
-  if (campaign) await page.clock.setFixedTime(new Date(campaign.day + 'T12:00:00+09:00'));
+  if (campaign) await page.clock.install({ time: new Date(campaign.day + 'T19:59:30+09:00') });
   const response = await page.goto(origin + '/instagram');
   expect(response?.status()).toBe(200);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
@@ -110,7 +110,10 @@ test('the Instagram bio page opens the selected guide with its reviewed campaign
     return;
   }
   const link = page.getByRole('link', { name: campaign.title ?? getPostBySlug(campaign.slug)!.title, exact: true });
+  await expect(link).toHaveCount(0);
+  await page.clock.fastForward(65000);
   await expect(link).toBeVisible();
+  if (campaign.tip) await expect(link).toContainText(campaign.tip);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await link.click();
   await expect(page).toHaveURL(new RegExp('/blog/' + campaign.slug + '\\?utm_source=instagram'));
@@ -451,7 +454,9 @@ for (const locale of TRANSLATED_LOCALES) {
     await page.getByRole('button', { name: copy('allow'), exact: true }).click();
     await expect(page.locator('.consent-banner')).toHaveCount(0);
     expect(await events(page, 'page_view')).toHaveLength(1);
-    expect(await page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
+    expect(await page.evaluate(() => window.adsbygoogle?.length ?? 0)).toBe(0);
+    await page.locator('.ad-slot').scrollIntoViewIfNeeded();
+    await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
     await page.locator('.cookie-settings').click();
     await page.getByRole('button', { name: copy('essential'), exact: true }).click();
     await page.goto(origin + '/' + locale);
@@ -561,6 +566,8 @@ test('translated headings retain a single ad and request through hash jumps', as
   await page.goto(url + '#' + encodeURIComponent(anchor!));
   await page.reload();
   await expect(page.locator('.ad-slot')).toBeVisible();
+  await page.locator('.ad-slot').scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
   await page.evaluate(() => { location.hash = 'share-guide'; });
   await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
   await expect(page.locator('.ad-slot')).toHaveCount(1);
@@ -616,6 +623,8 @@ test('a live calculator switches to private inputs without new ad requests', asy
   await isolatedProductionOrigin(page);
   await page.goto(origin + '/ko/tools/trip-budget');
   await expect(page.locator('.ad-slot')).toBeVisible();
+  await page.locator('.ad-slot').scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
   await page.evaluate(() => history.pushState(null,'','?share=PRIVATE'));
   await expect(page.locator('.ad-slot')).toHaveCount(0);
   expect(await page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
@@ -644,4 +653,37 @@ test('opening saved guides or the itinerary leaves the advertising document', as
     await expect(page).toHaveURL(origin + to);
     await expect(page.locator('html[data-ad-document], #ke-adsense, .ad-slot')).toHaveCount(0);
   }
+});
+
+test('offscreen ad keeps the CMP available but queues only once near the reader', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.goto(origin + '/blog/first-trip-to-korea-planning-guide');
+  const slot = page.locator('.ad-slot');
+  await expect(page.locator('#ke-adsense')).toHaveCount(1);
+  await expect(slot).not.toBeInViewport({ ratio: 0.01 });
+  const calls = () => page.evaluate(() => window.adsbygoogle?.length ?? 0);
+  expect(await calls()).toBe(0);
+  await slot.scrollIntoViewIfNeeded();
+  await expect.poll(calls).toBe(1);
+  await page.locator('main h1').first().scrollIntoViewIfNeeded();
+  await slot.scrollIntoViewIfNeeded();
+  expect(await calls()).toBe(1);
+});
+
+test('a hidden tab waits for visibility, including without IntersectionObserver', async ({page}) => {
+  await isolatedProductionOrigin(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+    Object.defineProperty(window, 'IntersectionObserver', { configurable: true, value: undefined });
+  });
+  await page.goto(origin + '/ko/blog/first-trip-to-korea-planning-guide');
+  await expect(page.locator('#ke-adsense')).toHaveCount(1);
+  await page.locator('.ad-slot').scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => window.adsbygoogle?.length ?? 0)).toBe(0);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
 });

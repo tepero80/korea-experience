@@ -128,14 +128,54 @@ function ResponsiveAd({ slot }: { slot: string }) {
     return () => window.removeEventListener('hashchange', sync);
   }, [path, query]);
   useEffect(() => {
-    if (!eligible || !ref.current || requested.current === ref.current || !safeAdLocation()) return;
+    const unit = ref.current;
+    const container = unit?.parentElement;
+    if (!eligible || !unit || !container || requested.current === unit || !safeAdLocation()) return;
+    // Keep the consent controls available before the reader reaches the placement.
     loadAdSense();
-    requested.current = ref.current;
-    try {
-      (window.adsbygoogle ||= []).push({});
-    } catch {
-      /* Ad blocking must not break the guide. */
+    const margin = 480;
+    let observer: IntersectionObserver | undefined;
+    function stop() {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', requestIfNear);
+      window.removeEventListener('scroll', requestIfNear);
+      window.removeEventListener('resize', requestIfNear);
     }
+    const requestIfNear = () => {
+      if (
+        document.visibilityState !== 'visible' ||
+        !unit.isConnected ||
+        ref.current !== unit ||
+        requested.current === unit ||
+        !safeAdLocation()
+      )
+        return;
+      const box = container.getBoundingClientRect();
+      if (
+        !box.width ||
+        !box.height ||
+        box.top > window.innerHeight + margin ||
+        box.bottom < -margin
+      )
+        return;
+      stop();
+      requested.current = unit;
+      try {
+        (window.adsbygoogle ||= []).push({});
+      } catch {
+        /* Ad blocking must not break the guide. */
+      }
+    };
+    document.addEventListener('visibilitychange', requestIfNear);
+    if (typeof IntersectionObserver === 'function') {
+      observer = new IntersectionObserver(requestIfNear, { rootMargin: margin + 'px 0px' });
+      observer.observe(container);
+    } else {
+      window.addEventListener('scroll', requestIfNear, { passive: true });
+      window.addEventListener('resize', requestIfNear);
+      requestIfNear();
+    }
+    return stop;
   }, [eligible, path]);
   if (!eligible) return null;
   return (

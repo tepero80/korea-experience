@@ -24,6 +24,7 @@ export default function InstagramGuides() {
       return [
         {
           title: entry.title ?? post.title,
+          tip: entry.tip,
           href: socialLink(entry.slug, entry.contentId, 'instagram'),
           day: entry.day,
           expires: entry.expires,
