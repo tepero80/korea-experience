@@ -50832,12 +50832,12 @@
     "id": "culture-seoul-light-ddp-winter-night-route",
     "categoryId": "culture-events",
     "format": "seasonal",
-    "checkedAt": "2026-12-17",
+    "checkedAt": "2026-12-25",
     "answer": "Take Lines 2, 4 or 5 to Dongdaemun History & Culture Park and follow Exit 1 to Oullim Square. The free shows start at 18:00 from December 17 to 31, 2026. Choose December 31 for the midnight fireworks.",
     "forWhom": "Visitors choosing between a short evening at DDP and the New Year’s Eve countdown",
     "conditions": [
       "Shows end at 22:00 most nights and at 23:00 on Fridays, Saturdays and December 24.",
-      "For the countdown, check the venue schedule and a way home after midnight."
+      "December 31 projections end at 21:00. The countdown pre-show starts at 22:00."
     ],
     "regions": [
       "seoul"
@@ -50885,80 +50885,80 @@
         "id": "seoul-light-ddp-winter",
         "title": "Seoul Metropolitan Government · Winter show at DDP",
         "url": "https://english.seoul.go.kr/ddps-222-meter-facade-to-become-a-giant-christmas-gift-box-as-seoul-light-ddp-2026-winter-opens-december-17/",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "Free admission, dates, evening hours, Christmas displays and the shelter’s last day. The venue gives an earlier time for the December 31 pre-show."
       },
       {
         "id": "seoul-light-ddp-program",
         "title": "Dongdaemun Design Plaza · Seoul Light DDP 2026 Winter (Korean)",
         "url": "https://ddp.or.kr/index.html?menuno=230&siteno=2&bbsno=800&boardno=16&bbstopno=800&act=view",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "The venue lists 30-minute repeats, the 18:20 opening performance, public access to the outdoor show, the four special dates and warming shelter hours. Check for changes on the day."
       },
       {
         "id": "seoul-light-ddp-countdown",
         "title": "Dongdaemun Design Plaza · 2027 First Light (Korean)",
         "url": "https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0",
-        "checkedAt": "2026-12-17",
-        "note": "The detailed timetable starts with the 22:30 pre-show, followed by fireworks at midnight and performances until 01:00. The event is free. Access may be limited by crowding."
+        "checkedAt": "2026-12-25",
+        "note": "On December 31, projections run 18:00–21:00 and the free pre-show starts at 22:00. Fireworks at midnight and performances until 01:00 are subject to conditions."
       },
       {
         "id": "seoul-light-ddp-directions",
         "title": "Dongdaemun Design Plaza · Subway directions (Korean)",
         "url": "https://ddp.or.kr/?menuno=235",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "Lines 2, 4 and 5 serve Dongdaemun History & Culture Park. Exit 1 is close to 어울림광장."
       },
       {
         "id": "seoul-light-ddp-campus",
         "title": "VisitKorea · Dongdaemun Design Plaza",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67162",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "Campus address and map coordinates. The visitor listing uses the name Eoullim Plaza."
       },
       {
         "id": "seoul-light-ddp-access",
         "title": "Seoul Metropolitan Government · Subway accessibility facilities",
         "url": "https://english.seoul.go.kr/service/movement/public-transportation/subway-accessibility-facilities/",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "Station order on Lines 2, 4 and 5 and elevator listings by line. Ask staff about current access."
       },
       {
         "id": "seoul-light-ddp-transport",
         "title": "Seoul Metropolitan Government · Public transportation",
         "url": "https://english.seoul.go.kr/service/movement/public-transportation/",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "The Seoul Subway app offers route planning and directions inside stations."
       },
       {
         "id": "seoul-light-ddp-night",
         "title": "Seoul Metropolitan Government · Night bus routes (Korean)",
         "url": "https://news.seoul.go.kr/traffic/archives/27974",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "Night routes, endpoints and service windows. Verify the time at your own boarding stop."
       },
       {
         "id": "seoul-light-ddp-bus",
         "title": "Seoul Bus · Stop and arrival information (Korean)",
         "url": "https://bus.go.kr/",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "Look up the current bus direction and arrival for the stop you can reach."
       },
       {
         "id": "seoul-light-ddp-festival",
         "title": "Seoul Metropolitan Government · 2026 Seoul Winter Festival",
         "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
-        "checkedAt": "2026-12-17",
+        "checkedAt": "2026-12-25",
         "note": "The detailed DDP calendar separates the December 17–31 projections from the January 1–31 program. The Cheonggyecheon lantern festival also runs through January 31."
       }
     ],
     "shareFacts": [
       "Free screenings from 18:00, December 17–31, 2026",
       "Dongdaemun History & Culture Park Station, Exit 1",
-      "December 31 pre-show at 22:30 and fireworks at midnight"
+      "December 31 pre-show at 22:00 and fireworks at midnight"
     ],
     "launchOrder": 1707,
-    "changeType": "new",
+    "changeType": "rewrite",
     "heroMediaId": "seoul-light-ddp-plaza-2019",
     "heroCaption": "A crowd beneath the curved facade of Dongdaemun Design Plaza in December 2019. Follow the event signs for this winter’s viewing areas.",
     "imageCredit": {
@@ -51739,12 +51739,12 @@
     "id": "seoul-countdown-bosingak-ddp",
     "categoryId": "culture-events",
     "format": "decision",
-    "checkedAt": "2026-12-21",
-    "answer": "Choose Bosingak for the 33 strikes of the bell or DDP for fireworks and music until 01:00. Both count down to the same midnight. If your last ride leaves too early, see the DDP projections before 22:00.",
+    "checkedAt": "2026-12-25",
+    "answer": "Choose Bosingak for the 33 strikes or DDP for fireworks and music until 01:00. On December 31 the DDP projections end at 21:00 and the pre-show starts at 22:00. Avoid Jonggak Station from 23:00.",
     "forWhom": "Travelers choosing one outdoor event on December 31, 2026 and a return trip on January 1, 2027",
     "conditions": [
-      "Bosingak is listed from 23:15 to 00:25. The detailed DDP program starts at 22:30 and ends at 01:00.",
-      "The listed hours are program times. Check the crowd plan and return services again on December 31."
+      "The DDP pre-show starts at 22:00. The Bosingak ceremony runs from 23:15 to 00:25.",
+      "Jonggak trains are due to pass without stopping from 23:00 until the event ends."
     ],
     "regions": [
       "seoul"
@@ -51794,56 +51794,56 @@
         "id": "seoul-countdown-bosingak-ddp-event",
         "title": "FUN SEOUL · New Year’s Eve bell ceremony (Korean)",
         "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=389",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-25",
         "note": "Program, times, street address and location for this year’s bell ceremony."
       },
       {
         "id": "seoul-countdown-bosingak-ddp-bells",
         "title": "Seoul Metropolitan Government · December 2026 newsletter, page 2",
         "url": "https://english.seoul.go.kr/wp-content/uploads/2026/11/2026_december_newsletter_eng.pdf#page=2",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-25",
         "note": "The city describes 33 strikes of the bell."
       },
       {
         "id": "seoul-countdown-bosingak-ddp-city",
         "title": "Seoul Metropolitan Government · Winter festival",
         "url": "https://english.seoul.go.kr/2026-seoul-winter-festival/",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-25",
         "note": "Bosingak event time and the distinction between DDP’s evening and midnight programs."
       },
       {
         "id": "seoul-countdown-bosingak-ddp-jonggak",
         "title": "Seoul tourist guidebook · Bosingak Pavilion, page 21",
         "url": "https://world.seoul.go.kr/wp-content/uploads/2025/01/2025-Tourist-guidebookENG.pdf#page=21",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-25",
         "note": "Ordinary location and reference station only. This guidebook cannot establish special night service."
       },
       {
         "id": "seoul-countdown-bosingak-ddp-ddp",
         "title": "DDP · 2027 First Light, venue timetable (Korean)",
         "url": "https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0",
-        "checkedAt": "2026-12-21",
-        "note": "Pre-event from 22:30, countdown at midnight, live show until 01:00, possible crowd limits."
+        "checkedAt": "2026-12-25",
+        "note": "On December 31, projections run 18:00–21:00 and the free pre-show starts at 22:00. Fireworks at midnight and performances until 01:00 are subject to conditions."
       },
       {
         "id": "seoul-countdown-bosingak-ddp-fireworks",
         "title": "Seoul Metropolitan Government · DDP winter event",
         "url": "https://english.seoul.go.kr/ddps-222-meter-facade-to-become-a-giant-christmas-gift-box-as-seoul-light-ddp-2026-winter-opens-december-17/",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-25",
         "note": "City summary lists a 23:00 start for the countdown program and confirms planned fireworks."
       },
       {
         "id": "seoul-countdown-bosingak-ddp-subway",
         "title": "DDP · Transportation guide (Korean)",
         "url": "https://ddp.or.kr/?menuno=235",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-25",
         "note": "Lines 2, 4 and 5. Normal access to the square via Exit 1."
       },
       {
         "id": "seoul-countdown-bosingak-ddp-late",
         "title": "Seoul Metropolitan Government · December 15 transport update",
         "url": "https://english.seoul.go.kr/seoul-to-expand-late-night-transportation-for-year-end-season-adding-1000-taxis-and-extending-bus-service-until-1-am/",
-        "checkedAt": "2026-12-21",
+        "checkedAt": "2026-12-25",
         "note": "Selected bus extensions through December 31 are measured at near-garage stops. The notice does not promise a train or bus from either stage at 01:00."
       },
       {
@@ -51851,16 +51851,23 @@
         "title": "Seoul TOPIS · Service notices and bus arrivals",
         "url": "https://topis.seoul.go.kr/",
         "note": "Check the route and stop on the day. A general year-end extension cannot confirm an individual ride.",
-        "checkedAt": "2026-12-21"
+        "checkedAt": "2026-12-25"
+      },
+      {
+        "id": "seoul-countdown-bosingak-ddp-special",
+        "title": "Seoul Metropolitan Government · Bell ceremony transport plan (Korean)",
+        "url": "https://www.seoul.go.kr/story/bell/pc.html#traffic",
+        "checkedAt": "2026-12-25",
+        "note": "Compare the closed stops with the separate list of last departures around 02:00. See the Jonggak restrictions and four alternatives."
       }
     ],
     "shareFacts": [
       "Bosingak bell ceremony in Jongno, 23:15–00:25",
-      "DDP pre-show 22:30, fireworks at midnight, finish 01:00",
+      "DDP pre-show 22:00, fireworks at midnight, finish 01:00",
       "Save one venue and check your January 1 return route"
     ],
     "launchOrder": 1713,
-    "changeType": "new",
+    "changeType": "rewrite",
     "heroMediaId": "seoul-countdown-bosingak-ddp-hero",
     "heroCaption": "Bosingak in April 2024. Look for the broad tiled roof and red columns. Follow the event signs for access on December 31.",
     "cardImageLabel": "Bosingak · April 2024",
@@ -52152,7 +52159,7 @@
     "experienceVersion": 2,
     "categoryId": "culture-events",
     "format": "seasonal",
-    "checkedAt": "2026-12-24",
+    "checkedAt": "2026-12-25",
     "answer": "At SEOULCon, sign up for free dance sessions on site at DDP from December 29 to 31. For the December 31 concert, bring your mobile ticket and ID. Everyone in the booking must collect wristbands together.",
     "forWhom": "International visitors choosing a free session or the ticketed indoor countdown at DDP",
     "conditions": [
@@ -52205,91 +52212,91 @@
         "id": "seoulcon-ddp-entry-dance",
         "title": "SEOULCon · K-pop Random Play Dance",
         "url": "https://seoul-con.com/en/day1/174",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "The session list gives two start and finish times per day, an online deadline and on-site sign-up."
       },
       {
         "id": "seoulcon-ddp-entry-program",
         "title": "SEOULCon · Registration by program (Korean)",
         "url": "https://seoul-con.com/ko/notice/47",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "See the second free program for the public date, application link and conditional walk-up entry to Source; Seoul."
       },
       {
         "id": "seoulcon-ddp-entry-day",
         "title": "SEOULCon · December 31 timetable",
         "url": "https://seoul-con.com/en/day3/",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Match Art Halls 1 and 2 and Oullim Square to each event."
       },
       {
         "id": "seoulcon-ddp-entry-billboard",
         "title": "SEOULCon · Billboard Korea NIGHT",
         "url": "https://seoul-con.com/en/day3/163",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Show hours, standing ticket price and payment options. See the ticket poster for the birth-year rule."
       },
       {
         "id": "seoulcon-ddp-entry-ticket",
         "title": "NOL World · Concert tickets and entry notice",
         "url": "https://world.nol.com/en/ticket/products/26017371",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Expand Details. The Korean poster lists the 2007 cutoff, mobile ticket, wristband procedure, accepted IDs, bag limit and station exits. Check remaining tickets separately."
       },
       {
         "id": "seoulcon-ddp-entry-city",
         "title": "Seoul Metropolitan Government · SEOULCon 2026",
         "url": "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=336",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Festival dates and DDP location. Individual program access varies."
       },
       {
         "id": "seoulcon-ddp-entry-directions",
         "title": "DDP · Subway access (Korean)",
         "url": "https://ddp.or.kr/?menuno=235",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Lines 2, 4 and 5, Exit 1 for the square. Follow directions on site if access changes."
       },
       {
         "id": "seoulcon-ddp-entry-access",
         "title": "Seoul Metropolitan Government · Stations by line",
         "url": "https://english.seoul.go.kr/service/movement/public-transportation/subway-accessibility-facilities/",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Check the Line 4 stop sequence through Chungmuro."
       },
       {
         "id": "seoulcon-ddp-entry-campus",
         "title": "VisitKorea · Dongdaemun Design Plaza",
         "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=67162",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Street address and map for the complex."
       },
       {
         "id": "seoulcon-ddp-entry-countdown",
         "title": "DDP · Outdoor countdown (Korean)",
         "url": "https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0",
-        "checkedAt": "2026-12-24",
-        "note": "Free program from 22:30 on December 31 to 01:00 on January 1."
+        "checkedAt": "2026-12-25",
+        "note": "On December 31, projections run 18:00–21:00 and the free pre-show starts at 22:00. Fireworks at midnight and performances until 01:00 are subject to conditions."
       },
       {
         "id": "seoulcon-ddp-entry-winter",
         "title": "Seoul Metropolitan Government · Winter projections",
         "url": "https://english.seoul.go.kr/ddps-222-meter-facade-to-become-a-giant-christmas-gift-box-as-seoul-light-ddp-2026-winter-opens-december-17/",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Outdoor show from 18:00 during the dance dates."
       },
       {
         "id": "seoulcon-ddp-entry-transport",
         "title": "Seoul Metropolitan Government · Transit apps",
         "url": "https://english.seoul.go.kr/service/movement/public-transportation/",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Check the route and last subway connection on the travel date."
       },
       {
         "id": "seoulcon-ddp-entry-bus",
         "title": "Seoul Bus · Live stop information (Korean)",
         "url": "https://bus.go.kr/",
-        "checkedAt": "2026-12-24",
+        "checkedAt": "2026-12-25",
         "note": "Check the stop and direction for overnight travel."
       }
     ],
@@ -52299,7 +52306,7 @@
       "Concert wristbands require the buyer and every guest with ID"
     ],
     "launchOrder": 1716,
-    "changeType": "new",
+    "changeType": "rewrite",
     "heroMediaId": "seoulcon-ddp-entry-hero",
     "heroCaption": "The Line 2 platform at Dongdaemun History & Culture Park in 2018. Follow Exit 1 for Oullim Square or check the hall number on your ticket.",
     "imageCredit": {
@@ -52314,5 +52321,124 @@
     },
     "cardImageLabel": "DDP station · Line 2, 2018",
     "cardImageCrop": "east"
+  },
+  "bosingak-night-bus-stops": {
+    "id": "bosingak-night-bus",
+    "experienceVersion": 2,
+    "categoryId": "airports-transport",
+    "format": "seasonal",
+    "checkedAt": "2026-12-25",
+    "answer": "After the bell, check Jongno 3-ga stop 01015 or 01016 for late buses. Jonggak stops 01011 and 01012 close from 18:00 on December 31 to 07:00 on January 1. Check your direction before crossing.",
+    "forWhom": "Visitors leaving Bosingak on foot after the December 31, 2026 bell ceremony",
+    "conditions": [
+      "Last departures around 02:00 apply to selected routes. Owl buses have separate detours.",
+      "Jonggak trains are due to skip the station from 23:00 until the event ends."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "getting-around"
+    ],
+    "interests": [
+      "Seoul",
+      "Jongno",
+      "night buses",
+      "Bosingak",
+      "New Year’s Eve"
+    ],
+    "relations": [
+      {
+        "slug": "seoul-new-years-eve-bosingak-or-ddp",
+        "type": "prepare",
+        "label": "Choose your countdown",
+        "reason": "Compare the finish times at Bosingak and Dongdaemun Design Plaza."
+      },
+      {
+        "slug": "seoul-transportation-guide-for-tourists-2026",
+        "type": "alternative",
+        "label": "Check your taxi option",
+        "reason": "Allow for the final ride if you miss the last connection."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "seoul-bosingak-pavilion"
+    ],
+    "sources": [
+      {
+        "id": "bosingak-night-bus-eventplan",
+        "title": "Seoul Metropolitan Government · Bell ceremony transport plan (Korean)",
+        "url": "https://www.seoul.go.kr/story/bell/pc.html#traffic",
+        "checkedAt": "2026-12-25",
+        "note": "Compare the closed stops with the separate list of last departures around 02:00. See the Jonggak restrictions and four alternatives."
+      },
+      {
+        "id": "bosingak-night-bus-mobileplan",
+        "title": "Seoul Metropolitan Government · Mobile diversion list (Korean)",
+        "url": "https://www.seoul.go.kr/story/bell/mobile.html#traffic",
+        "checkedAt": "2026-12-25",
+        "note": "Check the affected routes and special service period under 교통대책."
+      },
+      {
+        "id": "bosingak-night-bus-owl",
+        "title": "City of Seoul · Owl bus routes and fares (Korean)",
+        "url": "https://news.seoul.go.kr/traffic/archives/27974",
+        "checkedAt": "2026-12-25",
+        "note": "Regular night services, route endpoints, operating windows and card fare. Check detours separately."
+      },
+      {
+        "id": "bosingak-night-bus-businfo",
+        "title": "Seoul Bus · Live departures (Korean)",
+        "url": "https://bus.go.kr/",
+        "checkedAt": "2026-12-25",
+        "note": "Match the stop number, direction and service status on the day."
+      },
+      {
+        "id": "bosingak-night-bus-topis",
+        "title": "Seoul TOPIS · Traffic alerts (Korean)",
+        "url": "https://topis.seoul.go.kr/",
+        "checkedAt": "2026-12-25",
+        "note": "Check the current restrictions and any changes to bus service."
+      },
+      {
+        "id": "bosingak-night-bus-fare",
+        "title": "Seoul Metropolitan Government · Bus fares",
+        "url": "https://english.seoul.go.kr/policy/transportation/modes-of-transport/",
+        "checkedAt": "2026-12-25",
+        "note": "Adult card fares for trunk and Owl buses and transfer instructions."
+      },
+      {
+        "id": "bosingak-night-bus-sub",
+        "title": "Seoul Metropolitan Government · Station directory",
+        "url": "https://english.seoul.go.kr/service/movement/public-transportation/subway-accessibility-facilities/",
+        "checkedAt": "2026-12-25",
+        "note": "Jongno 3-ga is listed on Lines 1, 3 and 5."
+      }
+    ],
+    "shareFacts": [
+      "Jonggak stops 01011 and 01012 closed until Jan 1 at 07:00",
+      "Check 01015 or 01016 at Jongno 3-ga for late buses",
+      "Match the bus direction and live arrival before crossing"
+    ],
+    "launchOrder": 1717,
+    "changeType": "new",
+    "heroMediaId": "bosingak-night-bus-hero",
+    "heroCaption": "Jongno 3-ga Station in November 2018. Entrance 9 shows the three subway lines. Follow the open route on the night and use the five-digit sign for your bus.",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+      "sourceLabel": "Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-26. Resized for WebP and cropped for cards. Adaptations retain the same license."
+    },
+    "cardImageLabel": "Jongno 3-ga · 2018",
+    "cardImageCrop": "west"
   }
 }

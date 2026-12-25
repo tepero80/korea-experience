@@ -653,5 +653,17 @@
     "expectedSha1": "63a114ebbe456dc83c3c962bf56c9ff8153ac598",
     "alt": "Passengers waiting by the green Line 2 platform doors at Dongdaemun History & Culture Park Station in Seoul",
     "focal": "50% 50%"
+  },
+  {
+    "id": "bosingak-night-bus-hero",
+    "file": "Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+    "author": "LERK",
+    "capturedAt": "2018-11-26",
+    "license": "CC BY-SA 4.0",
+    "expectedSha1": "b74cba33a9e831c3230217255f8d8a9caacfa1a0",
+    "alt": "Entrance 9 to Jongno 3-ga Station with blue, orange and purple subway line symbols",
+    "focal": "50% 50%"
   }
 ]

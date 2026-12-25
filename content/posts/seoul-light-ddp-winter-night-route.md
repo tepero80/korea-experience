@@ -11,6 +11,7 @@ tags:
   - dongdaemun
   - new year's eve
 date: '2026-12-17'
+updated: '2026-12-25'
 ---
 
 **For a short evening, aim for 18:30 at Oullim Square on a regular night and allow about an hour before heading back to the subway.** That gives you time to find a viewing spot and catch the next screening if you arrive halfway through. [DDP’s winter program](https://ddp.or.kr/index.html?menuno=230&siteno=2&bbsno=800&boardno=16&bbstopno=800&act=view) lists a repeat every 30 minutes. If you want fireworks, plan for midnight on December 31.
@@ -25,7 +26,8 @@ The outdoor show is **free from December 17 to 31, 2026**. All times below are l
 | 18–19 | 18:00–23:00 |
 | 20–23 | 18:00–22:00 |
 | 24–26 | 18:00–23:00 |
-| 27–31 | 18:00–22:00 |
+| 27–30 | 18:00–22:00 |
+| 31 | 18:00–21:00 for projections, then the pre-show from 22:00 |
 
 On **December 17**, DDP lists an opening performance at 18:20. The formal opening is mainly for invited guests. Everyone can watch the outdoor projections for free. To skip the 18:00–19:00 opening program, plan for a screening after 19:00.
 
@@ -52,9 +54,9 @@ The [venue’s warming shelter](https://ddp.or.kr/index.html?menuno=230&siteno=2
 
 ## Staying for the December 31 countdown
 
-The regular screening window ends at 22:00. [DDP’s detailed countdown schedule, in Korean](https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0), starts the **pre-show at 22:30**, earlier than the 23:00 start in the city announcement. Use 22:30 if you want the first acts. The venue lists **fireworks at midnight** and performances until **01:00 on January 1, 2027**.
+For December 31, use the venue’s special timetable. The projections end at **21:00**, an hour earlier than the regular Thursday schedule. [DDP’s detailed countdown schedule, in Korean](https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0) starts the **pre-show at 22:00**, earlier than the 23:00 start in the city announcement. Use 22:00 if you want the first acts. The venue lists **fireworks at midnight** and performances until **01:00 on January 1, 2027**.
 
-Check that schedule again before leaving. Weather can change the program, and staff may restrict access to crowded areas. If your group wants a shorter wait outdoors, choose an early screening on another date.
+The outdoor program is free. [Check separate entry rules for the indoor SEOULCon concert](/blog/seoulcon-ddp-tickets-and-id) if you are heading to Art Hall 1. Check the timetable again before leaving. Weather can change the program, and staff may restrict access to crowded areas. If your group wants a shorter wait outdoors, choose an early screening on another date.
 
 ## Get back to your hotel
 

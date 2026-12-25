@@ -7077,7 +7077,7 @@
   },
   "seoul-light-ddp-winter-night-route": {
     "src": "/images/cards/seoul-light-ddp-winter-night-route.jpg",
-    "fingerprint": "e8cd999fb3e9d78c433c7829d2eab310c96f00c9938e8e730cdf552974bf33ca",
+    "fingerprint": "09007f086135ffced413515df76ad8a17eaeb41e7c9328e7f8467b510218522f",
     "sourceImage": "/images/editorial/seoul-light-ddp-plaza-2019-1280.webp",
     "credit": {
       "kind": "photograph",
@@ -7138,7 +7138,7 @@
   },
   "seoul-new-years-eve-bosingak-or-ddp": {
     "src": "/images/cards/seoul-new-years-eve-bosingak-or-ddp.jpg",
-    "fingerprint": "df07304de5abf7a5d0eb27484b0182c97958539299c1af1d1453c83c7f08ba2a",
+    "fingerprint": "ea64ace2667154eeaacc511b8f538ac200772ab31f27912744f138e46370c4dc",
     "sourceImage": "/images/editorial/seoul-countdown-bosingak-ddp-hero-1280.webp",
     "credit": {
       "kind": "photograph",
@@ -7183,7 +7183,7 @@
   },
   "seoulcon-ddp-tickets-and-id": {
     "src": "/images/cards/seoulcon-ddp-tickets-and-id.jpg",
-    "fingerprint": "801064c98afb3b520988e4f7cd870c2d2e68dfc88ae0838f71718ce02ef50ed6",
+    "fingerprint": "f5bf6acde3b6c1c8e427eb9753a35495f6c228026b7b6ec08b75ca0c668c2444",
     "sourceImage": "/images/editorial/seoulcon-ddp-entry-hero-1280.webp",
     "credit": {
       "kind": "photograph",
@@ -7194,6 +7194,22 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2018-11-22. Resized for WebP and cropped for cards. Adaptations retain the same license. Follow current station signs."
+    },
+    "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "bosingak-night-bus-stops": {
+    "src": "/images/cards/bosingak-night-bus-stops.jpg",
+    "fingerprint": "170f531a82ac240160a163667db16bf5a815e096726ff4a413cd0ddd65a618a2",
+    "sourceImage": "/images/editorial/bosingak-night-bus-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+      "sourceLabel": "Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-26. Resized for WebP and cropped for cards. Adaptations retain the same license."
     },
     "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }

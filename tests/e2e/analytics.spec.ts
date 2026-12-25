@@ -630,8 +630,12 @@ test('a live calculator switches to private inputs without new ad requests', asy
   expect(await page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
   await page.evaluate(() => history.pushState(null,'',location.pathname));
   await expect(page.locator('.ad-slot')).toBeVisible();
-  const count = await page.evaluate(() => window.adsbygoogle?.length);
-  await page.evaluate(() => {location.hash = 'account-plan=PRIVATE12345'});
+  // A public slot can queue between Playwright calls. Sample at the hash change.
+  const count = await page.evaluate(() => {
+    const before = window.adsbygoogle?.length;
+    location.hash = 'account-plan=PRIVATE12345';
+    return before;
+  });
   await expect(page.locator('.ad-slot')).toHaveCount(0);
   expect(await page.evaluate(() => window.adsbygoogle?.length)).toBe(count);
   await expect(page.locator('#ke-adsense')).toHaveCount(1);

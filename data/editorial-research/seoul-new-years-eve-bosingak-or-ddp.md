@@ -26,3 +26,9 @@ Naver includes unrelated places with the same name outside Seoul. Confirm the Jo
 ## December 21 verification
 
 [First-time visitors](https://www.reddit.com/r/seoul/comments/1yne9wm/first_time_in_seoul_for_new_years_events_and/) also asked about crowding. Seoul lists a 23:00 main program at DDP. The venue lists a free 22:30 start with pre-show at the square and facade, subject to crowd and weather limits. The 75 minutes between programs is arithmetic, not a measured transfer. The hypothetical 00:50 departure is not a timetable. [TOPIS](https://topis.seoul.go.kr/) supplies current notices. No special Jonggak stopping order confirmed. Check again before the event. [Visit Seoul](https://english.visitseoul.net/area/Bosingak-Pavilion-Bell-Ringing-Ceremony/ENP001904) also lists Exit 4 for ordinary access. The [Line 4 sign](https://commons.wikimedia.org/wiki/File:20250515_4호선_동대문역사문화공원역_역명판.jpg) by Striker9498 is CC0. Both photograph originals matched their SHA-256 records.
+
+## December 25 timetable check
+
+The [venue’s December 31 schedule](https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0) now specifies projections from 18:00 to 21:00 and a free pre-show from 22:00. It takes precedence over the general Thursday listing and earlier pre-show time. The outdoor event ends at 01:00. No new claim of admission or first-hand attendance.
+
+[Seoul’s transport plan](https://www.seoul.go.kr/story/bell/pc.html#traffic) now confirms the 23:00 Jonggak bypass, four suggested return stations and stop changes. The 135-minute gap is arithmetic. No travel time is guaranteed.

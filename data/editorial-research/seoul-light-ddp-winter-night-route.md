@@ -21,3 +21,7 @@ The venue lists an 18:00–19:00 program, a performance at 18:20 and an invitati
 ## Publication check
 
 On December 17 we checked the city and venue schedules again. The public projections remain free, repeat every 30 minutes during screening hours and have separate access from the invitation-focused opening ceremony. DDP lists an 18:20 opening performance and a December 31 pre-show at 22:30. The city’s summary starts at 23:00. We also checked the warming shelter dates, the January program, Exit 1, the two English names for the square, and the subway and night bus references. Readers should check actual departures for their route. Both photograph files matched their recorded originals. The social card uses the station sign.
+
+## December 25 timetable check
+
+The [venue’s December 31 schedule](https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0) now specifies projections from 18:00 to 21:00 and a free pre-show from 22:00. It takes precedence over the general Thursday listing and earlier pre-show time. The outdoor event ends at 01:00. No new claim of admission or first-hand attendance.

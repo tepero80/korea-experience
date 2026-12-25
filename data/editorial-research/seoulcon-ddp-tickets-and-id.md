@@ -26,3 +26,7 @@ NOL’s summary says 19+, the organizer’s English text says 20+. The Korean IN
 
 - [Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg](https://commons.wikimedia.org/wiki/File:Seoul-metro-205-Dongdaemun-history-and-culture-park-station-platform-20181122-085348.jpg) by LERK, 2018-11-22, CC BY-SA 4.0. Station context only. Resized for WebP, cropped on cards under the same license.
 - [Seoul-metro-422-Dongdaemun-history-and-culture-park-station-sign-20181126-150944.jpg](https://commons.wikimedia.org/wiki/File:Seoul-metro-422-Dongdaemun-history-and-culture-park-station-sign-20181126-150944.jpg) by LERK, 2018-11-26, CC BY-SA 4.0. Station context only. Resized for WebP, cropped on cards under the same license.
+
+## December 25 timetable check
+
+The [venue’s December 31 schedule](https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0) now specifies projections from 18:00 to 21:00 and a free pre-show from 22:00. It takes precedence over the general Thursday listing and earlier pre-show time. The outdoor event ends at 01:00. No new claim of admission or first-hand attendance.

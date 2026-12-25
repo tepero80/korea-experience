@@ -11,6 +11,7 @@ tags:
   - festivals
   - winter
 date: '2026-12-24'
+updated: '2026-12-25'
 ---
 
 **If you arrive at DDP on December 31 without a booking, head for Oullim Square before 14:00 or 16:00.** You can sign up there for K-pop Random Play Dance. The free afternoon event inside Art Hall 2 may already be full. The indoor countdown in Art Hall 1 requires a separate ticket and an ID check for each person.
@@ -25,7 +26,7 @@ The [city festival listing](https://festival.seoul.go.kr/festival/main/festivalV
 | [Source; Seoul](https://seoul-con.com/en/day3/) · Art Hall 2 | Dec 31, 11:00–17:00 | Free. Apply by Dec 30 at 16:00 if this is your main stop. |
 | [Billboard Korea NIGHT](https://seoul-con.com/en/day3/163) · Art Hall 1 | Dec 31 at 19:00 to Jan 1 at 03:00 | ₩77,000 per person. Check eligibility before paying. |
 
-For **Random Play Dance**, online registration closes December 24 at 23:59, but the [dance organizer](https://seoul-con.com/en/day1/174) also takes sign-ups on site. The program header ends at 17:30. The detailed rounds run **14:00–15:20** and **16:00–17:20**. If you get there at 15:30, ask about the second round. A place is never guaranteed.
+For **Random Play Dance**, online registration closed December 24 at 23:59, but the [dance organizer](https://seoul-con.com/en/day1/174) also takes sign-ups on site. The program header ends at 17:30. The detailed rounds run **14:00–15:20** and **16:00–17:20**. If you get there at 15:30, ask about the second round. A place is never guaranteed.
 
 For **Art Hall 2**, open the [registration notice](https://seoul-con.com/ko/notice/47), find **SEOULCon Source; Seoul** and follow the link beside **사전 등록**. The public session is on December 31. The organizer will decide whether to open a walk-up desk based on advance registrations. Ask **현장 접수 가능해요?** (Can I sign up here?) before you queue. If the answer is no, check the next dance session outside.
 
@@ -41,7 +42,7 @@ On [NOL World](https://world.nol.com/en/ticket/products/26017371), open **Detail
 
 Travel light. The concert does not offer luggage storage. Bags measuring 30 × 30 cm or larger and wheeled cases are on the prohibited list. Wheelchairs are allowed.
 
-The [event instructions](https://world.nol.com/en/ticket/products/26017371) say Billboard Korea will announce the booth location and hours on its Instagram account. Check before you travel. Door sales depend on availability. If you only want to see the outdoor countdown, [DDP lists that show as free](https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0) from 22:30 to 01:00, subject to crowd controls.
+The [event instructions](https://world.nol.com/en/ticket/products/26017371) say Billboard Korea will announce the booth location and hours on its Instagram account. Check before you travel. Door sales depend on availability. If you only want to see the outdoor countdown, [DDP lists that show as free](https://ddp.or.kr/index.html?menuno=241&siteno=2&bbsno=806&boardno=16&bbstopno=806&act=view&subno=0) from 22:00 to 01:00, subject to crowd controls. The regular projections end at 21:00 on December 31, leaving an hour before the pre-show. You can watch outside without a concert wristband.
 
 ## From the subway to the right entrance
 

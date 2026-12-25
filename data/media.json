@@ -11903,5 +11903,50 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2018-11-26. Resized for WebP and cropped for cards. Adaptations retain the same license. Follow current station signs."
     }
+  },
+  {
+    "id": "bosingak-night-bus-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+    "originalHash": "08f22f9099d6f926ebe00765ca99ffab2a0c35bbba8b8f531879c4f8324643f0",
+    "capturedAt": "2018-11-26",
+    "checkedAt": "2026-12-25",
+    "src": "/images/editorial/bosingak-night-bus-hero-1280.webp",
+    "srcSet": "/images/editorial/bosingak-night-bus-hero-640.webp 640w, /images/editorial/bosingak-night-bus-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Entrance 9 to Jongno 3-ga Station with blue, orange and purple subway line symbols",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+      "author": "LERK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg",
+      "sourceLabel": "Seoul-metro-Jongno-3ga-station-entrance-09-20181126-075626.jpg from Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2018-11-26. Resized for WebP and cropped for cards. Adaptations retain the same license."
+    }
+  },
+  {
+    "id": "bosingak-jongno-sign",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Line_1_Jongno_3-ga_Station_sign.jpg",
+    "originalHash": "954042c3574e6f660e25fd584d54d4c83fd2f0a623285621fba27de8f2c54866",
+    "capturedAt": "2017-08-26",
+    "checkedAt": "2026-12-25",
+    "src": "/images/editorial/bosingak-jongno-sign-1280.webp",
+    "srcSet": "/images/editorial/bosingak-jongno-sign-640.webp 640w, /images/editorial/bosingak-jongno-sign-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Line 1 station sign for Jongno 3-ga, number 130, between Jongno 5-ga and Jonggak",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Line_1_Jongno_3-ga_Station_sign.jpg",
+      "author": "Aspere",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Line_1_Jongno_3-ga_Station_sign.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2017-08-26. Resized for WebP and cropped for cards. The photographer dedicated this image to the public domain."
+    }
   }
 ]
