@@ -7212,5 +7212,20 @@
       "note": "Photographed 2018-11-26. Resized for WebP and cropped for cards. Adaptations retain the same license."
     },
     "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "han-river-winter-sunset-jayang-exit-3": {
+    "src": "/images/cards/han-river-winter-sunset-jayang-exit-3.jpg",
+    "fingerprint": "ab8dd0105c61e83858b208375bc4483be9cdcea8025a6aeb0ef379c988b36761",
+    "sourceImage": "/images/editorial/jayang-sunset-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "NIght_view_at_Ttukseom_Hangang_Park.jpg",
+      "author": "Real rism",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NIght_view_at_Ttukseom_Hangang_Park.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2024-11-04. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
+    },
+    "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

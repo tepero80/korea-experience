@@ -11948,5 +11948,49 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "note": "Photographed 2017-08-26. Resized for WebP and cropped for cards. The photographer dedicated this image to the public domain."
     }
+  },
+  {
+    "id": "jayang-sunset-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:NIght_view_at_Ttukseom_Hangang_Park.jpg",
+    "originalHash": "c4c13c8787dd2dcd18b5de043aa062176580077307f8ded81a3025d17a8993da",
+    "capturedAt": "2024-11-04",
+    "checkedAt": "2026-12-26",
+    "src": "/images/editorial/jayang-sunset-hero-1280.webp",
+    "srcSet": "/images/editorial/jayang-sunset-hero-640.webp 640w, /images/editorial/jayang-sunset-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 853,
+    "alt": "Lights under Cheongdam Bridge reflected in the Han River at Ttukseom Hangang Park",
+    "focal": "65% 55%",
+    "credit": {
+      "kind": "photograph",
+      "title": "NIght_view_at_Ttukseom_Hangang_Park.jpg",
+      "author": "Real rism",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NIght_view_at_Ttukseom_Hangang_Park.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2024-11-04. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
+    }
+  },
+  {
+    "id": "jayang-exit-three",
+    "originalId": "https://commons.wikimedia.org/wiki/File:20240427_%EC%9E%90%EC%96%91%EC%97%AD_3%EB%B2%88%EC%B6%9C%EA%B5%AC.jpg",
+    "originalHash": "ded9b2c5788864e0761554f9f498944a6dd6d7987274a7977456acaef4ddbee2",
+    "capturedAt": "2024-04-27",
+    "checkedAt": "2026-12-26",
+    "src": "/images/editorial/jayang-exit-three-1280.webp",
+    "srcSet": "/images/editorial/jayang-exit-three-640.webp 640w, /images/editorial/jayang-exit-three-1280.webp 1280w",
+    "width": 1280,
+    "height": 1707,
+    "alt": "Outdoor stairs with blue handrails leading up to Jayang Station Exit 3 beside the elevated tracks",
+    "focal": "50% 50%",
+    "credit": {
+      "kind": "photograph",
+      "title": "20240427_자양역_3번출구.jpg",
+      "author": "Striker9498",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240427_%EC%9E%90%EC%96%91%EC%97%AD_3%EB%B2%88%EC%B6%9C%EA%B5%AC.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Photographed 2024-04-27. Oriented and resized for WebP. The author dedicated the photo to the public domain."
+    }
   }
 ]

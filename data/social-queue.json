@@ -229,5 +229,20 @@
     "pinterest": "01001 is Jongno 2-ga Intersection. Stops 01013 and 01014 lose service during the Dec 31 detour from 18:00 until 07:00 on Jan 1. Save the five digits and check the direction and last departure for your route.",
     "instagram": "Taking a bus after the bell? Check 01001 at the intersection. Stops 01013 and 01014 close overnight.\nOpen “01001 or 01013 in Jongno?” in our profile. The photo shows the subway alternative at Jongno 3-ga. Check your bus on the live board before you walk.",
     "threads": "Can I use my usual Jongno bus stop this morning? The New Year detour was scheduled to end at 07:00. Check your five-digit stop number and direction on the live board before crossing. Follow temporary signs if the street is still closed."
+  },
+  {
+    "slug": "han-river-winter-sunset-jayang-exit-3",
+    "contentId": "jayang-exit-3",
+    "title": "Exit 3 for a Han River sunset",
+    "tip": "Jayang, Line 7. The indoor stop closes on January 1 and Mondays. Meet back at the station.",
+    "version": 1,
+    "day": "2027-01-01",
+    "expires": "2027-01-02",
+    "approved": true,
+    "rightsApproved": true,
+    "heroMediaId": "jayang-sunset-hero",
+    "pinterest": "Exit 3 at Jayang Station on Line 7 puts you a minute from Ttukseom Hangang Park. On January 1 the indoor lounges are closed. Save the exit for the walk back, or choose another evening if you need a warm break.",
+    "instagram": "Need a warm stop? Skip tonight’s walk. The lounges at Jayang are closed on January 1.\nOpen “Exit 3 for a Han River sunset” in our profile. For January 2, meet at the exit at 17:00, about 25 minutes before sunset. Check the opening notice before walking down to the river.",
+    "threads": "Where can I warm up after a Han River walk? Jayang Exit 3 connects to the free lounges at Hangang Play Place. Check the January hours before you count on a late visit."
   }
 ]

@@ -665,5 +665,17 @@
     "expectedSha1": "b74cba33a9e831c3230217255f8d8a9caacfa1a0",
     "alt": "Entrance 9 to Jongno 3-ga Station with blue, orange and purple subway line symbols",
     "focal": "50% 50%"
+  },
+  {
+    "id": "jayang-sunset-hero",
+    "file": "NIght_view_at_Ttukseom_Hangang_Park.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/6f/NIght_view_at_Ttukseom_Hangang_Park.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NIght_view_at_Ttukseom_Hangang_Park.jpg",
+    "author": "Real rism",
+    "capturedAt": "2024-11-04",
+    "license": "CC BY-SA 4.0",
+    "expectedSha1": "c3fc5155ee485f54b5a90af34e6c4b800b0686e8",
+    "alt": "Lights under Cheongdam Bridge reflected in the Han River at Ttukseom Hangang Park",
+    "focal": "65% 55%"
   }
 ]

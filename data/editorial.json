@@ -52440,5 +52440,122 @@
     },
     "cardImageLabel": "Jongno 3-ga · 2018",
     "cardImageCrop": "west"
+  },
+  "han-river-winter-sunset-jayang-exit-3": {
+    "id": "jayang-sunset",
+    "experienceVersion": 2,
+    "categoryId": "places-itineraries",
+    "format": "seasonal",
+    "checkedAt": "2026-12-26",
+    "answer": "Take Line 7 to Jayang Exit 3 for a short walk at Ttukseom Hangang Park. The same exit connects to the free Hangang Play Place lounges. They close on Mondays and January 1.",
+    "forWhom": "Travelers who want to see the river at dusk without a long walk back in the cold",
+    "conditions": [
+      "Allow about 25 minutes before sunset to meet and find a spot.",
+      "The Friday and Saturday extension to 22:00 is confirmed through December 2026."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "exploring"
+    ],
+    "interests": [
+      "Seoul",
+      "Han River",
+      "winter",
+      "sunset",
+      "walking"
+    ],
+    "relations": [
+      {
+        "slug": "korea-winter-packing-checklist",
+        "type": "prepare",
+        "label": "Dress for a short river walk",
+        "reason": "Plan layers for the exposed path and a warm subway ride."
+      },
+      {
+        "slug": "seoul-rainy-day-itinerary-built-around-museums-markets-and-covered-streets",
+        "type": "alternative",
+        "label": "Spend the afternoon indoors",
+        "reason": "Choose a covered route if the riverside walk would be too cold."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "jayang-play-place"
+    ],
+    "sources": [
+      {
+        "id": "jayang-sunset-park",
+        "title": "Seoul Hangang Parks · Ttukseom access (Korean)",
+        "url": "https://hangang.seoul.go.kr/www/contents/656.do?mid=452",
+        "checkedAt": "2026-12-26",
+        "note": "Line 7, Jayang Exits 2 and 3. The one-minute walk ends at the park entrance."
+      },
+      {
+        "id": "jayang-sunset-way",
+        "title": "Hangang Play Place · Getting here (Korean)",
+        "url": "https://www.j-bug.co.kr/common_files/about_05.asp",
+        "checkedAt": "2026-12-26",
+        "note": "Direct connection at Exit 3, Korean address and holiday closures."
+      },
+      {
+        "id": "jayang-sunset-kasi",
+        "title": "Korea Astronomy and Space Science Institute · Monthly sunset times (Korean)",
+        "url": "https://astro.kasi.re.kr/life/pageView/6",
+        "checkedAt": "2026-12-26",
+        "note": "Select Seoul in December 2026 or January 2027. The sunset column is 일몰."
+      },
+      {
+        "id": "jayang-sunset-facility",
+        "title": "Seoul Hangang Parks · Hangang Play Place (Korean)",
+        "url": "https://hangang.seoul.go.kr/www/contents/798.do?mid=518",
+        "checkedAt": "2026-12-26",
+        "note": "Floor guide, River View Lounge, admission and separate kids’ café booking."
+      },
+      {
+        "id": "jayang-sunset-extension",
+        "title": "Hangang Play Place · Evening opening notice (Korean)",
+        "url": "https://www.j-bug.co.kr/bbs/common/view.asp?show_idx=10&table=bbs_notice&category=1",
+        "checkedAt": "2026-12-26",
+        "note": "Friday and Saturday hours extend to 22:00 from August through December 2026."
+      },
+      {
+        "id": "jayang-sunset-operator",
+        "title": "Hangang Play Place · Current notices (Korean)",
+        "url": "https://www.j-bug.co.kr/",
+        "checkedAt": "2026-12-26",
+        "note": "Check the operating calendar and passage restrictions before leaving."
+      },
+      {
+        "id": "jayang-sunset-fare",
+        "title": "Seoul Metropolitan Government · Subway fares",
+        "url": "https://english.seoul.go.kr/policy/transportation/modes-of-transport/",
+        "checkedAt": "2026-12-26",
+        "note": "Adult card base fare and distance charges."
+      }
+    ],
+    "shareFacts": [
+      "Line 7, Jayang Exit 3 for the park and indoor passage",
+      "Free lounges on floors 1 and 3",
+      "Closed Mondays and January 1"
+    ],
+    "launchOrder": 1718,
+    "changeType": "new",
+    "heroMediaId": "jayang-sunset-hero",
+    "heroCaption": "Cheongdam Bridge after dark from Ttukseom Hangang Park in November 2024. The lights show the river view later in the evening.",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "NIght_view_at_Ttukseom_Hangang_Park.jpg",
+      "author": "Real rism",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NIght_view_at_Ttukseom_Hangang_Park.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2024-11-04. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
+    },
+    "cardImageLabel": "Ttukseom · 2024",
+    "cardImageCrop": "east"
   }
 }
