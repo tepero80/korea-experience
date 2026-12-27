@@ -11992,5 +11992,27 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "note": "Photographed 2024-04-27. Oriented and resized for WebP. The author dedicated the photo to the public domain."
     }
+  },
+  {
+    "id": "icn-day-room-hero",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+    "originalHash": "27fdd54f9ed29d4e4ddbcd845e18c8cd4fbbf95868e33827133aac478683269a",
+    "capturedAt": "2020-03-06",
+    "checkedAt": "2026-12-27",
+    "src": "/images/editorial/icn-day-room-hero-1280.webp",
+    "srcSet": "/images/editorial/icn-day-room-hero-640.webp 640w, /images/editorial/icn-day-room-hero-1280.webp 1280w",
+    "width": 1280,
+    "height": 720,
+    "alt": "Overhead directions above a row of check-in kiosks at Incheon Airport Terminal 1",
+    "focal": "45% 45%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+      "author": "Bonnielou2013",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2020-03-06. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
+    }
   }
 ]

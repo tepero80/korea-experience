@@ -7227,5 +7227,20 @@
       "note": "Photographed 2024-11-04. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
     },
     "adaptation": "Cropped photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "seoul-late-checkout-or-incheon-airport-day-room": {
+    "src": "/images/cards/seoul-late-checkout-or-incheon-airport-day-room.jpg",
+    "fingerprint": "ca34779afa3e86c1b990e5a4768c0ddf736570b542c5013434dd8d45196e6dd1",
+    "sourceImage": "/images/editorial/icn-day-room-hero-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+      "author": "Bonnielou2013",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2020-03-06. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

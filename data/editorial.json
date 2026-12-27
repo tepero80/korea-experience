@@ -52557,5 +52557,107 @@
     },
     "cardImageLabel": "Ttukseom · 2024",
     "cardImageCrop": "east"
+  },
+  "seoul-late-checkout-or-incheon-airport-day-room": {
+    "id": "icn-day-room",
+    "experienceVersion": 2,
+    "categoryId": "airports-transport",
+    "format": "decision",
+    "checkedAt": "2026-12-27",
+    "answer": "One extra hour at Hotel Anteroom Seoul costs ₩20,000. For a later nap, a weekday single with a shower at Incheon T1 costs ₩38,000 for three hours. Leave time to get from the room to your airline desk.",
+    "forWhom": "Travelers leaving Seoul for an evening flight from Incheon Terminal 1",
+    "conditions": [
+      "Confirm late checkout with your hotel and check your flight terminal.",
+      "Darakhyu T1 day use runs from 08:00 to 20:00. Weekend prices can change."
+    ],
+    "regions": [
+      "seoul",
+      "incheon"
+    ],
+    "stages": [
+      "departure"
+    ],
+    "interests": [
+      "Seoul",
+      "Incheon Airport",
+      "hotels",
+      "luggage"
+    ],
+    "relations": [
+      {
+        "slug": "airport-limousine-bus-vs-arex-express-train",
+        "type": "prepare",
+        "label": "Choose your airport transfer",
+        "reason": "Allow for the walk to the stop and the wait before the ride."
+      },
+      {
+        "slug": "luggage-storage-in-seoul-and-incheon-airport",
+        "type": "alternative",
+        "label": "Leave just the bags",
+        "reason": "Find a collection point on the way to your terminal."
+      }
+    ],
+    "tools": [
+      "itinerary"
+    ],
+    "placeIds": [
+      "incheon-airport-t1"
+    ],
+    "sources": [
+      {
+        "id": "icn-day-room-hotel",
+        "title": "Hotel Anteroom Seoul · Guest FAQ",
+        "url": "https://www.anteroom-seoul.com/mobile/pmode_en/faq",
+        "checkedAt": "2026-12-27",
+        "note": "Check the 11:00 checkout, hourly charge and full rate after 15:00."
+      },
+      {
+        "id": "icn-day-room-rate",
+        "title": "Darakhyu Terminal 1 · Room rates",
+        "url": "https://www.walkerhill.com/darakhyu/t1/en/room/Single.jsp",
+        "checkedAt": "2026-12-27",
+        "note": "Weekday prices include VAT. Check the three-hour minimum, occupancy and overnight boundary."
+      },
+      {
+        "id": "icn-day-room-location",
+        "title": "Darakhyu Terminal 1 · Directions",
+        "url": "https://www.walkerhill.com/darakhyu/t1/en/about/Map.jsp",
+        "checkedAt": "2026-12-27",
+        "note": "Public Transportation Center access from the railway or the bus drop-off."
+      },
+      {
+        "id": "icn-day-room-terms",
+        "title": "Darakhyu Terminal 1 · Reservations",
+        "url": "https://www.walkerhill.com/darakhyu/t1/en/customer/FAQ?category=Reservation",
+        "checkedAt": "2026-12-27",
+        "note": "Short baggage hold, same-day restrictions and the airside alternative."
+      },
+      {
+        "id": "icn-day-room-bus",
+        "title": "Seoul Airport Limousine · Route 6009",
+        "url": "https://www.seoulairbus.com/en/bus/6009",
+        "checkedAt": "2026-12-27",
+        "note": "Select Sinsa station on the route map to see city-to-airport departures."
+      }
+    ],
+    "shareFacts": [
+      "Set your airline desk time first",
+      "T1 Transportation Center, public 1F",
+      "Day use 08:00–20:00, minimum three hours"
+    ],
+    "launchOrder": 1719,
+    "changeType": "new",
+    "heroMediaId": "icn-day-room-hero",
+    "heroCaption": "Terminal 1 check-in kiosks in March 2020. Expect different queues and counter assignments on your travel day.",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+      "author": "Bonnielou2013",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Photographed 2020-03-06. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
+    },
+    "cardImageLabel": "Incheon T1 · 2020"
   }
 }

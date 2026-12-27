@@ -677,5 +677,17 @@
     "expectedSha1": "c3fc5155ee485f54b5a90af34e6c4b800b0686e8",
     "alt": "Lights under Cheongdam Bridge reflected in the Han River at Ttukseom Hangang Park",
     "focal": "65% 55%"
+  },
+  {
+    "id": "icn-day-room-hero",
+    "file": "Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Few_people_at_check-in_counters_at_Incheon_International_Airport_Terminal_1_during_the_coronavirus_outbreak_20200306_115021.jpg",
+    "author": "Bonnielou2013",
+    "capturedAt": "2020-03-06",
+    "license": "CC BY-SA 4.0",
+    "expectedSha1": "682896b28bbd246faae2d126dad55fc7ad26f409",
+    "alt": "Overhead directions above a row of check-in kiosks at Incheon Airport Terminal 1",
+    "focal": "45% 45%"
   }
 ]
