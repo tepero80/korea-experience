@@ -56,3 +56,21 @@
     padding-top: 4px;
   }
 }
+
+.clock {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--post-rule);
+  color: var(--post-blue);
+}
+.clock span span {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--editorial-muted);
+}
+.clock:hover strong {
+  text-decoration: underline;
+}

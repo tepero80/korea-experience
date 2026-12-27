@@ -65,3 +65,24 @@ test('discovery totals preserve provider limitations and unexpected rows', () =>
     assert.equal(summarizeDiscovery({ name, status: 'observed', ...failure }).status, 'partial');
   }
 });
+
+test('calculator entry clicks belong to the directory, home or guide that showed the link', () => {
+  const rows = [
+    row('directory_leave_by', '/tools', '3'),
+    row('directory_leave_by', '/ko/tools', '4'),
+    row('guide_leave_by', '/blog/a', '5'),
+    row('home_leave_by', '/', '2'),
+  ];
+  const overall = summarizeDiscovery({ name, status: 'observed', data: { rows } });
+  assert.equal(overall.status, 'observed');
+  assert.equal(overall.clicks.directory_leave_by, 7);
+  assert.equal(overall.clicks.guide_leave_by, 5);
+  assert.equal(overall.clicks.home_leave_by, 2);
+  const wrong = summarizeDiscovery({
+    name,
+    status: 'observed',
+    data: { rows: [row('directory_leave_by', '/blog/a', '9')] },
+  });
+  assert.equal(wrong.status, 'partial');
+  assert.equal(wrong.clicks.directory_leave_by, null);
+});

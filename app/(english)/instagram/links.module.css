@@ -81,3 +81,26 @@
   min-height: 44px;
   font-size: 13px;
 }
+
+.paper .calculator {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  color: var(--post-blue);
+  border-block: 1px solid var(--post-blue);
+  padding: 14px 4px;
+  text-decoration: none;
+}
+.calculator strong {
+  display: block;
+  font: 700 1.125rem/1.35 var(--font-display);
+}
+.calculator span span {
+  color: var(--editorial-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.calculator:hover strong {
+  text-decoration: underline;
+}

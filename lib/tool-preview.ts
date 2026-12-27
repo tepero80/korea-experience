@@ -41,6 +41,16 @@ export const TOOLKIT_PREVIEW = {
 };
 export const TOOL_PREVIEWS = [
   TOOLKIT_PREVIEW,
+  {
+    slug: 'leave-by',
+    href: '/tools/leave-by',
+    title: 'Seoul Departure Calculator: Incheon Flights & Last Trains',
+    description: 'When should you leave Seoul for Incheon Airport or your last train? Count back in Korean time, allow for luggage and transfers, and save a card for your group.',
+    facts: [
+      'Count back from your flight or last ride.',
+      'Save a leave-by time for everyone in your group.',
+    ] as [string, string],
+  },
   ...PRACTICAL_TOOLS.map((tool) => {
     const slug = tool.href.split('/').pop()!;
     return {

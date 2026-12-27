@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DiscoveryLink from '@/components/site/DiscoveryLink';
 import { LEGACY_TOOLS } from '@/lib/constants';
 import { TOOL_REVIEWS } from '@/lib/tool-review';
 import { navCopy } from '@/data/localization/navigation';
@@ -47,6 +48,11 @@ export default function ToolDirectory({ locale }: { locale: Locale }) {
         </Link>
       </section>
       <div className="tools-grid">
+        <DiscoveryLink event="directory_leave_by" href="/tools/leave-by" className="tool-card">
+          <span className="eyebrow" lang="en">Seoul · English</span>
+          <h2 lang="en">When should I leave? ↗</h2>
+          <p lang="en">Count back from a flight at Incheon or the last ride home. Save the times for your group.</p>
+        </DiscoveryLink>
         {tools.map((t, i) => (
           <a className="tool-card" href={t.href} key={t.href}>
             <span className="eyebrow">0{i + 1}</span>

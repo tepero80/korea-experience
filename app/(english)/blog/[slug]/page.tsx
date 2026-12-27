@@ -33,6 +33,21 @@ import { isInRegion } from '@/lib/regions';
 import PlaceDirections from '@/components/site/PlaceDirections';
 import styles from './article-editorial.module.css';
 type Params = Promise<{ slug: string }>;
+
+const lastRideGuides = new Set([
+  'seoul-new-years-eve-bosingak-or-ddp',
+  'seoul-light-ddp-winter-night-route',
+  'bosingak-night-bus-stops',
+  'seoulcon-ddp-tickets-and-id',
+  'seoul-plaza-ice-skating-booking-and-rentals',
+]);
+const flightGuides = new Set([
+  'seoul-late-checkout-or-incheon-airport-day-room',
+  'seoul-station-city-airport-checkin',
+  'incheon-airport-survival-guide-2026',
+  'airport-limousine-bus-vs-arex-express-train',
+  'luggage-storage-in-seoul-and-incheon-airport',
+]);
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
 }
@@ -61,6 +76,7 @@ export default async function Guide({ params }: { params: Params }) {
   const related = getRelatedPosts(post.slug, 3);
   const places = placesFor(e?.placeIds || []);
   const tools = PRACTICAL_TOOLS.filter((t) => e?.tools.includes(t.href.split('/').pop()!));
+  const lastRide = lastRideGuides.has(post.slug);
   const firstTripGuide = post.slug === 'first-trip-to-korea-planning-guide';
   const openingPlaces = places.slice(0, 2);
   const destinations = e?.regions.length
@@ -197,6 +213,18 @@ export default async function Guide({ params }: { params: Params }) {
                       </a>
                     </div>
                     <div className="answer-navigation no-print">
+                      {lastRide || flightGuides.has(post.slug) ? (
+                        <DiscoveryLink
+                          event="guide_leave_by"
+                          href={lastRide ? '/tools/leave-by#last-ride' : '/tools/leave-by'}
+                          className="text-link"
+                        >
+                          <Icon name="clock" />
+                          {lastRide
+                            ? 'Plan for your last ride'
+                            : 'Calculate when to leave for Incheon'}
+                        </DiscoveryLink>
+                      ) : null}
                       <a className="text-link" href="#guide-details">
                         <ReadingText name="steps" /> <span aria-hidden="true">↓</span>
                       </a>

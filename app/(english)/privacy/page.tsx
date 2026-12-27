@@ -43,7 +43,9 @@ export default function Privacy() {
         Google can use these signals to estimate traffic. Choosing Essential only stops further
         Google Analytics measurement. Choosing Allow analytics enables analytics cookies and lets
         us measure actions such as completing a tool or opening a sharing option. Links from our
-        social accounts can identify the channel and the public guide campaign. We exclude names,
+        social accounts and shared departure cards can identify a public campaign and its source.
+        The departure calculator keeps the dates and times you enter on your device. A card or
+        text you choose to share includes the times you see in the result. We exclude names,
         emails, private notes and search text from our analytics events.
       </p>
       <p>

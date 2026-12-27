@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { loadAdSense } from './AdSlot';
+import { leaveByLanding } from '@/lib/leave-by-campaign';
 import {
   ANALYTICS_PREFERENCE_KEY,
   readAnalyticsPreference,
@@ -95,10 +96,16 @@ export default function ProductionServices() {
           });
         }
         if (!visit.viewed) {
-          const id = document.querySelector<HTMLElement>('header[data-campaign-id]')?.dataset.campaignId;
+          const campaign = location.search
+            ? leaveByLanding(context.page_path, location.search) ??
+              socialLanding(
+                location.search,
+                document.querySelector<HTMLElement>('header[data-campaign-id]')?.dataset.campaignId,
+              )
+            : undefined;
           window.gtag('event', 'page_view', {
             ...context,
-            ...socialLanding(location.search, id),
+            ...campaign,
             page_title: document.title,
           });
           visit.viewed = true;

@@ -49,16 +49,19 @@ test('IndexNow validates hosted proof and notifies only approved canonical paths
     posts.push(JSON.parse(String(options.body)));
     return new Response('', { status: 202 });
   };
-  assert.equal(await notifyIndexNow([guide.route, guide.route], key, transport), 202);
+  assert.equal(await notifyIndexNow([guide.route, guide.route, '/tools/leave-by'], key, transport), 202);
   assert.deepEqual(posts, [
     {
       host: 'koreaexperience.com',
       key,
       keyLocation: 'https://koreaexperience.com/indexnow.txt',
-      urlList: ['https://koreaexperience.com/blog/first'],
+      urlList: ['https://koreaexperience.com/blog/first', 'https://koreaexperience.com/tools/leave-by'],
     },
   ]);
   for (const bad of [
+    '/tools/leave-by?time=1200',
+    '/tools/leave-by#last-ride',
+    '/tools/itinerary',
     '//elsewhere.com/a',
     '/community/share',
     '/blog/a?email=1',

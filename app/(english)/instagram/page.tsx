@@ -6,6 +6,8 @@ import { getPostBySlug } from '@/lib/posts';
 import { mediaFor } from '@/lib/media';
 import { socialLink } from '@/lib/social-link';
 import GuideLinks from './GuideLinks';
+import { leaveByLink } from '@/lib/leave-by-campaign';
+import Icon from '@/components/site/Icon';
 import styles from './links.module.css';
 
 export const metadata: Metadata = {
@@ -40,6 +42,14 @@ export default function InstagramGuides() {
         <p className="eyebrow">Korea Experience · Instagram</p>
         <h1>Find a travel guide</h1>
       </header>
+      <a className={styles.calculator} href={leaveByLink('instagram')}>
+        <Icon name="clock" />
+        <span>
+          <strong>When should I leave?</strong>
+          <span>Calculate a time for Incheon Airport or your last ride.</span>
+        </span>
+        <Icon name="next" />
+      </a>
       <GuideLinks links={links} />
       <nav className="button-row" aria-label="More travel ideas">
         <EditionLink href="/tools/trip-finder" className="button">

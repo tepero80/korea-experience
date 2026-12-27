@@ -15,6 +15,7 @@ import {
   addCheckpoint,
   checkCadence,
   notifyIndexNow,
+  releasePages,
   type GuideChange,
   type ReleaseDay,
 } from './publication';
@@ -125,7 +126,7 @@ function changes(base: string, commit: string) {
     });
   }
   const notify = guides.filter((guide) => guide.indexable).map(({ route }) => route);
-  for (const route of ['/advertise', '/tools/trip-finder']) {
+  for (const route of releasePages) {
     if (files.includes('app/(english)' + route + '/page.tsx')) notify.push(route);
   }
   const checkedAssets = files.filter((file) => guideAsset.test(file));

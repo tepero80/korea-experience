@@ -10,6 +10,7 @@ test('the English tools directory offers the finder and practical planners outsi
   const [directory] = renderToStaticMarkup(createElement(Tools)).split('<details');
   for (const slug of [
     'trip-finder',
+    'leave-by',
     'trip-budget',
     'itinerary',
     'packing-checklist',

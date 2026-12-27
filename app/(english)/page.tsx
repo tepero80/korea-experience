@@ -179,6 +179,14 @@ export default function Home() {
           <p>{HOME_DESCRIPTION}</p>
           <div className="home-hero-actions">
             <Search variant="hero" />
+            <DiscoveryLink event="home_leave_by" href="/tools/leave-by" className={styles.clock}>
+              <Icon name="clock" />
+              <span>
+                <strong>When should I leave?</strong>
+                <span>Work back from your flight or last train.</span>
+              </span>
+              <Icon name="next" />
+            </DiscoveryLink>
           </div>
         </div>
         {showFeature && featurePhoto ? (

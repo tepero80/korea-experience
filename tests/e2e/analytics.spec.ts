@@ -6,6 +6,7 @@ import { activeCampaigns, socialQueue } from '../../lib/social-queue';
 import { getPostBySlug } from '../../lib/posts';
 import { TRANSLATED_LOCALES } from '../../lib/i18n';
 import { consentCopy } from '../../data/localization/consent';
+import { leaveByLink } from '../../lib/leave-by-campaign';
 
 const origin = 'https://koreaexperience.com';
 test.afterEach(async ({ page }) => {
@@ -105,7 +106,7 @@ test('the Instagram bio page opens the selected guide with its reviewed campaign
   expect(response?.status()).toBe(200);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   if (!campaign) {
-    await expect(page.locator('main a[href*="utm_source=instagram"]')).toHaveCount(0);
+    await expect(page.locator('main a[href*="utm_campaign=ke90"]')).toHaveCount(0);
     await expect(page.locator('main a[href="/tools/trip-finder"]')).toBeVisible();
     return;
   }
@@ -690,4 +691,91 @@ test('a hidden tab waits for visibility, including without IntersectionObserver'
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect.poll(() => page.evaluate(() => window.adsbygoogle?.length)).toBe(1);
+});
+
+test('calculator attribution and interactions exclude private values and respect refusal', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.goto(leaveByLink('threads') + '&note=PRIVATE#last-ride');
+  await expect(page.getByRole('radio', { name: 'Last ride' })).toBeChecked();
+  await expect.poll(async () => (await events(page, 'page_view')).length).toBe(1);
+  expect((await events(page, 'page_view'))[0][2]).toMatchObject({
+    campaign_source: 'threads', campaign_name: 'leave_by', campaign_content: 'flight_math',
+    page_location: origin + '/tools/leave-by',
+  });
+  await page.getByRole('button', { name: 'Try last ride example' }).click();
+  await expect(page.locator('#leave-answer')).toHaveText('00:15');
+  expect(await events(page, 'tool_complete')).toHaveLength(0);
+  await page.getByRole('button', { name: 'Allow analytics', exact: true }).click();
+  await page.locator('#leave-date').fill('2031-02-03');
+  await page.locator('#leave-time').fill('00:09');
+  await page.getByRole('button', { name: 'Calculate leave time' }).click();
+  await expect(page.locator('#leave-answer')).toHaveText('23:34');
+  await expect.poll(async () => (await events(page, 'tool_complete')).length).toBe(1);
+  expect((await events(page, 'tool_complete'))[0][2]).toMatchObject({tool: 'leave-by'});
+  expect(await events(page, 'tool_start')).toHaveLength(1);
+  await page.getByRole('button', { name: 'Try flight example' }).click();
+  await expect.poll(async () => (await events(page, 'leave_by_example')).length).toBe(1);
+  expect(await events(page, 'tool_recalculate')).toHaveLength(0);
+  expect(await events(page, 'page_view')).toHaveLength(1);
+  expect(await page.evaluate(() => JSON.stringify((window as unknown as { __keFixtureEvents: unknown[] }).__keFixtureEvents)))
+    .not.toMatch(/PRIVATE|2031-02|00:09|23:34/);
+  await expect(page.locator('#ke-adsense, .ad-slot')).toHaveCount(0);
+  await page.locator('.cookie-settings').click();
+  await page.getByRole('button', { name: 'Essential only', exact: true }).click();
+  await page.goto(leaveByLink('shared'));
+  await page.getByRole('button', { name: 'Try flight example' }).click();
+  await expect(page.locator('#leave-answer')).toHaveText('16:20');
+  expect(await events(page, 'page_view')).toHaveLength(0);
+  expect(await events(page, 'tool_complete')).toHaveLength(0);
+});
+
+test('a refused visitor can still use and share the empty calculator without analytics', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ke-consent-v1', 'essential');
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw Error('blocked'); } } });
+  });
+  await page.goto(leaveByLink('shared'));
+  await expect(page.locator('#leave-time')).toHaveValue('');
+  await expect(page.locator('#leave-result')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Try flight example' }).click();
+  await page.locator('#leave-journey').fill('90');
+  await page.getByRole('button', {name:'Calculate leave time'}).click();
+  await expect(page.locator('#leave-answer')).toHaveText('16:10');
+  await page.locator('#leave-spare').fill('30');
+  await page.getByRole('button', {name:'Calculate leave time'}).click();
+  await expect(page.locator('#leave-answer')).toHaveText('16:00');
+  await page.getByRole('button', {name:'Copy group text'}).click();
+  await expect(page.locator('#leave-result details')).toHaveAttribute('open','');
+  await expect(page.locator('#leave-result details p')).toContainText('16:00 KST');
+  const png=page.waitForEvent('download');
+  await page.getByRole('button', {name:'Download PNG'}).click();
+  await png;
+  for (const event of ['page_view','tool_start','tool_complete','tool_recalculate','leave_by_example','share_copy','share_card_download'])
+    expect(await events(page,event)).toHaveLength(0);
+});
+
+test('a delayed copy never credits a new page, and an image failure leaves a retry', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ke-consent-v1', 'accepted');
+    Object.defineProperty(navigator, 'clipboard', {value: {
+      writeText: () => new Promise<void>(resolve => { Object.assign(window, { finishCopy: resolve }); }),
+    }});
+    HTMLCanvasElement.prototype.toBlob = function (callback) { callback(null); };
+  });
+  await page.goto(leaveByLink('pinterest'));
+  await page.getByRole('button', {name:'Try flight example'}).click();
+  const save = page.getByRole('button', {name:'Download PNG'});
+  await save.click();
+  await expect(page.getByText(/make the image/)).toBeVisible();
+  await expect(save).toBeEnabled();
+  expect(await events(page, 'share_card_download')).toHaveLength(0);
+  await page.getByRole('button', {name:'Copy group text'}).click();
+  await page.evaluate(async () => {
+    history.pushState(null, '', '/tools');
+    (window as unknown as {finishCopy:()=>void}).finishCopy();
+    await Promise.resolve();
+  });
+  expect(await events(page, 'share_copy')).toHaveLength(0);
 });

@@ -54,13 +54,19 @@ export function addCheckpoint(
   return result;
 }
 
+export const releasePages: readonly string[] = Object.freeze([
+  '/advertise',
+  '/tools/trip-finder',
+  '/tools/leave-by',
+]);
+
 export async function notifyIndexNow(routes: string[], key: string, transport = fetch) {
   const origin = SITE_CONFIG.url;
   if (
     !routes.length ||
-    routes.some((path) => !/^\/(?:blog\/[a-z0-9-]+|tools\/trip-finder|advertise)$/.test(path))
+    routes.some((path) => !/^\/blog\/[a-z0-9-]+$/.test(path) && !releasePages.includes(path))
   )
-    throw Error('Only verified guide, partner or trip finder URLs can be submitted.');
+    throw Error('Only verified guides and approved release pages can be submitted.');
   const keyLocation = origin + '/indexnow.txt';
   const proof = await transport(keyLocation, {
     redirect: 'error',

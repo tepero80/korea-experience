@@ -23,6 +23,7 @@ export function GET() {
     '/editorial-policy',
     '/image-credits',
     '/tools',
+    '/tools/leave-by',
     '/blog/category',
     ...CATEGORY_HUBS.map((category) => `/blog/category/${category.slug}`),
     ...PRACTICAL_TOOLS.map((tool) => tool.href),

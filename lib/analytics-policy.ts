@@ -7,6 +7,9 @@ export const ANALYTICS_READY_EVENT = 'ke-analytics-ready';
 
 export const DISCOVERY_EVENTS = [
   'home_first_trip',
+  'home_leave_by',
+  'guide_leave_by',
+  'directory_leave_by',
   'home_destinations',
   'home_destination',
   'home_all_destinations',
@@ -42,6 +45,7 @@ export function socialLanding(search: string, id: string | undefined) {
 }
 
 const tools = new Set([
+  'leave-by',
   'trip-finder',
   'airport-transfer',
   'transit-pass',
@@ -104,6 +108,7 @@ const schema: Record<string, Record<string, Validator>> = {
     relation: member(relations),
   },
   search_no_results: { term_count: count(100), intent: member(intents) },
+  leave_by_example: {},
   tool_start: { tool: member(tools) },
   tool_complete: { tool: member(tools) },
   tool_recalculate: { tool: member(tools) },

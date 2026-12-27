@@ -27,9 +27,10 @@ export function summarizeDiscovery(report?: ReportResult) {
     if (!event || !counts.has(event)) continue;
     const path = from?.value;
     const surface = path?.startsWith('/') && !path.includes('//') ? sitePathFor(path) : '';
-    const fromExpectedSurface = event.startsWith('home_')
-      ? surface === '/'
-      : /^\/blog\/[a-z0-9-]+$/.test(surface);
+    const fromExpectedSurface =
+      (event.startsWith('home_') && surface === '/') ||
+      (event === 'directory_leave_by' && surface === '/tools') ||
+      (event.startsWith('guide_') && /^\/blog\/[a-z0-9-]+$/.test(surface));
     const value = row.metricValues?.[0]?.value;
     const count = value && /^\d+$/.test(value) ? Number(value) : NaN;
     if (!fromExpectedSurface || !Number.isSafeInteger(count)) {
