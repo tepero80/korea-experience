@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import type { debutSources } from '../../lib/debut-campaign';
 import { summarizeGrowth90 } from './growth-90';
 
 const folder = '.private/reports';
@@ -9,6 +10,15 @@ const number = (n?: number | null) =>
 const percent = (n: number | null) => (n == null ? '—' : number(n) + '%');
 const dates = (window?: { startDate?: string | null; endDate?: string | null } | null) =>
   window?.startDate && window.endDate ? window.startDate + ' to ' + window.endDate : 'unverified';
+const debutEntries: Record<string, string> = {
+  instagram: 'Instagram directory handoff',
+  pinterest: 'Pinterest pin',
+  threads: 'Threads post',
+  youtube: 'YouTube profile',
+  tiktok: 'TikTok profile',
+  friend: 'Friend invite link',
+  direct: 'Short code /debut',
+} satisfies Record<keyof typeof debutSources, string>;
 
 function markdown(report: Dashboard) {
   const { day, audience, final, pageViews, adsense, direct, combinedKrw, fx, operations, manual } =
@@ -168,6 +178,23 @@ function markdown(report: Dashboard) {
           ]
         : [],
     ),
+    '',
+    '## K-pop debut quiz',
+    '',
+    'Tagged landing sessions identify the link used. An Instagram directory handoff cannot confirm an Instagram click. Copies, card downloads and native share handoffs count actions and cannot establish publication, visits or distinct users.',
+    '',
+    ...Object.entries(report.acquisition).flatMap(([key, period]) => [
+      `- ${key} · ${dates(period.window)} KST · Tagged landing sessions / engaged sessions · ` +
+        (period.debutArrivals
+          ?.map((r) => `${debutEntries[r.source]} ${number(r.sessions)} / ${number(r.engaged)}`)
+          .join(' · ') || 'unverified'),
+      `- ${key} · Consented event counts · ` +
+        (period.debutEvents
+          ? Object.entries(period.debutEvents)
+              .map(([name, count]) => name.replace(/^debut_/, '').replaceAll('_', ' ') + ' ' + number(count))
+              .join(' · ')
+          : 'unverified'),
+    ]),
     '',
     '## Dated browser observations',
     '',

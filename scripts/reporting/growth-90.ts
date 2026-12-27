@@ -1,8 +1,10 @@
 import { gaRows, periodPerformance } from './period-performance';
 import { readTraffic, type Traffic } from './cloudflare-traffic';
 import { REPORTING_TARGETS } from './auth';
+import { reportingWindows } from './report-policy';
 import { isSocialSource, socialCampaign } from '../../lib/social-link';
 import { LEAVE_BY_CAMPAIGN, LEAVE_BY_PATH, leaveBySources } from '../../lib/leave-by-campaign';
+import { DEBUT_CAMPAIGN, DEBUT_EVENTS, DEBUT_PATH, debutSources } from '../../lib/debut-campaign';
 import socialHistory from '../../data/social-history.json';
 import {
   adsenseReport,
@@ -219,39 +221,49 @@ export const toolLandingDimensions = [
 ];
 export const toolLandingMetrics = ['sessions', 'engagedSessions'];
 
-function toolArrivals(data: ReportResult['data']) {
+function countRows(data: ReportResult['data'], dimensions: string[], metrics: string[]) {
   if (!eligibleReportMetadata(data?.metadata) || !count(data?.rowCount)) return null;
-  const rows = gaRows(data, toolLandingDimensions, toolLandingMetrics);
+  const rows = gaRows(data, dimensions, metrics);
   if (
     !rows ||
-    !toolLandingDimensions.every((name, i) => data?.dimensionHeaders[i]?.name === name) ||
-    !toolLandingMetrics.every(
+    !dimensions.every((name, i) => data?.dimensionHeaders[i]?.name === name) ||
+    !metrics.every(
       (name, i) =>
         data?.metricHeaders[i]?.name === name && data?.metricHeaders[i]?.type === 'TYPE_INTEGER',
+    ) ||
+    !rows.every(
+      (row): row is Required<typeof row> =>
+        Array.isArray(row?.dimensionValues) &&
+        row.dimensionValues.length === dimensions.length &&
+        Array.isArray(row.metricValues) &&
+        row.metricValues.length === metrics.length,
     )
   )
     return null;
+  return rows;
+}
+
+function toolArrivals(
+  rows: ReturnType<typeof countRows>,
+  targetPath: string,
+  targetCampaign: string,
+  sources: Record<string, { content: string; medium: string }>,
+) {
+  if (!rows) return null;
   const arrivals = new Map<
     string,
     { source: string; content: string; sessions: number; engaged: number }
   >();
   for (const row of rows) {
-    if (
-      !Array.isArray(row?.dimensionValues) ||
-      row.dimensionValues.length !== toolLandingDimensions.length ||
-      !Array.isArray(row.metricValues) ||
-      row.metricValues.length !== toolLandingMetrics.length
-    )
-      return null;
     const [source, medium, campaign, content, path] = row.dimensionValues.map((x) => x?.value);
     if (
-      path !== LEAVE_BY_PATH ||
-      campaign !== LEAVE_BY_CAMPAIGN ||
+      path !== targetPath ||
+      campaign !== targetCampaign ||
       typeof source !== 'string' ||
-      !Object.hasOwn(leaveBySources, source)
+      !Object.hasOwn(sources, source)
     )
       continue;
-    const spec = leaveBySources[source as keyof typeof leaveBySources];
+    const spec = sources[source];
     if (spec.content !== content || spec.medium !== medium) continue;
     const sessions = numberFromProvider(row.metricValues[0]?.value, true);
     const engaged = numberFromProvider(row.metricValues[1]?.value, true);
@@ -262,11 +274,43 @@ function toolArrivals(data: ReportResult['data']) {
   return arrivals.size ? [...arrivals.values()] : null;
 }
 
-function acquisition(metrics: Metrics, key: string) {
+function debutEventCounts(data: ReportResult['data']) {
+  const rows = countRows(data, ['hostName', 'eventName', 'pagePath'], ['eventCount', 'totalUsers']);
+  if (!rows) return null;
+  const counts = new Map<string, number | null>(DEBUT_EVENTS.map((event) => [event, null]));
+  for (const row of rows) {
+    const [host, event, path] = row.dimensionValues.map((x) => x?.value);
+    if (host !== REPORTING_TARGETS.host || path !== DEBUT_PATH || !counts.has(event)) continue;
+    const events = numberFromProvider(row.metricValues[0]?.value, true);
+    const users = numberFromProvider(row.metricValues[1]?.value, true);
+    if (events === null || users === null || users > events || counts.get(event) !== null)
+      return null;
+    counts.set(event, events);
+  }
+  return [...counts.values()].some((value) => value !== null) ? Object.fromEntries(counts) : null;
+}
+
+function acquisition(metrics: Metrics, key: 'current' | 'previous', capturedAt: Date | null) {
   const reports = metrics.periods?.[key];
   const window = metrics.windows?.[key];
-  const get = (name: string) =>
-    reports?.find((r) => r.name === name && r.status === 'observed' && !r.truncated)?.data;
+  const get = (name: string) => {
+    const matches = Array.isArray(reports) ? reports.filter((r) => r?.name === name) : [];
+    const [report] = matches;
+    if (
+      matches.length === 1 &&
+      report.status === 'observed' &&
+      (report.truncated === undefined || report.truncated === false)
+    )
+      return report.data;
+  };
+  const expected = capturedAt && reportingWindows(capturedAt)[key];
+  const dated =
+    expected && window?.startDate === expected.startDate && window.endDate === expected.endDate;
+  const productionLandingRows = countRows(
+    get('GA4 departure calculator landings'),
+    toolLandingDimensions,
+    toolLandingMetrics,
+  );
   const search = get('GSC site totals');
   const ga = get('GA4 acquisition channels');
   const channels =
@@ -307,7 +351,9 @@ function acquisition(metrics: Metrics, key: string) {
     search: searchTotals(search?.rows?.[0]),
     channels,
     socialRows,
-    toolArrivals: toolArrivals(get('GA4 departure calculator landings')),
+    toolArrivals: toolArrivals(productionLandingRows, LEAVE_BY_PATH, LEAVE_BY_CAMPAIGN, leaveBySources),
+    debutArrivals: dated ? toolArrivals(productionLandingRows, DEBUT_PATH, DEBUT_CAMPAIGN, debutSources) : null,
+    debutEvents: dated ? debutEventCounts(get('GA4 public events')) : null,
     ...periodPerformance(get, window),
   };
 }
@@ -855,7 +901,7 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
   if (adsense.delivery?.activeViewPercent == null) warnings.push('Active View is unverified.');
   else if (adsense.delivery.activeViewPercent === 0 && adsense.delivery.impressions)
     warnings.push('No viewability recorded. Check measured coverage and placement visibility.');
-  const current = acquisition(metrics, 'current');
+  const current = acquisition(metrics, 'current', capturedAt);
   if (!current.search && !browser.summary.gsc) warnings.push('GSC Web totals are unverified.');
   if (!current.channels && !browser.summary.channels)
     warnings.push('GA4 session channel groups are unverified.');
@@ -877,7 +923,7 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
       metricsAt && metrics.cloudflare?.at === metricsAt
         ? readTraffic(metrics.cloudflare, now)
         : null,
-    acquisition: { current, previous: acquisition(metrics, 'previous') },
+    acquisition: { current, previous: acquisition(metrics, 'previous', capturedAt) },
     operations: operationsSummary(ledger, now),
     checkpoints,
     reviews,
