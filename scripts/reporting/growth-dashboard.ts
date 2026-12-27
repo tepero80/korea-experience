@@ -11,9 +11,13 @@ const dates = (window?: { startDate?: string | null; endDate?: string | null } |
   window?.startDate && window.endDate ? window.startDate + ' to ' + window.endDate : 'unverified';
 
 function markdown(report: Dashboard) {
-  const { day, audience, adsense, direct, combinedKrw, fx, operations, manual } = report;
+  const { day, audience, final, pageViews, adsense, direct, combinedKrw, fx, operations, manual } =
+    report;
   const delivery = adsense.delivery;
-  const row = (name: string, score: Dashboard['combinedKrw']) =>
+  const row = (
+    name: string,
+    score: Pick<Dashboard['audience'], 'actual' | 'goal' | 'gap' | 'status'>,
+  ) =>
     [name, number(score.actual), number(score.goal), number(score.gap), score.status].join(' | ');
   const search = (
     value: Dashboard['manual']['gsc'] | Dashboard['acquisition']['current']['search'],
@@ -33,36 +37,58 @@ function markdown(report: Dashboard) {
   const lines = [
     '# Korea Experience · private growth report',
     '',
-    `Day ${day} of 90 · ${report.periodStart} to ${report.periodEnd} · **${report.status}**`,
+    `Day ${day} of 90 · ${report.periodStart} to ${report.periodEnd} · Final daily result **${report.status}**`,
     `Generated ${report.at} · API snapshot ${report.metricsAt ?? 'unavailable'}`,
     '',
-    'Final windows run from 2027-03-10 to 2027-03-16 in Korea and 2027-02-15 to 2027-03-16 in Pacific time. Earlier windows show progress only. A dash means unverified.',
+    `GA4 totalUsers · ${audience.hostname} · ${audience.timeZone} · ${audience.source}. GA4 counts distinct users each day. Consent and measurement coverage limit this estimate. A dash means unverified.`,
     '',
     'Metric | Eligible result | Target | Gap | Status',
     '---|---:|---:|---:|---',
-    row('GA4 mean daily page views', audience),
-    row('AdSense estimated KRW', adsense.estimatedKrw),
-    row('AdSense page views', adsense.pageViews),
-    row('Page RPM in KRW', adsense.pageRpmKrw),
-    row('Direct ads earned KRW', direct.earnedKrw),
-    row('Confirmed advertisers', direct.advertisers),
-    row('Combined KRW including estimates', combinedKrw),
+    row('GA4 daily visitors · ' + audience.daily.date + ' KST', audience.daily),
+    row('Seven-day mean · ' + dates(audience.sustained) + ' KST', audience.sustained),
     '',
-    `- GA4 apex host · ${dates(audience)} KST · ${audience.source} · ${audience.observedDays}/7 dates. Consent and measurement limit audience estimates.`,
-    `- Page views on ${audience.endDate} KST · ${number(audience.latest)}. Previous daily mean · ${dates(audience.previousWeek)} · ${number(audience.previousWeek.average)}. Weekly change · ${percent(audience.changePercent)}.`,
-    `- AdSense domain · ${dates(adsense)} PT · ${adsense.source} · estimated USD ${number(adsense.estimatedUsd)}. Direct ads for these dates confirmed ${direct.observedAt ?? '—'}.`,
-    `- FX · ${fx ? number(fx.krwPerUsd) + ' KRW/USD on ' + fx.date + ' (' + fx.source.replace(/[\r\n<>\[\]]/g, ' ') + ')' : 'unverified'}`,
-    delivery &&
-      `- Ad delivery · ${delivery.source} · ${number(delivery.requests)} requests, ${number(delivery.matched)} matched, ${number(delivery.impressions)} impressions, coverage ${percent(delivery.coveragePercent)}, Active View ${percent(delivery.activeViewPercent)}`,
-    '',
+    `- Final daily visitors · ${final.daily.date} KST · **${final.daily.status}**. Sustained reach · ${dates(final.sustained)} KST · **${final.sustained.status}**.`,
+    `- Current week · ${audience.observedDays}/7 dates. Previous daily mean · ${dates(audience.previousWeek)} · ${number(audience.previousWeek.average)} (${audience.previousWeek.observedDays}/7 dates). Weekly change · ${percent(audience.changePercent)}.`,
     audience.weeklyMultiplierNeeded !== null &&
       '- Required weekly growth in the seven-day mean through the final week · ' +
         number(audience.weeklyMultiplierNeeded) +
         '× at a constant rate. This is a target calculation.',
     '',
+    '## Daily visitor checkpoints',
+    '',
+    'Day | Seven days ending KST | Mean daily visitors | Target | Status',
+    '---:|---|---:|---:|---',
+    ...report.checkpoints.map((c) =>
+      [c.day, c.date, number(c.actual), number(c.goal), c.status].join(' | '),
+    ),
+    '',
+    '## Decisions',
+    '',
+    'Day | Review date | Mean daily visitors | Act below | Status | Recommendation',
+    '---:|---|---:|---:|---|---',
+    ...report.reviews.map((c) =>
+      [
+        c.day,
+        c.date,
+        number(c.actual),
+        c.day === 90 ? 'Always' : number(c.goal),
+        c.status,
+        c.recommendation,
+      ].join(' | '),
+    ),
+    '',
     report.warnings.length ? '## Evidence gaps and delivery checks' : null,
     '',
     ...report.warnings.map((warning) => '- ' + warning),
+    '',
+    '## Page views and ad delivery diagnostics',
+    '',
+    `- GA4 mean daily page views · ${dates(pageViews)} KST · ${number(pageViews.average)} (${pageViews.observedDays}/7 dates, ${pageViews.source}). Latest · ${pageViews.endDate} · ${number(pageViews.latest)}. Previous mean · ${number(pageViews.previousWeek.average)}. Weekly change · ${percent(pageViews.changePercent)}.`,
+    `- AdSense domain · ${dates(adsense)} PT · ${adsense.source} · estimated USD ${number(adsense.estimatedUsd)} · KRW ${number(adsense.estimatedKrw.actual)} · ${number(adsense.pageViews.actual)} views · page RPM in KRW ${number(adsense.pageRpmKrw.actual)}.`,
+    `- Direct ads · ${number(direct.advertisers.actual)} advertisers · earned KRW ${number(direct.earnedKrw.actual)} · confirmed ${direct.observedAt ?? '—'}. Combined with estimates · KRW ${number(combinedKrw.actual)}.`,
+    `- FX · ${fx ? number(fx.krwPerUsd) + ' KRW/USD on ' + fx.date + ' (' + fx.source.replace(/[\r\n<>\[\]]/g, ' ') + ')' : 'unverified'}`,
+    delivery &&
+      `- Ad delivery · ${delivery.source} · ${number(delivery.requests)} requests, ${number(delivery.matched)} matched, ${number(delivery.impressions)} impressions, coverage ${percent(delivery.coveragePercent)}, Active View ${percent(delivery.activeViewPercent)}`,
     '',
     '## Anonymous traffic · Cloudflare',
     '',
@@ -124,6 +150,15 @@ function markdown(report: Dashboard) {
                 .join(' · ') || 'unverified'),
             '- ' + key + ' · AdSense by platform · ' + segments(period.byPlatform),
             '- ' + key + ' · AdSense by country · ' + segments(period.byCountry),
+            ...(period.toolArrivals?.map(({ source, content, sessions, engaged }) => {
+              const entry =
+                source === 'instagram'
+                  ? 'Instagram directory handoff'
+                  : source === 'clock'
+                    ? 'short address / QR'
+                    : source;
+              return `- ${key} · calculator · ${entry} / ${content} · ${number(sessions)} sessions / ${number(engaged)} engaged`;
+            }) ?? [`- ${key} · Calculator campaign arrivals unverified`]),
             ...(period.socialRows?.length
               ? period.socialRows.map(
                   (r: { source: string; content: string; sessions: number; engaged: number }) =>
@@ -166,29 +201,6 @@ function markdown(report: Dashboard) {
         percent((operations.indexedSubmittedUrls * 100) / operations.submittedUrls) +
         ' against a target of 80%.'
       : null,
-    '',
-    '## Page-view checks',
-    '',
-    'Day | Seven days ending KST | Daily mean | Target | Status',
-    '---:|---|---:|---:|---',
-    ...report.checkpoints.map((c) =>
-      [c.day, c.date, number(c.actual), number(c.goal), c.status].join(' | '),
-    ),
-    '',
-    '## Decisions',
-    '',
-    'Day | Review date | Mean | Act below | Status | Recommendation',
-    '---:|---|---:|---:|---|---',
-    ...report.reviews.map((c) =>
-      [
-        c.day,
-        c.date,
-        number(c.actual),
-        c.day === 90 ? 'Always' : number(c.goal),
-        c.status,
-        c.recommendation,
-      ].join(' | '),
-    ),
     '',
     'The 28-day comparisons and legacy daily targets in metrics-latest.json remain separate. Cloudflare visits cannot establish the GA4 goal.',
     '',

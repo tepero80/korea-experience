@@ -2,6 +2,7 @@ import { gaRows, periodPerformance } from './period-performance';
 import { readTraffic, type Traffic } from './cloudflare-traffic';
 import { REPORTING_TARGETS } from './auth';
 import { isSocialSource, socialCampaign } from '../../lib/social-link';
+import { LEAVE_BY_CAMPAIGN, LEAVE_BY_PATH, leaveBySources } from '../../lib/leave-by-campaign';
 import socialHistory from '../../data/social-history.json';
 import {
   adsenseReport,
@@ -23,7 +24,8 @@ import {
 
 export const periodStart = '2026-12-17';
 export const periodEnd = '2027-03-16';
-const campaignMetric = 'screenPageViews';
+const campaignMetric = 'totalUsers';
+const visitorGoal = 1_000_000;
 const milestones = [
   [7, 30],
   [14, 100],
@@ -33,15 +35,15 @@ const milestones = [
   [60, 100_000],
   [74, 250_000],
   [83, 500_000],
-  [90, 1_000_000],
+  [90, visitorGoal],
 ];
 const decisions = [
   [14, 100, 'Change social creative and search titles, then check acquisition again.'],
   [30, 1_000, 'Drop low-signal topics from the queue. Prioritize leading topics and partners.'],
   [45, 10_000, 'Prioritize distribution partnerships and reader sharing.'],
-  [60, 100_000, 'Reforecast the audience gap and assess ad revenue feasibility.'],
-  [75, 500_000, 'Concentrate on the strongest channels and revise the revenue forecast.'],
-  [90, 1_000_000, 'Verify the final audience and both revenue streams against their targets.'],
+  [60, 100_000, 'Recalculate the visitor gap and test the best sources of new readers.'],
+  [75, 500_000, 'Prioritize channels with verified arrivals and useful actions.'],
+  [90, visitorGoal, 'Check March 16 visitors and the March 10–16 daily mean separately.'],
 ] as const;
 
 function endDate(now: Date, zone: string) {
@@ -70,22 +72,32 @@ export async function observeGrowth90(
   const dates = campaignDates(now);
   const ga = { startDate: dates[0], endDate: dates.at(-1)! };
   const ads = range(endDate(now, adsZone), 30);
-  const [ga4, adsense, delivery] = await Promise.all([
-    gaReport('Campaign daily GA4 page views', ga, ['date'], [campaignMetric], tokens.ga, transport),
+  const [ga4, visitors, adsense, delivery] = await Promise.all([
+    gaReport(
+      'Campaign daily GA4 page views',
+      ga,
+      ['date'],
+      ['screenPageViews'],
+      tokens.ga,
+      transport,
+    ),
+    gaReport('Campaign daily GA4 visitors', ga, ['date'], [campaignMetric], tokens.ga, transport),
     adsenseReport('Campaign AdSense daily revenue', ads, 'day', tokens.ads, transport),
     adsenseReport('Campaign AdSense delivery', ads, 'delivery', tokens.ads, transport),
   ]);
   return {
     ga4: { window: ga, hostname: REPORTING_TARGETS.host, report: ga4 },
+    visitors: { window: ga, hostname: REPORTING_TARGETS.host, report: visitors },
     adsense: { window: ads, report: adsense },
     delivery: { window: ads, report: delivery },
   };
 }
 
+type GrowthReports = Awaited<ReturnType<typeof observeGrowth90>>;
 type Metrics = {
   at?: string;
   cloudflare?: Traffic;
-  growthReports?: Awaited<ReturnType<typeof observeGrowth90>>;
+  growthReports?: Partial<GrowthReports>;
   periods?: Record<string, ReportResult[]>;
   windows?: Record<string, WindowDates>;
 };
@@ -198,6 +210,58 @@ function channelTotals(rows?: Channel[]) {
     .sort((a, b) => b.sessions - a.sessions);
 }
 
+export const toolLandingDimensions = [
+  'sessionManualSource',
+  'sessionManualMedium',
+  'sessionManualCampaignName',
+  'sessionManualAdContent',
+  'landingPage',
+];
+export const toolLandingMetrics = ['sessions', 'engagedSessions'];
+
+function toolArrivals(data: ReportResult['data']) {
+  if (!eligibleReportMetadata(data?.metadata) || !count(data?.rowCount)) return null;
+  const rows = gaRows(data, toolLandingDimensions, toolLandingMetrics);
+  if (
+    !rows ||
+    !toolLandingDimensions.every((name, i) => data?.dimensionHeaders[i]?.name === name) ||
+    !toolLandingMetrics.every(
+      (name, i) =>
+        data?.metricHeaders[i]?.name === name && data?.metricHeaders[i]?.type === 'TYPE_INTEGER',
+    )
+  )
+    return null;
+  const arrivals = new Map<
+    string,
+    { source: string; content: string; sessions: number; engaged: number }
+  >();
+  for (const row of rows) {
+    if (
+      !Array.isArray(row?.dimensionValues) ||
+      row.dimensionValues.length !== toolLandingDimensions.length ||
+      !Array.isArray(row.metricValues) ||
+      row.metricValues.length !== toolLandingMetrics.length
+    )
+      return null;
+    const [source, medium, campaign, content, path] = row.dimensionValues.map((x) => x?.value);
+    if (
+      path !== LEAVE_BY_PATH ||
+      campaign !== LEAVE_BY_CAMPAIGN ||
+      typeof source !== 'string' ||
+      !Object.hasOwn(leaveBySources, source)
+    )
+      continue;
+    const spec = leaveBySources[source as keyof typeof leaveBySources];
+    if (spec.content !== content || spec.medium !== medium) continue;
+    const sessions = numberFromProvider(row.metricValues[0]?.value, true);
+    const engaged = numberFromProvider(row.metricValues[1]?.value, true);
+    if (sessions === null || engaged === null || engaged > sessions || arrivals.has(source))
+      return null;
+    arrivals.set(source, { source, content, sessions, engaged });
+  }
+  return arrivals.size ? [...arrivals.values()] : null;
+}
+
 function acquisition(metrics: Metrics, key: string) {
   const reports = metrics.periods?.[key];
   const window = metrics.windows?.[key];
@@ -243,6 +307,7 @@ function acquisition(metrics: Metrics, key: string) {
     search: searchTotals(search?.rows?.[0]),
     channels,
     socialRows,
+    toolArrivals: toolArrivals(get('GA4 departure calculator landings')),
     ...periodPerformance(get, window),
   };
 }
@@ -336,20 +401,65 @@ function daysMap<T extends { date: string }>(
   return result;
 }
 
-function apiPageViews(dates: string[], report: ReportResult) {
-  const views = new Map<string, number>();
-  const rows = gaRows(report.data, ['date'], [campaignMetric]);
-  if (report.truncated || !rows) return views;
+const absentOrEmpty = (value: unknown) =>
+  value === undefined || (Array.isArray(value) && value.length === 0);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value);
+
+export function eligibleReportMetadata(meta: unknown) {
+  if (!isRecord(meta)) return false;
+  const restrictions = meta.schemaRestrictionResponse;
+  return (
+    eligibleAudienceMetadata(meta) &&
+    (meta.subjectToThresholding === undefined || meta.subjectToThresholding === false) &&
+    (meta.dataLossFromOtherRow === undefined || meta.dataLossFromOtherRow === false) &&
+    (meta.emptyReason === undefined || meta.emptyReason === '') &&
+    absentOrEmpty(meta.samplingMetadatas) &&
+    absentOrEmpty(meta.dataTruncationReasons) &&
+    (restrictions === undefined ||
+      (isRecord(restrictions) && absentOrEmpty(restrictions.activeMetricRestrictions)))
+  );
+}
+
+function dailyCounts(
+  dates: string[],
+  series: GrowthReports['ga4'] | undefined,
+  metric: 'totalUsers' | 'screenPageViews',
+) {
+  const report = series?.report;
+  const data = report?.data;
+  if (
+    series?.hostname !== REPORTING_TARGETS.host ||
+    series.window?.startDate !== dates[0] ||
+    series.window.endDate !== dates.at(-1) ||
+    report?.status !== 'observed' ||
+    (report.truncated !== undefined && report.truncated !== false) ||
+    !eligibleReportMetadata(data?.metadata) ||
+    data?.dimensionHeaders?.[0]?.name !== 'date' ||
+    data?.metricHeaders?.[0]?.name !== metric ||
+    !count(data?.rowCount)
+  )
+    return null;
+  const rows = gaRows(data, ['date'], [metric]);
+  const type = data?.metricHeaders?.[0]?.type;
+  if (!rows || (type !== undefined && type !== 'TYPE_INTEGER')) return null;
+  const counts = new Map<string, number>();
   for (const row of rows) {
-    const raw = row?.dimensionValues?.[0]?.value;
-    const value = numberFromProvider(row?.metricValues?.[0]?.value, true);
-    if (typeof raw !== 'string' || !/^\d{8}$/.test(raw) || value === null)
-      return new Map<string, number>();
+    if (
+      !Array.isArray(row?.dimensionValues) ||
+      row.dimensionValues.length !== 1 ||
+      !Array.isArray(row.metricValues) ||
+      row.metricValues.length !== 1
+    )
+      return null;
+    const raw = row.dimensionValues[0]?.value;
+    const value = numberFromProvider(row.metricValues[0]?.value, true);
+    if (typeof raw !== 'string' || !/^\d{8}$/.test(raw) || value === null) return null;
     const date = raw.slice(0, 4) + '-' + raw.slice(4, 6) + '-' + raw.slice(6);
-    if (!dates.includes(date) || views.has(date)) return new Map<string, number>();
-    views.set(date, value);
+    if (!dates.includes(date) || counts.has(date)) return null;
+    counts.set(date, value);
   }
-  return views;
+  return counts;
 }
 
 function audienceWeek(end: string, values: Map<string, number>) {
@@ -360,6 +470,20 @@ function audienceWeek(end: string, values: Map<string, number>) {
     ...range(end, 7),
     observedDays: known.length,
     average: known.length === 7 ? known.reduce((a, b) => a + b, 0) / 7 : null,
+  };
+}
+
+function trend(end: string, values: Map<string, number>) {
+  const week = audienceWeek(end, values);
+  const previousWeek = audienceWeek(shiftDate(end, -7), values);
+  return {
+    ...week,
+    latest: values.get(end) ?? null,
+    previousWeek,
+    changePercent:
+      week.average !== null && previousWeek.average
+        ? (100 * (week.average - previousWeek.average)) / previousWeek.average
+        : null,
   };
 }
 
@@ -532,20 +656,24 @@ function deliveryDetails(report?: ReportResult) {
   };
 }
 
-function score(actual: number | null, goal: number) {
+function score(actual: number | null, goal: number, pending = false) {
+  let status: string;
+  if (pending) status = 'pending';
+  else if (actual === null) status = 'unknown';
+  else status = actual >= goal ? 'reached' : 'below';
   return {
     actual,
     goal,
     gap: actual === null ? null : Math.max(0, goal - actual),
-    status: actual === null ? 'unknown' : actual >= goal ? 'reached' : 'below',
+    status,
   };
 }
 
 function earnedRevenue(now: Date, direct: Manual['direct'], end: string) {
   const unavailable = {
     observedAt: null,
-    earnedKrw: score(null, 40_000_000),
-    advertisers: score(null, 8),
+    earnedKrw: { actual: null },
+    advertisers: { actual: null },
   };
   if (
     !direct ||
@@ -568,8 +696,8 @@ function earnedRevenue(now: Date, direct: Manual['direct'], end: string) {
   return advertisers.size
     ? {
         observedAt: direct.observedAt,
-        earnedKrw: score(total, 40_000_000),
-        advertisers: score(advertisers.size, 8),
+        earnedKrw: { actual: total },
+        advertisers: { actual: advertisers.size },
       }
     : unavailable;
 }
@@ -583,39 +711,48 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
   const dates = campaignDates(now);
   const gaEnd = dates.at(-1)!,
     adsEnd = endDate(now, adsZone);
-  const ga = api?.ga4,
-    ads = api?.adsense;
+  const ads = api?.adsense;
   const adsSettled = capturedAt && adsEnd <= endDate(capturedAt, adsZone);
   const sameMonth = (window?: WindowDates) =>
     adsSettled && window?.endDate === adsEnd && window.startDate === shiftDate(adsEnd, -29);
-  const useGa =
-    capturedAt &&
-    gaEnd <= endDate(capturedAt, analyticsZone) &&
-    ga?.hostname === REPORTING_TARGETS.host &&
-    ga?.window?.endDate === gaEnd &&
-    ga.window.startDate === dates[0] &&
-    ga.report?.status === 'observed';
+  const gaSettled = capturedAt && gaEnd <= endDate(capturedAt, analyticsZone);
   const useAds = ads?.report?.status === 'observed' && sameMonth(ads.window);
-  const daily = useGa ? apiPageViews(dates, ga.report) : browser.eligible;
-  const week = audienceWeek(gaEnd, daily);
-  const previousWeek = audienceWeek(shiftDate(gaEnd, -7), daily);
+  const visitors = gaSettled ? dailyCounts(dates, api?.visitors, campaignMetric) : null;
+  const daily = visitors ?? new Map<string, number>();
+  const week = trend(gaEnd, daily);
+  const dailyScore = { date: gaEnd, ...score(week.latest, visitorGoal) };
+  const sustained = { ...range(gaEnd, 7), ...score(week.average, visitorGoal) };
   const audience = {
     metric: campaignMetric,
-    latest: daily.get(gaEnd) ?? null,
-    previousWeek,
-    changePercent:
-      week.average !== null && previousWeek.average
-        ? (100 * (week.average - previousWeek.average)) / previousWeek.average
-        : null,
     hostname: REPORTING_TARGETS.host,
     timeZone: analyticsZone,
     ...week,
-    ...score(week.average, 1_000_000),
+    ...dailyScore,
+    daily: dailyScore,
+    sustained,
     weeklyMultiplierNeeded:
-      week.average && week.average < 1_000_000 && gaEnd < periodEnd
-        ? (1_000_000 / week.average) ** (7 / (90 - campaignDay(gaEnd)))
+      week.average && week.average < visitorGoal && gaEnd < periodEnd
+        ? (visitorGoal / week.average) ** (7 / (90 - campaignDay(gaEnd)))
         : null,
-    source: useGa ? 'api' : week.observedDays ? 'browser' : 'unavailable',
+    source: visitors?.size ? 'api' : 'unavailable',
+  };
+  const final =
+    gaEnd === periodEnd
+      ? { daily: dailyScore, sustained }
+      : {
+          daily: { date: periodEnd, ...score(null, visitorGoal, true) },
+          sustained: { ...range(periodEnd, 7), ...score(null, visitorGoal, true) },
+        };
+  // Never fill holes in an observed API series with browser rows.
+  const apiViews = gaSettled ? dailyCounts(dates, api?.ga4, 'screenPageViews') : null;
+  const views =
+    api?.ga4?.report?.status === 'observed'
+      ? (apiViews ?? new Map<string, number>())
+      : browser.eligible;
+  const pageViews = {
+    metric: 'screenPageViews',
+    source: apiViews?.size ? 'api' : views.size ? 'browser' : 'unavailable',
+    ...trend(gaEnd, views),
   };
   const amount = useAds
     ? adPeriod(
@@ -669,50 +806,44 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
     ...range(adsEnd, 30),
     source: useAds ? 'api' : amount ? 'browser' : 'unavailable',
     estimatedUsd: amount?.estimatedUsd ?? null,
-    estimatedKrw: score(krw, 60_000_000),
-    pageViews: score(amount?.pageViews ?? null, 30_000_000),
-    pageRpmKrw: score(
-      krw !== null && amount?.pageViews ? (krw * 1000) / amount.pageViews : null,
-      2_000,
-    ),
+    estimatedKrw: { actual: krw },
+    pageViews: { actual: amount?.pageViews ?? null },
+    pageRpmKrw: {
+      actual: krw !== null && amount?.pageViews ? (krw * 1000) / amount.pageViews : null,
+    },
     delivery: delivery ?? browserDelivery,
   };
   const direct = earnedRevenue(now, manual.direct, adsEnd);
-  const combinedKrw = score(
-    krw !== null && direct.earnedKrw.actual !== null ? krw + direct.earnedKrw.actual : null,
-    100_000_000,
-  );
+  const combinedKrw = {
+    actual: krw !== null && direct.earnedKrw.actual !== null ? krw + direct.earnedKrw.actual : null,
+  };
   const day = Math.max(0, Math.min(90, campaignDay(localDate(now, analyticsZone))));
   const checkpoint = (day: number, goal: number) => {
     const date = shiftDate(periodStart, day - 1);
-    const result = score(date > gaEnd ? null : audienceWeek(date, daily).average, goal);
-    return { day, date, ...result, status: date > gaEnd ? 'pending' : result.status };
+    const pending = date > gaEnd;
+    const average = pending ? null : audienceWeek(date, daily).average;
+    return { day, date, ...score(average, goal, pending) };
   };
   const checkpoints = milestones.map(([d, goal]) => checkpoint(d, goal));
   const reviews = decisions.map(([d, goal, recommendation]) => {
     const check = checkpoint(d, goal);
     let status = check.status === 'below' ? 'action' : 'on-track';
     if (check.status === 'unknown') status = 'unverified';
-    if (d === 90) status = 'review';
-    if (check.status === 'pending' || (d === 90 && adsEnd < periodEnd)) status = 'pending';
+    if (d === 90 && check.actual !== null) status = 'review';
+    if (check.status === 'pending') status = 'pending';
     return { ...check, status, recommendation };
   });
-  const scores = [audience, combinedKrw];
   const status =
-    gaEnd < periodEnd || adsEnd < periodEnd
+    final.daily.status === 'pending'
       ? 'awaiting-settlement'
-      : scores.some((s) => s.status === 'unknown')
+      : final.daily.status === 'unknown'
         ? 'incomplete'
-        : scores.every((s) => s.status === 'reached')
-          ? 'reached'
-          : 'below';
+        : final.daily.status;
   const warnings = [];
-  if (audience.actual === null)
-    warnings.push('Seven eligible GA4 daily page-view counts are unavailable or incomplete.');
-  if (!amount) warnings.push('The full 30-day AdSense domain period is unavailable or incomplete.');
-  if (!fx) warnings.push('A dated, sourced KRW per USD rate is missing or invalid.');
-  if (direct.earnedKrw.actual === null)
-    warnings.push('Confirmed earned direct ads for the matching period are unverified.');
+  if (audience.latest === null)
+    warnings.push('The latest eligible GA4 visitor count is unverified.');
+  if (audience.average === null)
+    warnings.push('The seven-day mean requires seven eligible daily GA4 totalUsers counts.');
   if (amount?.pageViews === 0) warnings.push('Page RPM needs a positive AdSense page-view count.');
   if (adsense.delivery?.requests == null) warnings.push('AdSense request coverage is unverified.');
   else if (adsense.delivery.requests === 0)
@@ -735,13 +866,17 @@ export function summarizeGrowth90(now: Date, metrics: Metrics, input?: unknown, 
     day,
     status,
     audience,
+    final,
+    pageViews,
     adsense,
     direct,
     combinedKrw,
     fx,
     metricsAt,
-    cloudflare: metricsAt && metrics.cloudflare?.at === metricsAt
-      ? readTraffic(metrics.cloudflare, now) : null,
+    cloudflare:
+      metricsAt && metrics.cloudflare?.at === metricsAt
+        ? readTraffic(metrics.cloudflare, now)
+        : null,
     acquisition: { current, previous: acquisition(metrics, 'previous') },
     operations: operationsSummary(ledger, now),
     checkpoints,

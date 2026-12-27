@@ -31,8 +31,12 @@ test('offline dashboard writes private files only and does not echo analytics, l
   const offline = run();
   assert.equal(offline.report.combinedKrw.actual, null);
   assert.match(offline.md, /unverified/i);
-  assert.match(offline.md, /2027-02-15/);
-  assert.match(offline.md, /2027-03-16/);
+  assert.match(offline.md, /2027-03-10 to 2027-03-16/);
+  assert.match(offline.md, /GA4 totalUsers/);
+  assert.match(offline.md, /GA4 daily visitors .*1,000,000/);
+  assert.match(offline.md, /Seven-day mean .*1,000,000/);
+  assert.doesNotMatch(offline.md.split('## ')[0], /AdSense|advertis|KRW|page views|RPM/i);
+  assert.doesNotMatch(offline.md, /revenue forecast|100,000,000|60,000,000|40,000,000/);
   const at = new Date().toISOString();
   const file = path.join(folder, 'growth-observations.json');
   fs.writeFileSync(
@@ -51,6 +55,7 @@ test('offline dashboard writes private files only and does not echo analytics, l
     }),
   );
   const captured = run();
+  assert.equal(captured.report.audience.latest, null);
   assert.equal(captured.report.manual.ga4.activeUsersAverage, 673912);
   assert.equal(captured.report.manual.ga4.average, null);
   assert.match(captured.md, /GA4 mean daily page views/);

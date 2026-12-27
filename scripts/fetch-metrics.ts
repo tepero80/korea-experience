@@ -4,7 +4,7 @@ import { reportingWindows, contentForReportUrl } from './reporting/report-policy
 import { retainObservedReports, type ReportHistory } from './reporting/history';
 import { compareGrowth } from './reporting/growth-comparison';
 import { observeGrowthGoals } from './reporting/growth-goals';
-import { observeGrowth90 } from './reporting/growth-90';
+import { observeGrowth90, toolLandingDimensions, toolLandingMetrics } from './reporting/growth-90';
 import { writeGrowthDashboard } from './reporting/growth-dashboard';
 import { collectTraffic } from './reporting/cloudflare-traffic';
 import { cloudflareVisitsSnapshot, summarizeCloudflareVisits } from './reporting/cloudflare-visits';
@@ -66,6 +66,7 @@ async function main() {
         ['sessions', 'engagedSessions'],
         tokens.ga,
       ),
+      gaReport('GA4 departure calculator landings', dates, toolLandingDimensions, toolLandingMetrics, tokens.ga),
       gaReport(
         'GA4 landing/source/country/device',
         dates,

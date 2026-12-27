@@ -1,6 +1,6 @@
 # Korea Experience · December 17, 2026 to March 16, 2027
 
-On December 17 the owner set the campaign goals at **one million daily page views** and **KRW 100 million in monthly advertising revenue**. Track each Korean day's GA4 page views on koreaexperience.com and judge sustained reach by the March 10–16 mean. Show March 16 separately. Combine AdSense estimates and verified earned direct advertising for February 15–March 16 in Pacific time. Keep source reports and contracts private. These targets and the interim review thresholds are planning assumptions.
+On December 27 the owner set **one million daily visitors** as the sole growth objective. Measure GA4 `totalUsers` per Korea date on koreaexperience.com. The final single-day check is March 16. Report the mean of the seven daily counts for March 10–16 separately to show sustained reach. A week's distinct users require one separate date-range query. Never substitute page views, visits, active users or server requests. The prior page-view and advertising targets are retired from scoring. Keep existing records private.
 
 The owner delegated routine editorial, publication, distribution, maintenance and strategy decisions. Stop ineffective experiments when the evidence supports it. Escalate incremental spending, contracts and material changes of business direction. Keep the existing quality, privacy and account protections. The Windows test schedules have no operational role.
 
@@ -14,28 +14,32 @@ The daily publishing window starts at 10:00 KST on the operating machine. Observ
 4. Commit the verified change, including generated catalogs and cards. Run `npm run growth:preflight` against the last observed production release. Push the approved change to main and verify the exact Cloudflare Pages check for that commit. Then run `npm run growth:after-release`. It requires GitHub CLI access, the clean matching checkout, a built export and the private release baseline. It matches the deployed revision and unique build host against the live domain using [Cloudflare Pages build variables](https://developers.cloudflare.com/pages/configuration/build-configuration/). Preview builds cannot provide a production receipt. It checks production health, live titles, article text and canonical URLs, records dated URL inspections, and notifies [IndexNow](https://www.indexnow.org/documentation) for verified changes using the site’s public ownership file. HTTP 200 indicates receipt and 202 indicates pending key validation. Check real indexing separately. Resolve failures before retrying on the same commit. Preserve the original receipt under `.private/reports/releases/`.
 5. In [the approved social queue](../../data/social-queue.json), use one distinct reviewed English campaign per day. Confirm imagery is cleared for redistribution and inspect the preview. Follow [Buffer setup](../operations/SOCIAL_PUBLISHING.md). In the authorized operating process only, `KE_SOCIAL_PUBLISH=1` enables scheduling on verified channels with current evidence. Other runs can preview, or reconcile without writes. Verify each public destination after its scheduled time. Never record a missed or unverified slot as delivered. Keep only registered official identities on the site.
 
-The Mac project task starts December 18 after the December 17 release. Read the current decisions in `.private/editorial/strategy.md` before selecting work. Check the next seven social editions, preserve existing reservations and replenish open dates with reviewed campaigns. Check earlier posts at the next run. Never wait in the foreground for a future slot. The regular three-channel pattern ends with the March 15 edition because Threads runs the following morning. Only schedule March 16 posts whose actual send time is within the campaign. Check the Buffer key before the final week.
+The campaign began with the December 17 release. The two recurring tasks use the owner's Mac and conversation. Read the current decisions in `.private/editorial/strategy.md` before selecting work. Check the next seven social editions, preserve existing reservations and replenish open dates with reviewed campaigns. Check earlier posts at the next run. Never wait in the foreground for a future slot. The regular three-channel pattern ends with the March 15 edition because Threads runs the following morning. Only schedule March 16 posts whose actual send time is within the campaign. Check the Buffer key before the final week.
 
-The Mac and Codex app must be available. Verify actual runs from dated evidence. Resume only missing stages after interruptions. End publishing March 16. The March 20 18:00 KST closeout checks the two settled windows once and reports the outcome without extending operations.
+The Mac and Codex app must be available. Verify actual runs from dated evidence. Resume only missing stages after interruptions. End publishing March 16. The March 20 18:00 KST closeout checks the settled daily visitor result and seven-day mean once and reports the outcome without extending operations.
 
 ## Monday decisions
 
-From December 21 through March 15, review the [private dashboard](../operations/MEASUREMENT.md) and 7/14/28-day inspection evidence at 16:00 KST. Compare adjacent settled seven-day means and review search, channel, guide and delivery signals across the two 28-day periods. Flag prelaunch dates, incomplete samples, consent changes and provider lag. Keep low-volume results inconclusive. Check the separate 30-day revenue window. Never count outreach or unearned bookings as revenue.
+From December 21 through March 15, review the [private dashboard](../operations/MEASUREMENT.md) and 7/14/28-day inspection evidence at 16:00 KST. Compare adjacent settled seven-day means of daily visitors and review search, channel and guide signals across the two 28-day periods. Flag prelaunch dates, incomplete samples, consent changes and provider lag. Keep low-volume results inconclusive.
+
+Prefer a real trip decision that starts a useful journey. Check the intended landing, evidence of meaningful use and handoffs from the previous edition before choosing the next. Compare public posts of the same age. Investigate missing reach, broken landings and suspected preview traffic before repeating a format. A tool handoff or generated card is not an additional reader. Record the change and the next test even when no new article qualifies.
 
 Archive the prior strategy and a concise Korean report under `.private/reports/YYYY-MM-DD/`. Report actual results, gaps, evidence limits, what changed and why, and the next test in the owner’s chat. Write the next seven days of editorial priorities, distribution choices, work to stop, success criteria and review dates to `.private/editorial/strategy.md` for the daily editor. Keep existing reservations. Cap decisions at the campaign end. Use the following checkpoints in addition to the weekly review.
 
 | Check | Decision |
 |---|---|
-| Day 14 | Below 100 daily page views, inspect campaign links and test a different creative and search title. |
+| Day 14 | Below 100 mean daily visitors, inspect campaign links and test a different creative and search title. |
 | Day 30 | Below 1,000, concentrate on the best landing questions and verified distribution partners. |
 | Day 45 | Below 10,000, prioritize reader sharing and partner reach. |
-| Day 60 | Below 100,000, recalculate the daily growth and earned revenue required. |
+| Day 60 | Below 100,000, recalculate required growth in daily visitors. |
 | Day 75 | Below 500,000, update the forecast and prioritize productive channels. |
-| Day 90 | End publication. At closeout verify page views, ad estimates, adjustments and earned contracts. |
+| Day 90 | End publication. At closeout verify the March 16 visitor count and the seven-day mean. |
 
 Read `.private/reports/search-coverage-latest.json` after `npm run growth:coverage`. The local input `.private/reports/search-coverage.json` uses `property: sc-domain:koreaexperience.com`, `scope: submitted`, a common `asOf` date and three `groups` called `indexed`, `discovered` and `crawled`. Each holds a numeric `total` and an `examples` object mapping canonical URLs to their last crawl date. Use the submitted pages report and its dated detail exports. Confirm the selected UI filter, compare each total with the chart and check all included URLs against that snapshot of the sitemap. The example limit leaves some URLs unknown. Never use a missing example to classify an individual article, infer its publication date or remove it.
 
 ## Advertising
+
+Revenue work is on hold as of December 27. Maintain privacy and policy safeguards. The procedures below are for a future authorized trial only.
 
 Use the [media kit and sponsorship rules](../operations/PARTNERSHIPS.md) and keep all negotiation, contact and payment records outside Git. The first two weeks measure delivery on the existing unit. Before any experiment confirm comparable URL reporting, campaign dates, consent, publisher policy and baseline reading and completion rates. Keep sensitive topics and essential task steps out of each group.
 
