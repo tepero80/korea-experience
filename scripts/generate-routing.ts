@@ -1,5 +1,8 @@
 import fs from 'node:fs';
 import { getAllPosts } from '../lib/posts';
+import { debutLink } from '../lib/debut-campaign';
+import { cultureTools } from '../lib/culture-tools';
+import { toolPreviewImage } from '../lib/tool-preview';
 import { leaveByLink } from '../lib/leave-by-campaign';
 import { ALL_TOOLS, SITE_CONFIG } from '../lib/constants';
 import { RETIREMENTS } from '../lib/editorial';
@@ -12,8 +15,13 @@ const redirects = posts
 // Short address printed on videos. The fixed destination never contains traveler data.
 const clock = new URL(leaveByLink('clock'));
 redirects.push(`/clock ${clock.pathname}${clock.search} 302`);
-for (const t of ALL_TOOLS)
-  redirects.push(`${t.href}/opengraph-image /images/cards/korea-experience.jpg 301`);
+const debut = new URL(debutLink('direct'));
+redirects.push(`/debut ${debut.pathname}${debut.search} 302`);
+for (const t of ALL_TOOLS) {
+  const activity = cultureTools.find((tool) => tool.href === t.href);
+  const card = activity ? toolPreviewImage(activity) : '/images/cards/korea-experience.jpg';
+  redirects.push(`${t.href}/opengraph-image ${card} 301`);
+}
 for (const r of RETIREMENTS)
   if (r.action === 'redirect' && r.target) redirects.push(`/blog/${r.slug} /blog/${r.target} 301`);
 

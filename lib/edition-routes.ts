@@ -1,3 +1,5 @@
+import { DEBUT_PATH } from './debut-campaign';
+import { readCrew } from './debut';
 import { SITE_CONFIG } from './constants';
 import { isLocalizedLocale, localePath, type Locale, type LocalizedLocale } from './i18n';
 import { shareCardUrl } from './share-card-url';
@@ -51,6 +53,7 @@ export function editionLink(routes: EditionRoutes, locale: Locale, href: string)
 }
 
 function publicFragment(path: string, hash: string) {
+  if (path === DEBUT_PATH && readCrew(hash).length) return hash;
   if (path === '/saved' && hash === '#account') return hash;
   if (path === '/' && /^#map-(?:busan|seoul|gyeongju|jeonju|jeju|sokcho)$/.test(hash)) return hash;
   return '';

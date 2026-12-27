@@ -1,3 +1,4 @@
+import { culturePaths } from '../../lib/culture-tools';
 import { SITE_CONFIG } from '../../lib/constants';
 import { analyticsZone, localDate, shiftDate } from '../reporting/growth-goals';
 import type { TrackedInspection } from '../reporting/inspection-checkpoints';
@@ -58,6 +59,7 @@ export const releasePages: readonly string[] = Object.freeze([
   '/advertise',
   '/tools/trip-finder',
   '/tools/leave-by',
+  ...culturePaths,
 ]);
 
 export async function notifyIndexNow(routes: string[], key: string, transport = fetch) {

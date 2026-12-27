@@ -10,6 +10,7 @@ import {
 } from '../lib/card-fingerprint';
 import { mediaForSource, type EditorialMedia } from '../lib/media';
 import { getLaunchGuides } from '../lib/posts';
+import { culturePaths } from '../lib/culture-tools';
 import { TOOL_PREVIEWS, toolPreviewFor, toolPreviewImage } from '../lib/tool-preview';
 
 const blue = '#133f9f';
@@ -269,14 +270,15 @@ async function main() {
   for (const preview of TOOL_PREVIEWS) {
     if (tool && preview.slug !== tool) continue;
     const src = toolPreviewImage(preview);
+    const activity = culturePaths.includes(preview.href);
     await printCard(
       src,
       {
         title: preview.title,
-        category: 'Travel toolkit',
+        category: activity ? 'Play Korea' : 'Travel toolkit',
         summary: preview.facts[0],
         fact: preview.facts[1],
-        note: 'Planning aids · No live prices or availability',
+        note: activity ? 'Just for fun · No sign-up required' : 'Planning aids · No live prices or availability',
         address: 'koreaexperience.com' + preview.href,
       },
       large,

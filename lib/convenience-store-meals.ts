@@ -60,7 +60,7 @@ export const STORE_ITEMS: StoreItem[] = [
   
   // Snacks
   { id: 'honey-butter-chip', name: 'Honey Butter Chip', nameKo: '허니버터칩', category: 'snack', price: 2000, calories: 280, stores: ['GS25', 'CU', '7-Eleven'] },
-  { id: 'new-potato-chip', name: 'New Potato Chip', nameKo: '새우깡', category: 'snack', price: 1500, calories: 250, stores: ['GS25', 'CU', '7-Eleven'] },
+  { id: 'new-potato-chip', name: 'Shrimp crackers', nameKo: '새우깡', category: 'snack', price: 1500, calories: 250, stores: ['GS25', 'CU', '7-Eleven'] },
   { id: 'choco-pie', name: 'Choco Pie', nameKo: '초코파이', category: 'snack', price: 1200, calories: 200, stores: ['GS25', 'CU', '7-Eleven'] },
   { id: 'pepero', name: 'Pepero', nameKo: '빼빼로', category: 'snack', price: 1500, calories: 180, stores: ['GS25', 'CU', '7-Eleven'] },
   

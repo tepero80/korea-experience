@@ -49,6 +49,13 @@ export default function Privacy() {
         emails, private notes and search text from our analytics events.
       </p>
       <p>
+        Play Korea creates result cards on your device. The K-pop quiz uses fictional profiles.
+        Its invite links and QR codes include a short code for the current lineup. Anyone with
+        the link can see those profiles. Your choices and any text you type in the activities
+        stay on your device. If you allow analytics, we count actions such as finishing a quiz,
+        opening an invite or copying a link without sending the lineup code.
+      </p>
+      <p>
         You can change the analytics choice using the cookie settings control in the footer. Browser
         privacy controls can also clear stored choices. Preview and development pages do not load
         production advertising or analytics.

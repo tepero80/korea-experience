@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { loadAdSense } from './AdSlot';
+import { debutLanding } from '@/lib/debut-campaign';
 import { leaveByLanding } from '@/lib/leave-by-campaign';
 import {
   ANALYTICS_PREFERENCE_KEY,
@@ -98,6 +99,7 @@ export default function ProductionServices() {
         if (!visit.viewed) {
           const campaign = location.search
             ? leaveByLanding(context.page_path, location.search) ??
+              debutLanding(context.page_path, location.search) ??
               socialLanding(
                 location.search,
                 document.querySelector<HTMLElement>('header[data-campaign-id]')?.dataset.campaignId,

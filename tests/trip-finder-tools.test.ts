@@ -11,6 +11,12 @@ test('the English tools directory offers the finder and practical planners outsi
   for (const slug of [
     'trip-finder',
     'leave-by',
+    'kpop-stage-name',
+    'korean-name',
+    'korean-food-quiz',
+    'korean-city-quiz',
+    'korean-typing-test',
+    'convenience-store-meals',
     'trip-budget',
     'itinerary',
     'packing-checklist',

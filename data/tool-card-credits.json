@@ -1,55 +1,91 @@
 {
   "travel-toolkit": {
     "src": "/images/cards/tool-travel-toolkit.jpg",
-    "fingerprint": "2405f8749aff3d69a176de529d0ae0e721b1e7a02c039524fdb68f48ab051144",
+    "fingerprint": "18a337ec62bb96cf7b29fbaead5ea90f71c1a0915a9db942258c88f39824be2b",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   },
-  "airport-transfer": {
-    "src": "/images/cards/tool-airport-transfer.jpg",
-    "fingerprint": "8f4f548dfc858ef3f2dd4dc1ba658a89ff276628da5d2860e0409df416e9fb82",
+  "kpop-stage-name": {
+    "src": "/images/cards/tool-kpop-stage-name.jpg",
+    "fingerprint": "b8110db1433bcd659cbf587a204bfe4a289f876f1b1e56c5ac17183de73bd4bb",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   },
-  "transit-pass": {
-    "src": "/images/cards/tool-transit-pass.jpg",
-    "fingerprint": "5dc418e98f3bac62d8c4fb7a18e614841d1f6333ddd5fe465efe16142b949cb6",
+  "korean-name": {
+    "src": "/images/cards/tool-korean-name.jpg",
+    "fingerprint": "20dfd7ebb8af47b63e9640f0b7aa349349878a3453ce7033e2fc3190d953bdab",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   },
-  "trip-budget": {
-    "src": "/images/cards/tool-trip-budget.jpg",
-    "fingerprint": "1fedd4bf905a55bf29bb89783f5c6654286e691f542bb9ac45fdb726d9ada8c1",
+  "korean-food-quiz": {
+    "src": "/images/cards/tool-korean-food-quiz.jpg",
+    "fingerprint": "23bffb275736d7a11a5d66640bbb13d9896750e74b9cb751e41fef0adeb57c34",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   },
-  "itinerary": {
-    "src": "/images/cards/tool-itinerary.jpg",
-    "fingerprint": "e6c00c48c769511d1ec8179d4b5048d8923e2cb72455e210d0a3931927248a95",
+  "korean-city-quiz": {
+    "src": "/images/cards/tool-korean-city-quiz.jpg",
+    "fingerprint": "0bfa54a81890edd9174beaa81e2e8e5ba29ba7932563e9eb9cbebb13a2cc0ae3",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   },
-  "packing-checklist": {
-    "src": "/images/cards/tool-packing-checklist.jpg",
-    "fingerprint": "e848d2a92db31ae36aa94447a0aeec9fc6c8b0a7e215111fdefd5c96c61b563a",
+  "korean-typing-test": {
+    "src": "/images/cards/tool-korean-typing-test.jpg",
+    "fingerprint": "15b7a6b2525608d75f64fd48f73aae9ffd33bd041e70d196abf86d0153886c0a",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   },
-  "rainy-day": {
-    "src": "/images/cards/tool-rainy-day.jpg",
-    "fingerprint": "0e11c496a1dbb7de086a1e1930fcfce5dc2256a729571f035a62ad895daa231d",
-    "kind": "original editorial diagram",
-    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
-  },
-  "trip-finder": {
-    "src": "/images/cards/tool-trip-finder.jpg",
-    "fingerprint": "d7e91c853cec617bc1e081e5aa456905bde2fa1a6ca62e473e0a24aaac666dfc",
+  "convenience-store-meals": {
+    "src": "/images/cards/tool-convenience-store-meals.jpg",
+    "fingerprint": "741c5b29ac649ddf6ca0e92417773b0bac27f79b90ac941093f2b271dfedfb46",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   },
   "leave-by": {
     "src": "/images/cards/tool-leave-by.jpg",
-    "fingerprint": "b7f4bc096e6551c3283458c30e6be8e4cdb660546857071043ff5642bf814a2e",
+    "fingerprint": "55438abc4e61b767944b21448f89d0599aa7d3897b39478e76f2493dd74beefb",
+    "kind": "original editorial diagram",
+    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
+  },
+  "airport-transfer": {
+    "src": "/images/cards/tool-airport-transfer.jpg",
+    "fingerprint": "a5afdeada86ce2d052f3fb41232f05a30dc1147e2bf56abf78331d43f968a09a",
+    "kind": "original editorial diagram",
+    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
+  },
+  "transit-pass": {
+    "src": "/images/cards/tool-transit-pass.jpg",
+    "fingerprint": "a8da6472f2223e99d1e76e0a6ec968de1cb0bedb2462bbeefd24d39b53ba9982",
+    "kind": "original editorial diagram",
+    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
+  },
+  "trip-budget": {
+    "src": "/images/cards/tool-trip-budget.jpg",
+    "fingerprint": "4f3811e11a32e2e55f810c9f99142dadf2b7aeda424ea2faee6557607d5da313",
+    "kind": "original editorial diagram",
+    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
+  },
+  "itinerary": {
+    "src": "/images/cards/tool-itinerary.jpg",
+    "fingerprint": "578eaf10f86bf19f4d782d834b841da1d0f9b6a039a404b4e4e2d5906e2362ca",
+    "kind": "original editorial diagram",
+    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
+  },
+  "packing-checklist": {
+    "src": "/images/cards/tool-packing-checklist.jpg",
+    "fingerprint": "e6a55421e9113540e24e3a2e6ec4f2af9f350dc9963c5a1f959a6e9e4502575f",
+    "kind": "original editorial diagram",
+    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
+  },
+  "rainy-day": {
+    "src": "/images/cards/tool-rainy-day.jpg",
+    "fingerprint": "0ee63974e9467664f1f5851cd52e1d655d597cc91c03715b874a7a74e94778a3",
+    "kind": "original editorial diagram",
+    "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
+  },
+  "trip-finder": {
+    "src": "/images/cards/tool-trip-finder.jpg",
+    "fingerprint": "96ad425c0502db7a2a4c35844385b60a7336245f8e033149c2219e9eb854e02d",
     "kind": "original editorial diagram",
     "note": "Korea Experience stamp illustration and a code-drawn route. No depicted facility or live result."
   }

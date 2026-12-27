@@ -6,6 +6,7 @@ import { activeCampaigns, socialQueue } from '../../lib/social-queue';
 import { getPostBySlug } from '../../lib/posts';
 import { TRANSLATED_LOCALES } from '../../lib/i18n';
 import { consentCopy } from '../../data/localization/consent';
+import { debutLink, DEBUT_EVENTS, DEBUT_PATH } from '../../lib/debut-campaign';
 import { leaveByLink } from '../../lib/leave-by-campaign';
 
 const origin = 'https://koreaexperience.com';
@@ -779,3 +780,101 @@ test('a delayed copy never credits a new page, and an image failure leaves a ret
   });
   expect(await events(page, 'share_copy')).toHaveLength(0);
 });
+
+for (const consent of ['essential','accepted']) {
+  test('a group invitation respects ' + consent + ' and keeps its roster local', async ({page})=>{
+    await isolatedProductionOrigin(page);
+    await page.addInitScript(choice => localStorage.setItem('ke-consent-v1',choice),consent);
+    await page.goto(debutLink('friend')+'&note=PRIVATE#crew=a');
+    await expect(page.getByText(/invited you to join LUNALOOP/)).toBeVisible();
+    if (consent==='accepted') {
+      await expect.poll(async()=> (await events(page,'debut_invite_open')).length).toBe(1);
+      expect((await events(page,'page_view'))[0][2]).toMatchObject({
+        campaign_source:'friend',campaign_name:'k_debut',page_location:origin+DEBUT_PATH,
+      });
+    }
+    for(let i=1;i<=5;i++) {
+      await page.getByRole('group',{name:'Question '+i+' of 5'}).getByRole('button').first().click();
+    }
+    await expect(page.getByText('2 of 4 spots filled')).toBeVisible();
+    const measured = ['debut_invite_open','debut_start','debut_complete','debut_join'];
+    for(const key of DEBUT_EVENTS) {
+      expect(await events(page,key)).toHaveLength(consent==='accepted' && measured.includes(key) ? 1 : 0);
+    }
+    const recorded = await page.evaluate(()=>JSON.stringify((window as unknown as {__keFixtureEvents: unknown[]}).__keFixtureEvents));
+    expect(recorded).not.toMatch(/PRIVATE|crew=|LUNALOOP|NUVAE|a single high note/i);
+  });
+}
+
+test('a culture card copy completed on a different page is not attributed there', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ke-consent-v1', 'accepted');
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: () => new Promise<void>(resolve => { Object.assign(window, { finishCopy: resolve }); }),
+    } });
+  });
+  await page.goto(origin + '/tools/korean-name');
+  await page.getByRole('button', { name: 'Generate Korean names' }).click();
+  await page.getByRole('button', { name: 'Copy invite link' }).click();
+  await page.evaluate(async () => {
+    history.pushState(null, '', '/tools');
+    (window as unknown as { finishCopy: () => void }).finishCopy();
+    await Promise.resolve();
+  });
+  expect(await events(page, 'share_copy')).toHaveLength(0);
+});
+
+test('a native handoff records only a completed share on the original page', async ({ page }) => {
+  await isolatedProductionOrigin(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('ke-consent-v1', 'accepted');
+    let call = 0;
+    Object.defineProperty(navigator, 'share', { value: async () => {
+      call++;
+      if (call === 1) throw new DOMException('Cancelled', 'AbortError');
+      if (call === 3) return new Promise<void>(resolve => Object.assign(window, { finishShare: resolve }));
+    } });
+  });
+  await page.goto(debutLink('friend')+'#crew=abcd');
+  const button = page.getByRole('main').getByRole('button', {name:'Share', exact:true});
+  await button.click();
+  expect(await events(page,'debut_native')).toHaveLength(0);
+  await button.click();
+  await expect.poll(async () => (await events(page,'debut_native')).length).toBe(1);
+  await button.click();
+  await page.evaluate(async () => {
+    history.pushState(null, '', '/tools');
+    (window as unknown as { finishShare: () => void }).finishShare();
+    await Promise.resolve();
+  });
+  const calls = await events(page, 'debut_native');
+  expect(calls).toHaveLength(1);
+  expect(JSON.stringify(calls)).not.toMatch(/crew=|NUVAE|LUNALOOP|abcd/i);
+});
+
+for (const consent of ['essential', 'accepted']) {
+  test('culture share handoff respects ' + consent + ' and cancellation', async ({ page }) => {
+    await isolatedProductionOrigin(page);
+    await page.addInitScript(choice => {
+      localStorage.setItem('ke-consent-v1', choice);
+      let cancelled = true;
+      Object.defineProperty(navigator, 'share', { value: async () => {
+        if (cancelled) {
+          cancelled = false;
+          throw new DOMException('Cancelled', 'AbortError');
+        }
+      } });
+    }, consent);
+    await page.goto(origin + '/tools/korean-name');
+    await page.getByRole('button', {name: 'Generate Korean names'}).click();
+    const share = page.getByRole('button', {name:'Share result', exact:true});
+    await share.click();
+    expect(await events(page, 'share_handoff')).toHaveLength(0);
+    await share.click();
+    await expect(page.getByText('Opened your device’s share menu.')).toBeVisible();
+    const sent = await events(page, 'share_handoff');
+    expect(sent).toHaveLength(consent === 'accepted' ? 1 : 0);
+    if (sent.length) expect(sent[0][2]).toMatchObject({content_id: 'korean-name'});
+  });
+}

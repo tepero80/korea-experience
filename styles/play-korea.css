@@ -1,0 +1,104 @@
+.ke-play-play {
+  margin: clamp(26px, 4vw, 52px) auto;
+}
+.ke-play-play .ke-play-pass {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(22px, 3vw, 40px);
+  background: var(--post-blue);
+  color: #fffcef;
+  text-decoration: none;
+}
+.ke-play-disc {
+  width: clamp(92px, 9vw, 126px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #113e99 0 8%, #ff826f 9% 26%, transparent 27%),
+    repeating-radial-gradient(circle, transparent 0 3px, #142b501a 3px 4px),
+    conic-gradient(#e9fbff, #72affe, #ffd5c8, #fffcef, #bfadff, #73baff, #e9fbff);
+  box-shadow: 6px 5px #092c76;
+}
+.ke-play-pass h2 {
+  color: inherit;
+  font: 400 clamp(34px, 4vw, 56px)/1.08 var(--font-scene);
+  letter-spacing: -0.025em;
+  margin: 6px 0 9px;
+}
+.ke-play-pass p {
+  color: inherit;
+  line-height: 1.4;
+  margin: 0;
+}
+.ke-play-pass .ke-play-label {
+  font: 800 13px/1.4 var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ke-play-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 20px;
+  background: #fffcef;
+  color: #103c94;
+  border-radius: 99px;
+  font: 800 16px/1.4 var(--font-display);
+}
+.ke-play-pass:is(:hover, :focus-visible) .ke-play-start {
+  background: #ffd5c8;
+}
+.ke-play-play ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  column-gap: 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ke-play-play li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--post-rule);
+  color: var(--post-blue);
+  font: 700 16px/1.4 var(--font-display);
+}
+.ke-play-play li a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .ke-play-play .ke-play-pass {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .ke-play-disc {
+    grid-column: 2;
+    grid-row: 1;
+    width: 66px;
+  }
+  .ke-play-start {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 380px) {
+  .ke-play-play .ke-play-pass {
+    display: block;
+  }
+  .ke-play-disc {
+    display: block;
+    float: right;
+    margin-left: 8px;
+    width: 48px;
+  }
+  .ke-play-start {
+    width: 100%;
+    margin-top: 16px;
+  }
+}

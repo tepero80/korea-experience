@@ -6,6 +6,7 @@ import { getPostBySlug } from '@/lib/posts';
 import { mediaFor } from '@/lib/media';
 import { socialLink } from '@/lib/social-link';
 import GuideLinks from './GuideLinks';
+import { debutLink } from '@/lib/debut-campaign';
 import { leaveByLink } from '@/lib/leave-by-campaign';
 import Icon from '@/components/site/Icon';
 import styles from './links.module.css';
@@ -42,6 +43,14 @@ export default function InstagramGuides() {
         <p className="eyebrow">Korea Experience · Instagram</p>
         <h1>Find a travel guide</h1>
       </header>
+      <a className={styles.calculator} href={debutLink('instagram')}>
+        <Icon name="share" />
+        <span>
+          <strong>Your K-pop debut</strong>
+          <span>Make a stage pass in five taps and invite a friend to your group.</span>
+        </span>
+        <Icon name="next" />
+      </a>
       <a className={styles.calculator} href={leaveByLink('instagram')}>
         <Icon name="clock" />
         <span>

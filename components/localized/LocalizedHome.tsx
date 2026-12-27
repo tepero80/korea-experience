@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import DiscoveryLink from '@/components/site/DiscoveryLink';
+import PlayKorea from '@/components/site/PlayKorea';
 import Icon from '@/components/site/Icon';
 import { LOCALIZED_DESTINATION_IDS } from '@/data/localization/destinations';
 import { homeCategories, homeJourney, homeSections, homeToolDetails, homeWinterFeatures, homeWinterMonths } from '@/data/localization/home';
@@ -199,6 +200,7 @@ export default function LocalizedHome({ locale }: { locale: LocalizedLocale }) {
         </div>
       </section>
 
+      <div className="wrap"><PlayKorea /></div>
       <section className="tools-band" id="tools" aria-labelledby="tools-title">
         <div className="wrap tools-feature">
           <div>

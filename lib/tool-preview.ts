@@ -1,4 +1,5 @@
 import { PRACTICAL_TOOLS } from './constants';
+import { cultureTools } from './culture-tools';
 const facts: Record<string, [string, string]> = {
   'trip-finder': [
     'Choose a destination that fits your travel style.',
@@ -41,6 +42,7 @@ export const TOOLKIT_PREVIEW = {
 };
 export const TOOL_PREVIEWS = [
   TOOLKIT_PREVIEW,
+  ...cultureTools,
   {
     slug: 'leave-by',
     href: '/tools/leave-by',

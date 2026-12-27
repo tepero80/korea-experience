@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PlayKorea from '@/components/site/PlayKorea';
 import { getAllPosts } from '@/lib/posts';
 import { TRAVEL_CATEGORIES } from '@/lib/taxonomy';
 import { GUIDE_FEED_TYPES, PRIMARY_TRAVEL_TOOLS, SITE_CONFIG } from '@/lib/constants';
@@ -214,6 +215,7 @@ export default function Home() {
           </div>
         ) : null}
       </section>
+      <div className="wrap"><PlayKorea /></div>
       <section className="wrap home-destinations" aria-labelledby="explore-destinations">
         <div className="home-destination-heading">
           <h2 className="section-title" id="explore-destinations" tabIndex={-1}>

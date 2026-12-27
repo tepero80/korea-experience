@@ -4,6 +4,7 @@ export const OFFICIAL_PROFILES = [
   { name: 'Instagram', href: 'https://www.instagram.com/koreaexperiencecom/' },
   { name: 'Threads', href: 'https://www.threads.com/@koreaexperiencecom' },
   { name: 'Pinterest', href: 'https://www.pinterest.com/koreaexperiencecom/' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@koreaexperiencecom' },
 ];
 export const GUIDE_LIBRARY_DESCRIPTION =
   'Find Korea travel guides for arrival, transport, accommodation, routes, food, shopping, and everyday essentials.';
@@ -35,7 +36,7 @@ export const LEGACY_TOOLS = [
     category: 'Discover Yourself',
     difficulty: '⭐⭐',
     viral: 95,
-    description: 'Get your perfect Korean name with meaning',
+    description: 'Draw a Korean name and save a Hangul card',
     icon: '🏷️',
     status: 'active',
   },
@@ -145,11 +146,11 @@ export const LEGACY_TOOLS = [
   {
     id: 10,
     href: '/tools/kpop-stage-name',
-    title: 'K-Pop Stage Name Generator',
+    title: 'K-pop Debut Quiz & Stage Name Generator',
     category: 'Fun & Entertainment',
     difficulty: '⭐⭐',
     viral: 88,
-    description: 'Create your K-Pop idol name',
+    description: 'Make a fictional four-member lineup with friends',
     icon: '🎤',
     status: 'active',
   },

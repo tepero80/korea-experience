@@ -1,4 +1,5 @@
 import { isSocialSource, socialCampaign, socialMedium } from './social-link';
+import { DEBUT_EVENTS } from './debut-campaign';
 import { sitePathFor } from './edition-routes';
 
 export const ANALYTICS_ORIGIN = 'https://koreaexperience.com';
@@ -98,7 +99,7 @@ const count =
 // Only these project events and public identifiers may reach analytics. Raw searches,
 // private plan fields, destinations entered by a member and arbitrary URLs have no schema.
 const schema: Record<string, Record<string, Validator>> = {
-  ...Object.fromEntries(DISCOVERY_EVENTS.map((event) => [event, {}])),
+  ...Object.fromEntries([...DISCOVERY_EVENTS, ...DEBUT_EVENTS].map((event) => [event, {}])),
   guide_engaged: { content_id: identifier, category: member(categories) },
   guide_save: { content_id: identifier, category: member(categories) },
   guide_unsave: { content_id: identifier, category: member(categories) },

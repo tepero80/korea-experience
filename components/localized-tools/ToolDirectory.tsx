@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import PlayKorea from '@/components/site/PlayKorea';
+import { culturePaths } from '@/lib/culture-tools';
 import DiscoveryLink from '@/components/site/DiscoveryLink';
 import { LEGACY_TOOLS } from '@/lib/constants';
 import { TOOL_REVIEWS } from '@/lib/tool-review';
@@ -65,6 +67,7 @@ export default function ToolDirectory({ locale }: { locale: Locale }) {
         <h2>{t('check')}</h2>
         <p>{t('checkText')}</p>
       </aside>
+      <PlayKorea directory />
       <details className="archive-tools">
         <summary>
           {t('quizzes')}
@@ -73,7 +76,7 @@ export default function ToolDirectory({ locale }: { locale: Locale }) {
         <p>{t('quizzesDesc')}</p>
         <div className="archive-links">
           {LEGACY_TOOLS.filter(
-            (t) => t.href !== '/tools/trip-budget' && !(t.href.split('/').pop()! in TOOL_REVIEWS),
+            (t) => t.href !== '/tools/trip-budget' && !culturePaths.includes(t.href) && !(t.href.split('/').pop()! in TOOL_REVIEWS),
           ).map((t) => (
             <Link href={getLocalizedLink(locale, t.href).href} key={t.href} lang="en" hrefLang="en">
               {t.title}

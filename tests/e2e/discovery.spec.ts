@@ -61,12 +61,13 @@ test('the stamp and navigation fit the header without hiding language or search'
   }
 });
 
-test('the footer and publisher identify the same three official profiles', async ({ page }, info) => {
+test('the footer and publisher identify the same official profiles', async ({ page }, info) => {
   await open(page, '/');
   const profiles = [
     ['Instagram', 'https://www.instagram.com/koreaexperiencecom/'],
     ['Threads', 'https://www.threads.com/@koreaexperiencecom'],
     ['Pinterest', 'https://www.pinterest.com/koreaexperiencecom/'],
+    ['YouTube', 'https://www.youtube.com/@koreaexperiencecom'],
   ];
   const follow = page.getByRole('navigation', { name: 'Follow Korea Experience' });
   await expect(follow.getByRole('link')).toHaveCount(profiles.length);

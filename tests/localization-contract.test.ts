@@ -206,3 +206,15 @@ test('language links on the static recovery screen are ordinary edition entry po
     );
   }
 });
+
+test('language changes preserve only a valid group on the debut quiz', () => {
+  const routes = getEditionRoutes();
+  const quiz = '/tools/kpop-stage-name';
+  for (const hash of ['#crew=a', '#crew=eb', '#crew=abcd']) {
+    assert.equal(editionSwitch(routes, 'ko', quiz, '?note=private', hash), quiz + '?lang=ko' + hash);
+    assert.equal(editionSwitch(routes, 'en', quiz, '?lang=ko', hash), quiz + hash);
+    assert.equal(editionSwitch(routes, 'en', '/tools/korean-name', '', hash), '/tools/korean-name');
+  }
+  for (const hash of ['#crew=ae', '#crew=aa', '#crew=abcde', '#crew=a&note=secret'])
+    assert.equal(editionSwitch(routes, 'en', quiz, '', hash), quiz);
+});

@@ -1,3 +1,4 @@
+import { culturePaths } from '@/lib/culture-tools';
 import { GUIDES_PER_PAGE } from '@/components/site/GuideLibrary';
 import { CATEGORY_HUBS, PRACTICAL_TOOLS, SITE_CONFIG } from '@/lib/constants';
 import { mediaFor } from '@/lib/media';
@@ -24,6 +25,7 @@ export function GET() {
     '/image-credits',
     '/tools',
     '/tools/leave-by',
+    ...culturePaths,
     '/blog/category',
     ...CATEGORY_HUBS.map((category) => `/blog/category/${category.slug}`),
     ...PRACTICAL_TOOLS.map((tool) => tool.href),
