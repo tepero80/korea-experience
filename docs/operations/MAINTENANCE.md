@@ -8,7 +8,7 @@ Before editing, check Git status and .private/maintenance.lock. Do not overwrite
 
 ## Daily 10:00 KST
 
-For the December 17, 2026 to March 16, 2027 campaign follow [the growth release procedure](../roadmap/GROWTH_90_DAYS.md). The existing daily check includes `npm run growth:daily` which runs due URL inspection and metrics. Run each once. Verify local scheduler presence and credentials on the active reporting machine. A schedule recorded on another computer gives no evidence that this machine ran it.
+For the December 28, 2026 to January 28, 2027 campaign follow [the growth release procedure](../roadmap/GROWTH_90_DAYS.md). The existing daily check includes `npm run growth:daily` which runs due URL inspection and metrics. Run each once. Verify local scheduler presence and credentials on the active reporting machine. A schedule recorded on another computer gives no evidence that this machine ran it.
 
 On 2026-11-27 the owner changed the daily publication target and limit to one **new** English travel guide per Korea calendar day, including manual publication. Rewrites are counted separately. Each new guide must pass the research, rights, distinct-hero, source, visual, four-viewport, accessibility, relationship, build, file-budget and real-deployment checks. Hold publication when a check fails and record the reason. Skip additional releases once one new guide has been published that day. Follow AGENTS.md for research delegation. The lead integrates and independently verifies.
 
@@ -55,6 +55,7 @@ Run `npm run verify:changed -- --plan` to see the comparison, affected files, gu
 | Social publishing tools or their tests alone | Run TypeScript and the three local social suites using fixtures. This does not contact Buffer or change scheduled posts. Changes to shared links and live campaigns follow the wider or guide checks. |
 | Account service code or tests alone | Check the Worker and isolated account browser fixtures. Inspect staging and production separately before declaring an account change live. |
 | Isolated published guides and their owned records | Build the export once, including global identity, card, link, localization, sitemap and file-budget checks. Verify affected Worker IDs when needed. Test each guide at four widths, its entry pages and matching regression tests. |
+| Play catalog and challenge data alone | Build and validate all entries and run the dedicated challenge journeys at four widths. |
 | Shared rendering, mixed or uncertain changes, missing baseline or removals | Run the complete suite, including the archive. Keep performance measurement in CI. |
 
 For focused runs, inspect the first and expanded views, mobile menu and both downloadable cards in `test-results/quality/`. Every internal link is checked in the export. Repeated referring article layouts are sampled per language and target. Check the intended publishing day, primary evidence, rights and the actual usefulness of the answer separately.

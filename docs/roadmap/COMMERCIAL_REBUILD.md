@@ -4,7 +4,7 @@ Accepted 2026-10-30 (Asia/Seoul). This is the implementation record, not a claim
 
 ## Growth campaign
 
-The [December 2026 to March 2027 plan](GROWTH_90_DAYS.md) governs the owner-approved daily guide, weekly improvements, distribution checks, advertising tests and separate direct contracts. The campaign includes a private dated report, release ledger and delivery checks. Verify today's Google access, scheduler, brand channels and production deployment on the current machine. The October account and automation checks below describe their original environment.
+The [December 28 to January 28 plan](GROWTH_90_DAYS.md) governs participation, distribution, daily publishing and hourly checks. Revenue work is on hold. The campaign includes a private dated report, release ledger and delivery checks. Verify today's Google access, scheduler, brand channels and production deployment on the current machine. The October account and automation checks below describe their original environment.
 
 ## Publishing checks and archive review
 

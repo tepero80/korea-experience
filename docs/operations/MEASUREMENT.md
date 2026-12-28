@@ -106,7 +106,7 @@ Pagination is bounded at100,000 rows and explicitly partial when capped. Actual 
 
 The due inspection report compares Google's last recorded crawl with the latest verified release for each URL. Read the crawl and index findings together. At the 28-day review, prioritize guides where Google reports a crawl after deployment and a continuing exclusion. Keep missing release dates, unavailable reads and older crawls separate from that review queue.
 
-## Private 90-day growth report
+## Private growth report
 
 The two 28-day reports show GA4 active users for each whole period, page views, popular English guides and search totals separately. The ranking accepts only published slugs from the catalog. Compare dates, region, hostname and the consent regime before interpreting changes. The weekly growth multiple uses the eligible seven-day average and time left until the last assessment. It is a calculation of the pace required.
 
@@ -114,21 +114,21 @@ Review the [AdSense platform and country dimensions](https://developers.google.c
 
 The export check saves measured image widths to `.private/reports/guide-image-preview.json`. Check rendered cover photos, generic site cards and per-guide link previews separately. A large-image directive or a wide card cannot prove Discover distribution.
 
-The campaign runs from 2026-12-17 through 2027-03-16. These figures are objectives. Read the measured result, gap and evidence warnings in `.private/reports/growth-90-latest.md`. The adjacent JSON file contains the same assessment for local analysis. Both stay out of Git and the public export.
+The visitor challenge runs from 2026-12-28 through 2027-01-28. Historical dashboard file names remain compatible. These figures are objectives. Read the measured result, gap and evidence warnings in `.private/reports/growth-90-latest.md`. The adjacent JSON file contains the same assessment for local analysis. Both stay out of Git and the public export.
 
 - `npm run metrics` requests official reports, updates the dashboard and retains `growth90` and the underlying `growthReports` in dated private metrics. Access errors leave the source unavailable. Last successful reads retain their own dates.
 - `npm run growth:dashboard` rebuilds only the two dashboard files offline. It reads the latest metrics, optional `growth-observations.json` and optional `growth-operations-latest.json` under `.private/reports/`. It never refreshes authorization or alters the input files. Run this after recording authenticated observations or changing the operations ledger.
 - The report distinguishes new guides, improvements, social posts, submitted URLs and verified indexing among submissions. Indexing needs a dated observation. Submission alone establishes no index status.
 
-### Visitor goal from December 27
+### Visitor goal from December 28
 
-Use the apex-host, calendar-date rows of GA4 [total users](https://support.google.com/analytics/answer/12253918) in Asia/Seoul. The 1,000,000 target applies to one day. The latest eligible date and March 16 have their own scores. The final seven-day mean of daily counts covers March 10–16. Distinct users for the whole week require a separate report without the date dimension. Consent, devices, modeling and automated previews limit any estimate of people.
+Use the apex-host, calendar-date rows of GA4 [total users](https://support.google.com/analytics/answer/12253918) in Asia/Seoul. The 1,000,000 target applies to one day. Track the earliest eligible crossing, the peak and January 28 separately. The final seven-day mean covers January 22–28. Distinct users for the whole week require a separate report without the date dimension. Consent, devices, modeling and automated previews limit any estimate of people.
 
-`growthReports.visitors` is independent of the older page-view series. A missing visitor series, ambiguous or duplicate day, scope mismatch, truncated, restricted, thresholded or sampled report cannot be replaced by page views or old active-user records. Keep a measured zero. A missing day invalidates that weekly mean. The most recent three complete local dates are provisional. The final window becomes eligible on March 20 KST. Revenue and page views remain diagnostics and cannot change visitor success.
+`growthReports.visitors` is independent of the older page-view series. A missing visitor series, ambiguous or duplicate day, scope mismatch, truncated, restricted, thresholded or sampled report cannot be replaced by page views or old active-user records. Keep a measured zero. A missing day invalidates that weekly mean. The most recent three complete local dates are provisional. The final window becomes eligible on February 1 KST. Revenue and page views remain diagnostics and cannot change visitor success.
 
 The English leave-by calculator records no input values. Its worked examples emit `leave_by_example` separately from a submitted personal calculation. With opt-in, inspect `tool_start`, `tool_complete`, `tool_recalculate`, `share_copy` and `share_card_download` on `/tools/leave-by`. The fixed `leave_by` labels are separate from `ke90`. Match the campaign, source, medium, content and landing page in the same session-scoped observation. The Instagram directory link is a handoff. Do not count it as proof of an external profile visit. A group-card link opens a fresh calculator with no schedule in the URL.
 
-The dashboard compares seven-day means at each milestone and lists decisions on days 14, 30, 45, 60, 75 and 90. Pending or unverified checkpoints require evidence before acting. Review finalized GSC Web totals and GA4 [session channel groups](https://support.google.com/analytics/answer/9756891?hl=en) over the existing two adjacent 28-day windows. Keep manually dated periods separate. Compare requests, matches, impressions and provider-wide [Active View metrics](https://developers.google.com/adsense/management/reference/rest/v2/Metric) for the same domain and dates before diagnosing delivery. A failed delivery read leaves the revenue assessment independent. Never test by clicking live ads.
+The dashboard compares each dated milestone with the measured daily count. The separate hourly dashboard is stored at `.private/reports/sprint-latest.html`. The ke31 attribution rules require a known source, medium, campaign, public code and matching /play landing. Pending or unverified checkpoints require evidence before acting. Review finalized GSC Web totals and GA4 [session channel groups](https://support.google.com/analytics/answer/9756891?hl=en) over the existing two adjacent 28-day windows. Keep manually dated periods separate. Compare requests, matches, impressions and provider-wide [Active View metrics](https://developers.google.com/adsense/management/reference/rest/v2/Metric) for the same domain and dates before diagnosing delivery. A failed delivery read leaves the revenue assessment independent. Never test by clicking live ads.
 
 ### Optional authenticated observations
 
@@ -142,7 +142,7 @@ Record only reports actually seen in a signed-in dashboard. Each top-level secti
 | `fx` | `date` inside the scored 30-day window, positive `krwPerUsd` and the public `source` of the rate used. No default exchange rate applies. |
 | `direct` | `observedAt`, `startDate`, `endDate` and `earned`. Consolidate confirmed amounts into one row per opaque `advertiserId` with positive whole `earnedKrw` and `status` equal to `confirmed-earned`. Empty, duplicate and unconfirmed-only records leave the direct total unknown. |
 
-When API access is unavailable, only eligible observations for the matching scope and dates can substitute for a full series. Provisional captures remain provisional even after time passes. Reopen the report after settlement to obtain fresh evidence. In particular, keep the December 9–15 audience baseline and November 16–December 15 domain baseline dated separately from the March targets.
+When API access is unavailable, only eligible observations for the matching scope and dates can substitute for a full series. Provisional captures remain provisional even after time passes. Reopen the report after settlement to obtain fresh evidence. In particular, keep the December 9–15 audience baseline and November 16–December 15 domain baseline dated separately from the January goal.
 
 ## Performance and social evidence
 

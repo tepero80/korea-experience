@@ -45,7 +45,7 @@ async function main() {
     console.log(
       report.today,
       'Korea time ·',
-      report.newGuideDue ? 'one new guide due' : 'no new guide due',
+      report.newGuideAvailable ? 'up to one verified guide if justified' : 'no new guide slot',
     );
     console.table(report.upcoming);
     console.log('Article ad placement:', report.adPlacementDecision);

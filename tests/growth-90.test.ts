@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { adsenseReportUrl } from '../scripts/reporting/client';
 import { observeGrowth90, summarizeGrowth90 } from '../scripts/reporting/growth-90';
 
-const terminal = { startDate: '2027-02-15', endDate: '2027-03-16' };
+const terminal = { startDate: '2026-12-30', endDate: '2027-01-28' };
 
 test('AdSense delivery uses a single domain-wide provider ratio for the diagnostic period', () => {
   const params = new URL(adsenseReportUrl(terminal, 'delivery')).searchParams;
@@ -19,7 +19,7 @@ test('AdSense delivery uses a single domain-wide provider ratio for the diagnost
   assert.equal(params.get('currencyCode'), 'USD');
 });
 
-const now = new Date('2027-03-20T08:00:00Z');
+const now = new Date('2027-02-01T08:00:00Z');
 const observedAt = now.toISOString();
 const host = 'koreaexperience.com';
 const period = {
@@ -30,7 +30,7 @@ const period = {
   activeViewPercent: 55,
 };
 const days = Array.from({ length: 7 }, (_, index) => ({
-  date: '2027-03-' + (10 + index),
+  date: '2027-01-' + (22 + index),
   pageViews: 700_000 + index * 100_000,
   activeUsers: 23,
 }));
@@ -42,7 +42,7 @@ const adsense = {
   currency: 'USD',
   period,
 };
-const fx = { date: '2027-03-16', krwPerUsd: 1500, source: 'synthetic' };
+const fx = { date: '2027-01-28', krwPerUsd: 1500, source: 'synthetic' };
 const earned = Array.from({ length: 8 }, (_, i) => ({
   advertiserId: 'synthetic-' + i,
   earnedKrw: 5_000_000,
@@ -58,9 +58,9 @@ const manual = { ga4, adsense, fx, direct };
 test('historical page views and earned ads remain diagnostics without deciding the visitor goal', () => {
   const report = summarizeGrowth90(now, {}, manual);
   assert.equal(report.status, 'incomplete');
-  assert.equal(report.day, 90);
-  assert.equal(report.audience.startDate, '2027-03-10');
-  assert.equal(report.audience.endDate, '2027-03-16');
+  assert.equal(report.day, 32);
+  assert.equal(report.audience.startDate, '2027-01-22');
+  assert.equal(report.audience.endDate, '2027-01-28');
   assert.equal(report.audience.source, 'unavailable');
   assert.equal(report.audience.hostname, 'koreaexperience.com');
   assert.equal(report.audience.timeZone, 'Asia/Seoul');
@@ -97,7 +97,7 @@ test('old active-user observations cannot stand in for page views', () => {
 
 test('week comparison needs two complete weeks of page views and a positive denominator', () => {
   const previous = days.map((_, i) => ({
-    date: '2027-03-0' + (i + 3),
+    date: '2027-01-' + (i + 15),
     pageViews: 500_000,
   }));
   const compare = (prior: typeof previous) =>
@@ -181,9 +181,9 @@ test('fresh or stale observations remain separate from their independently settl
   assert.equal(before.manual.adsense.estimatedUsd, 40_000);
   assert.equal(before.audience.actual, null);
   assert.equal(before.adsense.estimatedUsd, null);
-  const staggered = summarizeGrowth90(new Date('2027-03-20T03:00:00Z'), {});
-  assert.equal(staggered.audience.endDate, '2027-03-16');
-  assert.equal(staggered.adsense.endDate, '2027-03-15');
+  const staggered = summarizeGrowth90(new Date('2027-02-01T03:00:00Z'), {});
+  assert.equal(staggered.audience.endDate, '2027-01-28');
+  assert.equal(staggered.adsense.endDate, '2027-01-27');
   assert.equal(staggered.status, 'incomplete');
 });
 
@@ -204,18 +204,18 @@ test('no currency, scope, date or identity substitution and no inferred zero or 
     { ...ga4, days: [...days, days[0]] },
     { ...ga4, hostname: 'other.example' },
     { ...ga4, timeZone: 'America/Los_Angeles' },
-    { ...ga4, observedAt: '2027-03-18T00:00:00Z' },
+    { ...ga4, observedAt: '2027-01-30T00:00:00Z' },
   ])
     assert.equal(summarizeGrowth90(now, {}, { ga4: bad }).pageViews.average, null);
   for (const bad of [
     { ...adsense, currency: 'KRW' },
     { ...adsense, domain: 'other.example' },
     { ...adsense, timeZone: 'Asia/Seoul' },
-    { ...adsense, period: { ...period, startDate: '2027-02-17' } },
+    { ...adsense, period: { ...period, startDate: '2027-01-01' } },
   ])
     assert.equal(summarizeGrowth90(now, {}, { adsense: bad }).adsense.estimatedUsd, null);
   for (const bad of [
-    { ...direct, endDate: '2027-03-15' },
+    { ...direct, endDate: '2027-01-27' },
     { ...direct, earned: [...earned, earned[0]] },
     { ...direct, earned: [{ ...earned[0], status: 'pipeline' }] },
   ])
@@ -229,30 +229,27 @@ test('no currency, scope, date or identity substitution and no inferred zero or 
   assert.ok(none.warnings.length > 0);
 });
 
-test('checkpoints use seven daily visitor counts, preserving zero and unknown history', async () => {
+test('checkpoints use the exact Korean date, preserving zero and unknown history', async () => {
   const { growthReports } = await campaignReports(days.map(({ date }) => ({ date, value: 0 })));
   const report = summarizeGrowth90(now, { at: observedAt, growthReports }, manual);
   assert.deepEqual(
-    report.checkpoints.map(({ day, goal }) => [day, goal]),
+    report.checkpoints.map(({ day, date, goal }) => [day, date, goal]),
     [
-      [7, 30],
-      [14, 100],
-      [28, 1000],
-      [42, 10000],
-      [56, 50000],
-      [60, 100000],
-      [74, 250000],
-      [83, 500000],
-      [90, 1000000],
+      [1, '2026-12-28', 8],
+      [8, '2027-01-04', 110],
+      [15, '2027-01-11', 1571],
+      [22, '2027-01-18', 22425],
+      [29, '2027-01-25', 320053],
+      [32, '2027-01-28', 1000000],
     ],
   );
   assert.deepEqual(
     report.reviews.map(({ day }) => day),
-    [14, 30, 45, 60, 75, 90],
+    [1, 8, 15, 22, 29, 32],
   );
   assert.equal(report.checkpoints[0].actual, null);
   assert.equal(report.checkpoints.at(-1)?.actual, 0);
-  assert.equal(report.status, 'below');
+  assert.equal(report.status, 'incomplete');
   assert.equal(report.audience.latest, 0);
   assert.equal(report.audience.average, 0);
   assert.equal(report.audience.gap, 1_000_000);
@@ -313,7 +310,7 @@ async function campaignReports(visitors = days.map(({ date }) => ({ date, value:
       totalMatchedRows: '30',
       rows: Array.from({ length: 30 }, (_, i) => ({
         cells: [
-          new Date(Date.parse('2027-02-15') + i * 86400000).toISOString().slice(0, 10),
+          new Date(Date.parse('2026-12-30') + i * 86400000).toISOString().slice(0, 10),
           host,
           i ? '1' : '0',
           '10',
@@ -331,18 +328,18 @@ test('API reports stay scoped, preserve explicit zero days and isolate unavailab
   const result = summarizeGrowth90(now, { at: observedAt, growthReports }, { fx });
   assert.deepEqual(calls, [
     [
-      [{ startDate: '2026-12-17', endDate: '2027-03-16' }],
+      [{ startDate: '2026-12-28', endDate: '2027-01-28' }],
       host,
       [{ name: 'date' }],
       [{ name: 'screenPageViews' }],
     ],
     [
-      [{ startDate: '2026-12-17', endDate: '2027-03-16' }],
+      [{ startDate: '2026-12-28', endDate: '2027-01-28' }],
       host,
       [{ name: 'date' }],
       [{ name: 'totalUsers' }],
     ],
-    ['15', '16', ['DOMAIN_NAME==koreaexperience.com']],
+    ['30', '28', ['DOMAIN_NAME==koreaexperience.com']],
   ]);
   assert.equal(result.audience.source, 'api');
   assert.equal(result.audience.actual, 42);
@@ -358,7 +355,7 @@ test('API reports stay scoped, preserve explicit zero days and isolate unavailab
   const duplicate = [...growthReports.ga4.report.data!.rows];
   duplicate[0] = duplicate[1];
   assert.equal(wrong({ rows: duplicate }), null);
-  const premature = summarizeGrowth90(now, { at: '2027-03-18T00:00:00Z', growthReports });
+  const premature = summarizeGrowth90(now, { at: '2027-01-30T00:00:00Z', growthReports });
   assert.equal(premature.audience.actual, null);
   assert.equal(premature.adsense.estimatedUsd, null);
   assert.equal(result.adsense.estimatedUsd, 29);
@@ -382,8 +379,8 @@ test('API reports stay scoped, preserve explicit zero days and isolate unavailab
   assert.equal(previous.status, 'incomplete');
 });
 
-test('March 16 and the March 10–16 mean can disagree, even before Pacific settlement', async () => {
-  const at = new Date('2027-03-19T15:00:00Z');
+test('January 28 and the January 22–28 mean can disagree, even before Pacific settlement', async () => {
+  const at = new Date('2027-01-31T15:00:00Z');
   for (const [first, last, daily, sustained] of [
     [0, 1_000_000, 'reached', 'below'],
     [2_000_000, 999_999, 'below', 'reached'],
@@ -393,28 +390,28 @@ test('March 16 and the March 10–16 mean can disagree, even before Pacific sett
     );
     const metrics = { at: at.toISOString(), growthReports };
     const report = summarizeGrowth90(at, metrics);
-    assert.equal(report.status, daily);
-    assert.equal(report.final.daily.date, '2027-03-16');
+    assert.equal(report.status, 'reached');
+    assert.equal(report.final.daily.date, '2027-01-28');
     assert.equal(report.final.daily.status, daily);
     assert.equal(report.final.daily.actual, last);
     assert.equal(report.final.daily.gap, 1_000_000 - last);
-    assert.equal(report.final.sustained.startDate, '2027-03-10');
-    assert.equal(report.final.sustained.endDate, '2027-03-16');
+    assert.equal(report.final.sustained.startDate, '2027-01-22');
+    assert.equal(report.final.sustained.endDate, '2027-01-28');
     assert.equal(report.final.sustained.actual, (6 * first + last) / 7);
     assert.equal(report.final.sustained.status, sustained);
-    assert.equal(report.checkpoints.at(-1)?.status, sustained);
+    assert.equal(report.checkpoints.at(-1)?.status, daily);
     assert.equal(report.reviews.at(-1)?.status, 'review');
     assert.equal(report.combinedKrw.actual, null);
-    assert.equal(summarizeGrowth90(new Date('2027-06-18'), metrics, manual).status, daily);
+    assert.equal(summarizeGrowth90(new Date('2027-06-18'), metrics, manual).status, 'reached');
   }
-  const early = summarizeGrowth90(new Date('2027-03-19T14:59:59Z'), {});
+  const early = summarizeGrowth90(new Date('2027-01-31T14:59:59Z'), {});
   assert.equal(early.status, 'awaiting-settlement');
   assert.equal(early.final.daily.status, 'pending');
   assert.equal(early.final.sustained.status, 'pending');
 });
 
 test('only complete adjacent KST weeks of daily total users support a trend', async () => {
-  const previous = days.map((_, i) => ({ date: '2027-03-0' + (i + 3), value: 50 }));
+  const previous = days.map((_, i) => ({ date: '2027-01-' + (i + 15), value: 50 }));
   const current = days.map(({ date }) => ({ date, value: 100 }));
   const compare = async (rows: typeof current) => {
     const { growthReports } = await campaignReports(rows);
@@ -433,7 +430,7 @@ test('only complete adjacent KST weeks of daily total users support a trend', as
   assert.equal(partial.audience.average, null);
   assert.equal(partial.audience.changePercent, null);
   assert.equal(partial.final.sustained.status, 'unknown');
-  assert.equal(partial.status, 'below');
+  assert.equal(partial.status, 'incomplete');
   const missingLatest = await compare(current.slice(0, -1));
   assert.equal(missingLatest.audience.latest, null);
   assert.equal(missingLatest.final.daily.status, 'unknown');
@@ -456,11 +453,11 @@ test('invalid, restricted or mismatched reports cannot establish daily visitors'
     assert.equal(result.audience.source, 'unavailable');
     assert.equal(result.status, 'incomplete');
   };
-  unknown({}, '2027-03-19T14:59:59Z');
-  unknown({}, '2027-03-21T00:00:00Z');
+  unknown({}, '2027-01-31T14:59:59Z');
+  unknown({}, '2027-02-02T00:00:00Z');
   unknown({ hostname: 'www.koreaexperience.com' });
-  unknown({ window: { ...original.window, startDate: '2027-03-10' } });
-  unknown({ window: { ...original.window, endDate: '2027-03-17' } });
+  unknown({ window: { ...original.window, startDate: '2027-01-22' } });
+  unknown({ window: { ...original.window, endDate: '2027-01-29' } });
   unknown({ report: { ...original.report, status: 'unavailable' } });
   unknown({ report: { ...original.report, truncated: true } });
   const malformed = (update: object) =>
@@ -490,8 +487,8 @@ test('invalid, restricted or mismatched reports cannot establish daily visitors'
     malformed({ metadata: { ...data.metadata, ...change } });
   for (const row of [
     data.rows[1],
-    { ...data.rows[0], dimensionValues: [{ value: '20270317' }] },
-    { ...data.rows[0], dimensionValues: [{ value: '20270310' }, { value: '20270311' }] },
+    { ...data.rows[0], dimensionValues: [{ value: '20270129' }] },
+    { ...data.rows[0], dimensionValues: [{ value: '20270122' }, { value: '20270123' }] },
     { ...data.rows[0], metricValues: [{ value: '-1' }] },
     { ...data.rows[0], metricValues: [{ value: '1.5' }] },
     { ...data.rows[0], metricValues: [{ value: '1' }, { value: '2' }] },
@@ -565,8 +562,8 @@ test('acquisition and the operations ledger stay separately dated and contain no
   };
   const ledger = {
     at: observedAt,
-    periodStart: '2026-12-17',
-    periodEnd: '2027-03-16',
+    periodStart: '2026-12-28',
+    periodEnd: '2027-01-28',
     newGuides: 4,
     improvedGuides: 6,
     socialPosts: null,
@@ -574,7 +571,7 @@ test('acquisition and the operations ledger stay separately dated and contain no
     socialAwaitingVerification: -1,
     submittedUrls: 4,
     indexedSubmittedUrls: 2,
-    indexingAsOf: '2027-03-14',
+    indexingAsOf: '2027-01-26',
     contacts: 'sensitive',
   };
   const result = summarizeGrowth90(now, {}, { ...manual, ga4: { ...ga4, channels }, gsc }, ledger);
@@ -603,8 +600,8 @@ test('acquisition and the operations ledger stay separately dated and contain no
 
 test('28-day Web and GA4 acquisition stay separate from the score and partial rows are suppressed', () => {
   const windows = {
-    current: { startDate: '2027-02-18', endDate: '2027-03-17' },
-    previous: { startDate: '2027-01-21', endDate: '2027-02-17' },
+    current: { startDate: '2027-01-02', endDate: '2027-01-29' },
+    previous: { startDate: '2026-12-05', endDate: '2027-01-01' },
   };
   const search = {
     name: 'GSC site totals',
@@ -641,7 +638,7 @@ test('28-day Web and GA4 acquisition stay separate from the score and partial ro
 
 test('manual daily domain metrics require all 30 days and compute weighted page RPM', () => {
   const rows = Array.from({ length: 30 }, (_, i) => ({
-    date: new Date(Date.parse('2027-02-15') + 86400000 * i).toISOString().slice(0, 10),
+    date: new Date(Date.parse('2026-12-30') + 86400000 * i).toISOString().slice(0, 10),
     pageViews: i ? 10 : 110,
     estimatedUsd: i ? 1 : 11,
   }));
@@ -660,7 +657,7 @@ test('manual daily domain metrics require all 30 days and compute weighted page 
   );
 });
 
-test('API Active View uses a provider ratio and the day 14 decision uses visitors independently', async () => {
+test('API Active View uses a provider ratio and the launch day decision uses visitors independently', async () => {
   const at = new Date('2027-01-03T10:00:00Z');
   const transport: typeof fetch = async (input, init) => {
     const url = new URL(String(input));
@@ -691,8 +688,8 @@ test('API Active View uses a provider ratio and the day 14 decision uses visitor
   };
   let visitors = 0;
   for (const [value, expected] of [
-    [99, 'action'],
-    [100, 'on-track'],
+    [7, 'action'],
+    [8, 'on-track'],
   ] as const) {
     visitors = value;
     const growthReports = await observeGrowth90(at, { ga: 'fixture', ads: 'fixture' }, transport);
@@ -711,7 +708,7 @@ test('API Active View uses a provider ratio and the day 14 decision uses visitor
 });
 
 test('pending deadlines, unavailable FX, confirmed capture and delivery signals remain actionable', async () => {
-  const early = summarizeGrowth90(new Date('2026-12-17T14:00:00Z'), {});
+  const early = summarizeGrowth90(new Date('2026-12-28T14:00:00Z'), {});
   assert.equal(early.checkpoints[0].status, 'pending');
   const report = summarizeGrowth90(now, {}, manual);
   assert.equal(report.direct.observedAt, observedAt);
@@ -737,7 +734,138 @@ test('pending deadlines, unavailable FX, confirmed capture and delivery signals 
   const issue = summarizeGrowth90(now, { at: observedAt, growthReports }, manual);
   assert.match(issue.warnings.join(' '), /matched/i);
   assert.equal(issue.adsense.delivery?.source, 'api');
-  growthReports.delivery.window.startDate = '2027-02-18';
+  growthReports.delivery.window.startDate = '2027-01-02';
   const mismatch = summarizeGrowth90(now, { at: observedAt, growthReports });
   assert.equal(mismatch.adsense.delivery, null);
+});
+
+const sprint = Array.from({ length: 32 }, (_, index) => ({
+  date: new Date(Date.UTC(2026, 11, 28 + index)).toISOString().slice(0, 10),
+  value: 8,
+}));
+
+test('a settled crossing survives a later fall, a missing final day and unsorted rows', async () => {
+  const observations = sprint.map((row, i) => ({
+    ...row,
+    value: i === 1 ? 1_000_000 : i === 9 || i === 14 ? 1_200_000 : 3,
+  }));
+  const { growthReports } = await campaignReports(observations.slice().reverse());
+  const result = summarizeGrowth90(now, { at: observedAt, growthReports });
+  assert.equal(result.status, 'reached');
+  assert.deepEqual(result.audience.firstReached, { date: '2026-12-29', actual: 1_000_000 });
+  assert.deepEqual(result.audience.peak, { date: '2027-01-06', actual: 1_200_000 });
+  assert.equal(result.audience.peakGap, 0);
+  assert.deepEqual(result.audience.missingDates, []);
+  assert.equal(result.audience.daily.actual, 3);
+  assert.equal(result.final.daily.status, 'below');
+  assert.equal(result.final.sustained.actual, 3);
+  assert.equal(result.audience.dailyMultiplierNeeded, null);
+  const noFinal = await campaignReports(observations.slice(0, -1));
+  const reached = summarizeGrowth90(now, { at: observedAt, growthReports: noFinal.growthReports });
+  assert.equal(reached.status, 'reached');
+  assert.deepEqual(reached.audience.firstReached, result.audience.firstReached);
+  assert.equal(reached.final.daily.status, 'unknown');
+  assert.deepEqual(reached.audience.missingDates, ['2027-01-28']);
+  const noStart = await campaignReports(observations.slice(1));
+  const partial = summarizeGrowth90(now, { at: observedAt, growthReports: noStart.growthReports });
+  assert.equal(partial.status, 'reached');
+  assert.deepEqual(partial.audience.firstObservedReach, result.audience.firstReached);
+  assert.equal(partial.audience.firstReached, null);
+  assert.deepEqual(partial.audience.missingDates, ['2026-12-28']);
+});
+
+test('only 32 settled dates without a crossing establish a miss', async () => {
+  const { growthReports } = await campaignReports(sprint);
+  const report = summarizeGrowth90(now, { at: observedAt, growthReports });
+  assert.equal(report.status, 'below');
+  assert.equal(report.day, 32);
+  assert.equal(report.totalDays, 32);
+  assert.equal(report.finalSettlementDate, '2027-02-01');
+  assert.equal(report.audience.firstObservedReach, null);
+  assert.equal(report.audience.peakGap, 999_992);
+  assert.equal(report.audience.dailyMultiplierNeeded, null);
+  const missing = await campaignReports(sprint.slice(0, -1));
+  const partial = summarizeGrowth90(now, { at: observedAt, growthReports: missing.growthReports });
+  assert.equal(partial.status, 'incomplete');
+  assert.equal(partial.audience.daily.actual, null);
+  assert.equal(partial.audience.daily.gap, null);
+  assert.equal(partial.final.daily.status, 'unknown');
+  assert.deepEqual(partial.audience.missingDates, ['2027-01-28']);
+});
+
+async function liveReport(
+  timestamp: string,
+  observations: { date: string; value: number }[],
+) {
+  const at = new Date(timestamp);
+  const transport: typeof fetch = async (_, init) => {
+    const body = JSON.parse(String(init?.body));
+    const { startDate, endDate } = body.dateRanges[0];
+    const rows = observations.filter(({ date }) => date >= startDate && date <= endDate);
+    return Response.json(dailyData(body.metrics[0].name, rows));
+  };
+  const growthReports = await observeGrowth90(at, { ga: 'fixture' }, transport);
+  const summary = () => summarizeGrowth90(at, { at: timestamp, growthReports });
+  return { growthReports, report: summary(), summary };
+}
+
+test('prelaunch records and provisional crossings stay outside the goal until KST D-4', async () => {
+  const rows = [
+    { date: '2026-12-24', value: 2_000_000 },
+    { date: '2026-12-28', value: 1_000_000 },
+  ];
+  const { report, growthReports, summary } = await liveReport('2026-12-27T15:00:00Z', rows);
+  assert.equal(report.day, 1);
+  assert.equal(report.status, 'awaiting-settlement');
+  assert.equal(report.audience.daily.status, 'pending');
+  assert.equal(report.audience.actual, null);
+  assert.equal(report.audience.peak, null);
+  assert.equal(report.audience.firstObservedReach, null);
+  assert.equal(report.audience.dailyMultiplierNeeded, null);
+  assert.deepEqual(report.audience.missingDates, []);
+  assert.deepEqual(report.audience.provisional, [{ date: '2026-12-28', actual: 1_000_000 }]);
+  assert.equal(report.checkpoints[0].status, 'pending');
+  growthReports.provisionalVisitors!.report.data!.metadata.subjectToThresholding = true;
+  assert.deepEqual(summary().audience.provisional, [{ date: '2026-12-28', actual: null }]);
+  const settled = await liveReport('2026-12-31T15:00:00Z', rows);
+  assert.equal(settled.report.status, 'reached');
+  assert.equal(settled.report.audience.peak?.date, '2026-12-28');
+  assert.equal(settled.report.audience.firstReached?.date, '2026-12-28');
+  assert.equal(settled.report.audience.provisional.length, 4);
+});
+
+test('needed daily growth uses elapsed intervals and only the latest settled count', async () => {
+  const values = [8, 100, 0];
+  const rows = values.map((value, i) => ({ ...sprint[i], value }));
+  const dayOne = await liveReport('2026-12-31T15:00:00Z', rows);
+  assert.equal(dayOne.report.audience.dailyMultiplierNeeded, (1_000_000 / 8) ** (1 / 31));
+  const dayTwo = await liveReport('2027-01-01T15:00:00Z', rows);
+  assert.equal(dayTwo.report.audience.dailyMultiplierNeeded, (1_000_000 / 100) ** (1 / 30));
+  assert.equal(dayTwo.report.audience.average, null);
+  const dayThree = await liveReport('2027-01-02T15:00:00Z', rows);
+  assert.equal(dayThree.report.audience.dailyMultiplierNeeded, null);
+  assert.equal(dayThree.report.audience.daily.gap, 1_000_000);
+  const dayFour = await liveReport('2027-01-03T15:00:00Z', rows);
+  assert.equal(dayFour.report.audience.dailyMultiplierNeeded, null);
+  assert.equal(dayFour.report.audience.daily.gap, null);
+  assert.deepEqual(dayFour.report.audience.missingDates, ['2026-12-31']);
+});
+
+test('the final date settles precisely on Feb 1 KST with no post-campaign days counted', async () => {
+  const observations = [
+    ...sprint.slice(0, -1),
+    { date: '2027-01-28', value: 1_000_000 },
+    { date: '2027-01-29', value: 2_000_000 },
+  ];
+  const early = await liveReport('2027-01-31T14:59:59Z', observations);
+  assert.equal(early.report.status, 'awaiting-settlement');
+  assert.equal(early.report.final.daily.status, 'pending');
+  assert.deepEqual(early.report.audience.provisional, [{ date: '2027-01-28', actual: 1_000_000 }]);
+  assert.equal(early.report.audience.peak?.actual, 8);
+  const closed = await liveReport('2027-01-31T15:00:00Z', observations);
+  assert.equal(closed.report.status, 'reached');
+  assert.equal(closed.report.audience.firstReached?.date, '2027-01-28');
+  assert.equal(closed.report.audience.peak?.actual, 1_000_000);
+  assert.deepEqual(closed.report.audience.provisional, []);
+  assert.equal(closed.growthReports.provisionalVisitors, undefined);
 });

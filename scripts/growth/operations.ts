@@ -64,14 +64,14 @@ export function operationsForDay(now: Date, releases: ReleaseDay[], posts?: Deli
     periodStart,
     periodEnd,
     today,
-    newGuideDue: inPeriod(today) && !done,
+    newGuideAvailable: inPeriod(today) && !done,
     updatedThisWeek: weeklyUpdates.size,
     updatesRemainingThisWeek: Math.max(0, 5 - weeklyUpdates.size),
     newGuides: new Set(changes.filter((g) => g.type === 'new').map((g) => g.id)).size,
     improvedGuides: new Set(changes.filter((g) => g.type === 'update').map((g) => g.id)).size,
     ...distribution(now, posts),
     upcoming: calendar
-      .filter((item) => item.day > today || (!done && item.day === today))
+      .filter((item) => inPeriod(item.day) && (item.day > today || (!done && item.day === today)))
       .slice(0, 7),
   };
 }
@@ -130,7 +130,11 @@ export function recordOperations() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const report = recordOperations();
-  console.log(report.today, 'KST ·', report.newGuideDue ? 'One new guide due' : 'No new guide due');
+  console.log(
+    report.today,
+    'KST ·',
+    report.newGuideAvailable ? 'Up to one guide if demand and sources support it' : 'No guide slot',
+  );
   console.table(report.upcoming);
   console.log('Saved the private operations ledger and growth dashboard.');
 }

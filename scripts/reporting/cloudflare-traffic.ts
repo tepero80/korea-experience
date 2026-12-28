@@ -35,7 +35,7 @@ export function trafficWindows(now: Date) {
 function publicRoutes(path: 'requestPath' | 'clientRequestPath') {
   const roots = ['', ...TRANSLATED_LOCALES.map((l) => '/' + l)];
   const pages = roots.flatMap((r) => [r || '/', r + '/blog', r + '/tools', r + '/destinations']);
-  pages.push('/about', '/privacy', '/editorial-policy');
+  pages.push('/about', '/privacy', '/editorial-policy', '/play');
   const groups = roots.flatMap((r) =>
     ['/blog/%', '/tools/%', '/destinations/%'].map((p) => `{${path}_like:"${r + p}"}`),
   );
@@ -106,15 +106,24 @@ async function queryAccount(auth: Credentials, transport: typeof fetch, selectio
   return accounts[0];
 }
 
-async function readSource(now: Date, source: Source, auth: Credentials, transport: typeof fetch) {
+type Interval = { key: string; from: string; until: string };
+type CredentialsProvider = () => Credentials | Promise<Credentials>;
+
+async function readSource(
+  now: Date,
+  windows: Interval[],
+  source: Source,
+  auth: Credentials,
+  transport: typeof fetch,
+) {
   const { dataset, filters, fields } = reports[source];
-  const windows = trafficWindows(now);
   let scope = filters;
   if (source === 'server') {
     // Pages and the public zone can both report one GET under the same hostname.
     // Only the public zone handles the production health Worker and dynamic HTML.
-    const end = midnight(windows[0].startDate);
-    const start = midnight(shiftDate(windows[0].startDate, -7));
+    const today = localDate(now, analyticsZone);
+    const end = midnight(today);
+    const start = midnight(shiftDate(today, -7));
     const identify = (extra: string) =>
       `${dataset}(limit:2,filter:{datetime_geq:"${start}",datetime_lt:"${end}",clientRequestHTTPHost:"${hostname}",requestSource:"eyeball",edgeResponseStatus:200,clientRequestHTTPMethodName:"GET",${extra}}){dimensions{zoneTag}}`;
     const zones = await queryAccount(
@@ -133,10 +142,7 @@ async function readSource(now: Date, source: Source, auth: Credentials, transpor
       return null;
     scope = `zoneTag:"${zone}",${filters}`;
   }
-  const selections = windows.flatMap(({ key, startDate, endDate }) => {
-    const from = midnight(startDate);
-    const until =
-      key === 'today' ? now.toISOString().slice(0, 19) + 'Z' : midnight(shiftDate(endDate, 1));
+  const selections = windows.flatMap(({ key, from, until }) => {
     if (!supported(source, key) || from >= until) return [];
     return [
       `${key}:${dataset}(limit:1,filter:{datetime_geq:"${from}",datetime_lt:"${until}",${scope}}){${fields}}`,
@@ -159,10 +165,11 @@ function makeTraffic(now: Date, get: (source: Source, key: string) => Point | nu
   };
 }
 
-export async function collectTraffic(
+async function collectPoints(
   now: Date,
-  credentials: () => Credentials | Promise<Credentials> = wrangler,
-  transport: typeof fetch = fetch,
+  windows: Record<Source, Interval[]>,
+  credentials: CredentialsProvider,
+  transport: typeof fetch,
 ) {
   let auth: Credentials;
   try {
@@ -175,12 +182,12 @@ export async function collectTraffic(
     )
       throw Error();
   } catch {
-    return makeTraffic(now, () => null);
+    return () => null;
   }
   const [browser, server] = await Promise.all(
-    scopes.map((s) => readSource(now, s, auth, transport).catch(() => null)),
+    scopes.map((s) => readSource(now, windows[s], s, auth, transport).catch(() => null)),
   );
-  return makeTraffic(now, (source, key) => {
+  return (source: Source, key: string) => {
     const rows = (source === 'browser' ? browser : server)?.[key];
     if (!Array.isArray(rows) || rows.length !== 1) return null;
     const row = rows[0];
@@ -189,7 +196,53 @@ export async function collectTraffic(
       visits: row?.sum?.visits,
       sampleInterval: row?.avg?.sampleInterval,
     });
-  });
+  };
+}
+
+export async function collectTraffic(
+  now: Date,
+  credentials: CredentialsProvider = wrangler,
+  transport: typeof fetch = fetch,
+) {
+  const windows = trafficWindows(now).map(({ key, startDate, endDate }) => ({
+    key,
+    from: midnight(startDate),
+    until: key === 'today' ? now.toISOString().slice(0, 19) + 'Z' : midnight(shiftDate(endDate, 1)),
+  }));
+  const get = await collectPoints(now, { browser: windows, server: windows }, credentials, transport);
+  return makeTraffic(now, get);
+}
+
+export async function collectHourlyTraffic(
+  now: Date,
+  credentials: CredentialsProvider = wrangler,
+  transport: typeof fetch = fetch,
+) {
+  // Korean local hour boundaries are whole UTC hours. Use half-open, completed blocks.
+  const hour = 3_600_000;
+  const end = Math.floor(now.getTime() / hour) * hour;
+  const boundary = (offset: number) => new Date(end + offset * hour).toISOString().slice(0, 19) + 'Z';
+  const windows = Array.from({ length: 8 }, (_, i) => ({
+    key: 'hour' + i, from: boundary(i - 8), until: boundary(i - 7),
+  }));
+  const get = await collectPoints(
+    now,
+    { browser: windows, server: windows.slice(-1) },
+    credentials,
+    transport,
+  );
+  const latest = windows.at(-1)!.key;
+  const browser = get('browser', latest);
+  const server = get('server', latest);
+  const samples = [browser, server].flatMap((point) => point ? [point.sampleInterval] : []);
+  return {
+    end: new Date(end).toISOString(),
+    browserVisits: browser?.visits ?? null,
+    browserViews: browser?.count ?? null,
+    serverHtml: server?.count ?? null,
+    sampleInterval: samples.length ? Math.max(...samples) : null,
+    priorVisits: windows.slice(0, -1).map(({ key }) => get('browser', key)?.visits ?? null),
+  };
 }
 
 export type Traffic = ReturnType<typeof makeTraffic>;

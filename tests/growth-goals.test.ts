@@ -40,7 +40,7 @@ function adsDay(date: string, earnings: string, views = '1000') {
   };
 }
 
-test('growth goals ask for mature provider-specific day totals and compare compatible periods', async () => {
+test('daily diagnostics ask for mature provider-specific day totals and compare compatible periods', async () => {
   const gaDates = seriesEndingOn('2026-11-20', 28);
   const adsDates = seriesEndingOn('2026-11-19', 28);
   const transport = (async (input: RequestInfo | URL, options?: RequestInit) => {
@@ -77,16 +77,14 @@ test('growth goals ask for mature provider-specific day totals and compare compa
   const { visitors, revenue } = await observeGrowthGoals(observationTime, tokens, transport);
   assert.equal(visitors.status, 'observed');
   assert.equal(visitors.timeZone, 'Asia/Seoul');
-  assert.equal(visitors.latest.goalStatus, 'reached');
-  assert.equal(visitors.latest.gap, 0);
-  assert.equal(visitors.latestWeek.goalDays, 7);
+  assert.equal(visitors.latest.value, 10000);
+  assert.doesNotMatch(JSON.stringify({ visitors, revenue }), /goal|gap/i);
   assert.equal(visitors.latestWeek.averagePerDay, 10000);
   assert.equal(visitors.weeklyAverageChange, 2000);
   assert.equal(visitors.sameWeekdayChange, 2000);
   assert.equal(revenue.status, 'observed');
   assert.equal(revenue.timeZone, 'America/Los_Angeles');
-  assert.equal(revenue.latest.goalStatus, 'below');
-  assert.equal(revenue.latest.gap, 20);
+  assert.equal(revenue.latest.value, 80);
   assert.equal(revenue.latestWeek.pageRpm, 40);
   assert.equal(revenue.previousWeek.pageRpm, 50);
   assert.equal(revenue.weeklyAverageChange, 30);
@@ -109,7 +107,7 @@ test('explicit zero remains observed, missing dates remain unknown, and 429 neve
   assert.equal(revenue.latest.value, null);
 });
 
-test('counting targets is suppressed for thresholded GA4 and ambiguous AdSense daily rows', async () => {
+test('daily counts stay unknown for thresholded GA4 and ambiguous AdSense daily rows', async () => {
   const transport = (async (input: RequestInfo | URL) =>
     String(input).includes('analyticsdata.googleapis.com')
       ? Response.json(
@@ -120,8 +118,8 @@ test('counting targets is suppressed for thresholded GA4 and ambiguous AdSense d
           rows: [adsDay('2026-11-19', '120'), adsDay('2026-11-19', '200')],
         })) as typeof fetch;
   const { visitors, revenue } = await observeGrowthGoals(observationTime, tokens, transport);
-  assert.equal(visitors.latest.goalStatus, 'unknown');
-  assert.equal(revenue.latest.goalStatus, 'unknown');
+  assert.equal(visitors.latest.value, null);
+  assert.equal(revenue.latest.value, null);
   assert.equal(visitors.status, 'partial');
   assert.equal(revenue.status, 'partial');
 });

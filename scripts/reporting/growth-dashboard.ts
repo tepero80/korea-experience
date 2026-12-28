@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import type { debutSources } from '../../lib/debut-campaign';
+import {plannedMultiplier} from './sprint-plan';
 import { summarizeGrowth90 } from './growth-90';
 
 const folder = '.private/reports';
@@ -44,48 +45,63 @@ function markdown(report: Dashboard) {
       ?.slice(0, 10)
       .map((r) => r.key + ' ' + number(r.pageViews) + ' / $' + number(r.rpmUsd))
       .join(' · ') || 'unverified';
+  const datedCount = (day: { date: string; actual: number | null } | null) =>
+    day ? day.date + ' · ' + number(day.actual) : '—';
   const lines = [
     '# Korea Experience · private growth report',
     '',
-    `Day ${day} of 90 · ${report.periodStart} to ${report.periodEnd} · Final daily result **${report.status}**`,
+    `Day ${day} of ${report.totalDays} · ${report.periodStart} to ${report.periodEnd} KST · Campaign **${report.status}**`,
     `Generated ${report.at} · API snapshot ${report.metricsAt ?? 'unavailable'}`,
     '',
-    `GA4 totalUsers · ${audience.hostname} · ${audience.timeZone} · ${audience.source}. GA4 counts distinct users each day. Consent and measurement coverage limit this estimate. A dash means unverified.`,
+    `GA4 totalUsers · ${audience.hostname} · ${audience.timeZone} · ${audience.source}. Any one settled campaign day with at least ${number(audience.goal)} distinct users qualifies. Consent and measurement coverage limit this estimate. A dash means unverified or unavailable.`,
+    '',
+    `- First confirmed qualifying date · ${datedCount(audience.firstReached)}`,
+    audience.firstObservedReach && !audience.firstReached &&
+      `- Earliest observed crossing · ${datedCount(audience.firstObservedReach)}. An earlier date is missing.`,
+    `- Peak observed · ${datedCount(audience.peak)} · gap to goal ${number(audience.peakGap)} · missing settled dates ${audience.missingDates.length}.`,
+    `- Dates settle at D−4 KST. The last campaign date settles on ${report.finalSettlementDate}.`,
+    audience.prelaunchBaseline &&
+      `- Before the campaign · ${datedCount(audience.prelaunchBaseline)}. The first campaign date is still pending.`,
+    `- Provisional daily counts, excluded from scoring · ${audience.provisional.map(datedCount).join(' / ') || 'no pending campaign dates'}`,
     '',
     'Metric | Eligible result | Target | Gap | Status',
     '---|---:|---:|---:|---',
-    row('GA4 daily visitors · ' + audience.daily.date + ' KST', audience.daily),
-    row('Seven-day mean · ' + dates(audience.sustained) + ' KST', audience.sustained),
+    row('GA4 daily visitors · ' + (audience.prelaunchBaseline ? 'pending' : audience.daily.date + ' KST'), audience.daily),
+    row('Seven-day mean · ' + dates(audience.sustained) + ' KST · context only', audience.sustained),
     '',
-    `- Final daily visitors · ${final.daily.date} KST · **${final.daily.status}**. Sustained reach · ${dates(final.sustained)} KST · **${final.sustained.status}**.`,
+    `- The plan runs over ${report.totalDays - 1} daily intervals from a starting target of ${number(report.checkpoints[0].goal)} · ${number(plannedMultiplier)}× daily. This is a planning assumption.`,
+    audience.dailyMultiplierNeeded !== null &&
+      `- Required daily pace from ${audience.daily.date} through ${report.periodEnd} · ${number(audience.dailyMultiplierNeeded)}× per day (${percent((audience.dailyMultiplierNeeded - 1) * 100)} growth).`,
+    `- Final day · ${final.daily.date} KST · ${number(final.daily.actual)} **${final.daily.status}**. Final mean · ${dates(final.sustained)} KST · ${number(final.sustained.actual)} **${final.sustained.status}**.`,
     `- Current week · ${audience.observedDays}/7 dates. Previous daily mean · ${dates(audience.previousWeek)} · ${number(audience.previousWeek.average)} (${audience.previousWeek.observedDays}/7 dates). Weekly change · ${percent(audience.changePercent)}.`,
-    audience.weeklyMultiplierNeeded !== null &&
-      '- Required weekly growth in the seven-day mean through the final week · ' +
-        number(audience.weeklyMultiplierNeeded) +
-        '× at a constant rate. This is a target calculation.',
+    audience.previousWeek.startDate < report.periodStart &&
+      '- Weekly comparisons include dates before the campaign.',
     '',
     '## Daily visitor checkpoints',
     '',
-    'Day | Seven days ending KST | Mean daily visitors | Target | Status',
-    '---:|---|---:|---:|---',
-    ...report.checkpoints.map((c) =>
-      [c.day, c.date, number(c.actual), number(c.goal), c.status].join(' | '),
+    'Day | Date KST | Daily visitors | Target | Gap | Status | Review | Recommendation',
+    '---:|---|---:|---:|---:|---|---|---',
+    ...report.checkpoints.map((c, index) =>
+      [c.day, c.date, number(c.actual), number(c.goal), number(c.gap), c.status,
+        report.reviews[index].status, report.reviews[index].recommendation].join(' | '),
     ),
     '',
-    '## Decisions',
+    '## /play challenges',
     '',
-    'Day | Review date | Mean daily visitors | Act below | Status | Recommendation',
-    '---:|---|---:|---:|---|---',
-    ...report.reviews.map((c) =>
-      [
-        c.day,
-        c.date,
-        number(c.actual),
-        c.day === 90 ? 'Always' : number(c.goal),
-        c.status,
-        c.recommendation,
-      ].join(' | '),
-    ),
+    'Tagged sessions show which link visitors used. Consented events count actions. A share or copy cannot confirm a public post, another visitor or a completed invitation.',
+    '',
+    ...Object.entries(report.acquisition).flatMap(([key, period]) => [
+      `- ${key} · ${dates(period.window)} KST · sessions / engaged sessions`,
+      ...(period.playArrivals?.map((r) =>
+        `  - ${r.source} / ${r.medium} / ${r.content} · ${number(r.sessions)} / ${number(r.engaged)}`,
+      ) ?? ['  - Tagged arrivals unverified']),
+      `- ${key} · Consented events across /play · ` +
+        (period.playEvents
+          ? Object.entries(period.playEvents)
+              .map(([name, count]) => name.replace(/^play_/, '').replaceAll('_', ' ') + ' ' + number(count))
+              .join(' · ')
+          : 'unverified'),
+    ]),
     '',
     report.warnings.length ? '## Evidence gaps and delivery checks' : null,
     '',
@@ -226,10 +242,10 @@ function markdown(report: Dashboard) {
     operations && operations.submittedUrls && operations.indexedSubmittedUrls !== null
       ? 'Submitted URLs indexed · ' +
         percent((operations.indexedSubmittedUrls * 100) / operations.submittedUrls) +
-        ' against a target of 80%.'
+        '.'
       : null,
     '',
-    'The 28-day comparisons and legacy daily targets in metrics-latest.json remain separate. Cloudflare visits cannot establish the GA4 goal.',
+    'The 28-day comparisons remain separate from the daily campaign result. Cloudflare visits cannot establish the GA4 goal.',
     '',
   ];
   return lines.filter((line) => typeof line === 'string').join('\n');

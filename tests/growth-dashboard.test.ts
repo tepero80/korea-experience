@@ -31,8 +31,16 @@ test('offline dashboard writes private files only and does not echo analytics, l
   const offline = run();
   assert.equal(offline.report.combinedKrw.actual, null);
   assert.match(offline.md, /unverified/i);
-  assert.match(offline.md, /2027-03-10 to 2027-03-16/);
+  assert.match(offline.md, /2027-01-22 to 2027-01-28/);
   assert.match(offline.md, /GA4 totalUsers/);
+  assert.match(offline.md, /of 32 .*2026-12-28 to 2027-01-28/);
+  assert.match(offline.md, /2027-02-01/);
+  assert.match(offline.md, /First confirmed/i);
+  assert.match(offline.md, /Peak/i);
+  assert.match(offline.md, /Provisional/i);
+  assert.match(offline.md, /31 daily intervals/i);
+  assert.match(offline.md, /play.*challenge/i);
+  assert.doesNotMatch(offline.md, /of 90|March 16|March 10|legacy daily targets/i);
   assert.match(offline.md, /GA4 daily visitors .*1,000,000/);
   assert.match(offline.md, /Seven-day mean .*1,000,000/);
   assert.doesNotMatch(offline.md.split('## ')[0], /AdSense|advertis|KRW|page views|RPM/i);

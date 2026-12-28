@@ -17,7 +17,7 @@ test('uses only the four settled Korean ranges and preserves dashboard rounding'
   const result = summarizeCloudflareVisits(snapshot, now);
   assert.equal(result.status, 'observed');
   assert.equal(result.latest?.visits.count, 475);
-  assert.equal(result.latestVisitGap, 9_525);
+  assert.doesNotMatch(JSON.stringify(result), /visitTargetPerDay|latestVisitGap/);
   assert.equal(result.latestWeek?.visits.display, '1.25k');
   assert.equal(result.latestWeek?.visits.resolution, 10);
   assert.equal(result.weeklyChangeFraction, -0.5);

@@ -6,8 +6,6 @@ export { analyticsZone, localDate };
 const dayMs = 86_400_000;
 const week = 7;
 const period = 28;
-export const dailyAudienceTarget = 10_000;
-const revenueGoalUsd = 100;
 export const adsZone = 'America/Los_Angeles';
 
 export function shiftDate(date: string, offset: number) {
@@ -32,9 +30,8 @@ export function numberFromProvider(value: unknown, tally = false) {
 type DailyValue = { date: string; value: number | null; pageViews?: number | null };
 type Coverage = 'observed' | 'partial' | 'unavailable';
 
-function goalsForDays(
+function observationsForDays(
   dates: string[],
-  goal: number,
   report: ReportResult,
   records: DailyValue[],
   qualified: boolean,
@@ -51,8 +48,6 @@ function goalsForDays(
       date,
       value,
       pageViews: row?.pageViews,
-      gap: value === null ? null : Math.max(0, goal - value),
-      goalStatus: value === null ? 'unknown' : value >= goal ? 'reached' : 'below',
     };
   });
   const status: Coverage =
@@ -74,8 +69,6 @@ function goalsForDays(
       startDate: entries[0].date,
       endDate: entries.at(-1)!.date,
       observedDays: entries.filter((item) => item.value !== null).length,
-      goalDays:
-        average === null ? null : entries.filter((item) => item.goalStatus === 'reached').length,
       averagePerDay: average,
       pageRpm:
         average !== null && views !== null && views > 0
@@ -86,7 +79,6 @@ function goalsForDays(
   const latestWeek = summarizeWeek(days.slice(-week));
   const previousWeek = summarizeWeek(days.slice(-2 * week, -week));
   return {
-    goalPerDay: goal,
     status,
     days,
     latest,
@@ -127,7 +119,7 @@ export function visitorsForDays(dates: string[], report: ReportResult) {
       value: numberFromProvider(row.metricValues?.[0]?.value, true),
     }),
   );
-  return goalsForDays(dates, dailyAudienceTarget, report, records, qualified);
+  return observationsForDays(dates, report, records, qualified);
 }
 
 export function revenueForDays(dates: string[], report: ReportResult) {
@@ -148,7 +140,7 @@ export function revenueForDays(dates: string[], report: ReportResult) {
     value: numberFromProvider(cells?.[2]?.value),
     pageViews: numberFromProvider(cells?.[3]?.value, true),
   }));
-  return goalsForDays(dates, revenueGoalUsd, report, records, qualified);
+  return observationsForDays(dates, report, records, qualified);
 }
 
 export async function observeGrowthGoals(

@@ -23,18 +23,18 @@ test('the calendar has one distinct editorial question for each day and preserve
 });
 
 test('only dated releases and verified social links count, and the Korean day closes after one new guide', () => {
-  const now = new Date('2026-12-17T16:00:00Z');
+  const now = new Date('2026-12-28T16:00:00Z');
   const article = { id: 'story', route: '/blog/story', type: 'new' as const };
   const history = [
-    { day: '2026-12-16', guides: [{ ...article, id: 'older' }] },
-    { day: '2026-12-18', guides: [article] },
+    { day: '2026-12-27', guides: [{ ...article, id: 'older' }] },
+    { day: '2026-12-29', guides: [article] },
   ];
   const report = operationsForDay(now, history, [
-    { status: 'scheduled', dueAt: '2026-12-17T04:00:00Z' },
+    { status: 'scheduled', dueAt: '2026-12-28T04:00:00Z' },
     {
       status: 'published',
-      dueAt: '2026-12-17T05:00:00Z',
-      verifiedAt: '2026-12-17T06:00:00Z',
+      dueAt: '2026-12-28T05:00:00Z',
+      verifiedAt: '2026-12-28T06:00:00Z',
       externalLink: 'https://www.threads.com/@example/post/1',
     },
   ]);
@@ -42,28 +42,28 @@ test('only dated releases and verified social links count, and the Korean day cl
   assert.equal(report.socialPosts, 1);
   assert.equal(report.socialScheduled, 0);
   assert.equal(report.socialAwaitingVerification, 1);
-  assert.equal(report.today, '2026-12-18');
-  assert.equal(report.newGuideDue, false);
-  assert.equal(operationsForDay(now, [], undefined).newGuideDue, true);
+  assert.equal(report.today, '2026-12-29');
+  assert.equal(report.newGuideAvailable, false);
+  assert.equal(operationsForDay(now, [], undefined).newGuideAvailable, true);
   assert.equal(operationsForDay(now, [], undefined).socialPosts, null);
   assert.equal(operationsForDay(now, [], undefined).socialScheduled, null);
   assert.equal(operationsForDay(now, [], undefined).socialAwaitingVerification, null);
-  assert.equal(operationsForDay(new Date('2027-03-17T04:00:00Z'), [], []).newGuideDue, false);
+  assert.equal(operationsForDay(new Date('2027-01-29T04:00:00Z'), [], []).newGuideAvailable, false);
 });
 
 test('the private ledger separates unique reservations, due checks and public links', () => {
-  const now = new Date('2026-12-17T04:00:00Z');
-  const upcoming = { status: 'scheduled', dueAt: '2026-12-17T11:00:00Z', postId: 'future' };
+  const now = new Date('2026-12-28T04:00:00Z');
+  const upcoming = { status: 'scheduled', dueAt: '2026-12-28T11:00:00Z', postId: 'future' };
   const report = operationsForDay(now, [], [
     upcoming,
     upcoming,
     { ...upcoming, dueAt: now.toISOString(), postId: 'due' },
     { ...upcoming, status: 'unknown', postId: 'ambiguous' },
-    { ...upcoming, dueAt: '2027-03-17T04:00:00Z', postId: 'outside' },
+    { ...upcoming, dueAt: '2027-01-29T04:00:00Z', postId: 'outside' },
     { ...upcoming, dueAt: 'bad timestamp', postId: 'invalid' },
     { ...upcoming, postId: undefined },
-    { status: 'unverified', dueAt: '2026-12-17T03:30:00Z', postId: 'sent' },
-    { status: 'failed', dueAt: '2026-12-16T11:00:00Z' },
+    { status: 'unverified', dueAt: '2026-12-28T03:30:00Z', postId: 'sent' },
+    { status: 'failed', dueAt: '2026-12-27T11:00:00Z' },
   ]);
   assert.equal(report.socialScheduled, 1);
   assert.equal(report.socialAwaitingVerification, 2);
@@ -72,17 +72,29 @@ test('the private ledger separates unique reservations, due checks and public li
 });
 
 test('a definitive refusal leaves no outstanding post when a replacement goes public', () => {
-  const dueAt = '2026-12-17T04:00:00Z';
-  const report = operationsForDay(new Date('2026-12-17T04:05:00Z'), [], [
+  const dueAt = '2026-12-28T04:00:00Z';
+  const report = operationsForDay(new Date('2026-12-28T04:05:00Z'), [], [
     { dueAt, status: 'rejected' },
     {
       dueAt,
       status: 'published',
       postId: 'replacement',
       externalLink: 'https://www.pinterest.com/pin/123/',
-      verifiedAt: '2026-12-17T04:03:00Z',
+      verifiedAt: '2026-12-28T04:03:00Z',
     },
   ]);
   assert.equal(report.socialPosts, 1);
   assert.equal(report.socialAwaitingVerification, 0);
+});
+
+test('the advisory calendar and guide slots respect the sprint dates, preserving the release ledger', () => {
+  const before = operationsForDay(new Date('2026-12-27T14:59:59Z'), []);
+  assert.equal(before.newGuideAvailable, false);
+  assert.equal(before.upcoming[0].day, '2026-12-28');
+  const last = operationsForDay(new Date('2027-01-28T14:59:59Z'), []);
+  assert.equal(last.newGuideAvailable, true);
+  assert.deepEqual(last.upcoming.map((item) => item.day), ['2027-01-28']);
+  const after = operationsForDay(new Date('2027-01-28T15:00:00Z'), []);
+  assert.equal(after.newGuideAvailable, false);
+  assert.deepEqual(after.upcoming, []);
 });

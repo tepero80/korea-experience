@@ -1,4 +1,4 @@
-import { dailyAudienceTarget, settledDates } from './growth-goals';
+import { settledDates } from './growth-goals';
 
 export const cloudflareVisitsSnapshot = '.private/reports/cloudflare-visits-latest.json';
 const source = 'Cloudflare Web Analytics dashboard';
@@ -51,7 +51,7 @@ export function summarizeCloudflareVisits(snapshot: unknown, now: Date) {
     previousWeek: windowForDays(dates.slice(-14, -7)),
   };
   const base = {
-    source, hostname, timeZone, excludeBots: true, scope, visitTargetPerDay: dailyAudienceTarget, expected,
+    source, hostname, timeZone, excludeBots: true, scope, expected,
   };
   const unavailable = (reason: string) => ({ ...base, status: 'unavailable' as const, reason });
   if (snapshot === undefined) return unavailable('No dashboard observation has been saved.');
@@ -89,13 +89,11 @@ export function summarizeCloudflareVisits(snapshot: unknown, now: Date) {
   const latestWeek = records.get(rangeKey(expected.latestWeek)) ?? null;
   const previousWeek = records.get(rangeKey(expected.previousWeek)) ?? null;
   const current = [latest, previousSameWeekday, latestWeek, previousWeek].filter(Boolean).length;
-  const dailyCount = latest?.visits.resolution === 1 ? latest.visits.count : null;
   return {
     ...base,
     observedAt: input.observedAt,
     status: current === 4 ? 'observed' : latest || latestWeek ? 'partial' : 'stale',
     latest,
-    latestVisitGap: dailyCount === null ? null : Math.max(0, dailyAudienceTarget - dailyCount),
     previousSameWeekday,
     latestWeek: latestWeek && { ...latestWeek, averagePerDay: latestWeek.visits.count / 7 },
     previousWeek: previousWeek && { ...previousWeek, averagePerDay: previousWeek.visits.count / 7 },

@@ -288,7 +288,7 @@ async function main() {
   console.log(`Fixed growth comparison: ${growth.status}`);
   console.log(`Additional guide expansion comparison: ${growthExpansion.status}`);
   console.log(
-    `Legacy daily benchmarks: Cloudflare browser snapshot ${cloudflareVisits.status}; GA4 consenting active users ${growthGoals.visitors.status}; AdSense ${growthGoals.revenue.status}.`,
+    `Diagnostics only · Cloudflare browser ${cloudflareVisits.status} · GA4 active users ${growthGoals.visitors.status} · AdSense ${growthGoals.revenue.status}.`,
   );
   console.log(
     'Current goals and evidence gaps saved privately in .private/reports/growth-90-latest.md.',
