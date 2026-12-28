@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 import { release } from '../scripts/growth/release';
 import { deployedBudget, operationsForDay } from '../scripts/growth/operations';
 import { placementFor } from '../lib/placements';
@@ -65,7 +66,11 @@ test('weekly capacity includes prelaunch work and compares verified builds acros
   assert.equal(day.updatedThisWeek, 1);
   assert.equal(day.improvedGuides, 0);
   assert.equal(day.updatesRemainingThisWeek, 4);
-  assert.equal(day.upcoming[0].day, '2026-12-18');
+  assert.equal(day.upcoming[0].day, '2026-12-28');
+  const launch = operationsForDay(new Date('2026-12-28T04:00:00Z'), [
+    { day: '2026-12-28', guides: [{ ...update, type: 'new' }] },
+  ]);
+  assert.equal(launch.upcoming[0].day, '2026-12-29');
   const builds = [
     { day: '2026-12-17', exportFiles: 14023 },
     { day: '2026-12-10', exportFiles: 13993 },
@@ -102,16 +107,22 @@ test('only current Pages, health and public article evidence can release and not
   fs.writeFileSync('public/indexnow.txt', 'testowner1234');
   const otherSlug = 'gwangjang-market-complete-food-guide';
   const registryOnly = '/blog/' + otherSlug;
+  const unchanged = 'seoul-3-day-itinerary-perfect-first-time-visitor-guide-2026';
+  const preview = '/images/cards/' + unchanged + '.jpg';
   const image = '/images/cards/' + guide.slice('/blog/'.length) + '.jpg';
+  const images = [
+    image,
+    ...Array.from({ length: 6 }, (_, i) => '/images/cards/test-' + i + '.jpg'),
+  ];
   fs.mkdirSync('out/images/cards', { recursive: true });
-  fs.writeFileSync('out' + image, 'approved image');
+  for (const asset of images) fs.writeFileSync('out' + asset, 'approved image');
   let liveImage = 'approved image';
   let bodyChange = true;
   const html = (
     route: string,
     content = '<h1>Guide</h1><article class="article-body"><p>Checked</p></article>',
   ) => `<link rel="canonical" href="${domain + route}">${content}`;
-  for (const route of [guide, ...queue.map((campaign) => '/blog/' + campaign.slug)])
+  for (const route of [guide, '/play', ...queue.map((campaign) => '/blog/' + campaign.slug)])
     fs.writeFileSync('out' + route + '.html', html(route));
   const other = html(
     registryOnly,
@@ -131,6 +142,7 @@ test('only current Pages, health and public article evidence can release and not
   );
   fs.writeFileSync('out' + registryOnly + '.html', other);
   let liveOther = other;
+  let playIsLive = true;
   const check = {
     head_sha: commit,
     name: 'Cloudflare Pages',
@@ -170,22 +182,32 @@ test('only current Pages, health and public article evidence can release and not
         return '';
       case 'ls-remote':
         return remote + '\trefs/heads/main';
-      case 'diff':
+      case 'diff': {
         assert.ok(args.includes('--no-renames'));
+        const files = ['data/editorial.json', 'data/card-credits.json'];
+        if (bodyChange) files.push(source, ...images.map((asset) => 'public' + asset));
         if (args.includes('--raw'))
-          return (
-            bodyChange ? [source, 'data/editorial.json', 'public' + image] : ['data/editorial.json']
-          )
-            .map((file) => ':100644 100644 1111111 2222222 M\0' + file + '\0')
-            .join('');
-        return bodyChange
-          ? source + '\ndata/editorial.json\npublic' + image
-          : 'data/editorial.json';
+          return files.map((file) => ':100644 100644 1111111 2222222 M\0' + file + '\0').join('');
+        return files.join('\n');
+      }
       case 'ls-tree':
+        if (args.includes('public/images/cards'))
+          return '100644 blob ' + base + '\tpublic' + preview + '\0';
         return source;
       case 'show':
         if (args[1].endsWith(':public/content-catalog.json'))
-          return JSON.stringify([{ slug: guide.slice(6) }, { slug: otherSlug, id: 'market' }]);
+          return JSON.stringify([
+            { slug: guide.slice(6) },
+            { slug: otherSlug, id: 'market' },
+            { slug: unchanged },
+          ]);
+        if (args[1].endsWith(':data/card-credits.json'))
+          return JSON.stringify({
+            [unchanged]: {
+              src: preview,
+              fingerprint: (args[1].startsWith(base) ? '1' : '2').repeat(64),
+            },
+          });
         if (args[1].endsWith(':data/editorial.json'))
           return JSON.stringify({
             [otherSlug]: {
@@ -200,6 +222,9 @@ test('only current Pages, health and public article evidence can release and not
         assert.fail('Unexpected command');
     }
   });
+  const active = { route: 0, asset: 0 };
+  const peak = { route: 0, asset: 0 };
+  const requestedAssets: string[] = [];
   t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
     if (options.method === 'POST') {
       assert.equal(url, 'https://api.indexnow.org/indexnow');
@@ -210,7 +235,16 @@ test('only current Pages, health and public article evidence can release and not
     assert.equal(target.origin, domain);
     if (target.pathname === '/release-proof.txt') return new Response(liveProof);
     if (target.pathname === '/indexnow.txt') return new Response('testowner1234');
-    if (target.pathname === image) return new Response(liveImage);
+    const kind = images.includes(target.pathname) ? 'asset' : 'route';
+    if (kind === 'asset') requestedAssets.push(target.pathname);
+    peak[kind] = Math.max(peak[kind], ++active[kind]);
+    await setImmediate();
+    if (target.pathname === guide || (target.pathname === image && liveImage !== 'stale'))
+      await setImmediate();
+    active[kind]--;
+    if (kind === 'asset')
+      return new Response(target.pathname === image ? liveImage : 'approved image');
+    if (!playIsLive && target.pathname === '/play') return new Response('Not found', {status:404});
     if (target.pathname === registryOnly)
       return new Response(liveOther, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     return new Response(target.pathname === guide ? body : html(target.pathname), {
@@ -289,8 +323,21 @@ test('only current Pages, health and public article evidence can release and not
       'raw@example.com',
       '<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5321322413362b323e233f367d303c3e">[email protected]</a>',
     );
+  playIsLive = false;
+  await assert.rejects(release('record'),/canonical mismatch: \/play/);
+  assert.deepEqual(read(latest),previous);
+  assert.equal(submissions.length,0);
+  playIsLive=true;
   liveImage = 'stale';
   await assert.rejects(release('record'), /image mismatch/);
+  assert.ok(peak.route >= 2 && peak.route <= 6);
+  assert.equal(peak.asset, 6);
+  assert.deepEqual(active, { route: 0, asset: 0 });
+  assert.deepEqual(requestedAssets, images.slice(0, 6));
+  assert.deepEqual(read(latest), previous);
+  assert.equal(fs.existsSync(root + 'growth-releases.json'), false);
+  assert.equal(fs.existsSync(root + 'url-tracking.json'), false);
+  assert.deepEqual(submissions, []);
   liveImage = 'approved image';
   response = 429;
   await assert.rejects(release('record'), /429/);
@@ -304,25 +351,27 @@ test('only current Pages, health and public article evidence can release and not
   assert.equal(saved.length, 1);
   assert.equal(saved[0].indexNow.status, 202);
   assert.equal(saved[0].guides.length, 1);
-  assert(read(latest).checks.some((c: { route: string }) => c.route === registryOnly));
-  assert(read(latest).checks.some((c: { route: string }) => c.route === image));
+  assert(!saved[0].checkedGuides.includes(unchanged));
+  const checked = read(latest).checks.map((c: { route: string }) => c.route);
+  assert.deepEqual(checked.slice(0, 3), ['/', guide, registryOnly]);
+  assert.deepEqual(checked.slice(-images.length), images);
   assert.equal(read(root + 'url-tracking.json')[0].substantiveUpdates.length, 1);
 });
 
 test('a URL cannot establish a social release before both public verification and delivery', () => {
-  const now = new Date('2026-12-18T12:00:00Z');
+  const now = new Date('2026-12-28T12:00:00Z');
   const published = {
     status: 'published',
-    dueAt: '2026-12-18T04:00:00Z',
-    verifiedAt: '2026-12-18T04:01:00Z',
+    dueAt: '2026-12-28T04:00:00Z',
+    verifiedAt: '2026-12-28T04:01:00Z',
     externalLink: 'https://www.pinterest.com/pin/123/',
   };
   for (const change of [
     { status: 'scheduled' },
     { verifiedAt: undefined },
-    { verifiedAt: '2026-12-18T03:59:59Z' },
-    { verifiedAt: '2026-12-18T14:00:00Z' },
-    { dueAt: '2026-12-18T15:00:00Z' },
+    { verifiedAt: '2026-12-28T03:59:59Z' },
+    { verifiedAt: '2026-12-28T14:00:00Z' },
+    { dueAt: '2026-12-28T15:00:00Z' },
     { externalLink: undefined },
   ])
     assert.equal(operationsForDay(now, [], [{ ...published, ...change }]).socialPosts, 0);

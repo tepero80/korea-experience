@@ -146,6 +146,26 @@ test('social operations stay isolated until a page or shared campaign definition
   assert.equal(scope().mode, 'full');
 });
 
+test('only additions and edits to the play catalog or its content use the focused suite', (t) => {
+  const { cwd, write, scope, commit } = fixture(t);
+  write('lib/play/catalog.ts', 'export const entries = [];');
+  assert.equal(scope().mode, 'play');
+  write('lib/play/content/seoul.ts', 'export const items = [];');
+  const base = commit();
+  assert.equal(scope(base).mode, 'play');
+  write('lib/play/content/seoul.ts', 'export const items = [1];');
+  const local = () => selectScope({ cwd, base });
+  assert.equal(local().mode, 'play');
+  assert.deepEqual(local().slugs, []);
+  fs.unlinkSync(path.join(cwd, 'lib/play/catalog.ts'));
+  assert.equal(local().mode, 'full');
+  write('lib/play/catalog.ts', 'export const entries = [];');
+  write('lib/play/engine.ts', 'export const shared = true;');
+  assert.equal(local().mode, 'full');
+  write('content/posts/east.md', post('Changed guide'));
+  assert.deepEqual(local().slugs, ['east']);
+});
+
 test('CI keeps guide interactions in a broad run and requires a green push on the exact base', (t) => {
   const { cwd, base, write, commit } = fixture(t);
   const original = childProcess.execFileSync;
@@ -222,6 +242,73 @@ test('only semantically changed answers count, including alongside a shared chan
   write('app/layout.tsx', 'shared');
   assert.equal(scope().mode, 'full');
   assert.deepEqual(scope().slugs, ['east']);
+});
+
+test('preview fingerprint churn does not select unchanged guides for reader and release checks', (t) => {
+  const { cwd, write, commit } = fixture(t);
+  const east = {
+    src: '/images/cards/east.jpg',
+    sourceImage: hero.src,
+    credit: { author: 'First author' },
+    adaptation: 'Crop',
+    fingerprint: '1'.repeat(64),
+  };
+  const west = {
+    src: '/images/cards/west.jpg',
+    adaptation: 'Text only',
+    fingerprint: '2'.repeat(64),
+  };
+  write('data/card-credits.json', { east, west });
+  write('public' + east.src, 'approved image');
+  write('public' + west.src, 'approved artwork');
+  const base = commit();
+  const scope = (head?: string) => selectScope({ cwd, base, head });
+  const next = {
+    east: { ...east, fingerprint: '3'.repeat(64) },
+    west: { ...west, fingerprint: '4'.repeat(64) },
+  };
+  write('data/card-credits.json', next);
+  write('scripts/generate-cards.ts', 'new shared template');
+  assert.equal(scope().mode, 'full');
+  assert.deepEqual(scope().slugs, []);
+  const head = commit();
+  write('public' + west.src, 'revised artwork');
+  assert.deepEqual(scope(head).slugs, []);
+  assert.deepEqual(scope().slugs, ['west']);
+  assert.deepEqual(scope(commit()).slugs, ['west']);
+  write('public' + west.src, 'approved artwork');
+  for (const change of [
+    { credit: { author: 'Second author' } },
+    { adaptation: 'Resize' },
+    { sourceImage: '/images/editorial/other.webp' },
+    { fingerprint: '' },
+  ]) {
+    write('data/card-credits.json', { ...next, east: { ...next.east, ...change } });
+    assert.deepEqual(scope().slugs, ['east']);
+  }
+  write('data/card-credits.json', next);
+  fs.unlinkSync(path.join(cwd, 'public' + east.src));
+  assert.equal(scope().mode, 'full');
+  assert.deepEqual(scope().slugs, ['east']);
+  write('public' + east.src, 'approved image');
+  write('content/deep-dive/west.md', post('Updated guide'));
+  assert.deepEqual(scope().slugs, ['west']);
+});
+
+test('a fingerprint cannot hide a card missing in both revisions or an unknown owner', (t) => {
+  const { cwd, write, commit } = fixture(t);
+  const east = { src: '/images/cards/east.jpg', fingerprint: '1'.repeat(64) };
+  const unknown = { src: '/images/cards/unknown.jpg', fingerprint: '2'.repeat(64) };
+  write('data/card-credits.json', { east, unknown });
+  write('public' + unknown.src, 'unknown preview');
+  const base = commit();
+  write('content/deep-dive/west.md', post('Updated guide'));
+  write('data/card-credits.json', { east: { ...east, fingerprint: '3'.repeat(64) }, unknown });
+  const missing = selectScope({ cwd, base });
+  assert.equal(missing.mode, 'full');
+  assert.deepEqual(missing.slugs, ['east', 'west']);
+  write('data/card-credits.json', { east, unknown: { ...unknown, fingerprint: '4'.repeat(64) } });
+  assert.equal(selectScope({ cwd, base }).mode, 'full');
 });
 
 test('a new campaign alone selects its guide, and cannot silently switch an existing target', (t) => {

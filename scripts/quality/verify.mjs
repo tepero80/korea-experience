@@ -200,7 +200,7 @@ function main() {
   scope = proposed();
   if (process.env.KE_EXPECTED_SCOPE && scope.mode !== process.env.KE_EXPECTED_SCOPE)
     throw Error('The generated files changed the verification scope.');
-  if (!['full', 'content'].includes(scope.mode))
+  if (!['full', 'content', 'play'].includes(scope.mode))
     throw Error('Selection changed while preparing export. Check the new diff.');
   const candidate = sourceStamp();
   if (candidate.authored !== before.authored)

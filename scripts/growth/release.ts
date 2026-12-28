@@ -248,6 +248,32 @@ async function checkRoute(route: string, indexable: boolean) {
   return { route, status: response.status, canonical, ok };
 }
 
+async function checkAsset(file: string) {
+  if (!guideAsset.test(file)) throw Error('Invalid release asset.');
+  const route = file.slice('public'.length);
+  const response = await fetchPublic(route);
+  if (
+    response.status !== 200 ||
+    !fs.readFileSync('out' + route).equals(Buffer.from(await response.arrayBuffer()))
+  )
+    throw Error('Public image mismatch: ' + route);
+  return { route, status: response.status, ok: true };
+}
+
+async function checkBatches<T, R>(items: T[], check: (item: T) => Promise<R>) {
+  const results: R[] = [];
+  const limit = 6;
+  for (let i = 0; i < items.length; i += limit) {
+    // Drain in-flight requests before releasing the lock, even if one verification failed.
+    const batch = await Promise.allSettled(items.slice(i, i + limit).map(check));
+    for (const result of batch) {
+      if (result.status === 'rejected') throw result.reason;
+      results.push(result.value);
+    }
+  }
+  return results;
+}
+
 async function run(mode: 'record' | 'preflight') {
   const commit = command('git', 'rev-parse', 'HEAD');
   if (command('git', 'status', '--porcelain', '--untracked-files=all'))
@@ -292,23 +318,15 @@ async function run(mode: 'record' | 'preflight') {
   for (const post of getAllPosts()) {
     if (affected.has(post.slug)) routes.set('/blog/' + post.slug, post.indexable);
   }
+  routes.set('/play', true);
   for (const route of notify) routes.set(route, true);
   for (const entry of activeCampaigns(socialQueue)) {
     if (entry.approved && entry.rightsApproved) routes.set('/blog/' + entry.slug, true);
   }
-  const checks = [];
-  for (const [route, indexable] of routes) checks.push(await checkRoute(route, indexable));
-  for (const file of checkedAssets) {
-    if (!guideAsset.test(file)) throw Error('Invalid release asset.');
-    const route = file.slice('public'.length);
-    const response = await fetchPublic(route);
-    if (
-      response.status !== 200 ||
-      !fs.readFileSync('out' + route).equals(Buffer.from(await response.arrayBuffer()))
-    )
-      throw Error('Public image mismatch: ' + route);
-    checks.push({ route, status: response.status, ok: true });
-  }
+  const checks = [
+    ...(await checkBatches([...routes], ([route, indexable]) => checkRoute(route, indexable))),
+    ...(await checkBatches(checkedAssets, checkAsset)),
+  ];
   await assertProductionProof(commit, deployment.host);
   const at = new Date().toISOString();
   const exportFiles = read(root + '/export-budget.json', {

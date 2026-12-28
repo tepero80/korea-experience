@@ -7,6 +7,7 @@ const article = /^content\/(?:posts|deep-dive)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/
 const draftFlag =
   /^(?:draft:[ \t]+true|status:[ \t]+(?:draft|'draft'|"draft"))(?:[ \t]+#.*)?[ \t]*\r?$/m;
 const docs = /^(?:README|AGENTS|docs\/[^\r\n]+|\.agents\/skills\/[^/]+\/SKILL)\.md$/;
+const playCatalog = /^lib\/play\/(?:catalog|content\/[a-z0-9-]+)\.ts$/;
 const socialTool =
   /^(?:scripts\/social\/(?:verification|delivery|buffer|campaign|card|cli)\.ts|tests\/social(?:-delivery|-queue)?\.test\.ts)$/;
 const catalog = 'public/content-catalog.json';
@@ -75,6 +76,24 @@ function imagePaths(row) {
   return [row.src, ...(row.srcSet?.split(',').map((part) => part.trim().split(/\s+/)[0]) ?? [])];
 }
 
+function previewAssets(git, base) {
+  const tree = git('ls-tree', '-rz', base, '--', 'public/images/cards', 'public/images/editorial');
+  return new Set(
+    nulFields(tree)
+      .filter((entry) => /^100(?:644|755) blob /.test(entry))
+      .map((entry) => entry.slice(entry.indexOf('\t') + 1)),
+  );
+}
+
+function fingerprintOnly(prior, row) {
+  const valid = (value) => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+  return (
+    valid(prior?.fingerprint) &&
+    valid(row.fingerprint) &&
+    isDeepStrictEqual({ ...prior, fingerprint: row.fingerprint }, row)
+  );
+}
+
 function imageReferences(git, head, row) {
   const terms = ['"' + row.id + '"', "'" + row.id + "'", ...imagePaths(row)];
   try {
@@ -102,7 +121,7 @@ function imageReferences(git, head, row) {
 /**
  * The caller supplies a verified ancestor. Omit head to include staged, unstaged and new files.
  * @param {{ base: string, head?: string, cwd?: string }} input
- * @returns {{ mode: 'none'|'docs'|'draft'|'content'|'worker'|'social'|'full', base: string, head: string, files: string[], slugs: string[], worker: boolean, social: boolean, reason: string, comparisonFailed?: boolean }}
+ * @returns {{ mode: 'none'|'docs'|'draft'|'content'|'play'|'worker'|'social'|'full', base: string, head: string, files: string[], slugs: string[], worker: boolean, social: boolean, reason: string, comparisonFailed?: boolean }}
  */
 export function selectScope({ base, head, cwd = process.cwd() }) {
   const git = (...args) =>
@@ -141,6 +160,8 @@ export function selectScope({ base, head, cwd = process.cwd() }) {
     const changes = changedFiles(git, cwd, base, head);
     files = [...changes.keys()].sort();
     if (!files.length) return result('none', 'No changes since the verified base');
+    if (files.every((f) => playCatalog.test(f) && ['A', 'M'].includes(changes.get(f))))
+      return result('play', 'Only the play catalog or challenge content changed');
     if (
       files.some((f) => socialTool.test(f)) &&
       files.every(
@@ -229,8 +250,17 @@ export function selectScope({ base, head, cwd = process.cwd() }) {
       if (current.has(slug)) guides.add(slug);
       slugs.add(slug);
     }
-    for (const [slug, row] of delta(cards)) {
+    let baselineAssets;
+    for (const [slug, row, prior] of delta(cards)) {
       if (row.src !== '/images/cards/' + slug + '.jpg') full('Non-guide preview: ' + slug);
+      else if (previous.has(slug) && current.has(slug) && fingerprintOnly(prior, row)) {
+        // A template edit can change every fingerprint. The raw diff covers bytes and removals.
+        baselineAssets ??= previewAssets(git, base);
+        const files = ['public' + row.src];
+        if ('sourceImage' in row) files.push('public' + row.sourceImage);
+        if (files.some((file) => !baselineAssets.has(file))) full('Missing preview asset: ' + slug);
+        else if (files.every((file) => !changes.has(file))) continue;
+      }
       slugs.add(slug);
     }
     const campaigns = keyed(json(queue), 'contentId');

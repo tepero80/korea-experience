@@ -35,17 +35,21 @@ export function runBrowser(scope, directory) {
     '--reporter=dot',
   ];
   let selected;
-  if (scope.mode === 'content') {
-    selected = plannedCases(scope);
-    env.KE_QUALITY_GUIDES = JSON.stringify(selected.guides);
-    env.KE_QUALITY_SURFACES = JSON.stringify(selected.surfaces);
+  if (scope.mode === 'content' || scope.mode === 'play') {
+    if (scope.mode === 'play') {
+      selected = { specs: ['play-sprint.spec.ts'] };
+    } else {
+      selected = plannedCases(scope);
+      env.KE_QUALITY_GUIDES = JSON.stringify(selected.guides);
+      env.KE_QUALITY_SURFACES = JSON.stringify(selected.surfaces);
+      const travelerLibraryCasePrefix = 'visible, accessible, usable page: ';
+      args.push('--grep-invert', travelerLibraryCasePrefix);
+    }
     for (const name of selected.specs) {
       if (!/^[a-zA-Z0-9_][a-zA-Z0-9_.-]*\.spec\.ts$/.test(name))
         throw Error('Unexpected test filename');
       args.push(name.replaceAll('.', '\\.') + '$');
     }
-    const travelerLibraryCasePrefix = 'visible, accessible, usable page: ';
-    args.push('--grep-invert', travelerLibraryCasePrefix);
     console.log('Selected reader checks', JSON.stringify(selected));
   } else {
     env.ARCHIVE_REVIEW_SHARD = 'all';
