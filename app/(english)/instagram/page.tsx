@@ -51,6 +51,11 @@ export default function InstagramGuides() {
         </span>
         <Icon name="next" />
       </a>
+      <EditionLink className={styles.calculator} href="/play">
+        <Icon name="arrow" />
+        <span><strong>Play Korea · 300 challenges</strong><span>Find the code on your Reel and compare results with a friend.</span></span>
+        <Icon name="next" />
+      </EditionLink>
       <a className={styles.calculator} href={leaveByLink('instagram')}>
         <Icon name="clock" />
         <span>

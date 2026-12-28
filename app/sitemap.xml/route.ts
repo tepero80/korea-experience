@@ -24,6 +24,7 @@ export function GET() {
     '/editorial-policy',
     '/image-credits',
     '/tools',
+    '/play',
     '/tools/leave-by',
     ...culturePaths,
     '/blog/category',

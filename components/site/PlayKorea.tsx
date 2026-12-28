@@ -17,6 +17,12 @@ export default function PlayKorea({ directory = false }: { directory?: boolean }
           Take the quiz <Icon name="next" />
         </span>
       </EditionLink>
+      <EditionLink href="/play" className="ke-play-collection">
+        <strong>Play Korea · 300 challenges</strong>
+        <span>
+          Three quick picks. Compare with friends. <Icon name="next" />
+        </span>
+      </EditionLink>
       {directory && (
         <ul>
           {more.map((tool) => (

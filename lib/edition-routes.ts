@@ -1,3 +1,4 @@
+import {readPlayId,readMatch} from './play/campaign';
 import { DEBUT_PATH } from './debut-campaign';
 import { readCrew } from './debut';
 import { SITE_CONFIG } from './constants';
@@ -69,6 +70,12 @@ export function editionSwitch(
 ): string {
   if (!/^\/(?!\/)[a-z0-9/-]*$/.test(path) || /^\/(?:community|api)(?:\/|$)/.test(path))
     return localePath(locale, '/');
+  if (path === '/play') {
+    const id = readPlayId(search);
+    const result = id ? readMatch(hash,id) : null;
+    const link = id ? '?id='+id+(result===null?'':'#match='+id+'.'+result) : '';
+    return editionLink(routes,locale,path+link).href;
+  }
   let query = '';
   if (path.startsWith('/tools/') && search) {
     try {

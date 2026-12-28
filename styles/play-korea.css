@@ -1,3 +1,28 @@
+.ke-play-collection {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 18px 24px;
+  background: #fffcef;
+  border: 2px solid #133f9f;
+  color: #133f9f;
+  text-decoration: none;
+}
+.ke-play-collection strong {
+  font: 800 19px/1.4 var(--font-display);
+}
+.ke-play-collection span {
+  font: 670 16px/1.45 var(--font-display);
+}
+.ke-play-collection svg {
+  display: inline;
+  vertical-align: middle;
+}
+.ke-play-collection:hover strong {
+  text-decoration: underline;
+}
 .ke-play-play {
   margin: clamp(26px, 4vw, 52px) auto;
 }

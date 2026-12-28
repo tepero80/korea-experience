@@ -1,4 +1,5 @@
 import { isSocialSource, socialCampaign, socialMedium } from './social-link';
+import { PLAY_EVENTS, isPlayId } from './play/campaign';
 import { DEBUT_EVENTS } from './debut-campaign';
 import { sitePathFor } from './edition-routes';
 
@@ -100,6 +101,7 @@ const count =
 // private plan fields, destinations entered by a member and arbitrary URLs have no schema.
 const schema: Record<string, Record<string, Validator>> = {
   ...Object.fromEntries([...DISCOVERY_EVENTS, ...DEBUT_EVENTS].map((event) => [event, {}])),
+  ...Object.fromEntries(PLAY_EVENTS.map(event=>[event,{content_id:isPlayId}])),
   guide_engaged: { content_id: identifier, category: member(categories) },
   guide_save: { content_id: identifier, category: member(categories) },
   guide_unsave: { content_id: identifier, category: member(categories) },
@@ -141,6 +143,7 @@ export function analyticsEvent(
 
 const publicPages = new Set([
   '/',
+  '/play',
   '/saved',
   '/about',
   '/contact',

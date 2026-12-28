@@ -878,3 +878,39 @@ for (const consent of ['essential', 'accepted']) {
     if (sent.length) expect(sent[0][2]).toMatchObject({content_id: 'korean-name'});
   });
 }
+
+for (const choice of ['accepted','essential']) {
+ test('Play Korea counts only approved actions under '+choice,async ({page})=>{
+  await isolatedProductionOrigin(page);
+  await page.addInitScript(pref=>{localStorage.setItem('ke-consent-v1',pref);Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{}}});},choice);
+  const url=origin+'/play?id=stage-01&utm_source=friend&utm_medium=referral&utm_campaign=ke31&utm_content=stage-01--link&note=PRIVATE#match=stage-01.1';
+  await page.goto(url);
+  await expect(page.getByText(/A friend invited you/)).toBeVisible();
+  if(choice==='accepted'){
+    await expect.poll(async()=> (await events(page,'play_invite_open')).length).toBe(1);
+    expect((await events(page,'page_view'))[0][2]).toMatchObject({page_location:origin+'/play',campaign_source:'friend',campaign_name:'ke31',campaign_content:'stage-01--link'});
+  }
+  for(let i=1;i<=3;i++)await page.getByRole('group',{name:'Round '+i}).getByRole('button').first().click();
+  await page.getByRole('button',{name:'Copy invite'}).click();
+  await expect(page.getByText('Invite link copied.')).toBeVisible();
+  for(const key of ['play_start','play_complete','play_join','play_copy','play_invite_open']){
+    const calls=await events(page,key);
+    expect(calls).toHaveLength(choice==='accepted'?1:0);
+    if(calls.length)expect(calls[0][2]).toMatchObject({content_id:'stage-01',page_location:origin+'/play'});
+  }
+  const log=await page.evaluate(()=>JSON.stringify((window as unknown as {__keFixtureEvents:unknown[][]}).__keFixtureEvents));
+  expect(log).not.toMatch(/match=|PRIVATE|Still-frame|Moonbeam|Freeze, then blink/);
+ });
+}
+
+test('a new play visit stays generic until the user opts in', async ({page})=>{
+  await isolatedProductionOrigin(page);
+  await page.goto(origin+'/play?id=stage-01&utm_source=friend&utm_medium=referral&utm_campaign=ke31&utm_content=stage-01--link#match=stage-01.3');
+  await expect.poll(async()=>(await events(page,'page_view')).length).toBe(1);
+  expect(JSON.stringify(await events(page,'page_view'))).not.toMatch(/stage-01|ke31|match=/);
+  await expect(page.getByText(/A friend invited you/)).toBeVisible();
+  expect(await events(page,'play_invite_open')).toHaveLength(0);
+  await page.getByRole('button',{name:'Allow analytics',exact:true}).click();
+  await expect.poll(async()=>(await events(page,'play_invite_open')).length).toBe(1);
+  expect(await events(page,'page_view')).toHaveLength(1);
+});

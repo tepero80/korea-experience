@@ -56,6 +56,7 @@ export function addCheckpoint(
 }
 
 export const releasePages: readonly string[] = Object.freeze([
+  '/play',
   '/advertise',
   '/tools/trip-finder',
   '/tools/leave-by',

@@ -53,7 +53,11 @@ export default function Privacy() {
         Its invite links and QR codes include a short code for the current lineup. Anyone with
         the link can see those profiles. Your choices and any text you type in the activities
         stay on your device. If you allow analytics, we count actions such as finishing a quiz,
-        opening an invite or copying a link without sending the lineup code.
+        opening an invite or copying a link without sending the lineup code. The Play Korea
+        challenge collection remembers up to 12 recent challenge codes locally. Clear them in
+        the collection. A comparison link includes a public challenge code and a play style.
+        Anyone with the link can see the style. We measure the challenge code after you allow
+        analytics. We exclude your answers and the shared style from those events.
       </p>
       <p>
         You can change the analytics choice using the cookie settings control in the footer. Browser
