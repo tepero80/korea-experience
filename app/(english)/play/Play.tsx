@@ -25,6 +25,7 @@ import {
   type Language,
 } from '@/lib/play/words';
 import Share from './Share';
+import Night from './Night';
 import css from './deck.module.css';
 
 const cards = new Map(challenges.map((c) => [c.id, c]));
@@ -231,6 +232,7 @@ function Round({
                     ))}
                   </ol>
                 )}
+                <Night locale={locale} guest={guest} profile={end.style} />
                 <Share
                   id={id}
                   profile={end.style}

@@ -84,6 +84,12 @@ test('a result card and its reusable friend link open the same comparison safely
   await expect(page.getByText(/A friend invited you/)).toBeVisible();
   await answer(page, [0, 1, 2]);
   await expect(page.getByRole('heading', { name: 'Kindred spirits' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your Seoul night' })).toBeVisible();
+  await page.getByRole('button', { name: 'Copy our plan' }).click();
+  const plan = await page.locator('body').getAttribute('data-copied');
+  expect(plan).toContain('Pick a street snack to split.');
+  expect(plan).toContain('Choose a dessert by its color.');
+  expect(plan).not.toContain('SECRET');
   await page.locator('main').screenshot({ path: info.outputPath('duo.jpg') });
   await expect(
     page
@@ -156,4 +162,27 @@ test('the keyboard can jump to search without discarding an invitation',async ({
  await jump.press('Enter'); await page.keyboard.press('Tab');
  await expect(page.getByRole('searchbox')).toBeFocused();
  expect(new URL(page.url()).hash).toBe('#match=stage-01.0');
+});
+
+test('an invite with different styles keeps both roles when copying is unavailable', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async () => {
+          throw new Error('Clipboard unavailable');
+        },
+      },
+    }),
+  );
+  await page.goto('/play?id=food-01#match=food-01.2');
+  await expect(page.getByText(/A friend invited you/)).toBeVisible();
+  await answer(page, [0, 0, 0]);
+  await page.getByRole('button', { name: 'Copy our plan' }).click();
+  const fallback = page.getByRole('textbox', { name: 'Your Seoul night' });
+  await expect(fallback).toHaveValue(
+    'Your Seoul night\nInvite sender · Pick a street snack to split.\nInvited player · Pick a song for the walk home.',
+  );
+  await expect(fallback).toHaveAttribute('readonly', '');
 });

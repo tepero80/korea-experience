@@ -500,3 +500,24 @@
     display: none;
   }
 }
+
+.night {
+  background: #e5f2fa;
+  color: #112c54;
+  padding: 18px;
+  margin-block: 18px;
+  border-radius: 12px;
+  border-top: 2px dashed var(--ticket);
+}
+.night h3 {
+  font-size: 1.3rem;
+}
+.night p b {
+  display: block;
+  color: var(--ticket);
+  font-size: 0.9rem;
+}
+.night textarea {
+  width: 100%;
+  font: inherit;
+}
