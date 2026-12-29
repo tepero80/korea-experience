@@ -7272,5 +7272,20 @@
       "note": "Photographed 2015-03-30. Cropped around the Korean sign, resized and converted to WebP."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "english-speaking-clinics-in-seoul-complete-list": {
+    "src": "/images/cards/english-speaking-clinics-in-seoul-complete-list.jpg",
+    "fingerprint": "df377c1a9d6f479c86fbdbd427ce81bbc7d015105592dfe2081cabc4e027f227",
+    "sourceImage": "/images/editorial/seoul-jongno-hospital-2026-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoulunivhospital.jpg",
+      "author": "Kimhs5400",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoulunivhospital.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Photographed 2026-03-29. Resized and converted to WebP. Cropped for the preview. The building exterior does not establish current access or office hours."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

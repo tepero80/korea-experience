@@ -52849,5 +52849,122 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "note": "Photographed 2015-03-30. Cropped around the Korean sign, resized and converted to WebP."
     }
+  },
+  "english-speaking-clinics-in-seoul-complete-list": {
+    "id": "guide:english-speaking-clinics-in-seoul-complete-list",
+    "experienceVersion": 2,
+    "categoryId": "travel-essentials",
+    "format": "how-to",
+    "checkedAt": "2026-12-29",
+    "answer": "In a medical emergency in Korea, call 119 for an ambulance. For a routine visit, filter the Medical Korea directory by Seoul and clinic, then confirm who can speak English in the consultation room before you travel.",
+    "quickTitle": "Who should you contact?",
+    "quickChoices": [
+      {
+        "label": "Medical emergency",
+        "detail": "Call 119 in Korea. Give your location and ask for an interpreter if needed."
+      },
+      {
+        "label": "Routine clinic visit",
+        "detail": "Choose a district and confirm an appointment and language support with the clinic."
+      },
+      {
+        "label": "Hospital appointment",
+        "detail": "Check the campus, department and whether your insurance changes the booking process."
+      }
+    ],
+    "forWhom": "Visitors arranging a routine appointment in Seoul who need English support.",
+    "conditions": [
+      "Language services and appointments depend on the department and date.",
+      "This guide covers visitor logistics. It does not assess symptoms or recommend treatment."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go",
+      "exploring"
+    ],
+    "interests": [
+      "safety"
+    ],
+    "relations": [
+      {
+        "slug": "medical-emergencies-1330-vs-119-2026",
+        "type": "prepare",
+        "label": "Emergency contacts",
+        "reason": "Keep the ambulance and police numbers with your current location."
+      },
+      {
+        "slug": "24-hour-english-pharmacies-in-seoul-2026",
+        "type": "next",
+        "label": "Check a pharmacy",
+        "reason": "Find a pharmacy and confirm opening hours before travelling."
+      }
+    ],
+    "tools": [],
+    "placeIds": [],
+    "shareFacts": [
+      "In a medical emergency in Korea, call 119 for an ambulance.",
+      "For a routine visit, confirm English support during the consultation.",
+      "Save the appointment time, campus, building and floor."
+    ],
+    "launchOrder": 1722,
+    "changeType": "rewrite",
+    "heroMediaId": "seoul-jongno-hospital-2026",
+    "heroCaption": "Seoul National University Hospital in Jongno-gu, March 2026. Check your appointment for the exact building and desk.",
+    "cardImageLabel": "Seoul National University Hospital",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Seoulunivhospital.jpg",
+      "author": "Kimhs5400",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoulunivhospital.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Photographed 2026-03-29. Resized and converted to WebP. Cropped for the preview. The building exterior does not establish current access or office hours."
+    },
+    "sources": [
+      {
+        "id": "seoul-clinic-desk-1",
+        "title": "Korea Tourism Organization · Emergency situations",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=376&vcontsId=140042",
+        "checkedAt": "2026-12-29",
+        "note": "119 for ambulance assistance and international center listings."
+      },
+      {
+        "id": "seoul-clinic-desk-2",
+        "title": "Medical Korea · Registered hospitals",
+        "url": "https://www.medicalkorea.or.kr/en/registeredhospitals",
+        "checkedAt": "2026-12-29",
+        "note": "Hospital type and Seoul region filters. Registration is not proof of language availability."
+      },
+      {
+        "id": "seoul-clinic-desk-3",
+        "title": "Seoul National University Hospital · International patient contacts",
+        "url": "https://www.snuh.org/global/en/patients/EN02004.do",
+        "checkedAt": "2026-12-29",
+        "note": "English appointment line, Korean NHI contact route and Jongno campus address."
+      },
+      {
+        "id": "seoul-clinic-desk-4",
+        "title": "Severance Hospital · Contact information",
+        "url": "https://sev.severance.healthcare/sev-en/patients/contact.do",
+        "checkedAt": "2026-12-29",
+        "note": "Sinchon appointment desk phone numbers and address."
+      },
+      {
+        "id": "seoul-clinic-desk-5",
+        "title": "Severance Hospital · Appointment guide",
+        "url": "https://sev.severance.healthcare/sev-en/ihc/appointment-guide.do",
+        "checkedAt": "2026-12-29",
+        "note": "English interpreting and estimates on request."
+      },
+      {
+        "id": "seoul-clinic-desk-6",
+        "title": "Seoul National University Hospital · International center directions",
+        "url": "https://www.snuh.org/global/en/patients/EN02002005.do",
+        "checkedAt": "2026-12-29",
+        "note": "Main hospital building, center directions and campus address."
+      }
+    ]
   }
 }

@@ -12080,5 +12080,27 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "note": "Photographed 2015-03-30. Cropped around the Korean sign, resized and converted to WebP."
     }
+  },
+  {
+    "id": "seoul-jongno-hospital-2026",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Seoulunivhospital.jpg",
+    "originalHash": "322d1c30997d3ceeac668e83aae3ad032021e559757ffec7b49f58c26a44f235",
+    "capturedAt": "2026-03-29",
+    "checkedAt": "2026-12-29",
+    "src": "/images/editorial/seoul-jongno-hospital-2026-1280.webp",
+    "srcSet": "/images/editorial/seoul-jongno-hospital-2026-640.webp 640w, /images/editorial/seoul-jongno-hospital-2026-800.webp 800w, /images/editorial/seoul-jongno-hospital-2026-1280.webp 1280w",
+    "width": 1280,
+    "height": 960,
+    "alt": "Glass entrance and Korean and English signs on Seoul National University Hospital in Jongno-gu",
+    "focal": "50% 46%",
+    "credit": {
+      "kind": "photograph",
+      "title": "Seoulunivhospital.jpg",
+      "author": "Kimhs5400",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoulunivhospital.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Photographed 2026-03-29. Resized and converted to WebP. Cropped for the preview. The building exterior does not establish current access or office hours."
+    }
   }
 ]

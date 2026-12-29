@@ -725,5 +725,17 @@
     "expectedSha1": "c6a9f6d65cdba2720598cc8c5dcbecdcf72c7b6b",
     "alt": "Orange 고시원 sign on a small building at night in Seoul",
     "focal": "54% 59%"
+  },
+  {
+    "id": "seoul-jongno-hospital-2026",
+    "file": "Seoulunivhospital.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Seoulunivhospital.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seoulunivhospital.jpg",
+    "author": "Kimhs5400",
+    "capturedAt": "2026-03-29",
+    "license": "CC BY 4.0",
+    "expectedSha1": "f5d6bf688b338f2a406f9757b0419233f5df4820",
+    "alt": "Glass entrance and Korean and English signs on Seoul National University Hospital in Jongno-gu",
+    "focal": "50% 46%"
   }
 ]
