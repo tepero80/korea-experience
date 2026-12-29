@@ -689,5 +689,41 @@
     "expectedSha1": "682896b28bbd246faae2d126dad55fc7ad26f409",
     "alt": "Overhead directions above a row of check-in kiosks at Incheon Airport Terminal 1",
     "focal": "45% 45%"
+  },
+  {
+    "id": "seoul-kimchi-stew-chomjong-2017",
+    "file": "Gimchi-jjigae.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/93/Gimchi-jjigae.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gimchi-jjigae.jpg",
+    "author": "chomjong",
+    "capturedAt": "2017-01-21",
+    "license": "CC BY 2.0",
+    "expectedSha1": "ebb748b3300e8c35ddd7db6692fbe55a338c4ccd",
+    "alt": "Kimchi, scallions and chunks of tofu in red broth in a metal bowl.",
+    "focal": "50% 50%"
+  },
+  {
+    "id": "seoul-galchi-jorim-2019",
+    "file": "Galchi-jorim_1.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Galchi-jorim_1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galchi-jorim_1.jpg",
+    "author": "lazy fri13th",
+    "capturedAt": "2019-02-16",
+    "license": "CC BY 2.0",
+    "expectedSha1": "afacc453b64e48a3bab4d66d7a9addc303419ef9",
+    "alt": "Pieces of cutlassfish simmering with vegetables in a red sauce.",
+    "focal": "50% 50%"
+  },
+  {
+    "id": "seoul-gosiwon-sign-2015",
+    "file": "고시원 (16807788747).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/%EA%B3%A0%EC%8B%9C%EC%9B%90_%2816807788747%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EC%8B%9C%EC%9B%90_(16807788747).jpg",
+    "author": "Tony (anileated)",
+    "capturedAt": "2015-03-30",
+    "license": "CC BY 2.0",
+    "expectedSha1": "c6a9f6d65cdba2720598cc8c5dcbecdcf72c7b6b",
+    "alt": "Orange 고시원 sign on a small building at night in Seoul",
+    "focal": "54% 59%"
   }
 ]

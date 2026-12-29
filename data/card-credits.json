@@ -7242,5 +7242,35 @@
       "note": "Photographed 2020-03-06. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
     },
     "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "hidden-gem-restaurants-locals-recommendations": {
+    "src": "/images/cards/hidden-gem-restaurants-locals-recommendations.jpg",
+    "fingerprint": "d3af5d0f1c1c0190e890adf81762471cafbb7cd14b46f8f449fdcfa3a0e1ed00",
+    "sourceImage": "/images/editorial/seoul-kimchi-stew-chomjong-2017-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "Gimchi-jjigae.jpg",
+      "author": "chomjong",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gimchi-jjigae.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Photographed 2017-01-21. Resized and converted to WebP. The guide preview uses a crop. Dish example only."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
+  },
+  "living-in-a-goshiwon-vs-officetel-pros-cons-and-costs-2026": {
+    "src": "/images/cards/living-in-a-goshiwon-vs-officetel-pros-cons-and-costs-2026.jpg",
+    "fingerprint": "e8407c749481ae0b260623218d801598cec439a20ad992d87c54ace0f8b3e186",
+    "sourceImage": "/images/editorial/seoul-gosiwon-sign-2015-1280.webp",
+    "credit": {
+      "kind": "photograph",
+      "title": "고시원 (16807788747).jpg",
+      "author": "Tony (anileated)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EC%8B%9C%EC%9B%90_(16807788747).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Photographed 2015-03-30. Cropped around the Korean sign, resized and converted to WebP."
+    },
+    "adaptation": "Resized photograph in a social preview composition. Share-alike licenses also apply to the adapted card."
   }
 }

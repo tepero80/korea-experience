@@ -12014,5 +12014,71 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "note": "Photographed 2020-03-06. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
     }
+  },
+  {
+    "id": "seoul-kimchi-stew-chomjong-2017",
+    "alt": "Kimchi, scallions and chunks of tofu in red broth in a metal bowl.",
+    "focal": "50% 50%",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Gimchi-jjigae.jpg",
+    "originalHash": "eadfdfc7a5a8902a249fe2ddb676ad43e5b0079c8cdfd587f8abb7380f130bad",
+    "capturedAt": "2017-01-21",
+    "checkedAt": "2026-12-29",
+    "credit": {
+      "kind": "photograph",
+      "title": "Gimchi-jjigae.jpg",
+      "author": "chomjong",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gimchi-jjigae.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Photographed 2017-01-21. Resized and converted to WebP. The guide preview uses a crop. Dish example only."
+    },
+    "src": "/images/editorial/seoul-kimchi-stew-chomjong-2017-1280.webp",
+    "width": 1280,
+    "height": 1280,
+    "srcSet": "/images/editorial/seoul-kimchi-stew-chomjong-2017-640.webp 640w, /images/editorial/seoul-kimchi-stew-chomjong-2017-800.webp 800w, /images/editorial/seoul-kimchi-stew-chomjong-2017-1280.webp 1280w"
+  },
+  {
+    "id": "seoul-galchi-jorim-2019",
+    "alt": "Pieces of cutlassfish simmering with vegetables in a red sauce.",
+    "focal": "50% 50%",
+    "originalId": "https://commons.wikimedia.org/wiki/File:Galchi-jorim_1.jpg",
+    "originalHash": "1668ce6acfc045b2eca43f201966247219aef6eba708b3aa6ef0fcd90aa6444b",
+    "capturedAt": "2019-02-16",
+    "checkedAt": "2026-12-29",
+    "credit": {
+      "kind": "photograph",
+      "title": "Galchi-jorim 1.jpg",
+      "author": "lazy fri13th",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galchi-jorim_1.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Photographed 2019-02-16. Resized and converted to WebP. Dish example only."
+    },
+    "src": "/images/editorial/seoul-galchi-jorim-2019-1280.webp",
+    "width": 1280,
+    "height": 960,
+    "srcSet": "/images/editorial/seoul-galchi-jorim-2019-640.webp 640w, /images/editorial/seoul-galchi-jorim-2019-800.webp 800w, /images/editorial/seoul-galchi-jorim-2019-1280.webp 1280w"
+  },
+  {
+    "id": "seoul-gosiwon-sign-2015",
+    "originalId": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EC%8B%9C%EC%9B%90_(16807788747).jpg",
+    "originalHash": "7f22285c30b3d20348cbd4b65caab62fcc9d2f58ac583e2d4ec10a3d84240422",
+    "capturedAt": "2015-03-30",
+    "checkedAt": "2026-12-29",
+    "src": "/images/editorial/seoul-gosiwon-sign-2015-1280.webp",
+    "srcSet": "/images/editorial/seoul-gosiwon-sign-2015-640.webp 640w, /images/editorial/seoul-gosiwon-sign-2015-800.webp 800w, /images/editorial/seoul-gosiwon-sign-2015-1280.webp 1280w",
+    "width": 1280,
+    "height": 851,
+    "alt": "Orange 고시원 sign on a small building at night in Seoul",
+    "focal": "50% 54%",
+    "credit": {
+      "kind": "photograph",
+      "title": "고시원 (16807788747).jpg",
+      "author": "Tony (anileated)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EC%8B%9C%EC%9B%90_(16807788747).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Photographed 2015-03-30. Cropped around the Korean sign, resized and converted to WebP."
+    }
   }
 ]

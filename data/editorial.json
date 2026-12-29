@@ -52659,5 +52659,195 @@
       "note": "Photographed 2020-03-06. Resized for WebP and cropped for cards. Adaptations retain CC BY-SA 4.0."
     },
     "cardImageLabel": "Incheon T1 · 2020"
+  },
+  "hidden-gem-restaurants-locals-recommendations": {
+    "experienceVersion": 2,
+    "id": "guide:hidden-gem-restaurants-locals-recommendations",
+    "checkedAt": "2026-12-29",
+    "categoryId": "food-dining",
+    "format": "decision",
+    "forWhom": "Visitors choosing a sit-down meal in central Seoul before or after a market visit",
+    "answer": "Near Gwangjang Market, try Eunjujeong for kimchi stew or Woo Lae Oak for buckwheat noodles. In Namdaemun Market, look for Honam Sikdang for braised cutlassfish. Check the closing day before heading out.",
+    "quickTitle": "Which kitchen should you check first?",
+    "quickChoices": [
+      {
+        "label": "Sunday near Gwangjang",
+        "detail": "Check Woo Lae Oak first. Eunjujeong normally closes on Sundays."
+      },
+      {
+        "label": "Monday near Gwangjang",
+        "detail": "Check Eunjujeong first. Woo Lae Oak normally closes on Mondays."
+      },
+      {
+        "label": "Sunday at Namdaemun",
+        "detail": "Call Honam Sikdang before you go. Its listing gives alternate Sundays without dates."
+      }
+    ],
+    "conditions": [
+      "Hours are regular visitor listings. Check service breaks, menu prices and last orders directly.",
+      "The pictures illustrate dishes. They come from independent photographers."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "exploring"
+    ],
+    "interests": [
+      "food"
+    ],
+    "relations": [
+      {
+        "slug": "gwangjang-market-complete-food-guide",
+        "type": "alternative",
+        "label": "Compare the market stalls",
+        "reason": "Use the stall guide to check serving sizes and prices before you order."
+      },
+      {
+        "slug": "how-to-order-food-in-korean-restaurants-phrases-guide-2026",
+        "type": "next",
+        "label": "Ask about your order",
+        "reason": "Show the Korean phrases for portions, extra charges and payment."
+      }
+    ],
+    "tools": [
+      "trip-budget"
+    ],
+    "placeIds": [],
+    "shareFacts": [
+      "Save the Korean name and complete street number together.",
+      "Eunjujeong normally closes on Sundays and Woo Lae Oak on Mondays.",
+      "Confirm the current Sunday schedule at Honam Sikdang."
+    ],
+    "launchOrder": 1720,
+    "heroMediaId": "seoul-kimchi-stew-chomjong-2017",
+    "heroCaption": "Kimchi jjigae in a 2017 photograph. This is a dish example. The restaurant and serving size may differ.",
+    "cardImageLabel": "Kimchi jjigae, 2017",
+    "sources": [
+      {
+        "id": "jung-lunch-1",
+        "title": "Korea Tourism Organization · Eunjujeong",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=51829",
+        "checkedAt": "2026-12-29",
+        "note": "Address, kimchi stew, pork belly, regular hours and holiday closures."
+      },
+      {
+        "id": "jung-lunch-2",
+        "title": "Korea Tourism Organization · Woo Lae Oak",
+        "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=99856",
+        "checkedAt": "2026-12-29",
+        "note": "Address, cold and warm noodles, hours and Monday closure."
+      },
+      {
+        "id": "jung-lunch-3",
+        "title": "Korea Tourism Organization · Honam Sikdang",
+        "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=56275",
+        "checkedAt": "2026-12-29",
+        "note": "Namdaemun Market address, braised cutlassfish and mackerel, regular hours and alternating Sunday closure."
+      }
+    ],
+    "changeType": "rewrite",
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "Gimchi-jjigae.jpg",
+      "author": "chomjong",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gimchi-jjigae.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Photographed 2017-01-21. Resized and converted to WebP. The guide preview uses a crop. Dish example only."
+    }
+  },
+  "living-in-a-goshiwon-vs-officetel-pros-cons-and-costs-2026": {
+    "id": "guide:living-in-a-goshiwon-vs-officetel-pros-cons-and-costs-2026",
+    "experienceVersion": 2,
+    "categoryId": "travel-essentials",
+    "format": "decision",
+    "checkedAt": "2026-12-29",
+    "quickTitle": "What is a gositel?",
+    "answer": "A gositel (고시텔) is usually a small furnished room for one, often listed alongside goshiwon (고시원). A private room may still have a shared toilet. Ask for a video of the exact room and two totals, one for move-in day and one for each month.",
+    "quickChoices": [
+      {
+        "label": "Sharing a kitchen works for you",
+        "detail": "Check which bathroom you can use and where the window faces."
+      },
+      {
+        "label": "You need your own kitchen",
+        "detail": "Ask for a residential officetel floor plan and a quote that includes management fees."
+      }
+    ],
+    "forWhom": "Solo visitors comparing a room near a Seoul campus with a longer-stay apartment.",
+    "conditions": [
+      "The minimum stay and included utilities depend on the room.",
+      "Confirm the toilet and shower separately. A shared-area photo may not be your bathroom."
+    ],
+    "regions": [
+      "seoul"
+    ],
+    "stages": [
+      "before-you-go"
+    ],
+    "interests": [
+      "accommodation"
+    ],
+    "relations": [
+      {
+        "slug": "seoul-neighborhood-chooser-for-first-time-visitors-where-to-stay-by-trip-style",
+        "type": "alternative",
+        "label": "Compare Seoul neighborhoods",
+        "reason": "Choose a base near the places you plan to visit if a monthly room is too long."
+      },
+      {
+        "slug": "luggage-storage-in-seoul-and-incheon-airport",
+        "type": "prepare",
+        "label": "Find a luggage stop",
+        "reason": "Leave your bags before seeing a small room or waiting for check-in."
+      }
+    ],
+    "tools": [
+      "trip-budget"
+    ],
+    "placeIds": [],
+    "sources": [
+      {
+        "id": "ku-gositel-rooms",
+        "title": "Korea University · Off-campus housing",
+        "url": "https://summer.korea.ac.kr/campuslife/off-campus-housing.php",
+        "checkedAt": "2026-12-29",
+        "note": "The campus guide groups gosiwon and gositel and suggests a monthly range. It lists questions about bathrooms, utilities and laundry."
+      },
+      {
+        "id": "hufs-goshitel-example",
+        "title": "HUFS · Alternative housing near the Seoul campus",
+        "url": "https://exchange.hufs.ac.kr/Housing/Seoul-Campus-Dorms/Alternative-Housing",
+        "checkedAt": "2026-12-29",
+        "note": "The Goshiwon section includes example building names ending in 고시텔 and the Goshitel spelling. No current vacancy is implied."
+      },
+      {
+        "id": "seoul-housing-types-2026",
+        "title": "Seoul Metropolitan Government · 2026 Living in Seoul, p. 19",
+        "url": "https://english.seoul.go.kr/wp-content/uploads/2026/05/2026-Living-in-Seoul.pdf#page=19",
+        "checkedAt": "2026-12-29",
+        "note": "Housing descriptions distinguish typical shared gosiwon facilities from a residential officetel and its separate management costs."
+      }
+    ],
+    "shareFacts": [
+      "Search for both 고시텔 and 고시원 near your campus.",
+      "Check whether the room has its own toilet and shower.",
+      "Get separate move-in and monthly totals."
+    ],
+    "heroMediaId": "seoul-gosiwon-sign-2015",
+    "heroCaption": "The orange sign reads 고시원. This 2015 street view helps identify the term on a building. It does not show a room for rent today.",
+    "cardImageLabel": "A gosiwon sign in Seoul, 2015",
+    "changeType": "rewrite",
+    "launchOrder": 1721,
+    "imageCredit": {
+      "kind": "photograph",
+      "title": "고시원 (16807788747).jpg",
+      "author": "Tony (anileated)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EA%B3%A0%EC%8B%9C%EC%9B%90_(16807788747).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "note": "Photographed 2015-03-30. Cropped around the Korean sign, resized and converted to WebP."
+    }
   }
 }
